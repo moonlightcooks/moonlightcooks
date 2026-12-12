@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Moonlight Cooks</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%232C7368'/%3E%3Cpath d='M38 12a20 20 0 1 0 14 34A16 16 0 0 1 38 12z' fill='%23FCE9B8'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#FCFAF5">
 <meta name="description" content="Moonlight Cooks: my versions of great recipes (Detroit-style pizza, sous vide, shawarma) plus Moonlight Provisions, the bakeries and restaurants I love.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -11,27 +13,17 @@
 <style>
 /* Layout idea: a clean recipe index of cards, each opening a single-column recipe with a sticky-feeling ingredient checklist beside numbered steps on wide screens. */
 :root{
-  --bg:#F3F5F2;
+  --bg:#FCFAF5;
   --surface:#FFFFFF;
   --ink:#16201F;
   --muted:#5A6866;
-  --line:#DCE2DE;
+  --line:#ECE6DA;
   --accent:#D64A26;      /* chili */
   --sea:#2C7368;         /* Capo Beach water */
-  --sea-soft:#E3EFEC;
+  --sea-soft:#E8F3F0;
   --font-display:"Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
   --font-body:"Literata", Georgia, "Times New Roman", serif;
   color-scheme: light;
-}
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --bg:#111716; --surface:#19211F; --ink:#E9EEEC; --muted:#9AA8A5; --line:#2A3532;
-    --accent:#F0704C; --sea:#5DB3A6; --sea-soft:#1C2D2A; color-scheme: dark;
-  }
-}
-:root[data-theme="dark"]{
-  --bg:#111716; --surface:#19211F; --ink:#E9EEEC; --muted:#9AA8A5; --line:#2A3532;
-  --accent:#F0704C; --sea:#5DB3A6; --sea-soft:#1C2D2A; color-scheme: dark;
 }
 *{box-sizing:border-box}
 html,body{margin:0}
