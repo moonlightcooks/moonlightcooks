@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moonlight Cooks</title>
+<meta name="description" content="Moonlight Cooks: my versions of great recipes (Detroit-style pizza, sous vide, shawarma) plus Moonlight Provisions, the bakeries and restaurants I love.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a clean recipe index of cards, each opening a single-column recipe with a sticky-feeling ingredient checklist beside numbered steps on wide screens. */
+:root{
+  --bg:#F3F5F2;
+  --surface:#FFFFFF;
+  --ink:#16201F;
+  --muted:#5A6866;
+  --line:#DCE2DE;
+  --accent:#D64A26;      /* chili */
+  --sea:#2C7368;         /* Capo Beach water */
+  --sea-soft:#E3EFEC;
+  --font-display:"Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+  --font-body:"Literata", Georgia, "Times New Roman", serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#111716; --surface:#19211F; --ink:#E9EEEC; --muted:#9AA8A5; --line:#2A3532;
+    --accent:#F0704C; --sea:#5DB3A6; --sea-soft:#1C2D2A; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#111716; --surface:#19211F; --ink:#E9EEEC; --muted:#9AA8A5; --line:#2A3532;
+  --accent:#F0704C; --sea:#5DB3A6; --sea-soft:#1C2D2A; color-scheme: dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:18px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--sea)}
+a:focus-visible,button:focus-visible,input:focus-visible+span{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header.site{border-bottom:1px solid var(--line);background:var(--surface)}
+header.site .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:16px;padding-bottom:16px;flex-wrap:wrap}
+.brand{font-family:var(--font-display);font-weight:800;font-size:1.35rem;letter-spacing:-0.02em;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:10px}
+.brand .moon{width:22px;height:22px;border-radius:50%;box-shadow:inset -7px -3px 0 0 #E8B83A;transform:rotate(-20deg);flex:none}
+.hero .sub{font-family:var(--font-display);font-weight:700;font-size:1.2rem;color:var(--sea);margin-top:10px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin:8px 0 40px}
+.tile{background:var(--ink);color:var(--bg);border-radius:14px;padding:20px 22px;text-decoration:none;display:flex;flex-direction:column;gap:6px;transition:transform .15s ease}
+.tile:hover{transform:translateY(-2px)}
+.tile b{font-family:var(--font-display);font-size:1.25rem;font-weight:800;letter-spacing:-0.02em}
+.tile span{font-size:.95rem;opacity:.8;line-height:1.45}
+.tile.pizza{background:var(--accent);color:#fff} .tile.prov{background:var(--sea);color:#fff}
+.soon{border:1px dashed var(--line);border-radius:14px;padding:18px 20px;color:var(--muted);font-family:var(--font-display);display:flex;align-items:center}
+.about-moon{background:var(--sea-soft);border-radius:14px;padding:22px 24px;margin-top:28px;max-width:68ch}
+.about-moon h2{font-size:1.4rem;margin-bottom:8px}
+.about-moon p{margin:10px 0 0}
+nav.top{display:flex;flex-wrap:wrap;gap:6px 18px}
+nav.top a{font-family:var(--font-display);font-weight:500;font-size:.95rem;color:var(--muted);text-decoration:none}
+.tile.noodle{background:#7A4E9E;color:#fff} .tile.smoke{background:#4A3B33;color:#fff} .tile.taco{background:#E8B83A;color:#16201F} .tile.pantry{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+.pantry-links{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 32px}
+.pantry-links a{font-family:var(--font-display);font-size:.95rem;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:8px 16px;text-decoration:none;color:var(--ink)}
+.pantry-links a small{color:var(--muted);margin-left:6px}
+.credit-box{background:var(--surface);border:1px solid var(--line);border-left:6px solid #E8B83A;border-radius:0 12px 12px 0;padding:16px 20px;margin:0 0 28px;max-width:72ch}
+.credit-box h3{font-size:1.05rem;margin-bottom:6px}
+.credit-box p{margin:0 0 10px;font-size:.98rem}
+.credit-box .btns{display:flex;flex-wrap:wrap;gap:10px}
+.credit-box .btns a{font-family:var(--font-display);font-size:.92rem;font-weight:700;background:#E8B83A;color:#16201F;border-radius:999px;padding:8px 16px;text-decoration:none}
+nav.top a:hover{color:var(--ink)}
+h1,h2,h3{font-family:var(--font-display);letter-spacing:-0.02em;line-height:1.15;text-wrap:balance;margin:0}
+.hero{padding-top:56px;padding-bottom:32px}
+.hero h1{font-size:clamp(2.2rem,5vw,3.6rem);font-weight:800;max-width:16ch}
+.hero p{color:var(--muted);max-width:58ch;margin:16px 0 0;font-size:1.08rem}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 24px}
+.chip{font-family:var(--font-display);font-size:.85rem;font-weight:500;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:6px 14px;border-radius:999px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:20px;padding-bottom:64px}
+.card{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;text-decoration:none;color:var(--ink);transition:transform .15s ease,border-color .15s ease}
+.card:hover{transform:translateY(-2px);border-color:var(--sea)}
+.card .band{height:10px}
+.card .body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card .cat{font-family:var(--font-display);font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--sea)}
+.card h2{font-size:1.3rem;font-weight:700}
+.card p{margin:0;color:var(--muted);font-size:.98rem;line-height:1.5}
+.card .meta{margin-top:auto;padding-top:8px;font-family:var(--font-display);font-size:.85rem;color:var(--muted);display:flex;gap:14px;flex-wrap:wrap}
+.band.mains{background:var(--accent)} .band.sides{background:var(--sea)} .band.pizza{background:linear-gradient(90deg,var(--accent) 0 50%,#E8B83A 50% 100%)} .band.sauces{background:#E8B83A}
+
+/* Recipe page */
+.recipe{padding-top:36px;padding-bottom:72px}
+.back{font-family:var(--font-display);font-size:.95rem;text-decoration:none;color:var(--muted);display:inline-block;margin-bottom:20px}
+.back:hover{color:var(--ink)}
+.recipe .cat{font-family:var(--font-display);font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--sea)}
+.recipe h1{font-size:clamp(2rem,4.5vw,3.1rem);font-weight:800;margin-top:8px;max-width:22ch}
+.recipe .intro{max-width:62ch;color:var(--ink);margin:16px 0 0}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 28px}
+.fact{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 14px;font-family:var(--font-display);font-size:.9rem}
+.fact b{display:block;font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:700}
+.note{background:var(--sea-soft);border-left:4px solid var(--sea);border-radius:0 10px 10px 0;padding:14px 18px;margin:0 0 32px;max-width:72ch}
+.note h3{font-size:1rem;margin-bottom:6px}
+.note ul{margin:0;padding-left:20px}
+.cols{display:grid;grid-template-columns:minmax(260px,340px) 1fr;gap:40px;align-items:start}
+@media (max-width:820px){.cols{grid-template-columns:1fr;gap:28px}}
+.ingredients{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+.ingredients h2,.steps h2{font-size:1.4rem;font-weight:700;margin-bottom:6px}
+.ingredients h3,.steps h3{font-size:1rem;font-weight:700;color:var(--sea);margin:18px 0 6px}
+.ingredients ul{list-style:none;margin:0;padding:0}
+.ingredients li{border-bottom:1px solid var(--line)}
+.ingredients li:last-child{border-bottom:0}
+.ingredients label{display:flex;gap:10px;align-items:flex-start;padding:7px 0;cursor:pointer;font-size:.98rem;line-height:1.45}
+.ingredients input{appearance:none;-webkit-appearance:none;width:18px;height:18px;margin:3px 0 0;border:2px solid var(--line);border-radius:5px;flex:none;cursor:pointer;background:var(--surface)}
+.ingredients input:checked{background:var(--sea);border-color:var(--sea)}
+.ingredients input:checked+span{color:var(--muted);text-decoration:line-through}
+.hint{font-family:var(--font-display);font-size:.8rem;color:var(--muted);margin:0 0 4px}
+.steps ol{margin:0;padding:0;list-style:none;counter-reset:step}
+.steps li{counter-increment:step;display:grid;grid-template-columns:40px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);max-width:68ch}
+.steps li:last-child{border-bottom:0}
+.steps li::before{content:counter(step);font-family:var(--font-display);font-weight:800;font-size:1.05rem;width:32px;height:32px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;margin-top:2px}
+.steps ol.restart{counter-reset:step}
+.tips{margin-top:36px;max-width:68ch}
+.tips h2{font-size:1.4rem;margin-bottom:8px}
+.tips ul{padding-left:22px;margin:0}
+.tips li{margin:6px 0}
+.related{margin-top:40px;padding-top:24px;border-top:1px solid var(--line)}
+.related h2{font-size:1.2rem;margin-bottom:12px}
+.related .links{display:flex;gap:10px;flex-wrap:wrap}
+.related a{font-family:var(--font-display);font-size:.95rem;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 14px;text-decoration:none;color:var(--ink)}
+.related a:hover{border-color:var(--sea)}
+footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);font-size:.92rem}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.section-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:8px 0 16px}
+.section-head h2{font-size:1.6rem;font-weight:800}
+.section-head a{font-family:var(--font-display);font-size:.95rem;text-decoration:none}
+.places{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px;padding-bottom:64px}
+.place{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 22px;display:flex;flex-direction:column;gap:10px}
+.place .top{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.place .kind{font-family:var(--font-display);font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em}
+.place .kind.bakery{color:#B8862A} .place .kind.restaurant{color:var(--accent)}
+.place .where{font-family:var(--font-display);font-size:.85rem;color:var(--muted)}
+.place h3{font-size:1.3rem;font-weight:700}
+.place p{margin:0;color:var(--muted);font-size:.98rem;line-height:1.5}
+.place .order{color:var(--ink)}
+.place .order b{font-family:var(--font-display);font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--sea);margin-right:6px}
+.place .links{margin-top:auto;padding-top:6px;display:flex;gap:14px;flex-wrap:wrap;font-family:var(--font-display);font-size:.9rem}
+.place .links a{text-decoration:none}
+.home-places{border-top:1px solid var(--line);padding-top:40px}
+@media (prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="#" aria-label="Moonlight Cooks, home"><span class="moon" aria-hidden="true"></span>Moonlight Cooks</a>
+    <nav class="top" aria-label="Main">
+      <a href="#pizzeria">Pizzeria</a>
+      <a href="#kitchen">Kitchen</a>
+      <a href="#noodle-bar">Noodle Bar</a>
+      <a href="#smokehouse">Smokehouse</a>
+      <a href="#taqueria">Taqueria</a>
+      <a href="#pantry">Pantry</a>
+      <a href="#provisions">Provisions</a>
+      <a href="#about-david">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="app"></main>
+
+<footer>
+  <div class="wrap">
+    <span>Moonlight Cooks · Named for Moonlight Beach, Encinitas. Cooking in Capo Beach.</span>
+    <span>Borrowed light, my own craters. Recipes worked out at home with help from Claude.</span>
+  </div>
+</footer>
+
+<script>
+const RECIPES = [
+{
+  slug:"lemongrass-pork-chops",
+  title:"Sous Vide Lemongrass Pork Chops (Cơm Tấm Style)",
+  cat:"Mains", band:"mains",
+  blurb:"Vietnamese-style lemongrass chops, cooked sous vide and seared hard. Served over rice with a crispy fried egg and nước chấm.",
+  intro:"Part of my push to learn Vietnamese cooking, and it came out perfect. The chops marinate overnight in a blended lemongrass paste, cook at 140°F so they stay juicy, then get a fast, very hot sear to caramelize the sugar. The whole plate is rice, a sliced chop, a crispy egg, cucumber and green beans, with nước chấm spooned over everything.",
+  facts:[["Serves","4"],["Active time","30 min"],["Marinate","Overnight"],["Sous vide","1.5–3 hr at 140°F"]],
+  notes:["The pork was cooked perfectly as written. Don't change a thing.","The nước chấm was too sweet at 3 tbsp sugar, so it's 1 tbsp now. Taste it and add more only if it needs it."],
+  ingredients:[
+    {group:"Marinade",items:["4 pork chops, about 1 inch thick","2 tbsp lemongrass paste (or 3 fresh stalks, or zest of 1 lime plus 1 tsp grated ginger)","4 garlic cloves, peeled","2 shallots, roughly quartered","3 tbsp fish sauce","2 tbsp brown sugar","1 tbsp soy sauce","1 tbsp neutral oil, plus more for searing","1 tsp black pepper"]},
+    {group:"Nước chấm",items:["1 tbsp sugar (more to taste)","½ cup warm water (about 120°F)","3 tbsp fish sauce","3 tbsp lime juice (about 2 limes)","2 garlic cloves, minced or grated","1 Thai chili, minced (optional)"]},
+    {group:"To serve",items:["Jasmine rice with garlic oil (see the rice recipe)","4 eggs","1 cucumber, sliced","Garlicky green beans (see the green bean recipe)"]}
+  ],
+  steps:[
+    {group:"The night before",items:[
+      "Blend all the marinade ingredients except the chops into a fairly smooth paste. A mini chopper or an immersion blender in a tall cup works best for a batch this small.",
+      "Rub the paste over the chops. Seal two chops per bag in a single layer and refrigerate overnight. No dry brine needed, since the fish sauce does that job.",
+      "Make the nước chấm: shake the warm water and sugar in a jar until dissolved and let it cool. Add the fish sauce, lime juice, garlic and chili and shake again. Refrigerate."]},
+    {group:"Dinner",items:[
+      "Sous vide the chops at 140°F for 1.5 to 3 hours. They can go in straight from the fridge.",
+      "Take the chops out. Strain the bag juices into a small pan, bring them to a full boil, and simmer 2 to 4 minutes until slightly syrupy.",
+      "Scrape the marinade bits off the chops and pat them very dry.",
+      "Sear in a smoking-hot cast iron pan with a little oil, 45 to 60 seconds per side, two chops at a time. Keep it short, because the sugar burns fast.",
+      "Fry the eggs: heat 2 tbsp oil over medium-high, slide in the eggs, and spoon hot oil over the whites for 1½ to 2 minutes until the edges are crispy.",
+      "Slice the chops and serve over the rice with an egg, cucumber, green beans, the glaze and plenty of nước chấm."]}
+  ],
+  tips:["Leave lime juice out of the marinade. Acid over a long marinade and cook makes the surface mushy. Add lime zest instead if you want more brightness.","Lemongrass paste lives in the refrigerated produce section at regular supermarkets (Ralphs, Albertsons). Oddly, the Asian markets I tried don't carry the paste; they sell fresh stalks or frozen minced lemongrass instead.","Leftovers: reheat in a bag at 140°F for 30 to 45 minutes, then give them a quick sear."],
+  related:["jasmine-rice-garlic-oil","garlicky-green-beans"]
+},
+{
+  slug:"garlicky-green-beans",
+  title:"Garlicky Stir-Fried Green Beans",
+  cat:"Sides", band:"sides",
+  blurb:"Blistered green beans with garlic, oyster sauce and fish sauce. Two of us ate a whole pound.",
+  intro:"I made these as a side for the lemongrass pork chops, and they nearly stole the show. Two of us finished an entire pound. They take about 6 minutes, and you can cook them in the same pan you'll sear the meat in.",
+  facts:[["Serves","2 to 4"],["Time","10 min"]],
+  notes:["Plan on a full pound even for two people."],
+  ingredients:[{group:"",items:["1 lb green beans, stem ends trimmed","5 to 6 garlic cloves, pressed","2 tbsp oyster sauce (Lee Kum Kee)","2 tsp fish sauce","2 tsp sugar","2 tbsp oil"]}],
+  steps:[{group:"",items:[
+    "Mix the oyster sauce, fish sauce, sugar and 2 tbsp water in a small bowl.",
+    "Heat the oil in a large pan over high heat until shimmering.",
+    "Stir-fry the beans for 3 to 4 minutes, until bright green with a few blistered spots.",
+    "Add the pressed garlic and stir for about 30 seconds. Pressed garlic burns faster than sliced, which is why it goes in late.",
+    "Pour in the sauce, cover and cook 1 to 2 minutes until crisp-tender.",
+    "Uncover and toss until the sauce coats the beans."]}],
+  tips:["To trim a pound quickly, line up a handful with the stem ends even and slice them all off at once. The thin tail end can stay.","Baby bok choy, halved, works with the same method."],
+  related:["lemongrass-pork-chops","girl-goat-green-beans","jasmine-rice-garlic-oil"]
+},
+{
+  slug:"girl-goat-green-beans",
+  title:"Girl & the Goat Green Beans with Fish Sauce Vinaigrette",
+  cat:"Sides", band:"sides",
+  blurb:"Stephanie Izard's famous green beans: blanched and seared with shallots, tossed in a punchy fish sauce vinaigrette, with cashews and a Kewpie mayo drizzle.",
+  intro:"These are the signature green beans from Stephanie Izard's Girl & the Goat in Chicago, and she shares the recipe every year right before Thanksgiving as an alternative to green bean casserole. After the garlicky green beans became a household favorite, this is the next green bean recipe on my list. The fish sauce vinaigrette makes about 2 cups, far more than one batch needs, and the extra is a great marinade for vegetables and meat.",
+  facts:[["Serves","4"],["Time","25 min"],["Recipe","Stephanie Izard"]],
+  notes:[],
+  ingredients:[
+    {group:"Green beans",items:["1 lb green beans, stem ends trimmed","2 shallots, thinly sliced","½ cup roasted salted cashews, roughly chopped","1 tbsp oil, for the skillet"]},
+    {group:"Fish sauce vinaigrette",items:["½ cup (4 oz) lemon juice","½ cup (4 oz) fish sauce","2 tbsp (1 oz) soy sauce","2½ tbsp Dijon mustard","2 tsp sriracha","2 garlic cloves","½ cup (4 oz) neutral oil"]},
+    {group:"Drizzle",items:["½ cup Kewpie mayo","1 tbsp of the fish sauce vinaigrette"]}
+  ],
+  steps:[
+    {group:"Vinaigrette and drizzle",items:[
+      "Blend everything for the vinaigrette except the oil until smooth. With the blender running, drizzle in the oil until it comes together.",
+      "Stir 1 tbsp of the vinaigrette into the Kewpie mayo for the drizzle."]},
+    {group:"Green beans",items:[
+      "Blanch the beans in well-salted boiling water for 2 to 3 minutes, until bright green and just tender. Drain, plunge into ice water, then dry them well.",
+      "Heat the oil in a large skillet over high heat and toss in the beans until they pick up a little char.",
+      "Add the shallots and cook about 1 minute, until just softened.",
+      "Pour in a few tablespoons of the vinaigrette (start with about ¼ cup) and toss to coat. Add more to taste.",
+      "Toss in the cashews, move to a platter, and drizzle the Kewpie mayo over the top."]}
+  ],
+  tips:["The beans can be blanched, chilled and dried a day ahead, which makes this an easy holiday side.","Leftover vinaigrette keeps in the fridge for about a week. Use it to marinate chicken, pork or roasted vegetables.","Kewpie is a Japanese mayo; look for it in the Asian aisle."],
+  related:["garlicky-green-beans","lemongrass-pork-chops"]
+},
+{
+  slug:"jasmine-rice-garlic-oil",
+  title:"Jasmine Rice with Garlic Oil",
+  cat:"Sides", band:"sides",
+  blurb:"Fluffy rice-cooker jasmine rice topped with a quick golden garlic oil.",
+  intro:"Two things make this rice great: rinsing until the water runs clear, and a 10-minute rest with the lid closed. The garlic oil on top is a twist on the scallion oil traditionally served with cơm tấm, made for anyone at the table who doesn't like scallions.",
+  facts:[["Serves","4"],["Time","35 min, mostly hands-off"]],
+  notes:[],
+  ingredients:[
+    {group:"Rice",items:["2 cups jasmine rice (look for \"Product of Thailand\"; Mahatma works well)","2 cups cold water, or fill to the cooker's white rice line","½ tsp kosher salt"]},
+    {group:"Garlic oil",items:["3 tbsp neutral oil","4 to 5 garlic cloves, pressed","Pinch of salt"]}
+  ],
+  steps:[
+    {group:"Rice",items:[
+      "Rinse the rice in a bowl of cold water 3 to 4 times, until the water runs mostly clear. Don't soak jasmine rice; it gets mushy.",
+      "Add the rice, water and salt to the rice cooker and run the white rice setting.",
+      "When it switches to keep-warm, leave the lid closed for 10 minutes, then fluff."]},
+    {group:"Garlic oil",items:[
+      "Put the oil and pressed garlic in a small pan before turning on the heat.",
+      "Cook on low, stirring constantly, for 1 to 2 minutes.",
+      "The moment the garlic turns pale gold and smells nutty, pour it into a heatproof bowl. Brown means bitter.",
+      "Stir in the salt and spoon over the rice."]}
+  ],
+  tips:["Jasmine likes a little less water than other white rice, so stick close to 1:1.","For crunchy garlic chips, slice the garlic thin instead of pressing it, and strain the chips out of the oil once golden.","Make the garlic oil close to serving time. Don't leave garlic in oil at room temperature for more than a couple of hours."],
+  related:["lemongrass-pork-chops","garlicky-green-beans"]
+},
+{
+  slug:"detroit-supreme-pizza",
+  title:"Detroit-Style Supreme Pizza",
+  cat:"Pizza", band:"pizza",
+  blurb:"A thick, airy pan crust with crispy frico edges, pepperoni hidden under the cheese, and dry-sautéed mushrooms.",
+  intro:"Pizza is the thing I'm known for, and Detroit-style is a staple at the parties I host. The keys are a high-gluten dough with a long ferment, cheese pushed all the way to the pan walls so it fries into a crispy frico edge, and toppings cooked first so the crust doesn't go gummy. The hidden layer of pepperoni under the cheese is a Buddy's trick: its fat soaks into the crust.",
+  facts:[["Makes","One 10×14 pan"],["Dough","1 to 3 days ahead"],["Bake","12–15 min at 550°F"]],
+  notes:[],
+  ingredients:[
+    {group:"Dough",items:["300 g high-gluten flour (All Trumps, or King Arthur Sir Lancelot; they blend fine)","210 g water","6 g fine salt","2 g (¾ tsp) instant yeast"]},
+    {group:"Pan",items:["1 tbsp avocado oil","1 tbsp softened butter"]},
+    {group:"Toppings",items:["Thin pepperoni or Columbus salami, for the bottom layer","10 to 12 oz brick cheese, cut in ½-inch cubes (or half low-moisture mozzarella, half Monterey Jack)","8 oz cremini mushrooms, sliced ¼ inch","1 tbsp butter plus 1 tbsp oil, for the mushrooms","4 oz Italian sausage, browned in small pieces and drained","½ green bell pepper and ½ onion, thinly sliced and quickly sautéed","Ezzo cupping pepperoni, for the top","1 cup pizza sauce, for the stripes"]}
+  ],
+  steps:[
+    {group:"Dough",items:[
+      "Whisk the flour, salt and yeast together, add the water, and mix until no dry flour remains. Rest 20 minutes, then knead or do a few stretch-and-folds until smooth.",
+      "Bulk ferment 2 hours at room temperature, or gently degas it into a smooth ball, oil it, cover tightly and refrigerate 1 to 3 days for more flavor.",
+      "Grease the pan with the avocado oil and butter. Press the dough in, let it relax 20 to 30 minutes, then stretch it to the corners.",
+      "Proof in the pan until puffy and about doubled: 3 to 5 hours at normal room temperature, less on a hot day. A poke should spring back slowly."]},
+    {group:"Toppings",items:[
+      "Dry-sauté the mushrooms: hot pan, no oil, single layer, until they give up their water and it cooks off (5 to 7 minutes). Then add the butter and oil, brown them, and salt them in the last minute. Cool.",
+      "Brown the sausage and sauté the peppers and onions briefly. Keep everything light; water is the enemy."]},
+    {group:"Build and bake",items:[
+      "Heat the oven to 550°F with a rack in the lower third.",
+      "Lay a single layer of thin pepperoni or salami right on the dough.",
+      "Cover it completely with the cheese cubes, pushing them all the way against the pan walls.",
+      "Add the sausage, mushrooms and peppers and onions, going lighter in the center. Top with the cupping pepperoni.",
+      "Bake 12 to 15 minutes, a few minutes longer for a loaded supreme, until the edges are dark and lacy and the bottom is deep golden.",
+      "Run a thin spatula around the edges right away, lift the pizza onto a rack, and spoon two or three stripes of warm sauce down the top."]}
+  ],
+  tips:["Butter in the pan is safe at this heat because the dough covers it and keeps the bottom cooler. Mixing it with avocado oil helps the crust fry evenly.","Save the mushroom liquid; a spoonful in the sauce is great.","For a party: cut it into squares in the pan and set the pans on wooden risers at different heights. Keep extra pies warm in a 200°F oven and serve in waves."],
+  related:["chicago-tavern-pizza"]
+},
+{
+  slug:"chicago-tavern-pizza",
+  title:"Chicago Tavern-Style Pizza with Sausage and Giardiniera",
+  cat:"Pizza", band:"pizza",
+  blurb:"Cracker-thin crust, sauce and cheese all the way to the edge, raw sausage pinched on top, party-cut into little squares. Kenji's recipe; my party pie.",
+  intro:"This is the pizza I make when people come over. The crust is cracker-thin, the sauce and cheese go all the way to the edge, and it gets cut into little squares so everybody keeps reaching for one more. The work is easy but spread out: a cold ferment and an overnight cure are what make the crust crisp.",
+  credit:{title:"This is Kenji's recipe.", text:"It comes from J. Kenji López-Alt, who spent five months studying Chicago thin-crust pizza for The New York Times. I didn't invent any of it. These are my notes from making it, so go cook from his original for the full method and the reasons behind every step.", links:[["Kenji's recipe on NYT Cooking","https://cooking.nytimes.com/recipes/1023971-chicago-thin-crust-tavern-style-pizza-with-sausage-and-giardiniera"],["Watch Kenji's video","https://share.google/0k3YvCBVQtiekQMEs"]]},
+  facts:[["Makes","Two 14-inch pies"],["Start","4 to 6 days ahead"],["Bake","~10 min at 500°F on a stone or steel"]],
+  notes:[],
+  ingredients:[
+    {group:"Dough (two 14-inch crusts)",items:["300 g bread flour","7 g sugar","7 g salt","1 g instant yeast","150 g cold water","30 g neutral oil","Semolina or cornmeal, for dusting"]},
+    {group:"Sauce (about 4 cups, enough for 4 to 6 pies)",items:["28 oz can whole peeled tomatoes, with juice","6 oz can tomato paste","4 garlic cloves, minced","2 tbsp extra-virgin olive oil","2 tbsp dried Italian seasoning","1 tbsp sugar","2 tsp red-wine vinegar","2 tsp garlic powder","1 tsp kosher salt"]},
+    {group:"Sausage (1 lb, enough for 2 pies)",items:["1 tbsp whole fennel seeds","1 lb ground pork shoulder","4 garlic cloves, finely minced","7 g salt (2 tsp Diamond Crystal)","2 tsp garlic powder","2 tsp dried oregano","1 tsp dried marjoram","½ tsp black pepper","Big pinch red-pepper flakes"]},
+    {group:"For each pizza",items:["1 cured dough round","¾ to 1 cup pizza sauce","2 oz Pecorino Romano or Parmesan, finely grated","8 to 12 oz full-fat low-moisture mozzarella, shredded","About 8 oz raw Chicago-style sausage","¾ cup hot or mild giardiniera, drained well"]}
+  ],
+  steps:[
+    {group:"4 to 6 days out",items:[
+      "Dough: whisk the dry ingredients in a stand mixer, then add the water and oil. Use the dough hook on low until it's a shaggy ball. Cover and rest 10 minutes, then knead on medium-low about 5 minutes, until silky and pulling away from the bowl.",
+      "Cut it into two pieces of about 250 g. Round each into a ball, rub with a little oil, and put each in a quart deli container or zip bag.",
+      "Ferment: about 3 hours at room temperature works, overnight in the fridge is better, and 3 to 5 days in the fridge is best.",
+      "Sauce: pulse everything in a blender or food processor until mostly smooth, with a few small bits of tomato left. Don't cook it. Taste and adjust the sugar and vinegar. Keeps a week in the fridge.",
+      "Sausage: toast the fennel in a dry pan until fragrant, then crush it lightly. Put everything in a big bowl and squish it with your hands for a couple of minutes, until tacky and leaving a film on the bowl. It goes on the pizza raw and keeps a week in the fridge."]},
+    {group:"The day before",items:[
+      "On a counter dusted with plenty of semolina, roll each ball into a very thin 14-inch circle. Measure it. If the dough keeps shrinking back, cover it for 30 minutes and try again.",
+      "Cure: set the circles on parchment or butcher paper and leave them uncovered on the counter overnight. By morning the tops should feel dry and a little leathery. Poke down any bubbles with a fork."]},
+    {group:"Pizza day",items:[
+      "Put a stone or steel bigger than 14 inches on the lower-middle rack and heat to 500°F for at least 45 minutes. Drain the giardiniera really well.",
+      "Dust the peel with semolina. Flip the dough onto it paper side up, so the dry, cured top ends up on the bottom. Peel off the paper and poke the dough all over with a fork.",
+      "Spread sauce all the way to the edge and sprinkle on half the grated cheese. Cover everything with mozzarella. Pinch marble-size bits of raw sausage all over, then scatter the giardiniera.",
+      "Shake the peel to make sure it slides, then launch it onto the steel. Bake about 10 minutes, until browned and bubbly with a little char at the edges. Lift an edge to check the bottom.",
+      "Move it to a board, add the rest of the grated cheese, and rest 3 minutes. Party-cut into 1½ to 2 inch squares. Give the oven 10 minutes to recover before the next pie."]}
+  ],
+  tips:["Use a scale, especially for the flour. Measuring by the cup can throw off the dough.","Two or three toppings, max. Sausage and giardiniera is the classic Chicago combo; Kenji likes J.P. Graziano hot giardiniera, which you can order by mail.","No fresh mozzarella. Use full-fat low-moisture, or mix part-skim low-moisture with Monterey Jack. Cheese you grate yourself melts better.","Don't skip the dried herbs and garlic powder in the sauce. Any mix of oregano, marjoram, thyme, basil, parsley and rosemary works in place of Italian seasoning.","Clear counter space ahead of time; the rolled dough sits out uncovered overnight.","12-inch pies: 225 g flour, 5 g sugar, 5 g salt, 1 g yeast, 115 g water, 22.5 g oil, and ¾ of the toppings. They also fit a smaller stone or the back of a big heated sheet pan.","No stand mixer? A food processor works (run until the dough rides around the blade, plus 30 seconds), or knead by hand 7 to 10 minutes. Raw store-bought Italian sausage out of the casing is a fine shortcut."],
+  related:["detroit-supreme-pizza"]
+},
+{
+  slug:"herb-chicken-cracklings",
+  title:"Herb-Roasted Chicken Thighs with Crispy Skin Cracklings",
+  cat:"Mains", band:"mains",
+  blurb:"Dry-brined thighs roasted hot, with the skin pulled off and crisped on its own into shattering cracklings.",
+  intro:"My favorite trick for chicken: roast the thighs, then pull off the skin and crisp it separately until it shatters like a cracker. Dry brining the night before seasons the meat all the way through and dries the skin. You also get a jar of seasoned schmaltz and jus out of the pan, which makes everything else you cook that week better.",
+  facts:[["Serves","6 to 8"],["Dry brine","4 to 24 hr"],["Roast","35–45 min at 425°F"]],
+  notes:[],
+  ingredients:[
+    {group:"Chicken",items:["6 lb bone-in, skin-on chicken thighs","2 tbsp Diamond Crystal kosher salt (or 1 tbsp plus 1 tsp Morton)","2 to 3 tbsp olive oil"]},
+    {group:"Italian herb rub (no salt)",items:["3 tbsp Italian seasoning","1 tbsp garlic powder","2 tsp onion powder","1½ tsp black pepper","2 tsp paprika","1 tsp fennel seed, lightly crushed (optional)","½ to 1 tsp red pepper flakes"]}
+  ],
+  steps:[
+    {group:"",items:[
+      "Dry brine: salt the thighs on both sides, working some under the skin. Refrigerate uncovered on a rack for at least 4 hours, ideally overnight.",
+      "Heat the oven to 425°F. Mix the rub, crushing the Italian seasoning between your palms to wake it up.",
+      "Toss the thighs in olive oil, coat them in the rub, and arrange skin-up on a sheet pan.",
+      "Roast 35 to 45 minutes, until 175 to 185°F in the thickest part. Thighs get more tender at that higher temperature.",
+      "Let them rest 10 minutes, then pull off the skin.",
+      "Lay the skin flat on a parchment-lined sheet pan and roast at 400°F for 10 to 15 minutes, until golden and no longer bubbling. Drain on paper towels; it firms up into cracklings as it cools.",
+      "Strain the warm pan drippings through a fine strainer into a jar. Overnight in the fridge, the fat (schmaltz) sets on top and the jus gels underneath. Keep both."]}
+  ],
+  tips:["Other rubs that work: Greek lemon-oregano, Chinese five-spice, or jerk. Go easy on sugar at 425°F so it doesn't burn.","Taste the dark bits in the pan. If they're savory, scrape them into a sauce; they're pure flavor.","Use the schmaltz for roasting potatoes, frying eggs or starting a pasta sauce. It's already seasoned, so salt lightly."],
+  related:["baked-ziti-herb-chicken"]
+},
+{
+  slug:"baked-ziti-herb-chicken",
+  title:"Baked Ziti with Herb Chicken (No Ricotta)",
+  cat:"Mains", band:"mains",
+  blurb:"Cheesy baked ziti built on shredded herb-roasted chicken, a creamy tomato sauce, and a provolone layer instead of ricotta.",
+  intro:"We don't do ricotta in this house, so this ziti gets its richness from a little cream in the sauce and a layer of provolone in the middle. It's built on the herb-roasted chicken thighs, pan drippings included. Makes a big batch, and it freezes well.",
+  facts:[["Serves","8"],["Bake","About 40 min at 375°F"]],
+  notes:[],
+  ingredients:[{group:"",items:["1 lb ziti, penne or rigatoni (bronze-cut, like Rummo, holds up best)","1 tbsp kosher salt, for the pasta water","3 cups shredded herb-roasted chicken thighs","1 tbsp olive oil or chicken schmaltz","3 garlic cloves, minced","48 oz marinara (about two 24-oz jars)","2 tbsp chicken pan drippings (optional)","½ cup heavy cream","3 oz (about 1 cup) grated Parmesan, divided","¼ cup fresh basil, chopped, divided","8 oz provolone slices","16 oz shredded low-moisture mozzarella, divided","½ tsp black pepper"]}],
+  steps:[{group:"",items:[
+    "Heat the oven to 375°F and lightly oil a 9×13 baking dish.",
+    "Boil the pasta in salted water 2 minutes less than the package says, so it stays firm for baking. Drain.",
+    "Warm the oil in a large pot and cook the garlic about 1 minute. Add the marinara, drippings and pepper, then stir in the cream and half the Parmesan. Add the chicken and simmer 5 minutes.",
+    "Toss the pasta with the sauce, holding back about 1 cup for the top. Stir in half the mozzarella and half the basil.",
+    "Spread half the pasta in the dish and cover with the provolone. Add the rest of the pasta, then the reserved sauce, remaining mozzarella and remaining Parmesan.",
+    "Bake covered with foil for 20 minutes, then uncovered for about 18 minutes until bubbling and golden in spots. Broil 1 to 2 minutes for extra browning.",
+    "Rest 10 minutes, then top with the remaining basil."]}],
+  tips:["To freeze one: assemble in a freezer-safe dish, top with the cheese, and freeze before baking.","Make-ahead: assemble, cover and refrigerate up to a day, then add 10 minutes to the covered bake.","Reheat leftovers covered at 350°F, or in the microwave at 50% power."],
+  related:["herb-chicken-cracklings"]
+},
+{
+  slug:"vertical-spit-shawarma",
+  title:"Vertical Spit Chicken Shawarma with Toum",
+  cat:"Mains", band:"mains",
+  blurb:"Marinated thighs stacked on a vertical spit in the oven, roasted over potatoes, with a whipped garlic toum.",
+  intro:"I make this on a simple static vertical spit that sits in a pan in the oven. The thighs get stacked tight into a cone, and potatoes and onions roast underneath in the drippings. The toum is modeled on the one at Mazra in San Bruno. Serve with warm pita and a Greek salad.",
+  facts:[["Serves","4 to 6"],["Marinate","Overnight"],["Roast","60–90 min at 375°F"]],
+  notes:[],
+  ingredients:[
+    {group:"Chicken",items:["3 lb boneless, skinless chicken thighs","3 tbsp Gaya Chawarma poulet spice blend","⅓ cup plain yogurt","3 tbsp olive oil","1 lemon, juiced","4 garlic cloves, minced","1 tsp salt","1 tbsp white vinegar","1 onion, halved (one half for the cap)"]},
+    {group:"Under the spit",items:["Yukon Gold potatoes, scrubbed and cut into chunks (no need to peel)","1 green bell pepper, cut up","The other onion half, cut up"]},
+    {group:"Toum",items:["½ cup peeled garlic cloves","1 tsp salt","¼ cup lemon juice","¼ cup ice water","3 cups neutral oil"]},
+    {group:"To serve",items:["Pita (Costco's works great)","Greek salad"]}
+  ],
+  steps:[
+    {group:"The night before",items:[
+      "Whisk the spice blend, yogurt, olive oil, lemon juice, garlic, salt and vinegar. Coat the thighs and refrigerate overnight.",
+      "Make the toum: blend the garlic and salt in a food processor to a paste. With the motor running, drizzle in the oil very slowly, alternating with splashes of lemon juice and ice water, until thick, white and fluffy (10 to 15 minutes). Refrigerate; it's better the next day."]},
+    {group:"Roast",items:[
+      "Heat the oven to 375°F. Spread the potatoes, pepper and cut onion in the pan around the spit base.",
+      "Thread the thighs tightly onto the spit, flattening each piece and alternating thick and thin ends so the stack is dense with no air gaps.",
+      "Cap the top with the onion half, cut side down. It protects the top and bastes the stack as it roasts.",
+      "Roast 60 to 90 minutes, turning the pan every 20 minutes and spooning drippings over the vegetables. Tent foil over the top if it browns too fast.",
+      "Check the center with a probe (away from the metal rod) for 165°F or more. Bump to 400 to 450°F for the last few minutes to char the outside.",
+      "Rest 5 to 10 minutes, then shave thin slices off the outside of the cone."]},
+    {group:"Serve",items:["Warm the pita in a dry skillet. Pile on chicken, potatoes and a big spoonful of toum, with Greek salad on the side."]}
+  ],
+  tips:["If the toum breaks, start fresh with a spoonful of garlic paste and an ice cube in a clean processor, then slowly drizzle the broken toum back in.","A low probe reading early on is usually the probe touching the rod or an air pocket. Re-probe in a different spot.","Toum keeps 1 to 2 weeks in the fridge."],
+  related:["herb-chicken-cracklings"]
+},
+{
+  slug:"roasted-garlic-butter",
+  title:"Super Garlic Roasted Garlic Butter",
+  cat:"Pantry", band:"sauces",
+  blurb:"A full pound of butter whipped with six heads of sweet roasted garlic, plus one raw clove for bite. For steak, bread, corn and pizza crust.",
+  intro:"I like my garlic butter super garlicky, so this one goes big: six whole heads of roasted garlic for four sticks of butter. Roasting makes the garlic sweet and mellow, so it doesn't overpower the butter even at that amount, and one grated raw clove adds back the sharp bite. It makes two logs: one for the fridge, one for the freezer.",
+  facts:[["Makes","About 1 lb (2 logs)"],["Roast","45–55 min at 400°F"],["Chill","1 hr"]],
+  notes:[],
+  ingredients:[{group:"",items:["6 whole heads of garlic","3 tbsp olive oil","4 sticks (1 lb) unsalted butter, softened","1 to 2 raw garlic cloves, finely grated on a microplane","1½ tsp flaky or kosher salt (½ tsp if using salted butter)","¼ cup fresh parsley, finely chopped","1 tsp lemon zest","½ tsp black pepper","½ tsp garlic powder (optional, for even more garlic)","½ tsp red pepper flakes (optional)"]}],
+  steps:[{group:"",items:[
+    "Heat the oven to 400°F. Slice the top ¼ inch off each head of garlic to expose the cloves. Set them on foil, drizzle with the olive oil, and wrap tightly (two packets is fine).",
+    "Roast 45 to 55 minutes, until the cloves are deep amber and squishy-soft. Darker means sweeter and more caramelized; pale means sharp.",
+    "Unwrap and let cool about 10 minutes, until you can handle them.",
+    "Squeeze the cloves into a large bowl and mash into a smooth paste with a fork.",
+    "Add the butter, raw garlic, salt, parsley, lemon zest, pepper, and the garlic powder and pepper flakes if using. Beat with a hand or stand mixer until fluffy and evenly mixed, 1 to 2 minutes.",
+    "Taste and adjust the salt. Divide in half, roll into two logs in plastic wrap, and chill until firm, about 1 hour."]}],
+  tips:["Storage: with the raw garlic in it, use the fridge log within 4 to 5 days. Freeze the other for up to 3 months, sliced into coins first so you can grab a few at a time.","Smoky version: roast the garlic heads in the smoker at 275°F for about 1½ hours instead of the oven.","Parsley instead of chives keeps it friendly for everyone at the table. Fresh thyme or rosemary also work.","Best uses: a coin melting on a dry-brined steak right off the grill, brushed on pizza crust edges, on corn, or spread on bread and broiled for garlic bread."],
+  related:["herb-chicken-cracklings","detroit-supreme-pizza"]
+},
+{
+  slug:"thousand-layer-potatoes",
+  title:"Crispy Thousand-Layer Duck Fat Potatoes",
+  cat:"Sides", band:"sides",
+  blurb:"Paper-thin potatoes baked in duck fat, pressed overnight, cut into blocks and deep-fried until the layers shatter. Served with lemon-garlic aioli.",
+  intro:"These were ridiculous. Potatoes sliced paper-thin on a mandoline get tossed in duck fat, stacked in an 8×8 pan and baked until tender, then pressed under weights overnight so the layers fuse into one solid block. The next day you cut the block into little bricks and fry them. The outside shatters, every layer crisps at the edges, and the inside stays creamy. It's a two-day project, but most of it is waiting. The lemon-garlic aioli on the side was the clear winner.",
+  facts:[["Makes","About 28 pieces"],["Bake","1¾ hr at 375°F"],["Press","Overnight"],["Fry","4–6 min at 375°F"]],
+  notes:["Make a double batch of the aioli. It was the winner, and it went fast.","The French onion dip was really good and people liked it, but it was a lot of work and not the star. Save it for a chips-and-dip party instead of making it for these.","We didn't eat all 28 pieces in one night, so I fried two batches and kept the rest uncooked in the fridge for the next day.","Pieces that sat out on the counter while the oil heated fried faster, closer to 4–5 minutes."],
+  ingredients:[
+    {group:"Potatoes",items:["4 lb russet potatoes (about 7 large)","¾ cup duck fat, melted (a 24.5 oz can of Straight from France covers this, with plenty left over)","2½ tsp kosher salt","¾ tsp black pepper","1½ tbsp fresh thyme leaves, chopped","3 garlic cloves, grated (optional)"]},
+    {group:"Frying",items:["About 8 cups canola oil (one 64 oz bottle), plus a few spoonfuls of leftover duck fat","Flaky salt","3 fresh rosemary sprigs (optional)"]},
+    {group:"Lemon-garlic aioli (double batch)",items:["1½ cups good mayo (Kewpie or Duke's)","2 small garlic cloves, grated on a Microplane","Zest of 1 lemon, plus 2 to 4 tsp juice","2 pinches kosher salt","2 tbsp cooled melted duck fat (optional)"]},
+    {group:"French onion dip (for a party, see notes)",items:["2 large yellow onions, finely diced","2 tbsp butter plus 1 tbsp oil","½ tsp kosher salt, plus more to taste","1 cup sour cream","½ cup mayo","2 oz cream cheese, softened (optional)","1 tsp Worcestershire","¼ tsp garlic powder","Black pepper and a squeeze of lemon"]}
+  ],
+  steps:[
+    {group:"Day 1: bake and press",items:[
+      "Heat the oven to 375°F. Line an 8×8 pan with two crisscrossed strips of parchment that hang over all four sides, and brush it with a little duck fat.",
+      "Peel the potatoes, square off the sides, and slice them 1/16 inch thick on a mandoline. Don't rinse them; the starch glues the layers together.",
+      "Toss the slices with the rest of the duck fat, the salt, pepper, thyme and garlic until every slice is coated.",
+      "Shingle them into the pan in tight, even layers, pressing down every few layers, until the stack is 2 to 2½ inches tall. Pour any fat left in the bowl over the top.",
+      "Lay parchment right on the potatoes, cover tightly with foil, and set the pan on a sheet tray. Bake about 1 hour 45 minutes, until a paring knife slides through the center with no resistance.",
+      "Uncover and bake 10 to 15 minutes more if the top is pale. Skip this if the edges are already dark.",
+      "Cool 30 minutes, cover with fresh parchment, nest a second 8×8 pan on top, and weigh it down with 4 to 6 lb of cans. Refrigerate overnight, up to 3 days."]},
+    {group:"Aioli (up to 3 days ahead)",items:[
+      "Whisk everything together, taste, and add more lemon or salt.",
+      "Refrigerate at least an hour so the garlic mellows. If making it more than a day ahead, go lighter on the garlic, since raw garlic gets stronger as it sits."]},
+    {group:"Day 2: cut and fry",items:[
+      "Lift the block out by the parchment and trim a thin sliver off the ragged edges. Save the trimmings for a test batch.",
+      "With a cold, sharp knife, press straight down to cut the block into 1-inch strips, then into pieces about 2 inches long. You'll get about 28. Keep them in the fridge until their batch is up.",
+      "Heat the oil to 375°F in a Dutch oven, at least 2 to 3 inches deep, with a few spoonfuls of duck fat stirred in. It takes 15 to 20 minutes. Set a rack over a sheet pan and put the oven on at 250°F.",
+      "Fry the trimmings first to check your timing.",
+      "Lower in 6 to 8 pieces gently. Leave them alone for the first 1 to 2 minutes so the crust sets, then turn them once.",
+      "Fry 4 to 6 minutes total, until deep golden-brown all over and the layer edges look crisp and fanned out. Go by color, not the clock.",
+      "Drain on the rack and hit them with flaky salt right away. Let the oil come back to 375°F between batches.",
+      "Fry the rosemary for about 10 seconds at the end and crumble it over the top. Serve with the aioli."]},
+    {group:"French onion dip (optional, for a party)",items:[
+      "Melt the butter with the oil over medium heat, add the onions and salt, and cook 40 to 60 minutes, stirring often. Use a wide skillet, since a tall saucepan traps steam and the onions won't brown. Each time brown bits build up on the pan, add a splash of water and scrape them in.",
+      "Stop when they're jammy and caramel-colored. Spoon off the extra fat, spread them thin on a plate, and chill until completely cool.",
+      "Stir together the sour cream, mayo, cream cheese, Worcestershire, garlic powder, pepper and lemon, then fold in the onions. Chill at least 2 hours; overnight is better."]}
+  ],
+  tips:["Russets give the crispiest edges, and their starch holds the layers together best.","Use an instant-read thermometer to check the oil between every batch. Dip just the tip into the center of the pot, away from the bottom.","Keep finished batches on the rack in the 250°F oven, uncovered, for up to about 20 minutes. Covering them makes them soggy.","Uncooked pieces keep, covered, in the fridge for about 3 days from when you baked the block. For longer, freeze them on a tray, bag them, and fry from frozen at 350°F for a couple of minutes longer.","Leftover fried pieces: cool them completely, store them in a container lined with a paper towel, and reheat in an air fryer at 400°F for 4 to 6 minutes, or on a rack at 425°F for 8 to 12. Never the microwave.","Strain the frying oil through a coffee filter once it's cool, and reuse it."],
+  related:["herb-chicken-cracklings","roasted-garlic-butter"]
+}
+];
+
+const PLACES = [
+{
+  name:"Neighbor Bakehouse", kind:"Bakery", where:"Dogpatch, San Francisco",
+  blurb:"My favorite bakery in the world. On a recent work trip to SF I walked an hour to get pastries for my team here, and it was worth every step.",
+  order:"",
+  site:"https://neighborsf.com"
+},
+{
+  name:"6100 Bread", kind:"Bakery", where:"Santa Ana",
+  blurb:"A fresh-milled-flour bakery that started in the owner's home. Open only a few mornings a week until it sells out, so go early. They also do holiday preorders.",
+  order:"",
+  site:"https://www.61hundredbread.com/"
+},
+{
+  name:"State Bird Provisions", kind:"Restaurant", where:"Fillmore, San Francisco",
+  blurb:"Exactly my kind of restaurant: rustic, bold and full of great vibes, with none of the stuffiness. Hard to book, worth it. Their cookbook is on my shelf.",
+  order:"",
+  site:""
+},
+{
+  name:"Bestia", kind:"Restaurant", where:"Arts District, Los Angeles",
+  blurb:"Another favorite whose cookbook I own and cook from. Big flavors, loud room, a great night out.",
+  order:"",
+  site:""
+},
+{
+  name:"Mazra", kind:"Restaurant", where:"San Bruno",
+  blurb:"Family-run Levantine spot near SFO. Their toum is the garlic sauce I model mine on, and the reason my shawarma night exists.",
+  order:"",
+  site:"",
+  recipe:"vertical-spit-shawarma"
+}
+];
+
+const ABOUT = {
+  title:"About",
+  body:[
+    "I'm David. I live in Capo Beach with my family, and I cook a lot: Detroit-style and tavern-style pizza for parties, sous vide and smoked meats, tacos and burritos, and lately, Asian dishes I've wanted to learn for years.",
+    "This site is where I keep the recipes that earned a second round. Most of them I worked out at the stove with Claude, asking questions as I went, then tweaked based on how dinner actually turned out. The notes on each recipe are those tweaks.",
+    "It's also home to Moonlight Provisions, the bakeries and restaurants I'm always telling friends about."
+  ],
+  moon:[
+    "I grew up in Encinitas, and Moonlight Beach was the first real beach I knew. It's my happy place and part of my DNA, and the beach has been a big part of my life ever since. There are places in the world I love more, but not many that are more me.",
+    "But there's another reason for the name. The moon doesn't make its own light. It reflects the sun's, and everything beautiful about it, the glow and even the craters, comes from that borrowed light.",
+    "That's what these recipes are. I didn't invent Detroit-style pizza or shawarma. Someone else lit the way, and this is my version, craters and all.",
+    "And like the moon, I have phases. Some nights it's a full moon and I nail it. Some nights it's a sliver. Every recipe here keeps changing as I get better, or sometimes worse.",
+    "Wait till you try this."
+  ]
+};
+
+const app = document.getElementById("app");
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
+let filter = "All";
+let placeFilter = "All";
+const SITE = "Moonlight Cooks";
+
+function recipeCard(r){
+  return `
+        <a class="card" href="#${r.slug}">
+          <div class="band ${r.band}"></div>
+          <div class="body">
+            <span class="cat">${esc(r.cat)}</span>
+            <h2>${esc(r.title)}</h2>
+            <p>${esc(r.blurb)}</p>
+            <div class="meta">${r.facts.slice(0,2).map(f => `<span>${esc(f[0])}: ${esc(f[1])}</span>`).join("")}</div>
+          </div>
+        </a>`;
+}
+
+const SECTIONS = [
+{id:"pizzeria", name:"Moonlight Pizzeria", tile:"pizza", short:"Detroit-style and Chicago tavern pies for a crowd.",
+  sub:"Open for parties. Never for profit.",
+  intro:"Pizza is the thing I'm known for. Detroit-style with crispy cheese edges, and Chicago tavern-style, cracker-thin and party-cut. These are the pies I make for a crowd.",
+  recipes:["detroit-supreme-pizza","chicago-tavern-pizza"], soon:[]},
+{id:"kitchen", name:"Moonlight Kitchen", tile:"", short:"Roast chicken, shawarma, baked ziti, thousand-layer potatoes and steak.",
+  sub:"Weeknights and big Sundays.",
+  intro:"The home-cooking staples: dry-brined chicken with cracklings, shawarma off the spit, baked ziti for a crowd, and crispy thousand-layer potatoes.",
+  recipes:["herb-chicken-cracklings","baked-ziti-herb-chicken","vertical-spit-shawarma","thousand-layer-potatoes"], soon:["Steak"]},
+{id:"noodle-bar", name:"Moonlight Noodle Bar", tile:"noodle", short:"Vietnamese, Chinese, Thai and Japanese I'm learning.",
+  sub:"Still learning. Getting better.",
+  intro:"Asian cooking I've wanted to get good at for years. Some of these are full moons already; some are still waxing.",
+  recipes:["lemongrass-pork-chops","garlicky-green-beans","girl-goat-green-beans","jasmine-rice-garlic-oil"], soon:["Garlic noodles","Chicken karaage","Moo shu noodles"]},
+{id:"smokehouse", name:"Moonlight Smokehouse", tile:"smoke", short:"The smoker, the sous vide and the dry brine.",
+  sub:"Low and slow, when life allows.",
+  intro:"I can't babysit an all-day smoke these days, so this is where the smoker and sous vide team up.",
+  recipes:[], soon:["Pork butt, sous vide then smoked"]},
+{id:"taqueria", name:"Moonlight Taqueria", tile:"taco", short:"Hard tacos, enchiladas and burritos.",
+  sub:"Crunch required.",
+  intro:"Some of the dishes I'm proudest of live here.",
+  recipes:[], soon:["Hard tacos","Enchiladas","Burritos"]},
+{id:"pantry", name:"Moonlight Pantry", tile:"pantry", short:"Sauces, oils, garlic butter and rubs that make everything better.",
+  sub:"The stuff that makes everything better.",
+  intro:"The sauces, oils, butters and rubs that show up across the site. Some have their own recipe; the rest live inside the recipe they came from.",
+  recipes:["roasted-garlic-butter"], links:[["Toum","vertical-spit-shawarma"],["Garlic oil","jasmine-rice-garlic-oil"],["Nước chấm","lemongrass-pork-chops"],["Fish sauce vinaigrette","girl-goat-green-beans"],["Italian herb rub","herb-chicken-cracklings"],["Tavern pizza sauce","chicago-tavern-pizza"],["Chicago-style sausage","chicago-tavern-pizza"],["Lemon-garlic aioli","thousand-layer-potatoes"],["French onion dip","thousand-layer-potatoes"]], soon:["House BBQ sauce"]}
+];
+
+function renderSection(s){
+  document.title = s.name + " · " + SITE;
+  const list = s.recipes.map(slug => RECIPES.find(r => r.slug === slug)).filter(Boolean);
+  const links = (s.links||[]).map(([label, slug]) => { const r = RECIPES.find(x => x.slug === slug); return r ? `<a href="#${slug}">${esc(label)}<small>in ${esc(r.title)} →</small></a>` : ""; }).join("");
+  app.innerHTML = `
+  <section class="wrap hero">
+    <h1>${esc(s.name)}</h1>
+    <p class="sub">${esc(s.sub)}</p>
+    <p>${esc(s.intro)}</p>
+  </section>
+  <section class="wrap">
+    ${links ? `<div class="pantry-links">${links}</div>` : ""}
+    <div class="grid">${list.map(recipeCard).join("")}${(s.soon||[]).map(x => `<div class="soon">Coming soon: ${esc(x)}</div>`).join("")}</div>
+  </section>`;
+}
+
+function placeCard(p){
+  const maps = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(p.name + " " + p.where);
+  const rec = p.recipe ? RECIPES.find(r => r.slug === p.recipe) : null;
+  return `<div class="place">
+    <div class="top"><span class="kind ${p.kind.toLowerCase()}">${esc(p.kind)}</span><span class="where">${esc(p.where)}</span></div>
+    <h3>${esc(p.name)}</h3>
+    <p>${esc(p.blurb)}</p>
+    ${p.order ? `<p class="order"><b>Get</b>${esc(p.order)}</p>` : ""}
+    <div class="links">
+      <a href="${maps}" target="_blank" rel="noopener">Map ↗</a>
+      ${p.site ? `<a href="${esc(p.site)}" target="_blank" rel="noopener">Website ↗</a>` : ""}
+      ${rec ? `<a href="#${rec.slug}">My version at home →</a>` : ""}
+    </div>
+  </div>`;
+}
+
+function renderPlaces(){
+  document.title = "Moonlight Provisions · " + SITE;
+  const kinds = ["All", ...new Set(PLACES.map(p => p.kind))];
+  const list = PLACES.filter(p => placeFilter === "All" || p.kind === placeFilter);
+  app.innerHTML = `
+  <section class="wrap hero">
+    <h1>Moonlight Provisions</h1>
+    <p class="sub">Other people's light.</p>
+    <p>The bakeries and restaurants I can't stop talking about, the places I'd send a friend to, from the Bay Area where I lived for 20 years to Southern California where I live now.</p>
+  </section>
+  <section class="wrap">
+    <div class="filters" role="group" aria-label="Filter places">
+      ${kinds.map(k => `<button class="chip" type="button" aria-pressed="${k===placeFilter}" data-kind="${esc(k)}">${esc(k === "All" ? "All" : k + (k.endsWith("y") ? "" : "s"))}</button>`).join("").replace(/>Bakery</g, ">Bakeries<")}
+    </div>
+    <div class="places">${list.map(placeCard).join("")}</div>
+  </section>`;
+  app.querySelectorAll(".chip").forEach(b => b.addEventListener("click", () => { placeFilter = b.dataset.kind; renderPlaces(); }));
+}
+
+function renderHome(){
+  document.title = SITE;
+  app.innerHTML = `
+  <section class="wrap hero">
+    <h1>Moonlight Cooks</h1>
+    <p class="sub">Borrowed light, my own craters.</p>
+    <p>My versions of great recipes, worked out at home in Capo Beach, plus the bakeries and restaurants I'm always telling people about. Some nights it's a full moon, some nights a sliver. <a href="#about-david">Why Moonlight?</a></p>
+  </section>
+  <section class="wrap">
+    <div class="tiles">
+      ${SECTIONS.map(s => `<a class="tile ${s.tile}" href="#${s.id}"><b>${esc(s.name)}</b><span>${esc(s.short)}</span></a>`).join("")}
+      <a class="tile prov" href="#provisions"><b>Moonlight Provisions</b><span>Bakeries and restaurants I love.</span></a>
+    </div>
+    <div class="section-head"><h2>All recipes</h2></div>
+    <div class="grid">${RECIPES.map(recipeCard).join("")}</div>
+  </section>
+  <section class="wrap home-places">
+    <div class="section-head"><h2>From Moonlight Provisions</h2><a href="#provisions">See all →</a></div>
+    <div class="places">${PLACES.slice(0,3).map(placeCard).join("")}</div>
+  </section>`;
+}
+
+function groupBlock(groups, kind, slug){
+  let n = 0;
+  return groups.map((g, gi) => {
+    const head = g.group ? `<h3>${esc(g.group)}</h3>` : "";
+    if (kind === "ing"){
+      return head + `<ul>${g.items.map(it => { n++; const id = `${slug}-i${n}`; return `<li><label for="${id}"><input type="checkbox" id="${id}"><span>${esc(it)}</span></label></li>`; }).join("")}</ul>`;
+    }
+    return head + `<ol class="restart">${g.items.map(it => `<li><span>${esc(it)}</span></li>`).join("")}</ol>`;
+  }).join("");
+}
+
+function renderRecipe(r){
+  document.title = r.title + " · " + SITE;
+  const rel = (r.related||[]).map(s => RECIPES.find(x => x.slug === s)).filter(Boolean);
+  app.innerHTML = `
+  <article class="wrap recipe">
+    ${(() => { const s = SECTIONS.find(x => x.recipes.includes(r.slug)); return s ? `<a class="back" href="#${s.id}">← ${esc(s.name)}</a>` : `<a class="back" href="#">← Home</a>`; })()}
+    <div class="cat">${esc(r.cat)}</div>
+    <h1>${esc(r.title)}</h1>
+    <p class="intro">${esc(r.intro)}</p>
+    <div class="facts">${r.facts.map(f => `<div class="fact"><b>${esc(f[0])}</b>${esc(f[1])}</div>`).join("")}</div>
+    ${r.credit ? `<aside class="credit-box"><h3>${esc(r.credit.title)}</h3><p>${esc(r.credit.text)}</p><div class="btns">${r.credit.links.map(([t,u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)} ↗</a>`).join("")}</div></aside>` : ""}
+    ${r.notes && r.notes.length ? `<aside class="note"><h3>Notes from the last time I made it</h3><ul>${r.notes.map(n => `<li>${esc(n)}</li>`).join("")}</ul></aside>` : ""}
+    <div class="cols">
+      <section class="ingredients" aria-labelledby="ing-h">
+        <h2 id="ing-h">Ingredients</h2>
+        <p class="hint">Tap to check off as you go.</p>
+        ${groupBlock(r.ingredients, "ing", r.slug)}
+      </section>
+      <section class="steps" aria-labelledby="steps-h">
+        <h2 id="steps-h">Method</h2>
+        ${groupBlock(r.steps, "step", r.slug)}
+        ${r.tips && r.tips.length ? `<div class="tips"><h2>Tips</h2><ul>${r.tips.map(t => `<li>${esc(t)}</li>`).join("")}</ul></div>` : ""}
+        ${rel.length ? `<div class="related"><h2>Goes well with</h2><div class="links">${rel.map(x => `<a href="#${x.slug}">${esc(x.title)}</a>`).join("")}</div></div>` : ""}
+      </section>
+    </div>
+  </article>`;
+}
+
+function renderAbout(){
+  document.title = "About · " + SITE;
+  app.innerHTML = `<article class="wrap recipe"><a class="back" href="#">← Home</a><h1>${ABOUT.title}</h1>${ABOUT.body.map(p => `<p class="intro">${esc(p)}</p>`).join("")}<section class="about-moon"><h2>Why Moonlight?</h2>${ABOUT.moon.map(p => `<p>${esc(p)}</p>`).join("")}</section></article>`;
+}
+
+function route(){
+  const h = location.hash.replace("#","");
+  const r = RECIPES.find(x => x.slug === h);
+  if (r) renderRecipe(r);
+  else if (h === "about-david") renderAbout();
+  else if (h === "places" || h === "provisions") renderPlaces();
+  else if (SECTIONS.some(s => s.id === h)) renderSection(SECTIONS.find(s => s.id === h));
+  else renderHome();
+  window.scrollTo(0,0);
+}
+window.addEventListener("hashchange", route);
+route();
+</script>
+</body>
+</html>
