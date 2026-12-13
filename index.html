@@ -145,6 +145,23 @@ nav.top a.pz{color:var(--ink);background:linear-gradient(135deg,rgba(91,140,255,
 .pantry-links a small{color:var(--muted);margin-left:6px}
 
 /* Recipe page */
+.gal{margin:24px 0 0}
+.gal .r-photos{margin:0}
+.r-photos:focus-visible{outline:3px solid var(--sky);outline-offset:4px;border-radius:18px}
+.gal-nav{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:10px}
+.gal-btn{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:1.6rem;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0 0 3px}
+.gal-btn:hover:not(:disabled){border-color:var(--sky);color:var(--sky)}
+.gal-btn:disabled{opacity:.35;cursor:default}
+.gal-count{font-size:.9rem;color:var(--muted);min-width:5ch;text-align:center;font-variant-numeric:tabular-nums}
+/* Featured recipe */
+.feat{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:28px;align-items:center}
+.feat .pic{display:block;border-radius:18px;overflow:hidden;aspect-ratio:4/3;background:var(--card)}
+.feat .pic img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s ease}
+.feat .pic:hover img{transform:scale(1.02)}
+.feat .kicker{margin-bottom:10px}
+.feat h2{font-size:clamp(1.8rem,4vw,2.6rem)}
+.feat p{color:var(--muted);margin:12px 0 22px}
+@media (max-width:760px){.feat{grid-template-columns:minmax(0,1fr);gap:18px}}
 /* Recipe photos: first is big, the rest swipe sideways */
 .r-photos{display:grid;grid-auto-flow:column;grid-auto-columns:min(88%,640px);gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:24px 0 0;padding-bottom:6px;scrollbar-width:thin}
 .r-photos img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:18px;scroll-snap-align:start;display:block;background:var(--card)}
@@ -1211,6 +1228,9 @@ const GEAR = {
   lloyd: {title:"The pans I use: Lloyd Pans", text:"Lloyd pans make the best Detroit crust and last forever. They go on sale around the holidays, so sign up for their newsletter and wait.", url:"https://www.lloydpans.com/", cta:"Shop Lloyd Pans", photo:"img/friends/doug-lloyd.jpg", caption:"Doug and me at the Lloyd Pans booth, Pizza Expo 2023."}
 };
 
+// Featured recipe at the top of the home page. Change the slug to feature another one.
+const FEATURED = { slug:"thousand-layer-potatoes", label:"This month's featured recipe" };
+
 const PIZZA_PHOTOS = [
   "img/pizza/detroit-01.jpg",
   "img/pizza/detroit-11.jpg",
@@ -1371,6 +1391,17 @@ function renderHome(){
       </div>
     </div>
   </section>
+  ${(f => f ? `<section class="band-sec alt">
+    <div class="wrap feat">
+      <a class="pic" href="#${f.slug}"><img src="${esc(f.photo.src || f.photo)}" alt="${esc(f.title)}" loading="lazy"></a>
+      <div>
+        <p class="kicker"><span class="moon" aria-hidden="true"></span>${esc(FEATURED.label)}</p>
+        <h2>${esc(f.title)}</h2>
+        <p>${esc(f.blurb)}</p>
+        <a class="btn primary" href="#${f.slug}">Get the recipe</a>
+      </div>
+    </div>
+  </section>` : "")(RECIPES.find(r => r.slug === FEATURED.slug && r.photo))}
   <section class="band-sec">
     <div class="wrap">
       <div class="section-head"><div><h2>Moonlight Pizzeria</h2><p>${esc(pizzeria.sub)} ${esc(pizzeria.short)}</p></div><a href="#pizzeria">Open the Pizzeria →</a></div>
@@ -1443,6 +1474,29 @@ function groupBlock(groups, kind, slug){
   }).join("");
 }
 
+function gallery(srcs, title){
+  const many = srcs.length > 1;
+  return `<div class="gal">
+    <div class="r-photos" ${many ? `tabindex="0" aria-label="Photos of ${esc(title)}. Use the arrow keys to move between them."` : ""}>${srcs.map((src, i) => `<img src="${esc(src)}" alt="${i ? "" : esc(title)}" loading="${i ? "lazy" : "eager"}">`).join("")}</div>
+    ${many ? `<div class="gal-nav"><button type="button" class="gal-btn" data-dir="-1" aria-label="Previous photo">‹</button><span class="gal-count" aria-live="polite">1 / ${srcs.length}</span><button type="button" class="gal-btn" data-dir="1" aria-label="Next photo">›</button></div>` : ""}
+  </div>`;
+}
+function wireGalleries(root){
+  root.querySelectorAll(".gal").forEach(g => {
+    const row = g.querySelector(".r-photos"), imgs = [...row.children], count = g.querySelector(".gal-count");
+    if (!count) return;
+    const btns = g.querySelectorAll(".gal-btn");
+    const current = () => { let best = 0, d = Infinity; imgs.forEach((im, i) => { const x = Math.abs(im.offsetLeft - row.offsetLeft - row.scrollLeft); if (x < d){ d = x; best = i; } }); return best; };
+    const smooth = matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+    const go = i => { i = Math.max(0, Math.min(imgs.length - 1, i)); row.scrollTo({left: imgs[i].offsetLeft - row.offsetLeft, behavior: smooth}); };
+    const update = () => { const i = current(); count.textContent = `${i + 1} / ${imgs.length}`; btns[0].disabled = i === 0; btns[1].disabled = i === imgs.length - 1; };
+    btns.forEach(b => b.addEventListener("click", () => go(current() + Number(b.dataset.dir))));
+    row.addEventListener("keydown", e => { if (e.key === "ArrowRight"){ e.preventDefault(); go(current() + 1); } else if (e.key === "ArrowLeft"){ e.preventDefault(); go(current() - 1); } });
+    let t; row.addEventListener("scroll", () => { clearTimeout(t); t = setTimeout(update, 60); }, {passive:true});
+    update();
+  });
+}
+
 function renderRecipe(r){
   document.title = r.title + " · " + SITE;
   const rel = (r.related||[]).map(s => RECIPES.find(x => x.slug === s)).filter(Boolean);
@@ -1452,7 +1506,7 @@ function renderRecipe(r){
     <div class="cat ${r.band}">${esc(r.cat)}</div>
     <h1>${esc(r.title)}</h1>
     <p class="intro">${esc(r.intro)}</p>
-    ${typeof r.photo === "string" ? `<div class="r-photos">${[r.photo, ...(r.gallery||[])].map((src, i) => `<img src="${esc(src)}" alt="${i ? "" : esc(r.title)}" loading="${i ? "lazy" : "eager"}">`).join("")}</div>` : ""}
+    ${typeof r.photo === "string" ? gallery([r.photo, ...(r.gallery||[])], r.title) : ""}
     <div class="facts">${r.facts.map(f => `<div class="fact"><b>${esc(f[0])}</b>${esc(f[1])}</div>`).join("")}</div>
     ${r.photo && r.photo.src ? `<figure class="photo"><img src="${esc(r.photo.src)}" alt="${esc(r.photo.alt)}" loading="lazy"><figcaption>${esc(r.photo.caption)}</figcaption></figure>` : ""}
     ${r.credit ? `<aside class="credit-box"><h3>${esc(r.credit.title)}</h3><p>${esc(r.credit.text)}</p><div class="btns">${r.credit.links.map(([t,u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)} ↗</a>`).join("")}</div></aside>` : ""}
@@ -1474,6 +1528,7 @@ function renderRecipe(r){
       </section>
     </div>
   </article>`;
+  wireGalleries(app);
 }
 
 function renderAbout(){
