@@ -145,6 +145,10 @@ nav.top a.pz{color:var(--ink);background:linear-gradient(135deg,rgba(91,140,255,
 .pantry-links a small{color:var(--muted);margin-left:6px}
 
 /* Recipe page */
+/* Recipe photos: first is big, the rest swipe sideways */
+.r-photos{display:grid;grid-auto-flow:column;grid-auto-columns:min(88%,640px);gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:24px 0 0;padding-bottom:6px;scrollbar-width:thin}
+.r-photos img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:18px;scroll-snap-align:start;display:block;background:var(--card)}
+.r-photos:has(img:only-child){grid-auto-columns:min(100%,760px)}
 .recipe{padding-top:32px;padding-bottom:72px}
 .back{font-size:.95rem;text-decoration:none;color:var(--muted);display:inline-flex;min-height:44px;align-items:center;margin-bottom:8px}
 .back:hover{color:var(--ink)}
@@ -361,6 +365,7 @@ const RECIPES = [
   slug:"detroit-supreme-pizza",
   title:"Detroit-Style Supreme Pizza",
   cat:"Pizza", band:"pizza",
+  photo:"img/pizza/detroit-06.jpg", gallery:["img/pizza/detroit-07.jpg"],
   blurb:"A thick, airy pan crust with crispy frico edges, pepperoni hidden under the cheese, and dry-sautéed mushrooms.",
   intro:"Pizza is the thing I'm known for, and Detroit-style is a staple at the parties I host. The keys are a high-gluten dough with a long ferment, cheese pushed all the way to the pan walls so it fries into a crispy frico edge, and toppings cooked first so the crust doesn't go gummy. The hidden layer of pepperoni under the cheese is a Buddy's trick: its fat soaks into the crust.",
   facts:[["Makes","One 10×14 pan"],["Dough","Same day, or 48 hr cold"],["Bake","12–15 min at 550°F"]],
@@ -394,6 +399,7 @@ const RECIPES = [
   slug:"chicago-tavern-pizza",
   title:"Chicago Tavern-Style Pizza with Sausage and Giardiniera",
   cat:"Pizza", band:"pizza",
+  photo:"img/pizza/tavern-01.jpg", gallery:["img/pizza/tavern-02.jpg","img/pizza/tavern-03.jpg","img/pizza/tavern-04.jpg","img/pizza/tavern-05.jpg","img/pizza/tavern-06.jpg"],
   blurb:"Cracker-thin crust, sauce and cheese all the way to the edge, raw sausage pinched on top, party-cut into little squares. Kenji's recipe; my party pie.",
   intro:"This is the pizza I make when people come over. The crust is cracker-thin, the sauce and cheese go all the way to the edge, and it gets cut into little squares so everybody keeps reaching for one more. The work is easy but spread out: a cold ferment and an overnight cure are what make the crust crisp.",
   credit:{title:"This is Kenji's recipe.", text:"It comes from J. Kenji López-Alt, who spent five months studying Chicago thin-crust pizza for The New York Times. I didn't invent any of it. These are my notes from making it, so go cook from his original for the full method and the reasons behind every step.", links:[["Kenji's recipe on NYT Cooking","https://cooking.nytimes.com/recipes/1023971-chicago-thin-crust-tavern-style-pizza-with-sausage-and-giardiniera"],["Watch Kenji's video","https://share.google/0k3YvCBVQtiekQMEs"]]},
@@ -566,6 +572,7 @@ const RECIPES = [
   slug:"detroit-classic-pizza",
   title:"Detroit-Style Pizza (My Base Recipe)",
   cat:"Pizza", band:"pizza",
+  photo:"img/pizza/detroit-02.jpg", gallery:["img/pizza/detroit-04.jpg","img/pizza/detroit-08.jpg","img/pizza/detroit-03.jpg"],
   blurb:"My perfected Detroit dough: 74% hydration, an optional 48-hour cold ferment, cheese edge to edge, and sauce on the side. Basically fried focaccia with cheese on top.",
   intro:"Detroit-style is famous for edge-to-edge cheese and sauce that goes on after the bake. It's essentially fried focaccia with cheese on top, and it's incredible. This is my base recipe, the result of years of reading recipes and practice, and the best pizza I've ever eaten. You can make it in a home oven; no pizza oven required. Make a big batch, because it freezes well.",
   facts:[["Makes","One 10×14 pan (other sizes below)"],["Hydration","74%"],["Ferment","Same day, or 48 hr cold"],["Bake","13–16 min at 500–550°F"]],
@@ -1290,6 +1297,7 @@ function renderRecipe(r){
     <div class="cat ${r.band}">${esc(r.cat)}</div>
     <h1>${esc(r.title)}</h1>
     <p class="intro">${esc(r.intro)}</p>
+    ${r.photo ? `<div class="r-photos">${[r.photo, ...(r.gallery||[])].map((src, i) => `<img src="${esc(src)}" alt="${i ? "" : esc(r.title)}" loading="${i ? "lazy" : "eager"}">`).join("")}</div>` : ""}
     <div class="facts">${r.facts.map(f => `<div class="fact"><b>${esc(f[0])}</b>${esc(f[1])}</div>`).join("")}</div>
     ${r.credit ? `<aside class="credit-box"><h3>${esc(r.credit.title)}</h3><p>${esc(r.credit.text)}</p><div class="btns">${r.credit.links.map(([t,u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)} ↗</a>`).join("")}</div></aside>` : ""}
     ${r.notes && r.notes.length ? `<aside class="note"><h3>Notes from the last time I made it</h3><ul>${r.notes.map(n => `<li>${esc(n)}</li>`).join("")}</ul></aside>` : ""}
