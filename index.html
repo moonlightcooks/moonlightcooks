@@ -218,6 +218,15 @@ nav.top a.pz{color:var(--ink);background:linear-gradient(135deg,rgba(91,140,255,
 .why p{margin:8px 0 0;color:var(--muted);max-width:62ch}
 @media (max-width:700px){.why{grid-template-columns:minmax(0,1fr)}}
 
+/* Pizza Fest */
+.fest{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px;align-items:stretch}
+.fest .sign{border-radius:18px;overflow:hidden;background:var(--card)}
+.fest .sign img{width:100%;height:100%;object-fit:cover;display:block}
+.fest .side{display:flex;flex-direction:column;gap:16px}
+.fest .side p{margin:0;color:var(--muted);max-width:56ch}
+.fest .pics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;flex:1}
+.fest .pics img{width:100%;height:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px;display:block}
+@media (max-width:760px){.fest{grid-template-columns:minmax(0,1fr)}.fest .sign img{aspect-ratio:10/9}}
 /* Footer */
 footer{border-top:1px solid var(--line);background:var(--bg-2);padding:36px 0 44px;color:var(--muted);font-size:.92rem}
 footer .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 32px;align-items:start}
@@ -1243,24 +1252,36 @@ function renderHome(){
   </section>
   <section class="band-sec alt">
     <div class="wrap">
+      <div class="section-head"><div><h2>Welcome to the Pizza Fest</h2></div></div>
+      <div class="fest">
+        <div class="sign"><img src="img/fest/fest-sign.jpg" alt="A hand-drawn cardboard sign: Welcome to the Pizza Fest!" loading="lazy"></div>
+        <div class="side">
+          <p>At our house, pizza night is Pizza Fest. My kids make the signs, help top the pies, and are first in line when the pans come out of the oven.</p>
+          <div class="pics">${["fest-reach","fest-cheese","fest-build","fest-table"].map(n => `<img src="img/fest/${n}.jpg" alt="" loading="lazy">`).join("")}</div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="band-sec">
+    <div class="wrap">
       <div class="section-head"><div><h2>The rest of the kitchen</h2><p>Weeknight staples, smoked meats, tacos, and the Asian cooking I'm still learning.</p></div></div>
       <div class="tiles">${tiles.map((t, i) => `<a class="tile t${i % 6}" href="${t.href}">${t.photo ? `<img src="${esc(t.photo)}" alt="" loading="lazy">` : `<span class="moonmark" aria-hidden="true"></span>`}<b>${esc(t.name)}</b><span>${esc(t.short)}</span></a>`).join("")}</div>
     </div>
   </section>
-  <section class="band-sec" id="all-recipes">
+  <section class="band-sec alt" id="all-recipes">
     <div class="wrap">
       <div class="section-head"><div><h2>All recipes</h2><p>${RECIPES.length} recipes and counting.</p></div></div>
       <div class="filters" role="group" aria-label="Filter recipes">${["All", ...SECTIONS.map(s => s.name.replace("Moonlight ",""))].map(k => `<button class="chip" type="button" aria-pressed="${k===filter}" data-f="${esc(k)}">${esc(k)}</button>`).join("")}</div>
       <div class="grid" id="all-grid"></div>
     </div>
   </section>
-  <section class="band-sec alt">
+  <section class="band-sec">
     <div class="wrap">
       <div class="section-head"><div><h2>From Moonlight Provisions</h2><p>Other people's light: the places I send friends.</p></div><a href="#provisions">See all →</a></div>
       <div class="places">${PLACES.slice(0,3).map(placeCard).join("")}</div>
     </div>
   </section>
-  <section class="band-sec">
+  <section class="band-sec alt">
     <div class="wrap why">
       <div><h2>Why Moonlight?</h2><p>The moon doesn't make its own light. These are my versions of recipes someone else lit the way for, craters and all.</p></div>
       <a class="btn ghost" href="#about-david">Read the story</a>
