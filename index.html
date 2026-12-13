@@ -1414,7 +1414,7 @@ function renderRecipe(r){
         ${groupBlock(r.steps, "step", r.slug)}
         ${r.tips && r.tips.length ? `<div class="tips"><h2>Tips</h2><ul>${r.tips.map(t => `<li>${esc(t)}</li>`).join("")}</ul></div>` : ""}
         ${r.ask ? `<div class="ask"><p>${esc(r.ask)}</p>${mailBtn("primary", r.title)}</div>` : ""}
-        ${r.band === "pizza" ? `<div class="ig-cta"><p>More pies, every week, on Instagram.</p>${igButton("primary")}</div>` : ""}
+        ${r.band === "pizza" ? `<div class="ig-cta"><p>More pies on Instagram, whenever I remember I have Instagram.</p>${igButton("primary")}</div>` : ""}
         ${rel.length ? `<div class="related"><h2>Goes well with</h2><div class="links">${rel.map(x => `<a href="#${x.slug}">${esc(x.title)}</a>`).join("")}</div></div>` : ""}
       </section>
     </div>
