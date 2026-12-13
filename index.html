@@ -165,6 +165,13 @@ nav.top a.pz{color:var(--ink);background:linear-gradient(135deg,rgba(91,140,255,
 .credit-box p{margin:0 0 10px;font-size:.98rem}
 .credit-box .btns{display:flex;flex-wrap:wrap;gap:10px}
 .credit-box .btns a{font-size:.92rem;font-weight:600;background:var(--sky);color:var(--bg);border-radius:999px;padding:8px 16px;text-decoration:none}
+.gear{display:grid;grid-template-columns:200px minmax(0,1fr);gap:18px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin:0 0 32px;max-width:72ch}
+.gear img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;display:block}
+.gear h3{font-size:1.15rem;margin-bottom:4px}
+.gear p{margin:0 0 12px;color:var(--muted);font-size:.96rem}
+.gear .btn{min-height:44px;padding:0 18px;font-size:.95rem}
+.gear small{display:block;margin-top:10px;color:var(--muted);font-size:.8rem}
+@media (max-width:560px){.gear{grid-template-columns:minmax(0,1fr)}}
 .cols{display:grid;grid-template-columns:minmax(260px,360px) minmax(0,1fr);gap:40px;align-items:start}
 @media (max-width:820px){.cols{grid-template-columns:minmax(0,1fr);gap:28px}}
 @media (min-width:821px){.ingredients{position:sticky;top:88px}}
@@ -231,7 +238,7 @@ nav.top a.pz{color:var(--ink);background:linear-gradient(135deg,rgba(91,140,255,
 .friends{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
 .friend{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
 .friend img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 30%;display:block}
-.friend .more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-top:4px}
+.friend .more{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-top:4px}
 .friend .more img{aspect-ratio:1;object-position:50% 35%}
 .friend .body{padding:16px 20px 20px}
 .friend h3{font-size:1.3rem;margin-bottom:6px}
@@ -387,7 +394,7 @@ const RECIPES = [
 {
   slug:"detroit-supreme-pizza",
   title:"Detroit-Style Supreme Pizza",
-  cat:"Pizza", band:"pizza",
+  cat:"Pizza", band:"pizza", gear:"lloyd",
   photo:"img/pizza/detroit-06.jpg", gallery:["img/pizza/detroit-07.jpg"],
   blurb:"A thick, airy pan crust with crispy frico edges, pepperoni hidden under the cheese, and dry-sautéed mushrooms.",
   intro:"Pizza is the thing I'm known for, and Detroit-style is a staple at the parties I host. The keys are a high-gluten dough with a long ferment, cheese pushed all the way to the pan walls so it fries into a crispy frico edge, and toppings cooked first so the crust doesn't go gummy. The hidden layer of pepperoni under the cheese is a Buddy's trick: its fat soaks into the crust.",
@@ -594,7 +601,7 @@ const RECIPES = [
 {
   slug:"detroit-classic-pizza",
   title:"Detroit-Style Pizza (My Base Recipe)",
-  cat:"Pizza", band:"pizza",
+  cat:"Pizza", band:"pizza", gear:"lloyd",
   photo:"img/pizza/detroit-02.jpg", gallery:["img/pizza/detroit-04.jpg","img/pizza/detroit-08.jpg","img/pizza/detroit-03.jpg"],
   blurb:"My perfected Detroit dough: 74% hydration, an optional 48-hour cold ferment, cheese edge to edge, and sauce on the side. Basically fried focaccia with cheese on top.",
   intro:"Detroit-style is famous for edge-to-edge cheese and sauce that goes on after the bake. It's essentially fried focaccia with cheese on top, and it's incredible. This is my base recipe, the result of years of reading recipes and practice, and the best pizza I've ever eaten. You can make it in a home oven; no pizza oven required. Make a big batch, because it freezes well.",
@@ -631,13 +638,13 @@ const RECIPES = [
       "Rest 1 to 2 minutes, then lift the pizza out. A fish spatula is perfect for this.",
       "Cut into squares (8 per 8×10) and serve on a board or a wire rack, with warm sauce on the side so everyone can add their own. The corners are the best."]}
   ],
-  tips:["Tools: a baking steel (my pick is a custom-cut one on eBay from Synergy Steel Designs, thicker and cheaper than the big brands), a kitchen scale (critical), and a stand mixer, because this dough is very sticky. A temperature gun to check the steel is nice to have.","Lloyd pans are the best and last forever. They go on sale around the holidays, so sign up for their newsletter and wait.","Skip Wisconsin brick cheese. It's traditional, but hard to find and expensive. Galbani low-moisture whole-milk mozzarella is cheap and easy to get. Never fresh mozzarella.","Want to find a good pizzeria? Search Yelp for Ezzo pepperoni. Anyone buying Ezzo is serious about their pizza.","Short on time? Rao's marinara works in place of the homemade sauce.","No, NYC water isn't the secret to NYC pizza. Tap water is fine. Give the pizzaiolos the credit.","My older Red Top version used the same dough as a same-day pie, swapped provolone for the Jack, and finished with freshly grated Parmigiano-Reggiano. Still a great move."],
+  tips:["Tools: a baking steel (my pick is a custom-cut one on eBay from Synergy Steel Designs, thicker and cheaper than the big brands), a kitchen scale (critical), and a stand mixer, because this dough is very sticky. A temperature gun to check the steel is nice to have.","Skip Wisconsin brick cheese. It's traditional, but hard to find and expensive. Galbani low-moisture whole-milk mozzarella is cheap and easy to get. Never fresh mozzarella.","Want to find a good pizzeria? Search Yelp for Ezzo pepperoni. Anyone buying Ezzo is serious about their pizza.","Short on time? Rao's marinara works in place of the homemade sauce.","No, NYC water isn't the secret to NYC pizza. Tap water is fine. Give the pizzaiolos the credit.","My older Red Top version used the same dough as a same-day pie, swapped provolone for the Jack, and finished with freshly grated Parmigiano-Reggiano. Still a great move."],
   related:["detroit-supreme-pizza","gluten-free-detroit-pizza","roasted-garlic-butter"]
 },
 {
   slug:"gluten-free-detroit-pizza",
   title:"Gluten-Free Detroit-Style Pizza",
-  cat:"Pizza", band:"pizza",
+  cat:"Pizza", band:"pizza", gear:"lloyd",
   blurb:"Caputo Fioreglut dough with a little sugar and cider vinegar, an overnight ferment, and a par-bake so the crust cooks through before the cheese goes on.",
   intro:"It took a lot of attempts to get a gluten-free Detroit pie I'm happy with. Gluten-free dough doesn't stretch or rise like wheat dough, so this one gets an overnight cold ferment, a long rest in the pan, and a par-bake before the cheese goes on. My early tries came out too doughy or too crispy. This 2026 version is the keeper.",
   facts:[["Makes","Two 8×10 pans"],["Ferment","Overnight, then 4–12 hr in the pan"],["Bake","8–9 min par-bake, then 10 min at 500°F"]],
@@ -663,7 +670,7 @@ const RECIPES = [
       "Let it cool 5 to 10 minutes, until you can touch it.",
       "Cover with the cheese all the way to the edges, add toppings, and bake 10 minutes more in the same oven."]}
   ],
-  tips:["Caputo Fioreglut is the only gluten-free flour I've used, and it's the one I hear is best.","Serve it with the same sauce as the base Detroit recipe, warm, on the side.","Lloyd pans make the best Detroit crust, gluten-free or not, and go on sale around the holidays."],
+  tips:["Caputo Fioreglut is the only gluten-free flour I've used, and it's the one I hear is best.","Serve it with the same sauce as the base Detroit recipe, warm, on the side."],
   related:["detroit-classic-pizza","detroit-supreme-pizza"]
 },
 {
@@ -1102,8 +1109,13 @@ const INSTAGRAM = { url:"https://www.instagram.com/moonlight_pizzeria/", handle:
 // Friends who show up for pizza. Add a recipes:[slug,...] list when a friend writes some.
 const FRIENDS = [
   {name:"Costa", photo:"img/friends/costa.jpg", text:"One of my best friends in the world, giving a slice his official thumbs up."},
-  {name:"Doug", photo:"img/friends/doug.jpg", more:["img/friends/doug-2.jpg","img/friends/doug-3.jpg","img/friends/doug-4.jpg"], text:"Doug and me at Pizza Expo in 2023. He was the pizzaiolo at Wayfarer Bakery in San Diego and is one of the best pizza makers I know."}
+  {name:"Doug", photo:"img/friends/doug.jpg", more:["img/friends/doug-lloyd.jpg","img/friends/doug-2.jpg","img/friends/doug-3.jpg","img/friends/doug-4.jpg"], text:"Doug and me at Pizza Expo in 2023. He was the pizzaiolo at Wayfarer Bakery in San Diego and is one of the best pizza makers I know."}
 ];
+
+// Gear I recommend. Swap url for an affiliate link later if I set one up.
+const GEAR = {
+  lloyd: {title:"The pans I use: Lloyd Pans", text:"Lloyd pans make the best Detroit crust and last forever. They go on sale around the holidays, so sign up for their newsletter and wait.", url:"https://www.lloydpans.com/", cta:"Shop Lloyd Pans", photo:"img/friends/doug-lloyd.jpg", caption:"Doug and me at the Lloyd Pans booth, Pizza Expo 2023."}
+};
 
 const PIZZA_PHOTOS = [
   "img/pizza/detroit-01.jpg",
@@ -1349,6 +1361,7 @@ function renderRecipe(r){
     <div class="facts">${r.facts.map(f => `<div class="fact"><b>${esc(f[0])}</b>${esc(f[1])}</div>`).join("")}</div>
     ${r.credit ? `<aside class="credit-box"><h3>${esc(r.credit.title)}</h3><p>${esc(r.credit.text)}</p><div class="btns">${r.credit.links.map(([t,u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)} ↗</a>`).join("")}</div></aside>` : ""}
     ${r.notes && r.notes.length ? `<aside class="note"><h3>Notes from the last time I made it</h3><ul>${r.notes.map(n => `<li>${esc(n)}</li>`).join("")}</ul></aside>` : ""}
+    ${r.gear && GEAR[r.gear] ? (g => `<aside class="gear"><img src="${esc(g.photo)}" alt="${esc(g.caption)}" loading="lazy"><div><h3>${esc(g.title)}</h3><p>${esc(g.text)}</p><a class="btn primary" href="${esc(g.url)}" target="_blank" rel="noopener">${esc(g.cta)} ↗</a><small>${esc(g.caption)}</small></div></aside>`)(GEAR[r.gear]) : ""}
     <div class="cols">
       <section class="ingredients" aria-labelledby="ing-h">
         <h2 id="ing-h">Ingredients</h2>
