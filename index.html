@@ -670,7 +670,7 @@ const RECIPES = [
   facts:[["Makes","One 10×14 pan (other sizes below)"],["Hydration","74%"],["Ferment","Same day, or 48 hr cold"],["Bake","13–16 min at 500–550°F"]],
   notes:["Plain cheese pies can start to burn after 10 or 11 minutes, but I want the bottom crispy, so I cover them with foil for the last 3 to 5 minutes."],
   ingredients:[
-    {group:"Dough (one 10×14 pan)",items:["350 g high-gluten flour (All Trumps, 14.2% protein, is my favorite; King Arthur bread flour is easier to find)","257 g water (tap water is fine)","5.2 g instant yeast (I like SAF Red)","10.5 g salt (table salt is fine)"]},
+    {group:"Dough (one 10×14 pan)",items:["368 g high-gluten flour (All Trumps, 14.2% protein, is my favorite; King Arthur bread flour is easier to find)","272 g water (tap water is fine)","4.9 g instant yeast (I like SAF Red)","10.5 g salt (table salt is fine)"]},
     {group:"Dough for other pans",items:["One 8×10: 210 g flour, 155 g water, 2.8 g instant yeast, 6 g salt","Four 8×10 (my usual party bake): 840 g flour, 620 g water, 11.2 g instant yeast, 24 g salt"]},
     {group:"Pan",items:["Butter, for greasing","Avocado oil: about 0.6 tbsp per 8×10, 1.2 tbsp per 10×14"]},
     {group:"Cheese (60/40 mozzarella and Jack)",items:["10×14: 7 oz low-moisture whole-milk mozzarella plus 6.2 oz Monterey Jack, shredded","8×10: 4 oz mozzarella plus 3.5 oz Monterey Jack"]},
@@ -1580,14 +1580,12 @@ function renderAbout(){
 /* Detroit dough calculator. Per-pan amounts come straight from David's "Pizza Calculator" sheet (DSP tab)
    and match the base recipe. Hydration scales the water: at 74% you get the sheet's exact numbers. */
 const DOUGH = {
-  classic: { // grams per pan
-    "6x6":   {flour:90,  water:66.15, yeast:1.26, salt:2.7},
-    "8x10":  {flour:210, water:155,   yeast:2.8,  salt:6},
-    "10x14": {flour:350, water:257,   yeast:5.2,  salt:10.5},
-  },
+  // My 8×10 is the reference: 210 g flour, 155 g water, 2.8 g yeast, 6 g salt.
+  // Every other pan gets the same dough per square inch, at exactly 74% hydration.
+  ref8x10: {flour:210, water:155, yeast:2.8, salt:6},
   // GF 2026 recipe from the sheet's "DSP GF" tab, per 8×10 (80 sq in); other sizes scale by pan area
   gf8x10: {flour:193.385, water:142.937, yeast:3.553, sugar:5.886, salt:6.726, oil:5.886, vinegar:7.567},
-  cheese: { // oz per pan, from the recipe pages; other sizes scale by area
+  cheese: { // oz per pan, from the recipe pages; other sizes scale by area from the 8×10
     classic: {"8x10":{mozz:4, jack:3.5}, "10x14":{mozz:7, jack:6.2}},
     gf:      {"8x10":{mozz:4.25, jack:4.25}}
   }
@@ -1596,17 +1594,14 @@ const PANS = [["6x6",6,6],["8x10",8,10],["10x14",10,14]];
 const calc = {type:"classic", qty:{"6x6":0,"8x10":4,"10x14":0,custom:0}, cw:12, cl:16, hyd:74};
 
 function panAmounts(type, key, area, hyd){
-  if (type === "gf") { const f = area / 80, o = {}; for (const k in DOUGH.gf8x10) o[k] = DOUGH.gf8x10[k] * f; return o; }
-  const h = hyd / 74;
-  if (DOUGH.classic[key]) { const b = DOUGH.classic[key]; return {flour:b.flour, water:b.water*h, yeast:b.yeast, salt:b.salt}; }
-  const flour = area * 2.5; // custom pan: 2.5 g flour per sq in, same as the 6×6 and 10×14
-  return {flour, water:flour*0.74*h, yeast:flour*5.2/350, salt:flour*0.03};
+  const f = area / 80, o = {};
+  if (type === "gf") { for (const k in DOUGH.gf8x10) o[k] = DOUGH.gf8x10[k] * f; return o; }
+  const r = DOUGH.ref8x10, flour = r.flour * f;
+  return {flour, water: key === "8x10" ? r.water * hyd / 74 : flour * hyd / 100, yeast: r.yeast * f, salt: r.salt * f};
 }
 function panCheese(type, key, area){
   const t = DOUGH.cheese[type];
-  if (t[key]) return t[key];
-  const [ref, refArea] = type === "gf" ? ["8x10",80] : ["10x14",140];
-  return {mozz:t[ref].mozz*area/refArea, jack:t[ref].jack*area/refArea};
+  return t[key] || {mozz:t["8x10"].mozz*area/80, jack:t["8x10"].jack*area/80};
 }
 const fmtG = (g, dec) => g >= 100 || !dec ? Math.round(g).toLocaleString() + " g" : (Math.round(g*10)/10).toFixed(1) + " g";
 const fmtOz = oz => (Math.round(oz*4)/4).toString().replace(/\.0+$/,"") + " oz" + (oz >= 16 ? ` (${(Math.round(oz/16*10)/10)} lb)` : "");
@@ -1643,7 +1638,7 @@ function drawCalc(){
     <tr class="total"><td>Total dough</td><td>${fmtG(total)}</td></tr></table>
     <h3>Dividing it</h3><ul>${balls.map(b => `<li>${esc(b)}</li>`).join("")}</ul>
     <p class="hint" style="margin-top:6px">A few grams stay stuck to the bowl, so weigh the whole batch and split it evenly.</p>
-    <h3>Cheese</h3><ul><li>${fmtOz(cheese.mozz)} low-moisture mozzarella</li><li>${fmtOz(cheese.jack)} Monterey Jack</li></ul>`;
+    <h3>Cheese</h3><ul><li>${fmtOz(cheese.mozz)} low-moisture mozzarella</li><li>${fmtOz(cheese.jack)} Monterey Jack</li></ul><p class="hint" style="margin-top:6px">Sometimes I swap some of the Jack for provolone.</p>`;
 }
 
 function renderCalc(){
@@ -1664,7 +1659,7 @@ function renderCalc(){
         <div class="hyd" id="hyd-box">
           <label for="hyd">Hydration <span id="hyd-val">74%</span></label>
           <input id="hyd" type="range" min="65" max="80" step="1" value="${calc.hyd}">
-          <small>74% is my base dough. Lower is easier to handle; higher is airier and stickier.</small>
+          <small>74% is my base dough, the same dough per square inch as my 8×10. Lower is easier to handle; higher is airier and stickier.</small>
         </div>
       </section>
       <section class="calc-box out" id="calc-out" aria-live="polite"></section>
