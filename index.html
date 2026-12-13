@@ -288,6 +288,7 @@ footer p{margin:0}
       <a class="pz" href="#pizzeria">Pizzeria</a>
       <a href="#kitchen">Kitchen</a>
       <a href="#noodle-bar">Noodle Bar</a>
+      <a href="#meats">Meats</a>
       <a href="#smokehouse">Smokehouse</a>
       <a href="#taqueria">Taqueria</a>
       <a href="#pantry">Pantry</a>
@@ -1292,18 +1293,22 @@ const SECTIONS = [
   sub:"Open for parties. Never for profit.",
   intro:"Pizza is the thing I'm known for. Detroit-style with crispy cheese edges (including a gluten-free version), and Chicago tavern-style, cracker-thin and party-cut. These are the pies I make for a crowd.",
   recipes:["detroit-classic-pizza","detroit-supreme-pizza","gluten-free-detroit-pizza","chicago-tavern-pizza","potato-tavern-pizza"], soon:[]},
-{id:"kitchen", name:"Moonlight Kitchen", tile:"", short:"Roast chicken, shawarma, paella, baked ziti, pancakes, cookies, steak and the sides.",
+{id:"kitchen", name:"Moonlight Kitchen", tile:"", short:"Roast chicken, shawarma, paella, baked ziti, pancakes, cookies and the sides.",
   sub:"Weeknights and big Sundays.",
-  intro:"The home-cooking staples: dry-brined chicken with cracklings, shawarma off the spit, paella from a family recipe, baked ziti for a crowd, overnight pancakes, crispy thousand-layer potatoes, A5 Wagyu for a special night, the sides that go with all of it, and our wedding chocolate chip cookies.",
-  recipes:["herb-chicken-cracklings","vertical-spit-shawarma","paella-mixta","baked-ziti-herb-chicken","a5-wagyu-ny-strip","thousand-layer-potatoes","brussels-sprouts-bacon-eggs","haricots-verts-garlic-butter","roasted-cauliflower-lemon-parmesan","overnight-yeasted-pancakes","chocolate-chip-cookies"], soon:[]},
+  intro:"The home-cooking staples: dry-brined chicken with cracklings, shawarma off the spit, paella from a family recipe, baked ziti for a crowd, overnight pancakes, crispy thousand-layer potatoes, the sides that go with all of it, and our wedding chocolate chip cookies.",
+  recipes:["herb-chicken-cracklings","vertical-spit-shawarma","paella-mixta","baked-ziti-herb-chicken","thousand-layer-potatoes","brussels-sprouts-bacon-eggs","haricots-verts-garlic-butter","roasted-cauliflower-lemon-parmesan","overnight-yeasted-pancakes","chocolate-chip-cookies"], soon:[]},
 {id:"noodle-bar", name:"Moonlight Noodle Bar", tile:"noodle", short:"Vietnamese, Korean, Chinese, Thai and Japanese I'm learning.",
   sub:"Still learning. Getting better.",
   intro:"Asian cooking I've wanted to get good at for years. Some of these are full moons already; some are still waxing.",
   recipes:["lemongrass-pork-chops","korean-bbq-galbi-chicken","turkey-lettuce-wraps","garlicky-green-beans","girl-goat-green-beans","jasmine-rice-garlic-oil"], soon:["Garlic noodles","Chicken karaage","Moo shu noodles"]},
-{id:"smokehouse", name:"Moonlight Smokehouse", tile:"smoke", short:"The smoker, the sous vide and the dry brine.",
+{id:"meats", name:"Moonlight Meats", tile:"meats", short:"Steak and Wagyu, hot and fast: dry brines, hard sears and the grill.",
+  sub:"Hot and fast.",
+  intro:"My adventures with steak and Wagyu. This is grilling and searing: a good dry brine, a ripping-hot pan or grill, and a crust worth the smoke alarm. For low-and-slow barbecue, head to the Smokehouse.",
+  recipes:["a5-wagyu-ny-strip","sous-vide-wagyu-strip"], soon:[]},
+{id:"smokehouse", name:"Moonlight Smokehouse", tile:"smoke", short:"Barbecue, low and slow: the smoker, with sous vide doing the long part.",
   sub:"Low and slow, when life allows.",
-  intro:"I can't babysit an all-day smoke these days, so this is where the smoker and sous vide team up.",
-  recipes:["sous-vide-smoked-pulled-pork","sous-vide-wagyu-strip"], soon:[]},
+  intro:"This is barbecue: smoke, bark and patience. I can't babysit an all-day smoke these days, so this is where the smoker and sous vide team up. Steaks and grilling live in Moonlight Meats.",
+  recipes:["sous-vide-smoked-pulled-pork"], soon:[]},
 {id:"taqueria", name:"Moonlight Taqueria", tile:"taco", short:"Hard tacos, enchiladas and burritos.",
   sub:"Crunch required.",
   intro:"Some of the dishes I'm proudest of live here.",
@@ -1428,7 +1433,7 @@ function renderHome(){
   </section>
   <section class="band-sec alt">
     <div class="wrap">
-      <div class="section-head"><div><h2>The rest of the kitchen</h2><p>Weeknight staples, smoked meats, tacos, and the Asian cooking I'm still learning.</p></div></div>
+      <div class="section-head"><div><h2>The rest of the kitchen</h2><p>Weeknight staples, steaks, barbecue, tacos, and the Asian cooking I'm still learning.</p></div></div>
       <div class="tiles">${tiles.map((t, i) => `<a class="tile t${i % 6}" href="${t.href}">${t.photo ? `<img src="${esc(t.photo)}" alt="" loading="lazy">` : `<span class="moonmark" aria-hidden="true"></span>`}<b>${esc(t.name)}</b><span>${esc(t.short)}</span></a>`).join("")}</div>
     </div>
   </section>
