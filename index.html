@@ -611,7 +611,7 @@ const RECIPES = [
   slug:"detroit-classic-pizza",
   title:"Detroit-Style Pizza (My Base Recipe)",
   cat:"Pizza", band:"pizza", gear:"lloyd",
-  photo:"img/pizza/detroit-02.jpg", gallery:["img/pizza/detroit-04.jpg","img/pizza/detroit-08.jpg","img/pizza/detroit-03.jpg"],
+  photo:"img/pizza/detroit-05.jpg", gallery:["img/pizza/detroit-04.jpg","img/pizza/detroit-08.jpg","img/pizza/detroit-03.jpg"],
   blurb:"My perfected Detroit dough: 74% hydration, an optional 48-hour cold ferment, cheese edge to edge, and sauce on the side. Basically fried focaccia with cheese on top.",
   intro:"Detroit-style is famous for edge-to-edge cheese and sauce that goes on after the bake. It's essentially fried focaccia with cheese on top, and it's incredible. This is my base recipe, the result of years of reading recipes and practice, and the best pizza I've ever eaten. You can make it in a home oven; no pizza oven required. Make a big batch, because it freezes well.",
   facts:[["Makes","One 10×14 pan (other sizes below)"],["Hydration","74%"],["Ferment","Same day, or 48 hr cold"],["Bake","13–16 min at 500–550°F"]],
@@ -1197,7 +1197,6 @@ const GEAR = {
 
 const PIZZA_PHOTOS = [
   "img/pizza/detroit-01.jpg",
-  "img/pizza/detroit-02.jpg",
   "img/pizza/detroit-03.jpg",
   "img/pizza/detroit-04.jpg",
   "img/pizza/detroit-05.jpg",
@@ -1228,7 +1227,7 @@ function pizzaArt(i){
   return "data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice">${g}</svg>`);
 }
 const pizzaPics = n => Array.from({length:n}, (_, i) => PIZZA_PHOTOS.length ? PIZZA_PHOTOS[i % PIZZA_PHOTOS.length] : pizzaArt(i));
-const montage = () => `<div class="montage" aria-hidden="true">${pizzaPics(10).map(src => `<img src="${esc(src)}" alt="" decoding="async">`).join("")}</div>`;
+const montage = () => `<div class="montage" aria-hidden="true">${pizzaPics(PIZZA_PHOTOS.length ? Math.min(10, PIZZA_PHOTOS.length) : 10).map(src => `<img src="${esc(src)}" alt="" decoding="async">`).join("")}</div>`;
 const igButton = cls => `<a class="btn ${cls}" href="${esc(INSTAGRAM.url)}" target="_blank" rel="noopener">${IG_ICON}${esc(INSTAGRAM.handle)}</a>`;
 
 document.getElementById("mail-foot").href = `mailto:${EMAIL}?subject=${encodeURIComponent("Moonlight Cooks")}`;
