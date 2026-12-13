@@ -4,137 +4,223 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Moonlight Cooks</title>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%232C7368'/%3E%3Cpath d='M38 12a20 20 0 1 0 14 34A16 16 0 0 1 38 12z' fill='%23FCE9B8'/%3E%3C/svg%3E">
-<meta name="theme-color" content="#FCFAF5">
-<meta name="description" content="Moonlight Cooks: my versions of great recipes (Detroit-style pizza, sous vide, shawarma) plus Moonlight Provisions, the bakeries and restaurants I love.">
+<meta name="claude:search" content="A home cook's recipe website with a dark midnight-blue and purple look. The home page opens on a faded montage of pizzas with the headline about being here for the pizza, then recipe cards, section cards and a restaurant list. Recipe pages have checkable ingredients and numbered steps.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230B1028'/%3E%3Cpath d='M38 12a20 20 0 1 0 14 34A16 16 0 0 1 38 12z' fill='%238CCBFF'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#0B1028">
+<meta name="description" content="Moonlight Cooks: Detroit-style and tavern pizza, plus my versions of great recipes (sous vide, shawarma, paella) and Moonlight Provisions, the bakeries and restaurants I love.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* Layout idea: a clean recipe index of cards, each opening a single-column recipe with a sticky-feeling ingredient checklist beside numbered steps on wide screens. */
+/* Moonlight palette: midnight navy ground, light blue + soft purple accents, cool white text.
+   Warm "crust" is used only to tag pizza. Change colors here and the whole site follows. */
 :root{
-  --bg:#FCFAF5;
-  --surface:#FFFFFF;
-  --ink:#16201F;
-  --muted:#5A6866;
-  --line:#ECE6DA;
-  --accent:#D64A26;      /* chili */
-  --sea:#2C7368;         /* Capo Beach water */
-  --sea-soft:#E8F3F0;
-  --font-display:"Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
-  --font-body:"Literata", Georgia, "Times New Roman", serif;
-  color-scheme: light;
+  --bg:#0B1028;          /* midnight */
+  --bg-2:#10173A;        /* a shade lighter, for bands */
+  --card:#151D45;
+  --card-2:#1B2554;
+  --ink:#EEF1FF;
+  --muted:#A9B2D8;
+  --line:rgba(169,178,216,.18);
+  --sky:#8CCBFF;         /* light blue: links, buttons */
+  --blue:#5B8CFF;
+  --violet:#A98BFF;      /* soft purple */
+  --lav:#D6CCFF;
+  --crust:#F2B66D;       /* pizza tag only */
+  --font-display:"Fraunces", Georgia, "Times New Roman", serif;
+  --font-body:"Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color-scheme:dark;
 }
-*{box-sizing:border-box}
+*{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:18px;line-height:1.6;-webkit-font-smoothing:antialiased}
-a{color:var(--sea)}
-a:focus-visible,button:focus-visible,input:focus-visible+span{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
-.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
-header.site{border-bottom:1px solid var(--line);background:var(--surface)}
-header.site .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:16px;padding-bottom:16px;flex-wrap:wrap}
-.brand{font-family:var(--font-display);font-weight:800;font-size:1.35rem;letter-spacing:-0.02em;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:10px}
-.brand .moon{width:22px;height:22px;border-radius:50%;box-shadow:inset -7px -3px 0 0 #E8B83A;transform:rotate(-20deg);flex:none}
-.hero .sub{font-family:var(--font-display);font-weight:700;font-size:1.2rem;color:var(--sea);margin-top:10px}
-.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin:8px 0 40px}
-.tile{background:var(--ink);color:var(--bg);border-radius:14px;padding:20px 22px;text-decoration:none;display:flex;flex-direction:column;gap:6px;transition:transform .15s ease}
-.tile:hover{transform:translateY(-2px)}
-.tile b{font-family:var(--font-display);font-size:1.25rem;font-weight:800;letter-spacing:-0.02em}
-.tile span{font-size:.95rem;opacity:.8;line-height:1.45}
-.tile.pizza{background:var(--accent);color:#fff} .tile.prov{background:var(--sea);color:#fff}
-.soon{border:1px dashed var(--line);border-radius:14px;padding:18px 20px;color:var(--muted);font-family:var(--font-display);display:flex;align-items:center}
-.about-moon{background:var(--sea-soft);border-radius:14px;padding:22px 24px;margin-top:28px;max-width:68ch}
-.about-moon h2{font-size:1.4rem;margin-bottom:8px}
-.about-moon p{margin:10px 0 0}
-nav.top{display:flex;flex-wrap:wrap;gap:6px 18px}
-nav.top a{font-family:var(--font-display);font-weight:500;font-size:.95rem;color:var(--muted);text-decoration:none}
-.tile.noodle{background:#7A4E9E;color:#fff} .tile.smoke{background:#4A3B33;color:#fff} .tile.taco{background:#E8B83A;color:#16201F} .tile.pantry{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
-.pantry-links{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 32px}
-.pantry-links a{font-family:var(--font-display);font-size:.95rem;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:8px 16px;text-decoration:none;color:var(--ink)}
+html{scroll-padding-top:80px}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:var(--sky)}
+a:focus-visible,button:focus-visible,input:focus-visible+span{outline:3px solid var(--sky);outline-offset:2px;border-radius:6px}
+h1,h2,h3{font-family:var(--font-display);font-weight:600;letter-spacing:-0.01em;line-height:1.1;text-wrap:balance;margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+
+/* Header */
+header.site{position:sticky;top:0;z-index:20;background:rgba(11,16,40,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+header.site .wrap{display:flex;align-items:center;gap:20px;min-height:64px}
+.brand{font-family:var(--font-display);font-weight:700;font-size:1.3rem;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:10px;flex:none}
+.moon{width:22px;height:22px;border-radius:50%;box-shadow:inset -7px -3px 0 0 var(--sky);transform:rotate(-20deg);flex:none}
+nav.top{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1}
+nav.top::-webkit-scrollbar{display:none}
+nav.top a{flex:none;font-size:.92rem;font-weight:500;color:var(--muted);text-decoration:none;padding:8px 10px;border-radius:999px}
+nav.top a:hover{color:var(--ink);background:var(--card)}
+nav.top a.pz{color:var(--ink);background:linear-gradient(135deg,rgba(91,140,255,.35),rgba(169,139,255,.35))}
+.ig{display:inline-flex;align-items:center;gap:8px;flex:none;color:var(--ink);text-decoration:none;font-size:.9rem;font-weight:600}
+.ig svg{width:20px;height:20px}
+.ig.round{width:40px;height:40px;justify-content:center;border-radius:50%;border:1px solid var(--line)}
+.ig.round:hover{border-color:var(--sky)}
+@media (max-width:760px){
+  header.site .wrap{flex-wrap:wrap;gap:0 12px;padding-top:10px}
+  .brand{flex:1}
+  nav.top{order:3;flex-basis:100%;margin:6px -20px 0;padding:0 14px 8px}
+}
+
+/* Home hero: pizza montage faded under the night sky */
+.hero-pz{position:relative;isolation:isolate;overflow:hidden;min-height:min(86vh,720px);display:flex;align-items:flex-end}
+.montage{position:absolute;inset:0;z-index:-2;display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:1fr;gap:6px;transform:scale(1.04)}
+.montage img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(1.05)}
+.montage img:nth-child(1){grid-row:span 2}
+.montage img:nth-child(4){grid-row:span 2}
+@media (max-width:760px){.montage{grid-template-columns:repeat(3,1fr)}.montage img:nth-child(4){grid-row:auto}.montage img:nth-child(n+9){display:none}}
+.hero-pz::before{content:"";position:absolute;inset:0;z-index:-1;background:
+  radial-gradient(80% 60% at 85% 10%,rgba(169,139,255,.35),transparent 60%),
+  linear-gradient(180deg,rgba(11,16,40,.55) 0%,rgba(16,23,58,.78) 45%,rgba(11,16,40,.97) 85%,var(--bg) 100%)}
+.hero-pz .wrap{width:100%;padding-top:120px;padding-bottom:56px}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-size:.9rem;font-weight:600;color:var(--lav);margin:0 0 14px}
+.hero-pz h1{font-size:clamp(2.5rem,7vw,4.8rem);font-weight:700;line-height:1.02;max-width:13ch}
+.hero-pz h1 span{display:block;color:var(--muted);font-weight:500}
+.hero-pz p.lead{max-width:52ch;color:var(--ink);opacity:.9;font-size:1.1rem;margin:18px 0 0}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;font-size:1rem;text-decoration:none;transition:transform .15s ease,background .15s ease}
+.btn.primary{background:var(--sky);color:var(--bg)}
+.btn.primary:hover{background:#B5DDFF;transform:translateY(-1px)}
+.btn.ghost{color:var(--ink);border:1px solid rgba(238,241,255,.35);background:rgba(11,16,40,.35)}
+.btn.ghost:hover{border-color:var(--sky)}
+.btn svg{width:18px;height:18px}
+
+/* Section bands */
+.band-sec{padding:56px 0}
+.band-sec.alt{background:var(--bg-2)}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:0 0 22px}
+.section-head h2{font-size:clamp(1.7rem,3.5vw,2.4rem)}
+.section-head p{margin:6px 0 0;color:var(--muted);max-width:60ch}
+.section-head a{font-weight:600;text-decoration:none;white-space:nowrap}
+
+/* Pizza row: swipes sideways on phones */
+.pz-row{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(260px,1fr);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;scrollbar-width:thin}
+.pz-row>*{scroll-snap-align:start}
+@media (min-width:1000px){.pz-row{grid-auto-flow:row;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));overflow:visible}}
+
+/* Section cards */
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:16px}
+.tile{position:relative;isolation:isolate;overflow:hidden;min-height:190px;border-radius:18px;padding:20px;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);transition:transform .15s ease,border-color .15s ease}
+.tile:hover{transform:translateY(-2px);border-color:var(--sky)}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.tile::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(11,16,40,.05),rgba(11,16,40,.88))}
+.tile b{font-family:var(--font-display);font-size:1.4rem;font-weight:600}
+.tile span{font-size:.95rem;color:var(--muted);line-height:1.45}
+.tile.t0{background:linear-gradient(135deg,#2B3A8C,#151D45)}
+.tile.t1{background:linear-gradient(135deg,#4B3A9A,#151D45)}
+.tile.t2{background:linear-gradient(135deg,#1E5A8C,#151D45)}
+.tile.t3{background:linear-gradient(135deg,#3A2F7A,#10173A)}
+.tile.t4{background:linear-gradient(135deg,#25488F,#1B2554)}
+.tile.t5{background:linear-gradient(135deg,#5A4AAE,#1B2554)}
+@media (max-width:600px){.tile{min-height:130px}.band-sec{padding:44px 0}}
+.tile .moonmark{position:absolute;right:18px;top:18px;width:34px;height:34px;border-radius:50%;box-shadow:inset -10px -4px 0 0 rgba(214,204,255,.55);transform:rotate(-20deg)}
+
+/* Recipe cards */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 22px}
+.chip{font-family:var(--font-body);font-size:.9rem;font-weight:500;border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:40px;padding:0 16px;border-radius:999px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--sky);color:var(--bg);border-color:var(--sky)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:16px}
+.card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;text-decoration:none;color:var(--ink);transition:transform .15s ease,border-color .15s ease}
+.card:hover{transform:translateY(-2px);border-color:var(--sky)}
+.card .ph{aspect-ratio:16/10;background:var(--card-2)}
+.card .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.card .body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.cat{font-size:.82rem;font-weight:600;color:var(--sky)}
+.cat.pizza{color:var(--crust)} .cat.mains{color:var(--violet)} .cat.sides{color:var(--sky)} .cat.sauces{color:var(--lav)}
+.card h3{font-size:1.25rem;font-weight:600}
+.card p{margin:0;color:var(--muted);font-size:.95rem;line-height:1.5}
+.card .meta{margin-top:auto;padding-top:8px;font-size:.82rem;color:var(--muted);display:flex;gap:14px;flex-wrap:wrap}
+.soon{border:1px dashed var(--line);border-radius:18px;padding:18px 20px;color:var(--muted);display:flex;align-items:center}
+
+/* Inner page hero */
+.hero{padding-top:52px;padding-bottom:28px;position:relative}
+.hero h1{font-size:clamp(2.2rem,5.5vw,3.6rem);font-weight:700;max-width:18ch}
+.hero .sub{font-family:var(--font-display);font-style:italic;font-size:1.25rem;color:var(--lav);margin:10px 0 0}
+.hero p{color:var(--muted);max-width:60ch;margin:14px 0 0;font-size:1.05rem}
+.sec-hero{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(135deg,#1B2554,var(--bg) 70%)}
+.sec-hero .montage{opacity:.55}
+.sec-hero.has-pz::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(11,16,40,.7),rgba(11,16,40,.95))}
+.sec-hero .wrap{padding-top:64px;padding-bottom:40px}
+.sec-body{padding-top:32px;padding-bottom:64px}
+.pantry-links{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 28px}
+.pantry-links a{font-size:.92rem;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 16px;text-decoration:none;color:var(--ink)}
 .pantry-links a small{color:var(--muted);margin-left:6px}
-.credit-box{background:var(--surface);border:1px solid var(--line);border-left:6px solid #E8B83A;border-radius:0 12px 12px 0;padding:16px 20px;margin:0 0 28px;max-width:72ch}
+
+/* Recipe page */
+.recipe{padding-top:32px;padding-bottom:72px}
+.back{font-size:.95rem;text-decoration:none;color:var(--muted);display:inline-flex;min-height:44px;align-items:center;margin-bottom:8px}
+.back:hover{color:var(--ink)}
+.recipe h1{font-size:clamp(2rem,5vw,3.2rem);font-weight:700;margin-top:8px;max-width:22ch}
+.recipe .intro{max-width:66ch;margin:16px 0 0;color:var(--ink);opacity:.92}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 28px}
+.fact{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 14px;font-size:.92rem}
+.fact b{display:block;font-size:.75rem;color:var(--muted);font-weight:600}
+.note{background:rgba(169,139,255,.12);border:1px solid rgba(169,139,255,.3);border-radius:14px;padding:14px 18px;margin:0 0 32px;max-width:72ch}
+.note h3{font-size:1.05rem;margin-bottom:6px;color:var(--lav)}
+.note ul{margin:0;padding-left:20px}
+.credit-box{background:rgba(140,203,255,.1);border:1px solid rgba(140,203,255,.3);border-radius:14px;padding:16px 20px;margin:0 0 28px;max-width:72ch}
 .credit-box h3{font-size:1.05rem;margin-bottom:6px}
 .credit-box p{margin:0 0 10px;font-size:.98rem}
 .credit-box .btns{display:flex;flex-wrap:wrap;gap:10px}
-.credit-box .btns a{font-family:var(--font-display);font-size:.92rem;font-weight:700;background:#E8B83A;color:#16201F;border-radius:999px;padding:8px 16px;text-decoration:none}
-nav.top a:hover{color:var(--ink)}
-h1,h2,h3{font-family:var(--font-display);letter-spacing:-0.02em;line-height:1.15;text-wrap:balance;margin:0}
-.hero{padding-top:56px;padding-bottom:32px}
-.hero h1{font-size:clamp(2.2rem,5vw,3.6rem);font-weight:800;max-width:16ch}
-.hero p{color:var(--muted);max-width:58ch;margin:16px 0 0;font-size:1.08rem}
-.filters{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 24px}
-.chip{font-family:var(--font-display);font-size:.85rem;font-weight:500;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:6px 14px;border-radius:999px;cursor:pointer}
-.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:20px;padding-bottom:64px}
-.card{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;text-decoration:none;color:var(--ink);transition:transform .15s ease,border-color .15s ease}
-.card:hover{transform:translateY(-2px);border-color:var(--sea)}
-.card .band{height:10px}
-.card .body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
-.card .cat{font-family:var(--font-display);font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--sea)}
-.card h2{font-size:1.3rem;font-weight:700}
-.card p{margin:0;color:var(--muted);font-size:.98rem;line-height:1.5}
-.card .meta{margin-top:auto;padding-top:8px;font-family:var(--font-display);font-size:.85rem;color:var(--muted);display:flex;gap:14px;flex-wrap:wrap}
-.band.mains{background:var(--accent)} .band.sides{background:var(--sea)} .band.pizza{background:linear-gradient(90deg,var(--accent) 0 50%,#E8B83A 50% 100%)} .band.sauces{background:#E8B83A}
-
-/* Recipe page */
-.recipe{padding-top:36px;padding-bottom:72px}
-.back{font-family:var(--font-display);font-size:.95rem;text-decoration:none;color:var(--muted);display:inline-block;margin-bottom:20px}
-.back:hover{color:var(--ink)}
-.recipe .cat{font-family:var(--font-display);font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--sea)}
-.recipe h1{font-size:clamp(2rem,4.5vw,3.1rem);font-weight:800;margin-top:8px;max-width:22ch}
-.recipe .intro{max-width:62ch;color:var(--ink);margin:16px 0 0}
-.facts{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 28px}
-.fact{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 14px;font-family:var(--font-display);font-size:.9rem}
-.fact b{display:block;font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:700}
-.note{background:var(--sea-soft);border-left:4px solid var(--sea);border-radius:0 10px 10px 0;padding:14px 18px;margin:0 0 32px;max-width:72ch}
-.note h3{font-size:1rem;margin-bottom:6px}
-.note ul{margin:0;padding-left:20px}
-.cols{display:grid;grid-template-columns:minmax(260px,340px) 1fr;gap:40px;align-items:start}
-@media (max-width:820px){.cols{grid-template-columns:1fr;gap:28px}}
-.ingredients{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 22px}
-.ingredients h2,.steps h2{font-size:1.4rem;font-weight:700;margin-bottom:6px}
-.ingredients h3,.steps h3{font-size:1rem;font-weight:700;color:var(--sea);margin:18px 0 6px}
+.credit-box .btns a{font-size:.92rem;font-weight:600;background:var(--sky);color:var(--bg);border-radius:999px;padding:8px 16px;text-decoration:none}
+.cols{display:grid;grid-template-columns:minmax(260px,360px) minmax(0,1fr);gap:40px;align-items:start}
+@media (max-width:820px){.cols{grid-template-columns:minmax(0,1fr);gap:28px}}
+@media (min-width:821px){.ingredients{position:sticky;top:88px}}
+.ingredients{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 22px}
+.ingredients h2,.steps h2{font-size:1.5rem;margin-bottom:6px}
+.ingredients h3,.steps h3{font-family:var(--font-body);font-size:.95rem;font-weight:700;color:var(--sky);margin:18px 0 6px}
 .ingredients ul{list-style:none;margin:0;padding:0}
 .ingredients li{border-bottom:1px solid var(--line)}
 .ingredients li:last-child{border-bottom:0}
-.ingredients label{display:flex;gap:10px;align-items:flex-start;padding:7px 0;cursor:pointer;font-size:.98rem;line-height:1.45}
-.ingredients input{appearance:none;-webkit-appearance:none;width:18px;height:18px;margin:3px 0 0;border:2px solid var(--line);border-radius:5px;flex:none;cursor:pointer;background:var(--surface)}
-.ingredients input:checked{background:var(--sea);border-color:var(--sea)}
+.ingredients label{display:flex;gap:10px;align-items:flex-start;padding:8px 0;cursor:pointer;font-size:.97rem;line-height:1.45}
+.ingredients input{appearance:none;-webkit-appearance:none;width:20px;height:20px;margin:2px 0 0;border:2px solid var(--muted);border-radius:6px;flex:none;cursor:pointer;background:transparent}
+.ingredients input:checked{background:var(--sky);border-color:var(--sky)}
 .ingredients input:checked+span{color:var(--muted);text-decoration:line-through}
-.hint{font-family:var(--font-display);font-size:.8rem;color:var(--muted);margin:0 0 4px}
+.hint{font-size:.82rem;color:var(--muted);margin:0 0 4px}
 .steps ol{margin:0;padding:0;list-style:none;counter-reset:step}
-.steps li{counter-increment:step;display:grid;grid-template-columns:40px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);max-width:68ch}
+.steps li{counter-increment:step;display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;padding:14px 0;border-bottom:1px solid var(--line);max-width:68ch}
 .steps li:last-child{border-bottom:0}
-.steps li::before{content:counter(step);font-family:var(--font-display);font-weight:800;font-size:1.05rem;width:32px;height:32px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;margin-top:2px}
+.steps li::before{content:counter(step);font-weight:700;font-size:.95rem;width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--sky),var(--violet));color:var(--bg);display:grid;place-items:center;margin-top:1px}
 .steps ol.restart{counter-reset:step}
 .tips{margin-top:36px;max-width:68ch}
-.tips h2{font-size:1.4rem;margin-bottom:8px}
+.tips h2{font-size:1.5rem;margin-bottom:8px}
 .tips ul{padding-left:22px;margin:0}
 .tips li{margin:6px 0}
 .related{margin-top:40px;padding-top:24px;border-top:1px solid var(--line)}
-.related h2{font-size:1.2rem;margin-bottom:12px}
+.related h2{font-size:1.3rem;margin-bottom:12px}
 .related .links{display:flex;gap:10px;flex-wrap:wrap}
-.related a{font-family:var(--font-display);font-size:.95rem;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 14px;text-decoration:none;color:var(--ink)}
-.related a:hover{border-color:var(--sea)}
-footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);font-size:.92rem}
-footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.section-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:8px 0 16px}
-.section-head h2{font-size:1.6rem;font-weight:800}
-.section-head a{font-family:var(--font-display);font-size:.95rem;text-decoration:none}
-.places{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px;padding-bottom:64px}
-.place{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 22px;display:flex;flex-direction:column;gap:10px}
+.related a{font-size:.95rem;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 16px;text-decoration:none;color:var(--ink)}
+.related a:hover{border-color:var(--sky)}
+.ig-cta{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:36px;padding:18px 22px;border-radius:18px;background:linear-gradient(135deg,rgba(91,140,255,.22),rgba(169,139,255,.22));border:1px solid var(--line);max-width:72ch}
+.ig-cta p{margin:0}
+
+/* Places */
+.places{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
+.place{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 22px;display:flex;flex-direction:column;gap:10px}
 .place .top{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
-.place .kind{font-family:var(--font-display);font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em}
-.place .kind.bakery{color:#B8862A} .place .kind.restaurant{color:var(--accent)}
-.place .where{font-family:var(--font-display);font-size:.85rem;color:var(--muted)}
-.place h3{font-size:1.3rem;font-weight:700}
-.place p{margin:0;color:var(--muted);font-size:.98rem;line-height:1.5}
+.place .kind{font-size:.82rem;font-weight:600}
+.place .kind.bakery{color:var(--lav)} .place .kind.restaurant{color:var(--sky)}
+.place .where{font-size:.85rem;color:var(--muted)}
+.place h3{font-size:1.3rem}
+.place p{margin:0;color:var(--muted);font-size:.96rem;line-height:1.5}
 .place .order{color:var(--ink)}
-.place .order b{font-family:var(--font-display);font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--sea);margin-right:6px}
-.place .links{margin-top:auto;padding-top:6px;display:flex;gap:14px;flex-wrap:wrap;font-family:var(--font-display);font-size:.9rem}
+.place .order b{font-size:.82rem;color:var(--sky);margin-right:6px}
+.place .links{margin-top:auto;padding-top:6px;display:flex;gap:14px;flex-wrap:wrap;font-size:.92rem;font-weight:500}
 .place .links a{text-decoration:none}
-.home-places{border-top:1px solid var(--line);padding-top:40px}
-@media (prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
+
+/* About */
+.about-moon{background:linear-gradient(135deg,rgba(91,140,255,.16),rgba(169,139,255,.16));border:1px solid var(--line);border-radius:18px;padding:22px 24px;margin-top:28px;max-width:70ch}
+.about-moon h2{font-size:1.5rem;margin-bottom:8px}
+.about-moon p{margin:10px 0 0}
+.why{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center}
+.why p{margin:8px 0 0;color:var(--muted);max-width:62ch}
+@media (max-width:700px){.why{grid-template-columns:minmax(0,1fr)}}
+
+/* Footer */
+footer{border-top:1px solid var(--line);background:var(--bg-2);padding:36px 0 44px;color:var(--muted);font-size:.92rem}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 32px;align-items:start}
+footer .brand{margin-bottom:6px}
+footer p{margin:0}
+@media (max-width:700px){footer .wrap{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){.card,.tile,.btn{transition:none}.card:hover,.tile:hover,.btn:hover{transform:none}}
 </style>
 </head>
 <body>
@@ -142,7 +228,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <div class="wrap">
     <a class="brand" href="#" aria-label="Moonlight Cooks, home"><span class="moon" aria-hidden="true"></span>Moonlight Cooks</a>
     <nav class="top" aria-label="Main">
-      <a href="#pizzeria">Pizzeria</a>
+      <a class="pz" href="#pizzeria">Pizzeria</a>
       <a href="#kitchen">Kitchen</a>
       <a href="#noodle-bar">Noodle Bar</a>
       <a href="#smokehouse">Smokehouse</a>
@@ -151,6 +237,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <a href="#provisions">Provisions</a>
       <a href="#about-david">About</a>
     </nav>
+    <a class="ig round" id="ig-head" href="#" target="_blank" rel="noopener" aria-label="Moonlight Pizzeria on Instagram"></a>
   </div>
 </header>
 
@@ -158,8 +245,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
 <footer>
   <div class="wrap">
-    <span>Moonlight Cooks · Named for Moonlight Beach, Encinitas. Cooking in Capo Beach.</span>
-    <span>Borrowed light, my own craters. Recipes worked out at home with help from Claude.</span>
+    <div>
+      <a class="brand" href="#"><span class="moon" aria-hidden="true"></span>Moonlight Cooks</a>
+      <p>Named for Moonlight Beach, Encinitas. Cooking in Capo Beach.</p>
+      <p>Borrowed light, my own craters. Recipes worked out at home with help from Claude.</p>
+    </div>
+    <a class="ig" id="ig-foot" href="#" target="_blank" rel="noopener"></a>
   </div>
 </footer>
 
@@ -971,13 +1062,53 @@ let filter = "All";
 let placeFilter = "All";
 const SITE = "Moonlight Cooks";
 
+// ---- Look & photos ----------------------------------------------------------
+// Instagram link used in the header, footer, home hero and every pizza recipe.
+const INSTAGRAM = { url:"https://www.instagram.com/moonlight_pizzeria/", handle:"@moonlight_pizzeria" };
+
+// Pizza photos for the home hero montage and the Pizzeria page. Put the files in
+// img/pizza/ and list them here; 8 fills the grid best (first and fourth show tall).
+// While this list is empty, illustrated stand-ins are drawn instead.
+const PIZZA_PHOTOS = [
+  // "img/pizza/detroit-pepperoni.jpg",
+];
+// Any recipe or section can also get a photo: add  photo:"img/whatever.jpg"  to it.
+
+const IG_ICON = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>`;
+
+function pizzaArt(i){
+  let s = i * 9301 + 49297; const rnd = () => (s = (s * 9301 + 49297) % 233280) / 233280;
+  const W = 400, H = 300; let g = "";
+  if (i % 2 === 0){ // Detroit-style pan pie
+    g += `<rect width="${W}" height="${H}" fill="#2A1A12"/><rect x="18" y="18" width="364" height="264" rx="12" fill="#E7B25A" stroke="#5E2C10" stroke-width="16"/>`;
+    for (let k = 0; k < 26; k++) g += `<ellipse cx="${30+rnd()*340}" cy="${30+rnd()*240}" rx="${8+rnd()*18}" ry="${5+rnd()*10}" fill="${rnd()>.5?"#F4D180":"#C27A2C"}" opacity=".75"/>`;
+    for (let k = 0; k < 3; k++){ const y = 70 + k*80 + rnd()*10; g += `<path d="M30 ${y} C 120 ${y-18}, 260 ${y+18}, 370 ${y-6}" stroke="#A92419" stroke-width="${22+rnd()*8}" fill="none" stroke-linecap="round" opacity=".92"/>`; }
+    if (i % 4 === 0) for (let k = 0; k < 14; k++){ const x = 45+rnd()*310, y = 45+rnd()*210; g += `<circle cx="${x}" cy="${y}" r="17" fill="#8E2317"/><circle cx="${x}" cy="${y}" r="10" fill="#B8402A"/>`; }
+  } else { // round tavern pie, party-cut
+    g += `<rect width="${W}" height="${H}" fill="#5B3D25"/><circle cx="200" cy="150" r="136" fill="#D49A52"/><circle cx="200" cy="150" r="124" fill="#B8331F"/><circle cx="200" cy="150" r="120" fill="#EEC06A" opacity=".93"/>`;
+    for (let k = 0; k < 22; k++){ const a = rnd()*6.28, r = rnd()*108; g += `<ellipse cx="${200+Math.cos(a)*r}" cy="${150+Math.sin(a)*r}" rx="${6+rnd()*12}" ry="${4+rnd()*8}" fill="${rnd()>.5?"#F7D88E":"#C98634"}" opacity=".8"/>`; }
+    for (let k = 0; k < 18; k++){ const a = rnd()*6.28, r = rnd()*100; g += `<circle cx="${200+Math.cos(a)*r}" cy="${150+Math.sin(a)*r}" r="${6+rnd()*5}" fill="${i%3?"#7A3B1E":"#EDE3C8"}"/>`; }
+    g += `<g stroke="#8A5427" stroke-width="2" opacity=".6"><path d="M120 30V270M160 20V280M200 14V286M240 20V280M280 30V270M70 70H330M64 110H336M64 150H336M64 190H336M70 230H330"/></g>`;
+  }
+  return "data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice">${g}</svg>`);
+}
+const pizzaPics = n => Array.from({length:n}, (_, i) => PIZZA_PHOTOS.length ? PIZZA_PHOTOS[i % PIZZA_PHOTOS.length] : pizzaArt(i));
+const montage = () => `<div class="montage" aria-hidden="true">${pizzaPics(10).map(src => `<img src="${esc(src)}" alt="" loading="eager">`).join("")}</div>`;
+const igButton = cls => `<a class="btn ${cls}" href="${esc(INSTAGRAM.url)}" target="_blank" rel="noopener">${IG_ICON}${esc(INSTAGRAM.handle)}</a>`;
+
+for (const id of ["ig-head","ig-foot"]){
+  const a = document.getElementById(id);
+  a.href = INSTAGRAM.url;
+  a.innerHTML = IG_ICON + (id === "ig-foot" ? `<span>${esc(INSTAGRAM.handle)}</span>` : "");
+}
+
 function recipeCard(r){
   return `
         <a class="card" href="#${r.slug}">
-          <div class="band ${r.band}"></div>
+          ${r.photo ? `<div class="ph"><img src="${esc(r.photo)}" alt="" loading="lazy"></div>` : ""}
           <div class="body">
-            <span class="cat">${esc(r.cat)}</span>
-            <h2>${esc(r.title)}</h2>
+            <span class="cat ${r.band}">${esc(r.cat)}</span>
+            <h3>${esc(r.title)}</h3>
             <p>${esc(r.blurb)}</p>
             <div class="meta">${r.facts.slice(0,2).map(f => `<span>${esc(f[0])}: ${esc(f[1])}</span>`).join("")}</div>
           </div>
@@ -1015,13 +1146,18 @@ function renderSection(s){
   document.title = s.name + " · " + SITE;
   const list = s.recipes.map(slug => RECIPES.find(r => r.slug === slug)).filter(Boolean);
   const links = (s.links||[]).map(([label, slug]) => { const r = RECIPES.find(x => x.slug === slug); return r ? `<a href="#${slug}">${esc(label)}<small>in ${esc(r.title)} →</small></a>` : ""; }).join("");
+  const pz = s.id === "pizzeria";
   app.innerHTML = `
-  <section class="wrap hero">
-    <h1>${esc(s.name)}</h1>
-    <p class="sub">${esc(s.sub)}</p>
-    <p>${esc(s.intro)}</p>
+  <section class="sec-hero ${pz ? "has-pz" : ""}">
+    ${pz ? montage() : ""}
+    <div class="wrap hero">
+      <h1>${esc(s.name)}</h1>
+      <p class="sub">${esc(s.sub)}</p>
+      <p>${esc(s.intro)}</p>
+      ${pz ? `<div class="ctas">${igButton("ghost")}</div>` : ""}
+    </div>
   </section>
-  <section class="wrap">
+  <section class="wrap sec-body">
     ${links ? `<div class="pantry-links">${links}</div>` : ""}
     <div class="grid">${list.map(recipeCard).join("")}${(s.soon||[]).map(x => `<div class="soon">Coming soon: ${esc(x)}</div>`).join("")}</div>
   </section>`;
@@ -1053,7 +1189,7 @@ function renderPlaces(){
     <p class="sub">Other people's light.</p>
     <p>The bakeries and restaurants I can't stop talking about, the places I'd send a friend to, from the Bay Area where I lived for 20 years to Southern California where I live now.</p>
   </section>
-  <section class="wrap">
+  <section class="wrap sec-body">
     <div class="filters" role="group" aria-label="Filter places">
       ${kinds.map(k => `<button class="chip" type="button" aria-pressed="${k===placeFilter}" data-kind="${esc(k)}">${esc(k === "All" ? "All" : k + (k.endsWith("y") ? "" : "s"))}</button>`).join("").replace(/>Bakery</g, ">Bakeries<")}
     </div>
@@ -1064,24 +1200,65 @@ function renderPlaces(){
 
 function renderHome(){
   document.title = SITE;
+  const pizzeria = SECTIONS.find(s => s.id === "pizzeria");
+  const pies = pizzeria.recipes.map(slug => RECIPES.find(r => r.slug === slug)).filter(Boolean);
+  const rest = SECTIONS.filter(s => s.id !== "pizzeria");
+  const tiles = [...rest.map(s => ({href:"#"+s.id, name:s.name, short:s.short, photo:s.photo})),
+                 {href:"#provisions", name:"Moonlight Provisions", short:"Bakeries and restaurants I love."}];
   app.innerHTML = `
-  <section class="wrap hero">
-    <h1>Moonlight Cooks</h1>
-    <p class="sub">Borrowed light, my own craters.</p>
-    <p>My versions of great recipes, worked out at home in Capo Beach, plus the bakeries and restaurants I'm always telling people about. Some nights it's a full moon, some nights a sliver. <a href="#about-david">Why Moonlight?</a></p>
-  </section>
-  <section class="wrap">
-    <div class="tiles">
-      ${SECTIONS.map(s => `<a class="tile ${s.tile}" href="#${s.id}"><b>${esc(s.name)}</b><span>${esc(s.short)}</span></a>`).join("")}
-      <a class="tile prov" href="#provisions"><b>Moonlight Provisions</b><span>Bakeries and restaurants I love.</span></a>
+  <section class="hero-pz">
+    ${montage()}
+    <div class="wrap">
+      <p class="kicker"><span class="moon" aria-hidden="true"></span>Moonlight Cooks · Capo Beach</p>
+      <h1>You're here for the pizza. <span>Stay for everything else.</span></h1>
+      <p class="lead">Detroit-style with crispy cheese edges, cracker-thin tavern pies for a crowd, and the rest of what I cook at home, every recipe tweaked after dinner.</p>
+      <div class="ctas">
+        <a class="btn primary" href="#pizzeria">Go to the Pizzeria</a>
+        <a class="btn ghost" href="#all-recipes" data-jump>Browse all recipes</a>
+        ${igButton("ghost")}
+      </div>
     </div>
-    <div class="section-head"><h2>All recipes</h2></div>
-    <div class="grid">${RECIPES.map(recipeCard).join("")}</div>
   </section>
-  <section class="wrap home-places">
-    <div class="section-head"><h2>From Moonlight Provisions</h2><a href="#provisions">See all →</a></div>
-    <div class="places">${PLACES.slice(0,3).map(placeCard).join("")}</div>
+  <section class="band-sec">
+    <div class="wrap">
+      <div class="section-head"><div><h2>Moonlight Pizzeria</h2><p>${esc(pizzeria.sub)} ${esc(pizzeria.short)}</p></div><a href="#pizzeria">Open the Pizzeria →</a></div>
+      <div class="pz-row">${pies.map(recipeCard).join("")}</div>
+    </div>
+  </section>
+  <section class="band-sec alt">
+    <div class="wrap">
+      <div class="section-head"><div><h2>The rest of the kitchen</h2><p>Weeknight staples, smoked meats, tacos, and the Asian cooking I'm still learning.</p></div></div>
+      <div class="tiles">${tiles.map((t, i) => `<a class="tile t${i % 6}" href="${t.href}">${t.photo ? `<img src="${esc(t.photo)}" alt="" loading="lazy">` : `<span class="moonmark" aria-hidden="true"></span>`}<b>${esc(t.name)}</b><span>${esc(t.short)}</span></a>`).join("")}</div>
+    </div>
+  </section>
+  <section class="band-sec" id="all-recipes">
+    <div class="wrap">
+      <div class="section-head"><div><h2>All recipes</h2><p>${RECIPES.length} recipes and counting.</p></div></div>
+      <div class="filters" role="group" aria-label="Filter recipes">${["All", ...SECTIONS.map(s => s.name.replace("Moonlight ",""))].map(k => `<button class="chip" type="button" aria-pressed="${k===filter}" data-f="${esc(k)}">${esc(k)}</button>`).join("")}</div>
+      <div class="grid" id="all-grid"></div>
+    </div>
+  </section>
+  <section class="band-sec alt">
+    <div class="wrap">
+      <div class="section-head"><div><h2>From Moonlight Provisions</h2><p>Other people's light: the places I send friends.</p></div><a href="#provisions">See all →</a></div>
+      <div class="places">${PLACES.slice(0,3).map(placeCard).join("")}</div>
+    </div>
+  </section>
+  <section class="band-sec">
+    <div class="wrap why">
+      <div><h2>Why Moonlight?</h2><p>The moon doesn't make its own light. These are my versions of recipes someone else lit the way for, craters and all.</p></div>
+      <a class="btn ghost" href="#about-david">Read the story</a>
+    </div>
   </section>`;
+  const drawAll = () => {
+    const s = SECTIONS.find(x => x.name.replace("Moonlight ","") === filter);
+    const list = s ? s.recipes.map(slug => RECIPES.find(r => r.slug === slug)).filter(Boolean) : RECIPES;
+    document.getElementById("all-grid").innerHTML = list.map(recipeCard).join("");
+    app.querySelectorAll(".chip").forEach(b => b.setAttribute("aria-pressed", b.dataset.f === filter));
+  };
+  app.querySelectorAll(".chip").forEach(b => b.addEventListener("click", () => { filter = b.dataset.f; drawAll(); }));
+  app.querySelector("[data-jump]").addEventListener("click", e => { e.preventDefault(); document.getElementById("all-recipes").scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"}); });
+  drawAll();
 }
 
 function groupBlock(groups, kind, slug){
@@ -1101,7 +1278,7 @@ function renderRecipe(r){
   app.innerHTML = `
   <article class="wrap recipe">
     ${(() => { const s = SECTIONS.find(x => x.recipes.includes(r.slug)); return s ? `<a class="back" href="#${s.id}">← ${esc(s.name)}</a>` : `<a class="back" href="#">← Home</a>`; })()}
-    <div class="cat">${esc(r.cat)}</div>
+    <div class="cat ${r.band}">${esc(r.cat)}</div>
     <h1>${esc(r.title)}</h1>
     <p class="intro">${esc(r.intro)}</p>
     <div class="facts">${r.facts.map(f => `<div class="fact"><b>${esc(f[0])}</b>${esc(f[1])}</div>`).join("")}</div>
@@ -1117,6 +1294,7 @@ function renderRecipe(r){
         <h2 id="steps-h">Method</h2>
         ${groupBlock(r.steps, "step", r.slug)}
         ${r.tips && r.tips.length ? `<div class="tips"><h2>Tips</h2><ul>${r.tips.map(t => `<li>${esc(t)}</li>`).join("")}</ul></div>` : ""}
+        ${r.band === "pizza" ? `<div class="ig-cta"><p>More pies, every week, on Instagram.</p>${igButton("primary")}</div>` : ""}
         ${rel.length ? `<div class="related"><h2>Goes well with</h2><div class="links">${rel.map(x => `<a href="#${x.slug}">${esc(x.title)}</a>`).join("")}</div></div>` : ""}
       </section>
     </div>
