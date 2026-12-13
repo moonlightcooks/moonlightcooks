@@ -193,6 +193,7 @@ nav.top a.pz{color:var(--ink);background:linear-gradient(135deg,rgba(91,140,255,
 .gear small{display:block;margin-top:10px;color:var(--muted);font-size:.8rem}
 @media (max-width:560px){.gear{grid-template-columns:minmax(0,1fr)}}
 .cols{display:grid;grid-template-columns:minmax(260px,360px) minmax(0,1fr);gap:40px;align-items:start}
+.cols.solo{grid-template-columns:minmax(0,1fr)}
 @media (max-width:820px){.cols{grid-template-columns:minmax(0,1fr);gap:28px}}
 @media (min-width:821px){.ingredients{position:sticky;top:88px}}
 .ingredients{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 22px}
@@ -360,7 +361,7 @@ const RECIPES = [
   facts:[["Serves","4"],["Active time","30 min"],["Marinate","Overnight"],["Sous vide","1.5–3 hr at 140°F"]],
   notes:["The pork was cooked perfectly as written. Don't change a thing.","The nước chấm was too sweet at 3 tbsp sugar, so it's 1 tbsp now. Taste it and add more only if it needs it."],
   ingredients:[
-    {group:"Marinade",items:["4 pork chops, about 1 inch thick","2 tbsp lemongrass paste (or 3 fresh stalks, or zest of 1 lime plus 1 tsp grated ginger)","4 garlic cloves, peeled","2 shallots, roughly quartered","3 tbsp fish sauce","2 tbsp brown sugar","1 tbsp soy sauce","1 tbsp neutral oil, plus more for searing","1 tsp black pepper"]},
+    {group:"Marinade",items:["4 pork chops, about 1 inch thick","2 tbsp lemongrass paste (or 3 fresh stalks, or zest of 1 lime plus 1 tsp grated ginger)","4 garlic cloves, peeled","2 shallots, roughly quartered","3 tbsp fish sauce","2 tbsp brown sugar","1 tbsp soy sauce","1 tbsp neutral oil, plus more for searing and frying the eggs","1 tsp black pepper"]},
     {group:"Nước chấm",items:["1 tbsp sugar (more to taste)","½ cup warm water (about 120°F)","3 tbsp fish sauce","3 tbsp lime juice (about 2 limes)","2 garlic cloves, minced or grated","1 Thai chili, minced (optional)"]},
     {group:"To serve",items:["Jasmine rice with garlic oil (see the rice recipe)","4 eggs","1 cucumber, sliced","Garlicky green beans (see the green bean recipe)"]}
   ],
@@ -388,7 +389,7 @@ const RECIPES = [
   intro:"I made these as a side for the lemongrass pork chops, and they nearly stole the show. Two of us finished an entire pound. They take about 6 minutes, and you can cook them in the same pan you'll sear the meat in.",
   facts:[["Serves","2 to 4"],["Time","10 min"]],
   notes:["Plan on a full pound even for two people."],
-  ingredients:[{group:"",items:["1 lb green beans, stem ends trimmed","5 to 6 garlic cloves, pressed","2 tbsp oyster sauce (Lee Kum Kee)","2 tsp fish sauce","2 tsp sugar","2 tbsp oil"]}],
+  ingredients:[{group:"",items:["1 lb green beans, stem ends trimmed","5 to 6 garlic cloves, pressed","2 tbsp oyster sauce (Lee Kum Kee)","2 tsp fish sauce","2 tsp sugar","2 tbsp water","2 tbsp oil"]}],
   steps:[{group:"",items:[
     "Mix the oyster sauce, fish sauce, sugar and 2 tbsp water in a small bowl.",
     "Heat the oil in a large pan over high heat until shimmering.",
@@ -405,6 +406,7 @@ const RECIPES = [
   cat:"Sides", band:"sides",
   blurb:"Stephanie Izard's famous green beans: blanched and seared with shallots, tossed in a punchy fish sauce vinaigrette, with cashews and a Kewpie mayo drizzle.",
   intro:"These are the signature green beans from Stephanie Izard's Girl & the Goat in Chicago, and she shares the recipe every year right before Thanksgiving as an alternative to green bean casserole. After the garlicky green beans became a household favorite, this is the next green bean recipe on my list. The fish sauce vinaigrette makes about 2 cups, far more than one batch needs, and the extra is a great marinade for vegetables and meat.",
+  credit:{title:"This is Stephanie Izard's recipe.", text:"These are her Magic Beans from Girl & the Goat. All the credit goes to her, so check her original for the full method.", links:[["Stephanie Izard's Magic Beans","https://stephanieizard.com/recipes/magic_beans/"]]},
   facts:[["Serves","4"],["Time","25 min"],["Recipe","Stephanie Izard"]],
   notes:[],
   ingredients:[
@@ -457,33 +459,14 @@ const RECIPES = [
   title:"Detroit-Style Supreme Pizza",
   cat:"Pizza", band:"pizza", gear:"lloyd",
   photo:"img/pizza/supreme-01.jpg",
-  blurb:"A thick, airy pan crust with crispy frico edges, pepperoni hidden under the cheese, and dry-sautéed mushrooms.",
-  intro:"Pizza is the thing I'm known for, and Detroit-style is a staple at the parties I host. The keys are a high-gluten dough with a long ferment, cheese pushed all the way to the pan walls so it fries into a crispy frico edge, and toppings cooked first so the crust doesn't go gummy. The hidden layer of pepperoni under the cheese is a Buddy's trick: its fat soaks into the crust.",
-  facts:[["Makes","One 10×14 pan"],["Dough","Same day, or 48 hr cold"],["Bake","12–15 min at 550°F"]],
+  soon:true,
+  blurb:"My loaded Detroit-style supreme. The full recipe is coming soon.",
+  intro:"My Detroit-style supreme, loaded up with toppings. I'm still writing this one up properly.",
+  facts:[["Recipe","Coming soon"]],
   notes:[],
-  ingredients:[
-    {group:"Dough (my base Detroit dough, one 10×14 pan)",items:["350 g high-gluten flour (All Trumps, or King Arthur bread flour)","257 g water","5.2 g instant yeast","10.5 g salt"]},
-    {group:"Pan",items:["1 tbsp avocado oil","1 tbsp softened butter"]},
-    {group:"Toppings",items:["Thin pepperoni or Columbus salami, for the bottom layer","10 to 12 oz brick cheese, cut in ½-inch cubes (or half low-moisture mozzarella, half Monterey Jack)","8 oz cremini mushrooms, sliced ¼ inch","1 tbsp butter plus 1 tbsp oil, for the mushrooms","4 oz Italian sausage, browned in small pieces and drained","½ green bell pepper and ½ onion, thinly sliced and quickly sautéed","Ezzo cupping pepperoni, for the top","1 cup pizza sauce, for the stripes"]}
-  ],
-  steps:[
-    {group:"Dough",items:[
-      "Make the dough exactly as in my base Detroit recipe: mix the flour and water and rest 30 to 60 minutes, then add the yeast and salt and mix 10 minutes until smooth.",
-      "Cover and let it rise 3 to 4 hours at room temperature, until 2 to 3 times bigger. Use it the same day, or move it to an oiled container and refrigerate 48 hours.",
-      "Grease the pan with the avocado oil and butter. Put the dough in, flip it to coat, and gently stretch it toward the corners. It will snap back.",
-      "Cover and proof, gently pushing the dough out toward the corners every 60 minutes, until it fills the pan and looks puffy, about 4 hours from cold (faster same-day)."]},
-    {group:"Toppings",items:[
-      "Dry-sauté the mushrooms: hot pan, no oil, single layer, until they give up their water and it cooks off (5 to 7 minutes). Then add the butter and oil, brown them, and salt them in the last minute. Cool.",
-      "Brown the sausage and sauté the peppers and onions briefly. Keep everything light; water is the enemy."]},
-    {group:"Build and bake",items:[
-      "Heat the oven to 550°F with a rack in the lower third.",
-      "Lay a single layer of thin pepperoni or salami right on the dough.",
-      "Cover it completely with the cheese cubes, pushing them all the way against the pan walls.",
-      "Add the sausage, mushrooms and peppers and onions, going lighter in the center. Top with the cupping pepperoni.",
-      "Bake 12 to 15 minutes, a few minutes longer for a loaded supreme, until the edges are dark and lacy and the bottom is deep golden.",
-      "Run a thin spatula around the edges right away, lift the pizza onto a rack, and spoon two or three stripes of warm sauce down the top."]}
-  ],
-  tips:["Butter in the pan is safe at this heat because the dough covers it and keeps the bottom cooler. Mixing it with avocado oil helps the crust fry evenly.","Save the mushroom liquid; a spoonful in the sauce is great.","For a party: cut it into squares in the pan and set the pans on wooden risers at different heights. Keep extra pies warm in a 200°F oven and serve in waves."],
+  ingredients:[],
+  steps:[],
+  tips:[],
   related:["detroit-classic-pizza","gluten-free-detroit-pizza","chicago-tavern-pizza"]
 },
 {
@@ -605,7 +588,7 @@ const RECIPES = [
   intro:"I like my garlic butter super garlicky, so this one goes big: six whole heads of roasted garlic for four sticks of butter. Roasting makes the garlic sweet and mellow, so it doesn't overpower the butter even at that amount, and one grated raw clove adds back the sharp bite. It makes two logs: one for the fridge, one for the freezer.",
   facts:[["Makes","About 1 lb (2 logs)"],["Roast","45–55 min at 400°F"],["Chill","1 hr"]],
   notes:[],
-  ingredients:[{group:"",items:["6 whole heads of garlic","3 tbsp olive oil","4 sticks (1 lb) unsalted butter, softened","1 to 2 raw garlic cloves, finely grated on a microplane","1½ tsp flaky or kosher salt (½ tsp if using salted butter)","¼ cup fresh parsley, finely chopped","1 tsp lemon zest","½ tsp black pepper","½ tsp garlic powder (optional, for even more garlic)","½ tsp red pepper flakes (optional)"]}],
+  ingredients:[{group:"",items:["6 whole heads of garlic","3 tbsp olive oil","4 sticks (1 lb) unsalted butter, softened","1 to 2 raw garlic cloves, finely grated on a Microplane","1½ tsp flaky or kosher salt (½ tsp if using salted butter)","¼ cup fresh parsley, finely chopped","1 tsp lemon zest","½ tsp black pepper","½ tsp garlic powder (optional, for even more garlic)","½ tsp red pepper flakes (optional)"]}],
   steps:[{group:"",items:[
     "Heat the oven to 400°F. Slice the top ¼ inch off each head of garlic to expose the cloves. Set them on foil, drizzle with the olive oil, and wrap tightly (two packets is fine).",
     "Roast 45 to 55 minutes, until the cloves are deep amber and squishy-soft. Darker means sweeter and more caramelized; pale means sharp.",
@@ -1038,7 +1021,7 @@ const RECIPES = [
     "Push the sprouts aside to make three wells and crack an egg into each. Roast until the whites are just set and the yolks are still runny, about 6 minutes.",
     "Drizzle the vinegar over the sprouts, not the eggs. Finish with the lemon zest, Parmesan and flaky salt, and break the yolks over everything at the table."]}],
   tips:["Sharing the oven with potatoes at 400–425°F? Put these on the lower rack and add about 5 minutes to the first roast.","They're great without the eggs, too."],
-  related:["roasted-cauliflower-lemon-parmesan","thousand-layer-potatoes"]
+  related:["oven-bacon","roasted-cauliflower-lemon-parmesan","thousand-layer-potatoes"]
 },
 {
   slug:"haricots-verts-garlic-butter",
@@ -1115,16 +1098,16 @@ const RECIPES = [
   credit:{title:"This is the New York Times recipe.", text:"It's Jacques Torres's chocolate chip cookie, published by The New York Times. All the credit goes to them. The original uses a mix of cake flour and bread flour; we make it with all-purpose.", links:[["The recipe on NYT Cooking","https://cooking.nytimes.com/recipes/1015819-chocolate-chip-cookies"]]},
   facts:[["Chill","24 to 36 hr (up to 72)"],["Bake","15–18 min at 350°F"]],
   notes:["For softer, under-done cookies (Bronwyn style, as the cookbook calls it), cut the baking time to about 13 minutes."],
-  ingredients:[{group:"",items:["3.5 cups all-purpose flour","1.25 teaspoons baking soda","1.5 teaspoons baking powder","1.5 teaspoons coarse salt","2.5 sticks (1.25 cups) unsalted butter","1.25 cups (10 ounces) light brown sugar","1 cup + 2 tablespoons (8 ounces) granulated sugar","2 large eggs","2 teaspoons natural vanilla extract","1.25 pounds chocolate chips (our favorite is Guittard 38% milk chocolate, but any brand is fine)"]}],
+  ingredients:[{group:"",items:["3½ cups all-purpose flour","1¼ tsp baking soda","1½ tsp baking powder","1½ tsp coarse salt","2½ sticks (1¼ cups) unsalted butter","1¼ cups (10 oz) light brown sugar","1 cup plus 2 tbsp (8 oz) granulated sugar","2 large eggs","2 tsp vanilla extract","1¼ lb chocolate chips (our favorite is Guittard 38% milk chocolate, but any brand is fine)"]}],
   steps:[{group:"",items:[
-    "Sift flour, baking soda, baking powder, and salt into a bowl. Set aside.",
-    "Using a mixer fitted with paddle attachment, cream butter and sugars together until very light, about 5 minutes. Add eggs, one at a time, mixing well after each addition.",
-    "Stir in the vanilla. Reduce speed to low, add dry ingredients, and mix until just combined, 5 to 10 seconds.",
-    "Drop chocolate pieces in and incorporate without breaking them.",
-    "Press plastic wrap against dough and refrigerate for 24 to 36 hours. Dough may be used in batches and can be refrigerated for up to 72 hours.",
-    "When ready to bake, preheat oven to 350 degrees. Line a baking sheet with parchment paper or a nonstick baking mat.",
-    "Scoop mounds of dough (the size of generous golf balls) onto baking sheet and bake until golden brown but still soft, 15-18 minutes. For softer, under-done cookies (Bronwyn style), cut baking time to about 13 minutes.",
-    "Transfer sheet to a wire rack for 10 minutes."]}],
+    "Sift the flour, baking soda, baking powder and salt into a bowl and set it aside.",
+    "With the paddle attachment, cream the butter and both sugars until very light, about 5 minutes. Add the eggs one at a time, mixing well after each.",
+    "Mix in the vanilla. Turn the mixer to low, add the dry ingredients, and mix just until combined, 5 to 10 seconds.",
+    "Add the chocolate and mix it in gently so the pieces don't break.",
+    "Press plastic wrap right onto the dough and refrigerate 24 to 36 hours. You can bake it in batches over up to 72 hours.",
+    "To bake, heat the oven to 350°F and line a baking sheet with parchment or a nonstick mat.",
+    "Scoop generous golf-ball-size mounds onto the sheet and bake 15 to 18 minutes, until golden brown but still soft. For Bronwyn style, pull them at about 13 minutes.",
+    "Set the sheet on a wire rack for 10 minutes, then move the cookies onto the rack to finish cooling."]}],
   tips:[],
   related:["overnight-yeasted-pancakes"]
 },
@@ -1343,7 +1326,7 @@ const SECTIONS = [
   sub:"Low and slow, when life allows.",
   intro:"This is barbecue: smoke, bark and patience. I can't babysit an all-day smoke these days, so this is where the smoker and sous vide team up. Steaks and grilling live in Moonlight Meats.",
   recipes:["sous-vide-smoked-pulled-pork"], soon:[]},
-{id:"taqueria", name:"Moonlight Taqueria", tile:"taco", short:"Hard tacos, enchiladas and burritos.",
+{id:"taqueria", name:"Moonlight Taqueria", tile:"taco", short:"Crispy chicken tacos, breakfast tacos and shrimp, with hard tacos on the way.",
   sub:"Crunch required.",
   intro:"Some of the dishes I'm proudest of live here.",
   recipes:["crispy-chicken-thigh-tacos","bacon-egg-breakfast-tacos","garlic-chili-lime-shrimp"], soon:["Hard tacos","Enchiladas","Burritos"]},
@@ -1552,16 +1535,17 @@ function renderRecipe(r){
     ${r.credit ? `<aside class="credit-box"><h3>${esc(r.credit.title)}</h3><p>${esc(r.credit.text)}</p><div class="btns">${r.credit.links.map(([t,u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)} ↗</a>`).join("")}</div></aside>` : ""}
     ${r.notes && r.notes.length ? `<aside class="note"><h3>Notes from the last time I made it</h3><ul>${r.notes.map(n => `<li>${esc(n)}</li>`).join("")}</ul></aside>` : ""}
     ${r.gear && GEAR[r.gear] ? (g => `<aside class="gear"><img src="${esc(g.photo)}" alt="${esc(g.caption)}" loading="lazy"><div><h3>${esc(g.title)}</h3><p>${esc(g.text)}</p><a class="btn primary" href="${esc(g.url)}" target="_blank" rel="noopener">${esc(g.cta)} ↗</a><small>${esc(g.caption)}</small></div></aside>`)(GEAR[r.gear]) : ""}
+    ${r.soon ? `<aside class="note"><h3>Recipe coming soon</h3><p>I'm still writing this one up. Start with <a href="#detroit-classic-pizza">my base Detroit recipe</a> in the meantime.</p></aside>` : ""}
     ${/detroit/.test(r.slug) ? calcCta(r.slug.startsWith("gluten-free")) : ""}
-    <div class="cols">
-      <section class="ingredients" aria-labelledby="ing-h">
+    <div class="cols${r.soon ? " solo" : ""}">
+      ${r.soon ? "" : `<section class="ingredients" aria-labelledby="ing-h">
         <h2 id="ing-h">Ingredients</h2>
         <p class="hint">Tap to check off as you go.</p>
         ${groupBlock(r.ingredients, "ing", r.slug)}
-      </section>
-      <section class="steps" aria-labelledby="steps-h">
-        <h2 id="steps-h">Method</h2>
-        ${groupBlock(r.steps, "step", r.slug)}
+      </section>`}
+      <section class="steps"${r.soon ? "" : ` aria-labelledby="steps-h"`}>
+        ${r.soon ? "" : `<h2 id="steps-h">Method</h2>
+        ${groupBlock(r.steps, "step", r.slug)}`}
         ${r.tips && r.tips.length ? `<div class="tips"><h2>Tips</h2><ul>${r.tips.map(t => `<li>${esc(t)}</li>`).join("")}</ul></div>` : ""}
         ${r.ask ? `<div class="ask"><p>${esc(r.ask)}</p>${mailBtn("primary", r.title)}</div>` : ""}
         ${r.band === "pizza" ? `<div class="ig-cta"><p>More pies on Instagram, whenever I remember I have Instagram.</p>${igButton("primary")}</div>` : ""}
