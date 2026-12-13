@@ -69,7 +69,7 @@ nav.top a.pz{color:var(--ink);background:linear-gradient(135deg,rgba(91,140,255,
 @media (max-width:760px){.montage{grid-template-columns:repeat(3,1fr)}.montage img:nth-child(4){grid-row:auto}.montage img:nth-child(n+9){display:none}}
 .hero-pz::before{content:"";position:absolute;inset:0;z-index:-1;background:
   radial-gradient(80% 60% at 85% 10%,rgba(169,139,255,.35),transparent 60%),
-  linear-gradient(180deg,rgba(11,16,40,.55) 0%,rgba(16,23,58,.78) 45%,rgba(11,16,40,.97) 85%,var(--bg) 100%)}
+  linear-gradient(180deg,rgba(11,16,40,.42) 0%,rgba(16,23,58,.7) 45%,rgba(11,16,40,.97) 85%,var(--bg) 100%)}
 .hero-pz .wrap{width:100%;padding-top:120px;padding-bottom:56px}
 .kicker{display:inline-flex;align-items:center;gap:8px;font-size:.9rem;font-weight:600;color:var(--lav);margin:0 0 14px}
 .hero-pz h1{font-size:clamp(2.5rem,7vw,4.8rem);font-weight:700;line-height:1.02;max-width:13ch}
@@ -1070,7 +1070,16 @@ const INSTAGRAM = { url:"https://www.instagram.com/moonlight_pizzeria/", handle:
 // img/pizza/ and list them here; 8 fills the grid best (first and fourth show tall).
 // While this list is empty, illustrated stand-ins are drawn instead.
 const PIZZA_PHOTOS = [
-  // "img/pizza/detroit-pepperoni.jpg",
+  "img/pizza/detroit-01.jpg",
+  "img/pizza/detroit-02.jpg",
+  "img/pizza/detroit-03.jpg",
+  "img/pizza/detroit-04.jpg",
+  "img/pizza/detroit-05.jpg",
+  "img/pizza/detroit-06.jpg",
+  "img/pizza/detroit-07.jpg",
+  "img/pizza/detroit-08.jpg",
+  "img/pizza/detroit-09.jpg",
+  "img/pizza/detroit-10.jpg",
 ];
 // Any recipe or section can also get a photo: add  photo:"img/whatever.jpg"  to it.
 
@@ -1093,7 +1102,7 @@ function pizzaArt(i){
   return "data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice">${g}</svg>`);
 }
 const pizzaPics = n => Array.from({length:n}, (_, i) => PIZZA_PHOTOS.length ? PIZZA_PHOTOS[i % PIZZA_PHOTOS.length] : pizzaArt(i));
-const montage = () => `<div class="montage" aria-hidden="true">${pizzaPics(10).map(src => `<img src="${esc(src)}" alt="" loading="eager">`).join("")}</div>`;
+const montage = () => `<div class="montage" aria-hidden="true">${pizzaPics(10).map(src => `<img src="${esc(src)}" alt="" decoding="async">`).join("")}</div>`;
 const igButton = cls => `<a class="btn ${cls}" href="${esc(INSTAGRAM.url)}" target="_blank" rel="noopener">${IG_ICON}${esc(INSTAGRAM.handle)}</a>`;
 
 for (const id of ["ig-head","ig-foot"]){
