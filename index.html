@@ -673,7 +673,7 @@ const RECIPES = [
     {group:"Dough (one 10×14 pan)",items:["368 g high-gluten flour (All Trumps, 14.2% protein, is my favorite; King Arthur bread flour is easier to find)","272 g water (tap water is fine)","4.9 g instant yeast (I like SAF Red)","10.5 g salt (table salt is fine)"]},
     {group:"Dough for other pans",items:["One 8×10: 210 g flour, 155 g water, 2.8 g instant yeast, 6 g salt","Four 8×10 (my usual party bake): 840 g flour, 620 g water, 11.2 g instant yeast, 24 g salt"]},
     {group:"Pan",items:["Butter, for greasing","Avocado oil: about 0.6 tbsp per 8×10, 1.2 tbsp per 10×14"]},
-    {group:"Cheese (60/40 mozzarella and Jack)",items:["10×14: 7 oz low-moisture whole-milk mozzarella plus 6.2 oz Monterey Jack, shredded","8×10: 4 oz mozzarella plus 3.5 oz Monterey Jack"]},
+    {group:"Cheese (60/40 mozzarella and Jack)",items:["8×10: 4.5 oz low-moisture whole-milk mozzarella plus 3 oz Monterey Jack, shredded (7.5 oz total)","10×14: 7.9 oz mozzarella plus 5.25 oz Monterey Jack (about 13 oz total)","Mix it up if you like: all mozzarella is fine, or swap in some provolone. Just land around 7 to 7.5 oz per 8×10."]},
     {group:"Toppings (anything you like)",items:["Pepperoni: 4.5 to 5 oz per 8×10. I know it's a lot, but it's right for this style. Ezzo if you can get it, Hormel Cup and Crisp if not.","Raw sausage, on top","Mushrooms, cooked down first in butter with salt","Olives and green bell pepper, raw"]},
     {group:"Sauce (best made a day ahead)",items:["2 tbsp extra-virgin olive oil","3 medium garlic cloves, minced","2 tsp dried oregano","Dash of red pepper flakes","28 oz can good crushed tomatoes","1 tsp garlic powder","1 tsp onion powder","1 tbsp sugar","Kosher salt, to taste"]}
   ],
@@ -1586,7 +1586,7 @@ const DOUGH = {
   // GF 2026 recipe from the sheet's "DSP GF" tab, per 8×10 (80 sq in); other sizes scale by pan area
   gf8x10: {flour:193.385, water:142.937, yeast:3.553, sugar:5.886, salt:6.726, oil:5.886, vinegar:7.567},
   cheese: { // oz per pan, from the recipe pages; other sizes scale by area from the 8×10
-    classic: {"8x10":{mozz:4, jack:3.5}, "10x14":{mozz:7, jack:6.2}},
+    classic: {"8x10":{mozz:4.5, jack:3}}, // 7.5 oz per 8×10, 60/40
     gf:      {"8x10":{mozz:4.25, jack:4.25}}
   }
 };
@@ -1638,7 +1638,7 @@ function drawCalc(){
     <tr class="total"><td>Total dough</td><td>${fmtG(total)}</td></tr></table>
     <h3>Dividing it</h3><ul>${balls.map(b => `<li>${esc(b)}</li>`).join("")}</ul>
     <p class="hint" style="margin-top:6px">A few grams stay stuck to the bowl, so weigh the whole batch and split it evenly.</p>
-    <h3>Cheese</h3><ul><li>${fmtOz(cheese.mozz)} low-moisture mozzarella</li><li>${fmtOz(cheese.jack)} Monterey Jack</li></ul><p class="hint" style="margin-top:6px">Sometimes I swap some of the Jack for provolone.</p>`;
+    <h3>Cheese</h3><ul><li>${fmtOz(cheese.mozz)} low-moisture mozzarella</li><li>${fmtOz(cheese.jack)} Monterey Jack</li></ul><p class="hint" style="margin-top:6px">${calc.type === "gf" ? "Gluten-free pies want a little more cheese, about 8 to 8.5 oz per 8×10." : "Mix it up if you like: all mozzarella is fine, and sometimes I swap in provolone. Just land around 7 to 7.5 oz per 8×10."}</p>`;
 }
 
 function renderCalc(){
