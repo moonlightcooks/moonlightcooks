@@ -52,6 +52,9 @@ nav.top a{font-family:var(--font-display);font-weight:500;font-size:.95rem;color
 .pantry-links{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 32px}
 .pantry-links a{font-family:var(--font-display);font-size:.95rem;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:8px 16px;text-decoration:none;color:var(--ink)}
 .pantry-links a small{color:var(--muted);margin-left:6px}
+.photo{margin:0 0 28px;max-width:72ch}
+.photo img{width:100%;height:auto;border-radius:12px;border:1px solid var(--line);display:block}
+.photo figcaption{font-size:.9rem;color:var(--muted,#5b6766);margin-top:8px}
 .credit-box{background:var(--surface);border:1px solid var(--line);border-left:6px solid #E8B83A;border-radius:0 12px 12px 0;padding:16px 20px;margin:0 0 28px;max-width:72ch}
 .credit-box h3{font-size:1.05rem;margin-bottom:6px}
 .credit-box p{margin:0 0 10px;font-size:.98rem}
@@ -631,6 +634,309 @@ const RECIPES = [
     "Spoon the filling into lettuce leaves, top with carrots and the remaining green onions, and drizzle with a topping sauce."]}],
   tips:["Make ahead: cook the filling, cool it, and refrigerate up to 3 to 4 days. Reheat in a skillet with a splash of water or soy, and add the green onions and lettuce right before serving.","Kids: serve the filling over rice if they aren't into lettuce, and keep the sriracha on the side.","Ground chicken or pork work just as well.","For 1½ lb turkey, use 4 tbsp hoisin, 3 tbsp soy, 1 tbsp rice vinegar and 2 tsp sesame oil."],
   related:["jasmine-rice-garlic-oil","garlicky-green-beans"]
+},
+{
+  slug:"sous-vide-smoked-pulled-pork",
+  title:"Sous Vide Pulled Pork with a Smoker (or Oven) Finish",
+  cat:"Mains", band:"mains",
+  blurb:"A Costco pork butt seasoned with Meat Church Gospel, cooked 24 hours sous vide, chilled, then finished on the smoker or in the oven for bark. No babysitting an all-day smoke.",
+  intro:"I can't babysit a smoker all day right now, so this splits the work across a few days. The water bath does the tenderizing, and the smoker only has to build bark. Chilling the pork after the bath is the key: cold, fully cooked pork can sit in smoke for three hours without drying out. The first time I made it my smoker wouldn't start, so it went in the oven instead, and it was still excellent.",
+  facts:[["Feeds","A crowd (14 lb raw)"],["Sous vide","24 hr at 165°F"],["Finish","3 to 3½ hr"],["Plan","3 to 4 days, mostly hands-off"]],
+  notes:["My smoker died on cook day, so I used the oven at 300°F with smoked paprika in the rub and a few drops of liquid smoke in the juices. Still excellent.","The small chunks finish well before the big ones. I pulled each piece as it hit 155°F, wrapped it in foil and a towel, and parked it in a cooler. Once the small ones were out, I raised the oven to 325°F so the big ones caught up.","Don't reduce the bag juices by half. With a Gospel brine they're already salty. Warm them, taste, and only reduce if they taste thin.","The light brown layer at the bottom of the chilled juices is cooked protein and rub. Stir it back in; it's all flavor."],
+  ingredients:[
+    {group:"Pork",items:["1 Costco pork butt, about 14 lb (often a two-pack), cut into 4 chunks of about 3½ lb","Meat Church The Gospel, about 1 tbsp per pound (just under 1 cup total), for the brine"]},
+    {group:"Bark",items:["Yellow mustard, as a thin binder","Meat Church Honey Hog BBQ, a light coat","Meat Church The Gospel, a light coat","Apple juice in a spray bottle, for spritzing","Oven only: a pinch of smoked paprika, plus 2 to 3 drops of liquid smoke for the juices"]},
+    {group:"To serve",items:["Your best BBQ sauce, warmed","Soft buns","Quick-pickled red onions (below), plus dill or bread-and-butter pickle chips"]},
+    {group:"Quick-pickled red onions",items:["1 large red onion, thinly sliced","½ cup apple cider vinegar","½ cup water","1 tbsp sugar","1½ tsp kosher salt"]}
+  ],
+  steps:[
+    {group:"Day 1: brine in the bags",items:[
+      "Cut the pork into 4 even chunks and pat them dry.",
+      "Coat each chunk on all sides with about 3½ tbsp Gospel, roughly 1 tbsp per pound. Add no extra salt. Don't cake it on, or the long cook pushes it toward ham.",
+      "Vacuum seal or zip-bag each chunk and lay the bags flat in the fridge for a day. They stack in a drawer, so no clearing a shelf for a rack."]},
+    {group:"Day 2: sous vide",items:[
+      "Put the bags straight from the fridge into a 165°F water bath for 24 hours. Cover the bath to limit evaporation."]},
+    {group:"Day 3: chill and open",items:[
+      "Ice bath the bags for about an hour, until the pork is cold all the way through.",
+      "Open the bags. Pour the juices into a bowl or jar, and pack the pork into a covered container. Refrigerate both. The pork keeps 3 to 4 days, so finish it whenever suits you.",
+      "Optional bark boost: the night before cook day, move the chunks to a rack in the fridge, uncovered, so the surface dries."]},
+    {group:"Cook day: smoker (start about 4¾ hours before dinner)",items:[
+      "Light the smoker and bring it to 250–275°F.",
+      "Take the pork straight from the fridge. Cold pork takes more smoke, so don't let it sit out. Wipe off any jelly, spread on a thin layer of mustard, then a light coat of Honey Hog and a light coat of Gospel.",
+      "Put it in the freezer for about 15 minutes while the smoker comes up to temperature.",
+      "Smoke 3 to 3½ hours, spritzing with apple juice every hour. Let the bark decide when it's done: pull when it's dark and set and the inside reads about 145–155°F. The pork is already cooked, so going higher only dries it out."]},
+    {group:"Cook day: oven instead",items:[
+      "Heat the oven to 300°F and set a rack over a foil-lined sheet pan.",
+      "Rub the pork straight from the fridge as above, adding a dusting of smoked paprika.",
+      "Roast about 2 hours, spritzing once, until the bark is set and it reads 145–155°F. If the big pieces lag, pull the small ones and turn the oven up to 325°F.",
+      "For extra crust, broil 2 to 3 minutes at the end. Watch it, because Honey Hog burns fast."]},
+    {group:"Juices and serving",items:[
+      "About an hour before dinner, lift the hardened fat off the juices. Warm the jelly underneath over low heat until it melts, stirring in any sediment. Taste it. Add liquid smoke here if you used the oven. Keep it at a gentle steam, not a boil.",
+      "Rest the pork 20 to 30 minutes, loosely tented with foil.",
+      "Pull it, mixing the bark through. Add the juices a little at a time until it's juicy but not wet.",
+      "Serve with warm BBQ sauce on the side, so it doesn't soften the bark, plus buns and pickles."]},
+    {group:"Quick-pickled red onions (the night before)",items:[
+      "Pack the sliced onion into a jar.",
+      "Heat the vinegar, water, sugar and salt until dissolved, pour it over the onion, cool, and refrigerate overnight."]}
+  ],
+  tips:["Gospel is for the brine; Honey Hog plus Gospel is the classic Meat Church combo for pork bark. Skip Holy Cow here, since it's built for beef.","Leftovers: reheat in a covered skillet with a splash of the juices or apple juice, about 2 tbsp per pound, over medium-low for 5 to 10 minutes. Uncover at the end to crisp the edges like carnitas.","Pulled pork freezes for months and reheats just as well."],
+  related:["herb-chicken-cracklings","thousand-layer-potatoes"]
+},
+{
+  slug:"sous-vide-wagyu-strip",
+  title:"Dry-Brined Sous Vide Australian Wagyu Strip",
+  cat:"Mains", band:"mains",
+  blurb:"Australian Wagyu strips (BMS 8 to 9), dry-brined overnight, cooked at 131°F, then seared fast in their own rendered fat. With a potato purée finished in Wagyu fat.",
+  intro:"Steak is one of the things I'm proudest of, and this is how I do Australian Wagyu. A5 gets just a dry brine and a ripping-hot sear, but at BMS 8 or 9 the sous vide bath softens the fat without taking the steak past medium-rare. The dry brine makes the biggest difference of anything here. I sent friends before-and-after photos: the surface goes from wet and shiny to tacky and dry, and that's what gives you a real crust.",
+  facts:[["Steaks","About 12 oz each"],["Dry brine","Overnight"],["Sous vide","1½–2 hr at 131°F"],["Sear","30–60 sec per side"]],
+  notes:["Dry brine is a must.","Save the fat that collects in the bag and render it with the trim. It's the best fat you'll ever sear in.","On another night I seared BMS 9 strips on a cast iron grill instead of a pan and served them with the thousand-layer potatoes. Same method, same result."],
+  ingredients:[
+    {group:"Steak",items:["2 Australian Wagyu strip steaks (BMS 8 to 9), about 12 oz each","½ tsp table salt per steak (or about 1 tsp Diamond Crystal kosher)","Any fat trim from the steaks","Flaky salt, to finish"]},
+    {group:"Potato purée with Wagyu fat (serves 2; double for 4)",items:["1½ lb Yukon Gold potatoes, peeled and cut into even chunks","1 tbsp kosher salt, for the water","½ cup whole milk","¼ cup heavy cream","4 tbsp unsalted butter, cold and cubed","2 tbsp rendered Wagyu fat, warm","Fine salt and a pinch of white pepper, to taste"]}
+  ],
+  steps:[
+    {group:"The night before",items:[
+      "Salt the steaks and leave them uncovered on a rack in the fridge overnight."]},
+    {group:"Steak",items:[
+      "Bag the steaks and cook at 129–131°F for 1½ to 2 hours. At BMS 9, go with 131°F; any lower and the fat can stay waxy. Don't go longer than 2 hours.",
+      "Pour off the bag liquid and let it settle. Keep the golden fat on top for the pan. The watery juice underneath can be reduced hard with a knob of butter for a little jus, or skipped.",
+      "Pat the steaks very dry. A few minutes on a rack helps.",
+      "Render the trim and the bag fat in cast iron over medium until you have a pool of liquid fat. Pull out the solids and turn the heat to high.",
+      "Hold each steak on its fat cap with tongs to render it, then sear 30 to 60 seconds per side. Keep it short: the inside is already done, and you're only building crust.",
+      "Rest 5 minutes, slice thin against the grain, and finish with flaky salt. No steak sauce needed."]},
+    {group:"Potato purée",items:[
+      "Cover the potatoes with cold water by 2 inches, add the kosher salt, and simmer until a knife slides in easily, 15 to 20 minutes.",
+      "Warm the milk and cream until steaming.",
+      "Drain, return the potatoes to the hot pot for 30 to 60 seconds to steam dry, then rice them back into the pot. Never use a food processor.",
+      "Over low heat, beat in the butter a few cubes at a time, then the warm dairy a little at a time until silky. You may not need all of it.",
+      "Off the heat, stir in the Wagyu fat and season with salt and white pepper."]}
+  ],
+  tips:["Serve it small. With this much marbling, 3 to 4 oz per adult is plenty.","Something bright on the side cuts the richness: asparagus, charred broccolini with lemon, or the roasted garlic butter haricots verts.","Render frozen Wagyu scraps for later: cut into ½-inch cubes, add 2 to 3 tbsp water, and cook on low for 45 to 90 minutes until the bits are golden. Strain and keep it in the fridge for months. Salt the cracklings and snack on them."],
+  related:["a5-wagyu-ny-strip","haricots-verts-garlic-butter","thousand-layer-potatoes"]
+},
+{
+  slug:"crispy-chicken-thigh-tacos",
+  title:"Dry-Brined Crispy Chicken Thigh Tacos",
+  cat:"Mains", band:"mains",
+  blurb:"Bone-in thighs dry-brined all day in a cumin, chili and garlic rub, roasted at 425°F, then shredded for tacos with the skin roasted separately until it shatters.",
+  intro:"I started the dry brine at 7:30 in the morning and had tacos for dinner. The salt in the rub does double duty as the brine, and a little baking powder helps the skin crisp. My trick is at the end: once the chicken is cooked, I pull off the skin, take the meat off the bone, and roast the skin on its own until it's extra crispy. Then it gets crumbled over the tacos. Dinner was delicious.",
+  facts:[["Serves","8"],["Dry brine","8 to 10 hr"],["Roast","35–40 min at 425°F"]],
+  notes:["I didn't have kosher salt, so I used 1 tbsp table salt, about half the volume. It came out perfectly seasoned.","Save the pan drippings. Spoon some over the chopped chicken before it goes into the tortillas."],
+  ingredients:[
+    {group:"Chicken",items:["6½ to 7 lb bone-in, skin-on chicken thighs","2 tbsp olive oil"]},
+    {group:"Rub and dry brine",items:["2 tbsp Diamond Crystal kosher salt (or 1 tbsp table salt)","1 tsp baking powder","2 tbsp ground cumin","2 tbsp chili powder","1½ tbsp garlic powder","1 tbsp onion powder","1 tbsp smoked paprika","1 tsp dried Mexican oregano","1 tsp black pepper","Zest of 1 lime"]},
+    {group:"For the tacos",items:["Corn tortillas","Diced white onion and chopped cilantro","Lime wedges","Salsa verde or pico de gallo","Crumbled queso fresco or cotija","Sliced radishes, pickled jalapeños or pickled red onions"]}
+  ],
+  steps:[
+    {group:"In the morning",items:[
+      "Pat the thighs completely dry, including under the skin folds.",
+      "Mix the rub ingredients. Rub it all over the chicken, working some under the skin and pressing the rest onto the skin.",
+      "Set the thighs skin side up on a rack over a sheet pan and refrigerate, uncovered, all day."]},
+    {group:"Dinner",items:[
+      "Take the chicken out 30 to 45 minutes before cooking and heat the oven to 425°F.",
+      "Rub the skin lightly with the olive oil.",
+      "Roast on the rack, skin side up, 35 to 40 minutes, until the skin is deep golden and the thickest part reads 175–185°F. Thighs are more tender past 165°F.",
+      "Rest 5 to 10 minutes. Pull off the skin and set it aside. Take the meat off the bones and chop it.",
+      "Lay the skin flat, fat side down, on a parchment-lined pan. Pat it dry and roast until extra crispy. Watch it closely at the end, because it goes from crisp to burnt fast.",
+      "Spoon some pan drippings over the meat. Warm the tortillas in a dry skillet and build the tacos, with the crispy skin crumbled on top."]}
+  ],
+  tips:["Thin corn tortillas tear easily, so double them up.","Leftover drippings keep 4 to 5 days in the fridge. Skim the fat for frying eggs or toasting rice, and stir the jelly underneath into beans or soup.","Good sides: Mexican or cilantro-lime rice, charro or refried beans, and elote."],
+  related:["herb-chicken-cracklings","garlic-chili-lime-shrimp"]
+},
+{
+  slug:"garlic-chili-lime-shrimp",
+  title:"Garlic-Chili-Lime Roasted Shrimp",
+  cat:"Mains", band:"mains",
+  blurb:"Sheet-pan shrimp with garlic, smoked paprika, cumin and lime. Done in 8 minutes and great cold all week in tacos, bowls and salads.",
+  intro:"I had raw shrimp left over in the fridge and wanted to cook them before they turned, so they'd be ready to grab later. This is fast, holds up well cold, and goes straight into a tortilla.",
+  facts:[["Serves","3"],["Time","15 min"],["Roast","6–8 min at 425°F"]],
+  notes:["No lime? Lemon works fine.","Roast them right on the pan, not on a rack."],
+  ingredients:[{group:"",items:["340 g raw peeled shrimp","27 g olive oil (about 2 tbsp)","10 g garlic, finely minced","4 g kosher salt","2 g smoked paprika","1 g ground cumin","1 g red chili flakes (leave out for no heat)","1 lime, zested and juiced","5 g cilantro, chopped (optional)"]}],
+  steps:[{group:"",items:[
+    "Heat the oven to 425°F and line a sheet pan with foil or parchment.",
+    "Pat the shrimp very dry. Shrimp that sat overnight give off liquid, and dry ones roast instead of steaming.",
+    "Toss with the oil, garlic, salt, paprika, cumin, chili flakes and lime zest. Spread them out with space between.",
+    "Roast 6 to 8 minutes, until pink and curled into a loose C. A tight O means overcooked.",
+    "Squeeze the lime juice over them while hot, add the cilantro, and toss in the pan juices.",
+    "Cool about 20 minutes, then refrigerate with the juices."]}],
+  tips:["Keeps 3 to 4 days in the fridge.","To reheat, warm in a pan for 30 to 60 seconds. Any longer and they go rubbery."],
+  related:["crispy-chicken-thigh-tacos"]
+},
+{
+  slug:"paella-mixta",
+  title:"Paella Mixta",
+  cat:"Mains", band:"mains",
+  blurb:"Chicken thighs, Spanish chorizo, big shrimp and seared scallops over saffron rice with a crisp, toasty bottom. Built on a family recipe and cooked in a Dutch oven.",
+  intro:"I've eaten a lot of paella in restaurants, some of them really good ones, and it's almost always just okay. My wife Bronwyn has a recipe she learned years ago from her friend Elena and Elena's mom, and the heart of it is a step I'd never seen anywhere else: you pound saffron, garlic and parsley into a paste in a mortar, then loosen it with hot broth so every grain of rice gets that flavor. I kept that step and changed almost everything around it. The chicken gets browned hard instead of steamed, the shrimp shells become a quick stock, the seafood goes in at the very end so it stays tender, and the last couple of minutes on high heat give you the socarrat, the crispy layer on the bottom that people fight over.",
+  credit:{title:"Elena's family recipe.", text:"The original recipe and the saffron mortar paste come from Elena and her mom, who taught Bronwyn. This is my version of theirs.", links:[]},
+  facts:[["Serves","8"],["Prep","25 min"],["Total","About 1 hr 45 min"],["Pot","26 cm (5½ qt) Staub"]],
+  notes:["First cooked December 5, 2026, in a 26 cm Staub. The family called it incredible.","I used about 5¾ cups of stock and had extra liquid at the end, because a Dutch oven doesn't evaporate like a paella pan. Start with 5½ cups.","Low-sodium broth needed more salt than I expected. Season the stock until it tastes a little saltier than soup.","Next time: a paella pan over a charcoal fire."],
+  ingredients:[
+    {group:"Meat and seafood",items:["907 g boneless, skinless chicken thighs, cut in 1½-inch pieces","312 g Spanish-style chorizo (fully cooked, like Silva), sliced ¼ inch thick","680 g large shell-on shrimp (peel them and keep the shells)","340 g dry-packed sea scallops, thawed if frozen and patted very dry","8 each clams and/or mussels, scrubbed (optional)"]},
+    {group:"Rice and vegetables",items:["500 g bomba rice (Calasparra also works)","340 g green beans, cut in 1½ to 2-inch pieces (flat Romano beans are even better)","300 g yellow onion, finely diced (about 1 large)","450 g ripe tomatoes, halved and grated, skins discarded (about 3)"]},
+    {group:"Stock, paste and seasoning",items:["7 cups low-sodium chicken broth","½ cup Spanish extra virgin olive oil","0.6 g saffron threads","25 g garlic, peeled (about 5 cloves)","8 g fresh parsley, chopped","6 g smoked sweet pimentón","8 g Diamond Crystal kosher salt (12 g if Morton), plus more for the stock","6 g chicken base (optional)","2 lemons, cut in wedges"]}
+  ],
+  steps:[
+    {group:"Get ready",items:[
+      "Peel the shrimp and save the shells. Toss the chicken with about 5 g of the salt and let it sit while you make the stock. Pat the scallops very dry and keep them cold.",
+      "Simmer the shells in the broth for 15 minutes. Strain, discard the shells and keep the stock hot.",
+      "Elena's mortar paste: toast the saffron in a dry pan for a few seconds, then crush it to a powder in a mortar. Add the garlic and a pinch of salt and crush, then add the parsley and pound to a paste. Loosen it with a ladle of hot stock and pour it into the stock pot, repeating until the mortar is clean. Stir in the chicken base if using.",
+      "Taste the stock. It should be a little saltier than you'd want soup, because the rice soaks it all up. Low-sodium broth usually needs another 5–8 g of salt, added 2–3 g at a time."]},
+    {group:"Build the flavor",items:[
+      "Heat the olive oil in the Dutch oven over medium-high. Brown the chicken in three batches so it sears instead of steaming, 4 to 5 minutes per batch. Move it to a plate.",
+      "Cook the chorizo just 1 to 2 minutes, until the edges crisp and it releases its red oil. Add it to the chicken plate.",
+      "Lightly salt the scallops and sear in two batches, about 1 minute per side, until golden but still underdone inside. Set them aside on their own plate.",
+      "Keep the oil and drippings in the pot, spooning some off if there's more than about ¼ cup. Lower the heat to medium and cook the onion until soft, about 6 minutes, scraping up the browned bits. Add the tomato and cook, stirring, until thick, jammy and brick-red, 12 to 15 minutes. If the bottom gets dark, add the tomato sooner and turn the heat down a notch.",
+      "Stir in the pimentón for 30 seconds. Add the rice and green beans and stir 1 to 2 minutes to coat every grain. Return the chicken and chorizo with any juices and spread everything into an even layer."]},
+    {group:"Cook the rice",items:[
+      "Pour in about 5½ cups of the hot stock and boil hard for 5 minutes, uncovered. No stirring from here on. The foam is just starch, so leave it alone.",
+      "Turn the heat to medium-low and simmer uncovered about 15 minutes, until the liquid drops below the top of the rice and a grain tastes almost tender. Give it a few extra minutes if it still looks soupy.",
+      "Lay the shrimp over the rice and press them in. Set the lid on slightly ajar for 3 to 4 minutes, flip them, and cook 2 to 3 minutes more, until pink and curled into a loose C. Add the clams and mussels with the shrimp if using, and toss any that don't open.",
+      "If there's still liquid in the pot, move the shrimp to a plate and cook the rice uncovered on medium until you only hear sizzling.",
+      "Socarrat: lid off, medium-high for 60 to 90 seconds, until you hear crackling and it smells toasty. Push a spoon down at the edge to check for a golden crust, and stop before anything smells burnt.",
+      "Off the heat, arrange the shrimp and scallops on top, set the lid on slightly ajar, and rest 5 to 10 minutes. Serve from the pot with lemon wedges."]}
+  ],
+  tips:["Use real saffron threads, not powder. 0.6 g is about a loose teaspoon, and a 0.01 g scale makes it easy.","Use Spanish-style chorizo, not soft Mexican chorizo. It's already cooked, so it only needs a minute or two.","Dry-packed scallops sear properly. Wet-packed ones steam.","In a wide 15 to 16-inch paella pan, you'll need closer to 6 cups of stock and a shorter simmer.","Pan con tomate is the perfect starter. Grate a few extra tomatoes while you're making the sofrito.","The socarrat sticks. A simmer of water and baking soda in the pot loosens it for cleanup."],
+  related:["roasted-garlic-butter"]
+},
+{
+  slug:"overnight-yeasted-pancakes",
+  title:"Overnight Yeasted Pancakes",
+  cat:"Breakfast", band:"sides",
+  blurb:"Mixed the night before with browned butter, risen overnight in the fridge, and lightened with whipped egg whites in the morning. Tall, fluffy and a little tangy.",
+  intro:"I once made yeasted waffles that rose overnight and never forgot them. This is the pancake version. My family loves pancakes, so this is a double batch. The batter goes from about 2¼ quarts to almost 4 overnight, so give it a big container.",
+  facts:[["Serves","8"],["Tonight","20 min + 1 hr rise"],["Fridge","8 to 24 hr"],["Griddle","350°F"]],
+  notes:["After step 3 the batter is really loose. That's normal; it thickens overnight.","Use a 6-quart container and rest the lid on top without snapping it down, since the yeast gives off gas.","Use a thin wipe of butter on the griddle. Too much pooled butter made the pancakes blotchy.","My cast iron griddle runs hotter on one end. Check both ends with an IR thermometer."],
+  ingredients:[
+    {group:"The night before",items:["½ cup warm water (about 105°F)","1 tbsp instant or active dry yeast","8 tbsp unsalted butter (I use Kerrygold), plus more for the griddle","2½ cups whole milk, warmed to 100–110°F","1 cup heavy cream, warmed with the milk","4 tbsp sugar","2 tsp kosher salt","500 g all-purpose flour"]},
+    {group:"In the morning",items:["4 large eggs","2 tsp vanilla extract","1 tsp baking soda","2 tsp baking powder"]},
+    {group:"To serve",items:["Real maple syrup","A pinch of flaky salt"]}
+  ],
+  steps:[
+    {group:"The night before",items:[
+      "Brown the butter in a small pan over medium heat, swirling until it smells nutty and the bits on the bottom turn golden. Kerrygold browns fast once it foams. Let it cool a bit.",
+      "In a very large bowl, sprinkle the yeast over the warm water and let it sit until foamy.",
+      "Warm the milk and cream together in the microwave, about 1 minute, then in 15-second bursts until lukewarm. Over 120°F can kill the yeast.",
+      "Whisk the milk and cream, browned butter (scrape in the brown bits), sugar, salt and flour into the yeast until mostly smooth. Small lumps are fine.",
+      "Cover loosely and leave on the counter about 1 hour, until bubbly. Then refrigerate overnight, 8 to 24 hours."]},
+    {group:"In the morning",items:[
+      "Take the batter out 20 to 30 minutes before cooking while the griddle heats.",
+      "Separate the eggs while they're cold, making sure no yolk gets into the whites.",
+      "Whisk the yolks with the vanilla, baking soda and baking powder, then stir them into the batter. It will deflate a little.",
+      "Whip the whites to soft peaks and fold them in, in 2 or 3 additions, just until no big streaks remain.",
+      "Heat the griddle to 350°F and wipe it with a thin layer of butter. Scoop about ⅓ cup per pancake gently from the top of the batter.",
+      "Flip once the edges look dry and the bubbles pop and stay open, then cook about another minute. Never press them down. Make the first one a test.",
+      "Keep finished pancakes on a rack in a 200°F oven."]}
+  ],
+  tips:["Extras freeze well: freeze them flat on a sheet pan, then bag them and reheat in the toaster.","No cream? Use 3½ cups milk total.","No time for the fridge? Give the batter 8 to 10 hours on the counter instead."],
+  related:[]
+},
+{
+  slug:"brussels-sprouts-bacon-eggs",
+  title:"Bacon-Fat Brussels Sprouts with Baked Eggs",
+  cat:"Sides", band:"sides",
+  blurb:"Brussels sprouts roasted hard in bacon fat with lardons, garlic and chili, hit with vinegar, Parmesan and lemon, with runny-yolk eggs baked right on the pan.",
+  intro:"Vox Kitchen near us does Brussels sprouts with a fried egg on top, and Bronwyn and I love them, minus the sweet glaze. This is our savory version for Thanksgiving: no honey, everything on one sheet pan, and the eggs bake in wells between the sprouts.",
+  facts:[["Serves","6"],["Time","35 min"],["Oven","450°F"]],
+  notes:[],
+  ingredients:[{group:"",items:["1½ lb Brussels sprouts","3 tbsp bacon fat, melted","4 oz thick-cut bacon, cut into lardons","1 tsp kosher salt","½ tsp black pepper","½ tsp red chili flakes","4 garlic cloves, thinly sliced","3 large eggs","1 tbsp sherry or red wine vinegar","Zest of 1 lemon","1 oz Parmesan, finely grated","Flaky salt"]}],
+  steps:[{group:"",items:[
+    "Put a sheet pan on the lowest rack and heat the oven to 450°F.",
+    "Trim and halve the sprouts, quartering big ones, and keep the loose leaves. Pat them very dry and toss with the bacon fat, salt, pepper and chili flakes.",
+    "Spread them on the hot pan cut side down, scatter the bacon around them, and roast 15 minutes without touching.",
+    "Toss, scatter the garlic over the top, and roast another 5 to 8 minutes, until the sprouts are deeply browned and the bacon is rendered.",
+    "Push the sprouts aside to make three wells and crack an egg into each. Roast until the whites are just set and the yolks are still runny, about 6 minutes.",
+    "Drizzle the vinegar over the sprouts, not the eggs. Finish with the lemon zest, Parmesan and flaky salt, and break the yolks over everything at the table."]}],
+  tips:["Sharing the oven with potatoes at 400–425°F? Put these on the lower rack and add about 5 minutes to the first roast.","They're great without the eggs, too."],
+  related:["roasted-cauliflower-lemon-parmesan","thousand-layer-potatoes"]
+},
+{
+  slug:"haricots-verts-garlic-butter",
+  title:"Roasted Garlic Butter Haricots Verts",
+  cat:"Sides", band:"sides",
+  blurb:"Thin French green beans seared, steamed for a minute, and tossed in roasted garlic butter with lemon. A simple steakhouse side.",
+  intro:"Bronwyn wanted something other than the Asian green beans with steak, so this is the simple version. I already had a batch of roasted garlic butter in the fridge, and it only needs to melt over the beans.",
+  facts:[["Serves","4"],["Time","10 min"]],
+  notes:[],
+  ingredients:[{group:"",items:["12 oz haricots verts (Trader Joe's bag, already trimmed)","1 tbsp olive oil","¼ tsp kosher salt","3 tbsp water","3 tbsp roasted garlic butter (see the recipe)","1 tbsp lemon juice (about half a lemon)","¼ tsp black pepper","Flaky salt, to finish"]}],
+  steps:[{group:"",items:[
+    "Heat the oil in a large skillet over medium-high. Add the beans and salt and toss until they pick up a few browned spots.",
+    "Add the water, cover, and cook until crisp-tender, about 2 minutes.",
+    "Uncover, turn the heat to medium-low, add the garlic butter, and toss until it melts and coats the beans, about 30 seconds.",
+    "Off the heat, add the lemon juice and pepper. Taste, then finish with flaky salt."]}],
+  tips:["If your garlic butter is salted, go light on the salt and taste at the end.","Want more garlic bite? Add one pressed raw clove with the butter."],
+  related:["roasted-garlic-butter","sous-vide-wagyu-strip","a5-wagyu-ny-strip"]
+},
+{
+  slug:"roasted-cauliflower-lemon-parmesan",
+  title:"Roasted Cauliflower with Lemon and Parmesan",
+  cat:"Sides", band:"sides",
+  blurb:"Small florets roasted on a preheated pan at 450°F until deep golden, then tossed with lemon and Parmesan while still hot.",
+  intro:"Made for Thanksgiving alongside the Brussels sprouts. Small florets, a preheated pan and a very dry surface are what get you real browning instead of steamed cauliflower.",
+  facts:[["Serves","4"],["Time","30 min"],["Oven","450°F"]],
+  notes:[],
+  ingredients:[{group:"",items:["1 medium head cauliflower (about 2 lb)","2 tbsp olive oil","¾ tsp kosher salt (or ½ tsp table salt)","¼ tsp black pepper","1 lemon, zested and juiced","1 oz Parmesan, finely grated","A pinch of red chili flakes (optional)","Flaky salt, to finish"]}],
+  steps:[{group:"",items:[
+    "Put an empty sheet pan in the oven and heat it to 450°F.",
+    "Cut the cauliflower into 1-inch florets, slicing some flat so more surface touches the pan. Pat them very dry.",
+    "Toss with the oil, salt and pepper.",
+    "Spread on the hot pan, flat sides down, without crowding. Use two pans if needed. Roast 18 to 22 minutes, flipping once, until the edges are deep golden.",
+    "Right out of the oven, toss with the lemon zest and a squeeze of juice, then the Parmesan. Add chili flakes if you like, and taste for flaky salt."]}],
+  tips:["A big head may need a little more oil and salt, and a second pan.","Air fryer: 400°F for 12 to 15 minutes, shaking halfway."],
+  related:["brussels-sprouts-bacon-eggs"]
+},
+{
+  slug:"korean-bbq-galbi-chicken",
+  title:"Korean BBQ Marinade for Galbi and Chicken",
+  cat:"Mains", band:"mains",
+  blurb:"One big pear-and-garlic marinade split 60/40 between LA-style galbi and chicken thighs. Savory, not spicy.",
+  intro:"I've made galbi a few times, and this time I wanted one batch of marinade for both short ribs and chicken. Bronwyn doesn't like spicy food, so it's built without gochugaru. A little gochujang is optional and adds depth, not heat. Blended Asian pear does the tenderizing.",
+  facts:[["Serves","8"],["Meat","3 lb galbi + 2 lb chicken"],["Marinate","Galbi 12–24 hr, chicken 4–12 hr"]],
+  notes:["Go by weight for the onion. Mine was a 15 oz onion, and I only needed 125 g of it.","The garlic won't blend on its own, so blend it with the soy sauce and water. Stir the sesame oil in by hand, since blending it can turn it bitter.","Split the marinade by weight before any raw meat goes in: tare a bowl, weigh the whole batch, and pour 60% into the galbi bag.","If it looks thin, use zip-top bags and flip them, rather than adding water or more soy. It's close to a cup per pound, which is plenty."],
+  ingredients:[
+    {group:"Marinade",items:["400 g Asian pear, peeled and cored (1 large)","125 g yellow onion","85 g garlic cloves (about 17)","¾ cup plus 2 tbsp soy sauce","½ cup water","A scant ½ cup mirin","1½ tbsp fish sauce","3 tbsp toasted sesame oil","60 g dark brown sugar","17 g sesame seeds, toasted and crushed","5 g freshly ground black pepper","3 g MSG (optional, recommended)","1.5 g ground ginger (optional)","20 g gochujang (optional; about 12 g if it only goes on the galbi)"]},
+    {group:"Meat",items:["3 lb LA-style (flanken) short ribs","2 lb boneless chicken thighs"]}
+  ],
+  steps:[
+    {group:"Marinade",items:[
+      "Toast the sesame seeds in a dry pan until golden, then crush them coarsely.",
+      "Blend the pear, onion and garlic with the soy sauce and water until completely smooth.",
+      "Stir in the mirin, fish sauce, sesame oil, brown sugar, crushed sesame, pepper, and the MSG and ginger if using, until the sugar dissolves. Add gochujang now if it's going into the whole batch.",
+      "Weigh the batch and split it: 60% for the galbi, 40% for the chicken. If the gochujang is only for the galbi, stir it into that portion now."]},
+    {group:"Marinate",items:[
+      "Soak the short ribs in cold water for 30 minutes to rinse out bone bits, then drain and pat dry. Layer them in zip-top bags, spooning marinade over each layer. Refrigerate 12 to 24 hours.",
+      "Bag the chicken in its marinade and refrigerate 4 to 12 hours. Past 12, the pear makes it mushy. If you're cooking tomorrow night, the galbi goes in tonight and the chicken tomorrow morning."]},
+    {group:"Cook",items:[
+      "Let the excess marinade drip off. Use medium-high heat in cast iron or on the grill.",
+      "Galbi: 2 to 3 minutes on the first side, 1½ to 2½ on the second.",
+      "Chicken: 4 to 6 minutes per side, to 175°F.",
+      "Wipe the pan between batches, since the sugar scorches."]}
+  ],
+  tips:["Serve with jasmine rice."],
+  related:["jasmine-rice-garlic-oil","garlicky-green-beans"]
+},
+{
+  slug:"chocolate-chip-cookies",
+  title:"Chocolate Chip Cookies",
+  cat:"Dessert", band:"sauces",
+  blurb:"The famous New York Times chocolate chip cookie from Jacques Torres, the way we make it: all-purpose flour, Guittard milk chocolate, and a day or more in the fridge.",
+  intro:"My sister Sarah introduced us to this recipe, and we've been addicted ever since. It's the one we chose for the little cookbook we made for our wedding. The dough rests in the fridge for at least a day before baking. Is there anything better than a warm chocolate chip cookie?",
+  photo:{src:"images/chocolate-chip-cookies-wedding-cookbook.jpg", alt:"The Chocolate Chip Cookies page from our wedding cookbook", caption:"The page from the cookbook we made for our wedding."},
+  credit:{title:"This is the New York Times recipe.", text:"It's Jacques Torres's chocolate chip cookie, published by The New York Times. All the credit goes to them. The original uses a mix of cake flour and bread flour; we make it with all-purpose.", links:[["The recipe on NYT Cooking","https://cooking.nytimes.com/recipes/1015819-chocolate-chip-cookies"]]},
+  facts:[["Chill","24 to 36 hr (up to 72)"],["Bake","15–18 min at 350°F"]],
+  notes:["For softer, under-done cookies (Bronwyn style, as the cookbook calls it), cut the baking time to about 13 minutes."],
+  ingredients:[{group:"",items:["3.5 cups all-purpose flour","1.25 teaspoons baking soda","1.5 teaspoons baking powder","1.5 teaspoons coarse salt","2.5 sticks (1.25 cups) unsalted butter","1.25 cups (10 ounces) light brown sugar","1 cup + 2 tablespoons (8 ounces) granulated sugar","2 large eggs","2 teaspoons natural vanilla extract","1.25 pounds chocolate chips (our favorite is Guittard 38% milk chocolate, but any brand is fine)"]}],
+  steps:[{group:"",items:[
+    "Sift flour, baking soda, baking powder, and salt into a bowl. Set aside.",
+    "Using a mixer fitted with paddle attachment, cream butter and sugars together until very light, about 5 minutes. Add eggs, one at a time, mixing well after each addition.",
+    "Stir in the vanilla. Reduce speed to low, add dry ingredients, and mix until just combined, 5 to 10 seconds.",
+    "Drop chocolate pieces in and incorporate without breaking them.",
+    "Press plastic wrap against dough and refrigerate for 24 to 36 hours. Dough may be used in batches and can be refrigerated for up to 72 hours.",
+    "When ready to bake, preheat oven to 350 degrees. Line a baking sheet with parchment paper or a nonstick baking mat.",
+    "Scoop mounds of dough (the size of generous golf balls) onto baking sheet and bake until golden brown but still soft, 15-18 minutes. For softer, under-done cookies (Bronwyn style), cut baking time to about 13 minutes.",
+    "Transfer sheet to a wire rack for 10 minutes."]}],
+  tips:[],
+  related:["overnight-yeasted-pancakes"]
 }
 
 ];
@@ -709,26 +1015,26 @@ const SECTIONS = [
   sub:"Open for parties. Never for profit.",
   intro:"Pizza is the thing I'm known for. Detroit-style with crispy cheese edges (including a gluten-free version), and Chicago tavern-style, cracker-thin and party-cut. These are the pies I make for a crowd.",
   recipes:["detroit-classic-pizza","detroit-supreme-pizza","gluten-free-detroit-pizza","chicago-tavern-pizza","potato-tavern-pizza"], soon:[]},
-{id:"kitchen", name:"Moonlight Kitchen", tile:"", short:"Roast chicken, shawarma, baked ziti, thousand-layer potatoes and steak.",
+{id:"kitchen", name:"Moonlight Kitchen", tile:"", short:"Roast chicken, shawarma, paella, baked ziti, pancakes, cookies, steak and the sides.",
   sub:"Weeknights and big Sundays.",
-  intro:"The home-cooking staples: dry-brined chicken with cracklings, shawarma off the spit, baked ziti for a crowd, crispy thousand-layer potatoes, and A5 Wagyu for a special night.",
-  recipes:["herb-chicken-cracklings","baked-ziti-herb-chicken","vertical-spit-shawarma","thousand-layer-potatoes","a5-wagyu-ny-strip"], soon:[]},
-{id:"noodle-bar", name:"Moonlight Noodle Bar", tile:"noodle", short:"Vietnamese, Chinese, Thai and Japanese I'm learning.",
+  intro:"The home-cooking staples: dry-brined chicken with cracklings, shawarma off the spit, paella from a family recipe, baked ziti for a crowd, overnight pancakes, crispy thousand-layer potatoes, A5 Wagyu for a special night, the sides that go with all of it, and our wedding chocolate chip cookies.",
+  recipes:["herb-chicken-cracklings","vertical-spit-shawarma","paella-mixta","baked-ziti-herb-chicken","a5-wagyu-ny-strip","thousand-layer-potatoes","brussels-sprouts-bacon-eggs","haricots-verts-garlic-butter","roasted-cauliflower-lemon-parmesan","overnight-yeasted-pancakes","chocolate-chip-cookies"], soon:[]},
+{id:"noodle-bar", name:"Moonlight Noodle Bar", tile:"noodle", short:"Vietnamese, Korean, Chinese, Thai and Japanese I'm learning.",
   sub:"Still learning. Getting better.",
   intro:"Asian cooking I've wanted to get good at for years. Some of these are full moons already; some are still waxing.",
-  recipes:["lemongrass-pork-chops","turkey-lettuce-wraps","garlicky-green-beans","girl-goat-green-beans","jasmine-rice-garlic-oil"], soon:["Garlic noodles","Chicken karaage","Moo shu noodles"]},
+  recipes:["lemongrass-pork-chops","korean-bbq-galbi-chicken","turkey-lettuce-wraps","garlicky-green-beans","girl-goat-green-beans","jasmine-rice-garlic-oil"], soon:["Garlic noodles","Chicken karaage","Moo shu noodles"]},
 {id:"smokehouse", name:"Moonlight Smokehouse", tile:"smoke", short:"The smoker, the sous vide and the dry brine.",
   sub:"Low and slow, when life allows.",
   intro:"I can't babysit an all-day smoke these days, so this is where the smoker and sous vide team up.",
-  recipes:[], soon:["Pork butt, sous vide then smoked"]},
+  recipes:["sous-vide-smoked-pulled-pork","sous-vide-wagyu-strip"], soon:[]},
 {id:"taqueria", name:"Moonlight Taqueria", tile:"taco", short:"Hard tacos, enchiladas and burritos.",
   sub:"Crunch required.",
   intro:"Some of the dishes I'm proudest of live here.",
-  recipes:[], soon:["Hard tacos","Enchiladas","Burritos"]},
+  recipes:["crispy-chicken-thigh-tacos","garlic-chili-lime-shrimp"], soon:["Hard tacos","Enchiladas","Burritos"]},
 {id:"pantry", name:"Moonlight Pantry", tile:"pantry", short:"Sauces, oils, garlic butter and rubs that make everything better.",
   sub:"The stuff that makes everything better.",
   intro:"The sauces, oils, butters and rubs that show up across the site. Some have their own recipe; the rest live inside the recipe they came from.",
-  recipes:["roasted-garlic-butter"], links:[["Toum","vertical-spit-shawarma"],["Garlic oil","jasmine-rice-garlic-oil"],["Nước chấm","lemongrass-pork-chops"],["Fish sauce vinaigrette","girl-goat-green-beans"],["Italian herb rub","herb-chicken-cracklings"],["Tavern pizza sauce","chicago-tavern-pizza"],["Chicago-style sausage","chicago-tavern-pizza"],["Lemon-garlic aioli","thousand-layer-potatoes"],["French onion dip","thousand-layer-potatoes"],["Detroit pizza sauce","detroit-classic-pizza"],["Garlic cream sauce","potato-tavern-pizza"],["Ponzu","a5-wagyu-ny-strip"],["Peanut sauce","turkey-lettuce-wraps"]], soon:["House BBQ sauce"]}
+  recipes:["roasted-garlic-butter"], links:[["Toum","vertical-spit-shawarma"],["Garlic oil","jasmine-rice-garlic-oil"],["Nước chấm","lemongrass-pork-chops"],["Fish sauce vinaigrette","girl-goat-green-beans"],["Italian herb rub","herb-chicken-cracklings"],["Tavern pizza sauce","chicago-tavern-pizza"],["Chicago-style sausage","chicago-tavern-pizza"],["Lemon-garlic aioli","thousand-layer-potatoes"],["French onion dip","thousand-layer-potatoes"],["Detroit pizza sauce","detroit-classic-pizza"],["Garlic cream sauce","potato-tavern-pizza"],["Ponzu","a5-wagyu-ny-strip"],["Peanut sauce","turkey-lettuce-wraps"],["Korean BBQ marinade","korean-bbq-galbi-chicken"],["Mexican chicken rub","crispy-chicken-thigh-tacos"],["Quick-pickled red onions","sous-vide-smoked-pulled-pork"],["Rendered Wagyu fat","sous-vide-wagyu-strip"]], soon:["House BBQ sauce"]}
 ];
 
 function renderSection(s){
@@ -825,6 +1131,7 @@ function renderRecipe(r){
     <h1>${esc(r.title)}</h1>
     <p class="intro">${esc(r.intro)}</p>
     <div class="facts">${r.facts.map(f => `<div class="fact"><b>${esc(f[0])}</b>${esc(f[1])}</div>`).join("")}</div>
+    ${r.photo ? `<figure class="photo"><img src="${esc(r.photo.src)}" alt="${esc(r.photo.alt)}" loading="lazy"><figcaption>${esc(r.photo.caption)}</figcaption></figure>` : ""}
     ${r.credit ? `<aside class="credit-box"><h3>${esc(r.credit.title)}</h3><p>${esc(r.credit.text)}</p><div class="btns">${r.credit.links.map(([t,u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)} ↗</a>`).join("")}</div></aside>` : ""}
     ${r.notes && r.notes.length ? `<aside class="note"><h3>Notes from the last time I made it</h3><ul>${r.notes.map(n => `<li>${esc(n)}</li>`).join("")}</ul></aside>` : ""}
     <div class="cols">
