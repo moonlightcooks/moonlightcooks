@@ -231,6 +231,8 @@ nav.top a.pz{color:var(--ink);background:linear-gradient(135deg,rgba(91,140,255,
 .friends{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
 .friend{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
 .friend img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 30%;display:block}
+.friend .more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-top:4px}
+.friend .more img{aspect-ratio:1;object-position:50% 35%}
 .friend .body{padding:16px 20px 20px}
 .friend h3{font-size:1.3rem;margin-bottom:6px}
 .friend p{margin:0;color:var(--muted);font-size:.96rem}
@@ -1100,7 +1102,7 @@ const INSTAGRAM = { url:"https://www.instagram.com/moonlight_pizzeria/", handle:
 // Friends who show up for pizza. Add a recipes:[slug,...] list when a friend writes some.
 const FRIENDS = [
   {name:"Costa", photo:"img/friends/costa.jpg", text:"One of my best friends in the world, giving a slice his official thumbs up."},
-  {name:"Doug", photo:"img/friends/doug.jpg", text:"Doug and me at Pizza Expo in 2023. He was the pizzaiolo at Wayfarer Bakery in San Diego and is one of the best pizza makers I know."}
+  {name:"Doug", photo:"img/friends/doug.jpg", more:["img/friends/doug-2.jpg","img/friends/doug-3.jpg","img/friends/doug-4.jpg"], text:"Doug and me at Pizza Expo in 2023. He was the pizzaiolo at Wayfarer Bakery in San Diego and is one of the best pizza makers I know."}
 ];
 
 const PIZZA_PHOTOS = [
@@ -1283,7 +1285,7 @@ function renderHome(){
   <section class="band-sec">
     <div class="wrap">
       <div class="section-head"><div><h2>Pizza &amp; Friends</h2><p>Pizza is better with people. These are a few of mine.</p></div></div>
-      <div class="friends">${FRIENDS.map(f => `<div class="friend"><img src="${esc(f.photo)}" alt="${esc(f.name)}" loading="lazy"><div class="body"><h3>${esc(f.name)}</h3><p>${esc(f.text)}</p></div></div>`).join("")}<div class="friend soon"><div class="body"><h3>Guest recipes</h3><p>Coming soon: pies and recipes from friends, starting, I hope, with Doug.</p></div></div></div>
+      <div class="friends">${FRIENDS.map(f => `<div class="friend"><img src="${esc(f.photo)}" alt="${esc(f.name)}" loading="lazy">${f.more ? `<div class="more">${f.more.map(m => `<img src="${esc(m)}" alt="" loading="lazy">`).join("")}</div>` : ""}<div class="body"><h3>${esc(f.name)}</h3><p>${esc(f.text)}</p></div></div>`).join("")}<div class="friend soon"><div class="body"><h3>Guest recipes</h3><p>Coming soon: pies and recipes from friends, starting, I hope, with Doug.</p></div></div></div>
     </div>
   </section>
   <section class="band-sec alt">
