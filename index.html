@@ -227,6 +227,18 @@ nav.top a.pz{color:var(--ink);background:linear-gradient(135deg,rgba(91,140,255,
 .fest .pics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;flex:1}
 .fest .pics img{width:100%;height:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px;display:block}
 @media (max-width:760px){.fest{grid-template-columns:minmax(0,1fr)}.fest .sign img{aspect-ratio:10/9}}
+/* Pizza & Friends */
+.friends{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
+.friend{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.friend img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 30%;display:block}
+.friend .body{padding:16px 20px 20px}
+.friend h3{font-size:1.3rem;margin-bottom:6px}
+.friend p{margin:0;color:var(--muted);font-size:.96rem}
+.friend.soon{border-style:dashed;background:transparent;justify-content:center;padding:24px}
+.friend.soon .body{padding:0}
+.why .good{width:min(240px,60vw);border-radius:14px;transform:rotate(-2deg);box-shadow:0 12px 40px rgba(0,0,0,.4);display:block}
+.why{grid-template-columns:auto minmax(0,1fr) auto}
+@media (max-width:700px){.why{grid-template-columns:minmax(0,1fr)}}
 /* Footer */
 footer{border-top:1px solid var(--line);background:var(--bg-2);padding:36px 0 44px;color:var(--muted);font-size:.92rem}
 footer .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 32px;align-items:start}
@@ -1085,6 +1097,12 @@ const INSTAGRAM = { url:"https://www.instagram.com/moonlight_pizzeria/", handle:
 // Pizza photos for the home hero montage and the Pizzeria page. Put the files in
 // img/pizza/ and list them here; 8 fills the grid best (first and fourth show tall).
 // While this list is empty, illustrated stand-ins are drawn instead.
+// Friends who show up for pizza. Add a recipes:[slug,...] list when a friend writes some.
+const FRIENDS = [
+  {name:"Costa", photo:"img/friends/costa.jpg", text:"One of my best friends in the world, giving a slice his official thumbs up."},
+  {name:"Doug", photo:"img/friends/doug.jpg", text:"Doug and me at Pizza Expo in 2023. He was the pizzaiolo at Wayfarer Bakery in San Diego and is one of the best pizza makers I know."}
+];
+
 const PIZZA_PHOTOS = [
   "img/pizza/detroit-01.jpg",
   "img/pizza/detroit-02.jpg",
@@ -1264,25 +1282,32 @@ function renderHome(){
   </section>
   <section class="band-sec">
     <div class="wrap">
+      <div class="section-head"><div><h2>Pizza &amp; Friends</h2><p>Pizza is better with people. These are a few of mine.</p></div></div>
+      <div class="friends">${FRIENDS.map(f => `<div class="friend"><img src="${esc(f.photo)}" alt="${esc(f.name)}" loading="lazy"><div class="body"><h3>${esc(f.name)}</h3><p>${esc(f.text)}</p></div></div>`).join("")}<div class="friend soon"><div class="body"><h3>Guest recipes</h3><p>Coming soon: pies and recipes from friends, starting, I hope, with Doug.</p></div></div></div>
+    </div>
+  </section>
+  <section class="band-sec alt">
+    <div class="wrap">
       <div class="section-head"><div><h2>The rest of the kitchen</h2><p>Weeknight staples, smoked meats, tacos, and the Asian cooking I'm still learning.</p></div></div>
       <div class="tiles">${tiles.map((t, i) => `<a class="tile t${i % 6}" href="${t.href}">${t.photo ? `<img src="${esc(t.photo)}" alt="" loading="lazy">` : `<span class="moonmark" aria-hidden="true"></span>`}<b>${esc(t.name)}</b><span>${esc(t.short)}</span></a>`).join("")}</div>
     </div>
   </section>
-  <section class="band-sec alt" id="all-recipes">
+  <section class="band-sec" id="all-recipes">
     <div class="wrap">
       <div class="section-head"><div><h2>All recipes</h2><p>${RECIPES.length} recipes and counting.</p></div></div>
       <div class="filters" role="group" aria-label="Filter recipes">${["All", ...SECTIONS.map(s => s.name.replace("Moonlight ",""))].map(k => `<button class="chip" type="button" aria-pressed="${k===filter}" data-f="${esc(k)}">${esc(k)}</button>`).join("")}</div>
       <div class="grid" id="all-grid"></div>
     </div>
   </section>
-  <section class="band-sec">
+  <section class="band-sec alt">
     <div class="wrap">
       <div class="section-head"><div><h2>From Moonlight Provisions</h2><p>Other people's light: the places I send friends.</p></div><a href="#provisions">See all →</a></div>
       <div class="places">${PLACES.slice(0,3).map(placeCard).join("")}</div>
     </div>
   </section>
-  <section class="band-sec alt">
+  <section class="band-sec">
     <div class="wrap why">
+      <img class="good" src="img/fest/sign-good.jpg" alt="A hand-drawn sign: The pizza is going to be good!" loading="lazy">
       <div><h2>Why Moonlight?</h2><p>The moon doesn't make its own light. These are my versions of recipes someone else lit the way for, craters and all.</p></div>
       <a class="btn ghost" href="#about-david">Read the story</a>
     </div>
