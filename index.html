@@ -193,6 +193,7 @@ nav.top a.pz{color:var(--ink);background:linear-gradient(135deg,rgba(91,140,255,
 .gear small{display:block;margin-top:10px;color:var(--muted);font-size:.8rem}
 @media (max-width:560px){.gear{grid-template-columns:minmax(0,1fr)}}
 .cols{display:grid;grid-template-columns:minmax(260px,360px) minmax(0,1fr);gap:40px;align-items:start}
+.cols.solo{grid-template-columns:minmax(0,1fr)}
 @media (max-width:820px){.cols{grid-template-columns:minmax(0,1fr);gap:28px}}
 @media (min-width:821px){.ingredients{position:sticky;top:88px}}
 .ingredients{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 22px}
@@ -424,33 +425,14 @@ const RECIPES = [
   title:"Detroit-Style Supreme Pizza",
   cat:"Pizza", band:"pizza", gear:"lloyd",
   photo:"img/pizza/supreme-01.jpg",
-  blurb:"A thick, airy pan crust with crispy frico edges, pepperoni hidden under the cheese, and dry-sautéed mushrooms.",
-  intro:"Pizza is the thing I'm known for, and Detroit-style is a staple at the parties I host. The keys are a high-gluten dough with a long ferment, cheese pushed all the way to the pan walls so it fries into a crispy frico edge, and toppings cooked first so the crust doesn't go gummy. The hidden layer of pepperoni under the cheese is a Buddy's trick: its fat soaks into the crust.",
-  facts:[["Makes","One 10×14 pan"],["Dough","Same day, or 48 hr cold"],["Bake","12–15 min at 550°F"]],
+  soon:true,
+  blurb:"My loaded Detroit-style supreme. The full recipe is coming soon.",
+  intro:"My Detroit-style supreme, loaded up with toppings. I'm still writing this one up properly.",
+  facts:[["Recipe","Coming soon"]],
   notes:[],
-  ingredients:[
-    {group:"Dough (my base Detroit dough, one 10×14 pan)",items:["350 g high-gluten flour (All Trumps, or King Arthur bread flour)","257 g water","5.2 g instant yeast","10.5 g salt"]},
-    {group:"Pan",items:["1 tbsp avocado oil","1 tbsp softened butter"]},
-    {group:"Toppings",items:["Thin pepperoni or Columbus salami, for the bottom layer","10 to 12 oz brick cheese, cut in ½-inch cubes (or half low-moisture mozzarella, half Monterey Jack)","8 oz cremini mushrooms, sliced ¼ inch","1 tbsp butter plus 1 tbsp oil, for the mushrooms","4 oz Italian sausage, browned in small pieces and drained","½ green bell pepper and ½ onion, thinly sliced and quickly sautéed","Ezzo cupping pepperoni, for the top","1 cup pizza sauce, for the stripes"]}
-  ],
-  steps:[
-    {group:"Dough",items:[
-      "Make the dough exactly as in my base Detroit recipe: mix the flour and water and rest 30 to 60 minutes, then add the yeast and salt and mix 10 minutes until smooth.",
-      "Cover and let it rise 3 to 4 hours at room temperature, until 2 to 3 times bigger. Use it the same day, or move it to an oiled container and refrigerate 48 hours.",
-      "Grease the pan with the avocado oil and butter. Put the dough in, flip it to coat, and gently stretch it toward the corners. It will snap back.",
-      "Cover and proof, gently pushing the dough out toward the corners every 60 minutes, until it fills the pan and looks puffy, about 4 hours from cold (faster same-day)."]},
-    {group:"Toppings",items:[
-      "Dry-sauté the mushrooms: hot pan, no oil, single layer, until they give up their water and it cooks off (5 to 7 minutes). Then add the butter and oil, brown them, and salt them in the last minute. Cool.",
-      "Brown the sausage and sauté the peppers and onions briefly. Keep everything light; water is the enemy."]},
-    {group:"Build and bake",items:[
-      "Heat the oven to 550°F with a rack in the lower third.",
-      "Lay a single layer of thin pepperoni or salami right on the dough.",
-      "Cover it completely with the cheese cubes, pushing them all the way against the pan walls.",
-      "Add the sausage, mushrooms and peppers and onions, going lighter in the center. Top with the cupping pepperoni.",
-      "Bake 12 to 15 minutes, a few minutes longer for a loaded supreme, until the edges are dark and lacy and the bottom is deep golden.",
-      "Run a thin spatula around the edges right away, lift the pizza onto a rack, and spoon two or three stripes of warm sauce down the top."]}
-  ],
-  tips:["Butter in the pan is safe at this heat because the dough covers it and keeps the bottom cooler. Mixing it with avocado oil helps the crust fry evenly.","Save the mushroom liquid; a spoonful in the sauce is great.","For a party: cut it into squares in the pan and set the pans on wooden risers at different heights. Keep extra pies warm in a 200°F oven and serve in waves."],
+  ingredients:[],
+  steps:[],
+  tips:[],
   related:["detroit-classic-pizza","gluten-free-detroit-pizza","chicago-tavern-pizza"]
 },
 {
@@ -1518,15 +1500,16 @@ function renderRecipe(r){
     ${r.credit ? `<aside class="credit-box"><h3>${esc(r.credit.title)}</h3><p>${esc(r.credit.text)}</p><div class="btns">${r.credit.links.map(([t,u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)} ↗</a>`).join("")}</div></aside>` : ""}
     ${r.notes && r.notes.length ? `<aside class="note"><h3>Notes from the last time I made it</h3><ul>${r.notes.map(n => `<li>${esc(n)}</li>`).join("")}</ul></aside>` : ""}
     ${r.gear && GEAR[r.gear] ? (g => `<aside class="gear"><img src="${esc(g.photo)}" alt="${esc(g.caption)}" loading="lazy"><div><h3>${esc(g.title)}</h3><p>${esc(g.text)}</p><a class="btn primary" href="${esc(g.url)}" target="_blank" rel="noopener">${esc(g.cta)} ↗</a><small>${esc(g.caption)}</small></div></aside>`)(GEAR[r.gear]) : ""}
-    <div class="cols">
-      <section class="ingredients" aria-labelledby="ing-h">
+    ${r.soon ? `<aside class="note"><h3>Recipe coming soon</h3><p>I'm still writing this one up. Start with <a href="#detroit-classic-pizza">my base Detroit recipe</a> in the meantime.</p></aside>` : ""}
+    <div class="cols${r.soon ? " solo" : ""}">
+      ${r.soon ? "" : `<section class="ingredients" aria-labelledby="ing-h">
         <h2 id="ing-h">Ingredients</h2>
         <p class="hint">Tap to check off as you go.</p>
         ${groupBlock(r.ingredients, "ing", r.slug)}
-      </section>
-      <section class="steps" aria-labelledby="steps-h">
-        <h2 id="steps-h">Method</h2>
-        ${groupBlock(r.steps, "step", r.slug)}
+      </section>`}
+      <section class="steps"${r.soon ? "" : ` aria-labelledby="steps-h"`}>
+        ${r.soon ? "" : `<h2 id="steps-h">Method</h2>
+        ${groupBlock(r.steps, "step", r.slug)}`}
         ${r.tips && r.tips.length ? `<div class="tips"><h2>Tips</h2><ul>${r.tips.map(t => `<li>${esc(t)}</li>`).join("")}</ul></div>` : ""}
         ${r.ask ? `<div class="ask"><p>${esc(r.ask)}</p>${mailBtn("primary", r.title)}</div>` : ""}
         ${r.band === "pizza" ? `<div class="ig-cta"><p>More pies on Instagram, whenever I remember I have Instagram.</p>${igButton("primary")}</div>` : ""}
