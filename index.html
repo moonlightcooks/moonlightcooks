@@ -52,6 +52,9 @@ nav.top a{font-family:var(--font-display);font-weight:500;font-size:.95rem;color
 .pantry-links{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 32px}
 .pantry-links a{font-family:var(--font-display);font-size:.95rem;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:8px 16px;text-decoration:none;color:var(--ink)}
 .pantry-links a small{color:var(--muted);margin-left:6px}
+.photo{margin:0 0 28px;max-width:72ch}
+.photo img{width:100%;height:auto;border-radius:12px;border:1px solid var(--line);display:block}
+.photo figcaption{font-size:.9rem;color:var(--muted,#5b6766);margin-top:8px}
 .credit-box{background:var(--surface);border:1px solid var(--line);border-left:6px solid #E8B83A;border-radius:0 12px 12px 0;padding:16px 20px;margin:0 0 28px;max-width:72ch}
 .credit-box h3{font-size:1.05rem;margin-bottom:6px}
 .credit-box p{margin:0 0 10px;font-size:.98rem}
@@ -911,6 +914,29 @@ const RECIPES = [
   ],
   tips:["Serve with jasmine rice."],
   related:["jasmine-rice-garlic-oil","garlicky-green-beans"]
+},
+{
+  slug:"chocolate-chip-cookies",
+  title:"Chocolate Chip Cookies",
+  cat:"Dessert", band:"sauces",
+  blurb:"The famous New York Times chocolate chip cookie from Jacques Torres, the way we make it: all-purpose flour, Guittard milk chocolate, and a day or more in the fridge.",
+  intro:"My sister introduced us to this recipe, and we've been addicted ever since. It's the one we chose for the little cookbook we made for our wedding. The dough rests in the fridge for at least a day before baking. Is there anything better than a warm chocolate chip cookie?",
+  photo:{src:"images/chocolate-chip-cookies-wedding-cookbook.jpg", alt:"The Chocolate Chip Cookies page from our wedding cookbook", caption:"The page from the cookbook we made for our wedding."},
+  credit:{title:"This is the New York Times recipe.", text:"It's Jacques Torres's chocolate chip cookie, published by The New York Times. All the credit goes to them. The original uses a mix of cake flour and bread flour; we make it with all-purpose.", links:[["The recipe on NYT Cooking","https://cooking.nytimes.com/recipes/1015819-chocolate-chip-cookies"]]},
+  facts:[["Chill","24 to 36 hr (up to 72)"],["Bake","15–18 min at 350°F"]],
+  notes:["For softer, under-done cookies (my wife's favorite), cut the baking time to about 13 minutes."],
+  ingredients:[{group:"",items:["3.5 cups all-purpose flour","1.25 teaspoons baking soda","1.5 teaspoons baking powder","1.5 teaspoons coarse salt","2.5 sticks (1.25 cups) unsalted butter","1.25 cups (10 ounces) light brown sugar","1 cup + 2 tablespoons (8 ounces) granulated sugar","2 large eggs","2 teaspoons natural vanilla extract","1.25 pounds chocolate chips (our favorite is Guittard 38% milk chocolate, but any brand is fine)"]}],
+  steps:[{group:"",items:[
+    "Sift flour, baking soda, baking powder, and salt into a bowl. Set aside.",
+    "Using a mixer fitted with paddle attachment, cream butter and sugars together until very light, about 5 minutes. Add eggs, one at a time, mixing well after each addition.",
+    "Stir in the vanilla. Reduce speed to low, add dry ingredients, and mix until just combined, 5 to 10 seconds.",
+    "Drop chocolate pieces in and incorporate without breaking them.",
+    "Press plastic wrap against dough and refrigerate for 24 to 36 hours. Dough may be used in batches and can be refrigerated for up to 72 hours.",
+    "When ready to bake, preheat oven to 350 degrees. Line a baking sheet with parchment paper or a nonstick baking mat.",
+    "Scoop mounds of dough (the size of generous golf balls) onto baking sheet and bake until golden brown but still soft, 15-18 minutes. For softer, under-done cookies, cut baking time to about 13 minutes.",
+    "Transfer sheet to a wire rack for 10 minutes."]}],
+  tips:[],
+  related:["overnight-yeasted-pancakes"]
 }
 
 ];
@@ -989,10 +1015,10 @@ const SECTIONS = [
   sub:"Open for parties. Never for profit.",
   intro:"Pizza is the thing I'm known for. Detroit-style with crispy cheese edges (including a gluten-free version), and Chicago tavern-style, cracker-thin and party-cut. These are the pies I make for a crowd.",
   recipes:["detroit-classic-pizza","detroit-supreme-pizza","gluten-free-detroit-pizza","chicago-tavern-pizza","potato-tavern-pizza"], soon:[]},
-{id:"kitchen", name:"Moonlight Kitchen", tile:"", short:"Roast chicken, shawarma, paella, baked ziti, pancakes, steak and the sides.",
+{id:"kitchen", name:"Moonlight Kitchen", tile:"", short:"Roast chicken, shawarma, paella, baked ziti, pancakes, cookies, steak and the sides.",
   sub:"Weeknights and big Sundays.",
-  intro:"The home-cooking staples: dry-brined chicken with cracklings, shawarma off the spit, paella from a family recipe, baked ziti for a crowd, overnight pancakes, crispy thousand-layer potatoes, A5 Wagyu for a special night, and the sides that go with all of it.",
-  recipes:["herb-chicken-cracklings","vertical-spit-shawarma","paella-mixta","baked-ziti-herb-chicken","a5-wagyu-ny-strip","thousand-layer-potatoes","brussels-sprouts-bacon-eggs","haricots-verts-garlic-butter","roasted-cauliflower-lemon-parmesan","overnight-yeasted-pancakes"], soon:[]},
+  intro:"The home-cooking staples: dry-brined chicken with cracklings, shawarma off the spit, paella from a family recipe, baked ziti for a crowd, overnight pancakes, crispy thousand-layer potatoes, A5 Wagyu for a special night, the sides that go with all of it, and our wedding chocolate chip cookies.",
+  recipes:["herb-chicken-cracklings","vertical-spit-shawarma","paella-mixta","baked-ziti-herb-chicken","a5-wagyu-ny-strip","thousand-layer-potatoes","brussels-sprouts-bacon-eggs","haricots-verts-garlic-butter","roasted-cauliflower-lemon-parmesan","overnight-yeasted-pancakes","chocolate-chip-cookies"], soon:[]},
 {id:"noodle-bar", name:"Moonlight Noodle Bar", tile:"noodle", short:"Vietnamese, Korean, Chinese, Thai and Japanese I'm learning.",
   sub:"Still learning. Getting better.",
   intro:"Asian cooking I've wanted to get good at for years. Some of these are full moons already; some are still waxing.",
@@ -1105,6 +1131,7 @@ function renderRecipe(r){
     <h1>${esc(r.title)}</h1>
     <p class="intro">${esc(r.intro)}</p>
     <div class="facts">${r.facts.map(f => `<div class="fact"><b>${esc(f[0])}</b>${esc(f[1])}</div>`).join("")}</div>
+    ${r.photo ? `<figure class="photo"><img src="${esc(r.photo.src)}" alt="${esc(r.photo.alt)}" loading="lazy"><figcaption>${esc(r.photo.caption)}</figcaption></figure>` : ""}
     ${r.credit ? `<aside class="credit-box"><h3>${esc(r.credit.title)}</h3><p>${esc(r.credit.text)}</p><div class="btns">${r.credit.links.map(([t,u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)} ↗</a>`).join("")}</div></aside>` : ""}
     ${r.notes && r.notes.length ? `<aside class="note"><h3>Notes from the last time I made it</h3><ul>${r.notes.map(n => `<li>${esc(n)}</li>`).join("")}</ul></aside>` : ""}
     <div class="cols">
