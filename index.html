@@ -1654,6 +1654,7 @@ function drawCheese(pans){
   const rows = Object.entries(blend.mix).map(([k, f]) => { const oz = totalOz * f; return {name:DOUGH.cheeseNames[k], oz, g:oz*28.3495, buy:Math.ceil(oz/16*2)/2}; });
   buyBox.innerHTML = `<h3>Shopping list</h3><table class="cheese-t"><tbody>
     ${rows.map(r => `<tr><td>${esc(r.name)}<small>${r1(r.oz)} oz · ${Math.round(r.g).toLocaleString()} g</small></td><td>Buy ${r.buy} lb</td></tr>`).join("")}
+    <tr class="total"><td>All cheese<small>${r1(totalOz)} oz · ${(Math.round(totalOz/16*100)/100)} lb · ${Math.round(totalOz*28.3495).toLocaleString()} g</small></td><td>Buy ${rows.reduce((s,r)=>s+r.buy,0)} lb</td></tr>
     </tbody></table>
     <p class="hint" style="margin-top:6px">Rounded up to the next half pound, so you're never short.${calc.type === "gf" ? " Gluten-free pies get a little more cheese." : ""}</p>`;
 }
