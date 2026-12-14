@@ -1638,7 +1638,7 @@ function renderCalc(){
       <section class="calc-box" aria-label="Pans">
         <div class="seg" role="group" aria-label="Dough"><button type="button" data-t="classic">Classic Detroit</button><button type="button" data-t="gf">Gluten-free</button></div>
         <h2>Pans</h2>
-        ${PANS.map(([k,w,l]) => `<div class="pan"><div class="lbl"><b>${w}×${l}</b><small>${k === "8x10" ? "Serves 2+. My usual pan" : k === "10x14" ? "Serves about 4" : "Personal pan"}</small></div>${step(k)}</div>`).join("")}
+        ${PANS.map(([k,w,l]) => `<div class="pan"><div class="lbl"><b>${w}×${l}</b><small>${k === "8x10" ? "Feeds 2+" : k === "10x14" ? "Feeds about 4" : "Personal pan"}</small></div>${step(k)}</div>`).join("")}
         <div class="pan"><div class="lbl"><b>Other size</b><div class="custom"><input id="cw" type="number" inputmode="decimal" min="1" max="30" value="${calc.cw}" aria-label="Pan width in inches"> × <input id="cl" type="number" inputmode="decimal" min="1" max="30" value="${calc.cl}" aria-label="Pan length in inches"> <small>in</small></div></div>${step("custom")}</div>
         <div class="hyd" id="hyd-box">
           <label for="hyd">Hydration <span id="hyd-val">74%</span></label>
