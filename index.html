@@ -880,10 +880,10 @@ const RECIPES = [
   intro:"This one is all Kenji's inspiration. His Food Lab guide to sous vide ribs is the best thing written on the subject, so I won't pretend to improve on it. I've just simplified it to how I actually make them. No homemade spice rub (a good store-bought pork rub does the job), no liquid smoke, and my own barbecue sauce. I cook mine 36 hours at 145°F, which gives you ribs that are incredibly meaty and juicy but still tender. And I've finished them every way: oven, grill and smoker. They're all great.",
   facts:[["Ribs","2 racks, St. Louis cut"],["Sous vide","36 hr at 145°F"],["Finish","30 min to 2 hr"],["Plan","2 days, mostly hands-off"]],
   credit:{title:"Inspired by Kenji.", text:"This comes from J. Kenji López-Alt's Food Lab recipe for sous vide ribs on Serious Eats. He worked out the times and temperatures, the finishing methods and the reasons behind them, so read his original for all of it, including his spice rub and sauce if you want to go fully homemade.", links:[["Kenji's sous vide ribs on Serious Eats","https://www.seriouseats.com/sous-vide-pork-ribs-recipe-food-lab"]]},
-  notes:["You must salt the ribs before they go in the bag. I've done it without, and it's a nightmare. They don't come out nearly as good. If your rub has salt in it, the rub covers it. If it doesn't, salt the ribs, bag them, and put the rub on later when you finish them.","Chill the ribs before you finish them. Meathead Goldwyn taught me this one: smoke loves cold. Go straight from the fridge to the smoker, never straight from the bath. I like to do the sous vide a couple of days ahead.","Make your barbecue sauce ahead too. Mine tastes awful the day I make it and incredible the next day.","I skip the liquid smoke. If you want smoke, finish them in the smoker."],
+  notes:["You must salt the ribs before they go in the bag. I've done it without, and it's a nightmare. They don't come out nearly as good. If your rub has salt in it, the rub covers it. If it doesn't, salt the ribs, bag them, and put the rub on later when you finish them.","Chill the ribs before you finish them. Meathead Goldwyn taught me this one: smoke loves cold. Go straight from the fridge to the smoker, never straight from the bath. I like to do the sous vide a couple of days ahead.","Make your barbecue sauce ahead too. Meathead's, the one I use, tastes awful the day you make it and incredible the next day.","I skip the liquid smoke. If you want smoke, finish them in the smoker."],
   ingredients:[
     {group:"Ribs",items:["2 racks of St. Louis spare ribs (what I always use)","A good pork rub with salt in it (I use one of Meat Church's), or kosher salt plus a salt-free rub"]},
-    {group:"To finish",items:["My barbecue sauce (recipe coming soon), or your favorite sticky, sweet-and-tangy sauce"]}
+    {group:"To finish",items:["Meathead's barbecue sauce (made at least a day ahead), or your favorite sticky, sweet-and-tangy sauce"]}
   ],
   steps:[
     {group:"Day 1: salt, rub and bag",items:[
@@ -911,7 +911,7 @@ const RECIPES = [
       "Then do it Kenji's way: brush on a layer of sauce, back in the smoker until it sets, then another layer, and repeat until the glaze is thick and sticky."]}
   ],
   tips:["The bag liquid is pure pork flavor. Chill it, lift off the fat, and save the jelly underneath (it freezes well). Stir a spoonful into your barbecue sauce as you warm it, or use it in baked beans, collard greens or a pot of beans or soup.","Serve extra sauce on the side at the table."],
-  related:["sous-vide-smoked-pulled-pork"]
+  related:["meathead-bbq-sauce","sous-vide-smoked-pulled-pork"]
 },
 {
   slug:"sous-vide-wagyu-strip",
@@ -1260,6 +1260,31 @@ const RECIPES = [
     "Refrigerate at least an hour so the garlic mellows. It keeps up to 3 days, but if you make it more than a day ahead, go lighter on the garlic, since raw garlic gets stronger as it sits."]}],
   tips:["Kewpie is in the Asian aisle, in the soft squeeze bottle."],
   related:["thousand-layer-potatoes","oven-bacon"]
+},
+{
+  slug:"meathead-bbq-sauce",
+  title:"Meathead's Barbecue Sauce",
+  cat:"Pantry", band:"sauces",
+  blurb:"A thick, sweet, tangy, tomato-y barbecue sauce from Meathead Goldwyn's book. Make it a day ahead: it's strange the first day and incredible the next.",
+  intro:"This is the sauce I use on my sous vide ribs, and it's from Meathead Goldwyn's first cookbook, Meathead. It's a crazy good book, and Meathead is the person who taught me most of what I know about barbecue. One warning: right after you make it, this sauce is kind of gross. You'll wonder if it's even barbecue sauce. Let it sit overnight and it turns into something amazing. So always make it at least a day ahead.",
+  facts:[["Makes","About 6 cups"],["Time","About 45 min"],["Rest","Overnight (required)"]],
+  credit:{title:"This is Meathead's recipe.", text:"It comes from Meathead: The Science of Great Barbecue and Grilling, by Meathead Goldwyn. All the credit goes to him. The book explains why the sauce works and is full of great barbecue science, so get a copy.", links:[["Meathead, the book","https://www.goodreads.com/book/show/30242550-meathead"],["AmazingRibs.com, Meathead's site","https://amazingribs.com/"]]},
+  notes:["Don't judge it on day one. It tastes too vinegary and just off. The next day it's awesome.","I usually blend it smooth when it's done."],
+  ingredients:[
+    {group:"Spice mix",items:["2 tbsp chili powder","1½ tsp kosher salt","1 tsp freshly ground black pepper"]},
+    {group:"Sauce",items:["2 cups ketchup","1 cup packed dark brown sugar","½ cup yellow ballpark-style mustard","½ cup apple cider vinegar","⅓ cup Worcestershire sauce","¼ cup lemon juice","¼ cup steak sauce (any brand)","¼ cup dark molasses","¼ cup honey","1 tsp hot sauce"]},
+    {group:"To cook",items:["3 tbsp vegetable oil","1 medium onion, finely chopped","4 garlic cloves, minced or pressed"]}
+  ],
+  steps:[{group:"",items:[
+    "Stir the chili powder, salt and pepper together in a small bowl. In a large bowl, whisk together everything in the sauce list.",
+    "Heat the oil in a large saucepan over medium heat. Cook the onion until soft and translucent, about 5 minutes, then add the garlic for 1 minute more.",
+    "Add the spice mix and stir for about 2 minutes so the spices bloom. Pour in the sauce mixture and stir.",
+    "Simmer uncovered for about 15 minutes, until it thickens a little.",
+    "Taste and adjust. It will taste a bit vinegary now, but that fades.",
+    "Optional: blend it smooth. I usually do. Meathead likes the onion and garlic left in for a rustic texture, and you can also strain it.",
+    "Cool, then refrigerate overnight in glass jars with tight lids before you use it."]}],
+  tips:["Any steak sauce works. What it adds is savory, meaty depth.","Meathead's optional extras: 2 tbsp tamarind paste for a bright, citrusy note, or ½ tsp liquid smoke if you're cooking indoors. I don't use liquid smoke.","Warm a spoonful of the jelly from a sous vide rib bag into the sauce for extra pork flavor."],
+  related:["sous-vide-bbq-ribs","sous-vide-smoked-pulled-pork"]
 }
 
 ];
@@ -1429,7 +1454,7 @@ const SECTIONS = [
 {id:"pantry", name:"Moonlight Pantry", tile:"pantry", short:"Sauces, oils, garlic butter, rubs and oven bacon that make everything better.",
   sub:"The stuff that makes everything better.",
   intro:"The sauces, oils, butters and rubs that show up across the site. Some have their own recipe; the rest live inside the recipe they came from.",
-  recipes:["roasted-garlic-butter","kewpie-aioli","oven-bacon"], links:[["Toum","vertical-spit-shawarma"],["Garlic oil","jasmine-rice-garlic-oil"],["Nước chấm","lemongrass-pork-chops"],["Fish sauce vinaigrette","girl-goat-green-beans"],["Italian herb rub","herb-chicken-cracklings"],["Tavern pizza sauce","chicago-tavern-pizza"],["Chicago-style sausage","chicago-tavern-pizza"],["French onion dip","thousand-layer-potatoes"],["Detroit pizza sauce","detroit-classic-pizza"],["Garlic cream sauce","potato-tavern-pizza"],["Ponzu","a5-wagyu-ny-strip"],["Peanut sauce","turkey-lettuce-wraps"],["Korean BBQ marinade","korean-bbq-galbi-chicken"],["Mexican chicken rub","crispy-chicken-thigh-tacos"],["Quick-pickled red onions","sous-vide-smoked-pulled-pork"],["Rendered Wagyu fat","sous-vide-wagyu-strip"]], soon:["House BBQ sauce"]}
+  recipes:["roasted-garlic-butter","kewpie-aioli","meathead-bbq-sauce","oven-bacon"], links:[["Toum","vertical-spit-shawarma"],["Garlic oil","jasmine-rice-garlic-oil"],["Nước chấm","lemongrass-pork-chops"],["Fish sauce vinaigrette","girl-goat-green-beans"],["Italian herb rub","herb-chicken-cracklings"],["Tavern pizza sauce","chicago-tavern-pizza"],["Chicago-style sausage","chicago-tavern-pizza"],["French onion dip","thousand-layer-potatoes"],["Detroit pizza sauce","detroit-classic-pizza"],["Garlic cream sauce","potato-tavern-pizza"],["Ponzu","a5-wagyu-ny-strip"],["Peanut sauce","turkey-lettuce-wraps"],["Korean BBQ marinade","korean-bbq-galbi-chicken"],["Mexican chicken rub","crispy-chicken-thigh-tacos"],["Quick-pickled red onions","sous-vide-smoked-pulled-pork"],["Rendered Wagyu fat","sous-vide-wagyu-strip"]], soon:[]}
 ];
 
 function renderSection(s){
