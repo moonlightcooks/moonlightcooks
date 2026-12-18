@@ -872,6 +872,45 @@ const RECIPES = [
   related:["herb-chicken-cracklings","thousand-layer-potatoes"]
 },
 {
+  slug:"sous-vide-bbq-ribs",
+  title:"36-Hour Sous Vide BBQ Ribs",
+  cat:"Mains", band:"mains",
+  blurb:"Two racks of pork ribs, salted and rubbed, cooked 36 hours at 145°F, then finished in the oven, on the grill or in the smoker with layers of sticky barbecue sauce. Inspired by Kenji.",
+  intro:"This one is all Kenji's inspiration. His Food Lab guide to sous vide ribs is the best thing written on the subject, so I won't pretend to improve on it. I've just simplified it to how I actually make them. No homemade spice rub (a good store-bought pork rub does the job), no liquid smoke, and my own barbecue sauce. I cook mine 36 hours at 145°F, which gives you ribs that are incredibly meaty and juicy but still tender. And I've finished them every way: oven, grill and smoker. They're all great.",
+  facts:[["Ribs","2 racks"],["Sous vide","36 hr at 145°F"],["Finish","30 min to 2 hr"],["Plan","2 days, mostly hands-off"]],
+  credit:{title:"Inspired by Kenji.", text:"This comes from J. Kenji López-Alt's Food Lab recipe for sous vide ribs on Serious Eats. He worked out the times and temperatures, the finishing methods and the reasons behind them, so read his original for all of it, including his spice rub and sauce if you want to go fully homemade.", links:[["Kenji's sous vide ribs on Serious Eats","https://www.seriouseats.com/sous-vide-pork-ribs-recipe-food-lab"]]},
+  notes:["You must salt the ribs before they go in the bag. I've done it without, and it's a nightmare. They don't come out nearly as good. If your rub has salt in it, the rub covers it. If it doesn't, salt the ribs, bag them, and put the rub on later when you finish them.","I skip the liquid smoke. If you want smoke, finish them in the smoker."],
+  ingredients:[
+    {group:"Ribs",items:["2 racks of pork ribs","A good pork rub with salt in it (I use one of Meat Church's), or kosher salt plus a salt-free rub"]},
+    {group:"To finish",items:["My barbecue sauce (recipe coming soon), or your favorite sticky, sweet-and-tangy sauce"]}
+  ],
+  steps:[
+    {group:"Day 1: salt, rub and bag",items:[
+      "Pull the membrane off the back of each rack if it's still on, and pat the ribs dry.",
+      "Cut each rack into 3 pieces of 3 or 4 ribs, so they fit in the bags and cook evenly.",
+      "Season every piece well on all sides with the rub. If your rub has no salt, salt the ribs now and save the rub for finishing. Don't skip the salt.",
+      "Vacuum seal the pieces in a single layer."]},
+    {group:"Sous vide",items:[
+      "Cook in a 145°F water bath for 36 hours. Cover the bath to limit evaporation, and top it up with hot water if the level drops.",
+      "Want something different? Kenji's guide goes through other times and temperatures: hotter and shorter gives you a more traditional, pull-off-the-bone barbecue texture."]},
+    {group:"Chill (optional, but handy)",items:[
+      "If you're not finishing right away, plunge the bags into an ice bath until fully cold, then refrigerate. The ribs keep several days, so you can finish them whenever suits you."]},
+    {group:"Finish in the oven",items:[
+      "Heat the oven to 300°F. Take the ribs out of the bags, pat them dry, and set them meat side up on a rack over a foil-lined sheet pan.",
+      "Heat about 20 minutes, until they're hot through and the surface sizzles.",
+      "Brush on a layer of sauce and return to the oven for 10 minutes. Brush on a second layer and bake about 10 minutes more, until the sauce is sticky and set. Brush on a last coat before serving."]},
+    {group:"Finish on the grill",items:[
+      "Set up the grill for moderate heat. Pat the ribs dry and grill them until hot through and lightly charred, turning as needed.",
+      "Paint on a few layers of sauce near the end, letting each one set before the next, to build a thick, sticky glaze. Watch for flare-ups, because the sugar burns fast."]},
+    {group:"Finish in the smoker",items:[
+      "Bring the smoker up to temperature. Pat the ribs dry and season them with rub if you salted them plain.",
+      "Smoke until the surface is dark and the ribs are hot through. They're already fully cooked, so you're only adding smoke and bark.",
+      "Brush on sauce in layers near the end so it sets into a glaze."]}
+  ],
+  tips:["Save the bag juices: they're full of flavor and can go into the sauce.","Serve extra sauce on the side at the table."],
+  related:["sous-vide-smoked-pulled-pork"]
+},
+{
   slug:"sous-vide-wagyu-strip",
   title:"Dry-Brined Sous Vide Australian Wagyu Strip",
   cat:"Mains", band:"mains",
@@ -1379,7 +1418,7 @@ const SECTIONS = [
 {id:"smokehouse", name:"Moonlight Smokehouse", tile:"smoke", short:"Barbecue, low and slow: the smoker, with sous vide doing the long part.",
   sub:"Low and slow, when life allows.",
   intro:"This is barbecue: smoke, bark and patience. I can't babysit an all-day smoke these days, so this is where the smoker and sous vide team up. Steaks and grilling live in Moonlight Meats.",
-  recipes:["sous-vide-smoked-pulled-pork"], soon:[]},
+  recipes:["sous-vide-smoked-pulled-pork","sous-vide-bbq-ribs"], soon:[]},
 {id:"taqueria", name:"Moonlight Taqueria", tile:"taco", short:"Crispy chicken tacos, breakfast tacos and shrimp, with hard tacos on the way.",
   sub:"Crunch required.",
   intro:"Some of the dishes I'm proudest of live here.",
