@@ -1465,7 +1465,8 @@ function buildIndex(){
     const pantry = SECTIONS.flatMap(s => (s.links||[]).filter(l => l[1] === r.slug).map(l => l[0]));
     return {r, f:[
       [fold(r.title + " " + pantry.join(" ")), 10],
-      [fold([r.cat, r.blurb, ...sec.map(s => s.name)].join(" ")), 4],
+      [fold(sec.map(s => s.name).join(" ")), 8],
+      [fold(r.cat + " " + r.blurb), 4],
       [fold(flat(r.ingredients)), 3],
       [fold([r.intro, flat(r.steps), ...(r.tips||[]), ...(r.notes||[]), r.credit ? r.credit.title + " " + r.credit.text : ""].join(" ")), 1]
     ]};
