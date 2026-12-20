@@ -130,6 +130,18 @@ nav.top a.pz{color:var(--ink);background:linear-gradient(135deg,rgba(91,140,255,
 .card .meta{margin-top:auto;padding-top:8px;font-size:.82rem;color:var(--muted);display:flex;gap:14px;flex-wrap:wrap}
 .soon{border:1px dashed var(--line);border-radius:18px;padding:18px 20px;color:var(--muted);display:flex;align-items:center}
 
+/* Recipe search */
+.search-btn{display:inline-flex;align-items:center;justify-content:center;flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);color:var(--ink)}
+.search-btn:hover{border-color:var(--sky)}
+.search-btn svg{width:19px;height:19px}
+.search-box{position:relative;max-width:560px;margin:0 0 16px}
+.search-box svg{position:absolute;left:16px;top:50%;width:19px;height:19px;transform:translateY(-50%);color:var(--muted);pointer-events:none}
+.search-box input{width:100%;font:inherit;font-size:1rem;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;min-height:48px;padding:0 18px 0 46px}
+.search-box input::placeholder{color:var(--muted)}
+.search-box input:focus{outline:none;border-color:var(--sky);box-shadow:0 0 0 3px rgba(140,203,255,.3)}
+.search-count{color:var(--muted);font-size:.95rem;margin:0 0 18px}
+.search-empty{grid-column:1/-1;color:var(--muted);margin:0}
+
 /* Inner page hero */
 .hero{padding-top:52px;padding-bottom:28px;position:relative}
 .hero h1{font-size:clamp(2.2rem,5.5vw,3.6rem);font-weight:700;max-width:18ch}
@@ -343,6 +355,7 @@ footer p{margin:0}
       <a href="#provisions">Provisions</a>
       <a href="#about-david">About</a>
     </nav>
+    <a class="search-btn" href="#search" aria-label="Search recipes"></a>
     <a class="ig round" id="ig-head" href="#" target="_blank" rel="noopener" aria-label="Moonlight Pizzeria on Instagram"></a>
   </div>
 </header>
@@ -1365,6 +1378,7 @@ const app = document.getElementById("app");
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
 let filter = "All";
 let placeFilter = "All";
+let homeQuery = "";
 const SITE = "Moonlight Cooks";
 
 // ---- Look & photos ----------------------------------------------------------
@@ -1435,6 +1449,44 @@ for (const id of ["ig-head","ig-foot"]){
   a.innerHTML = IG_ICON + (id === "ig-foot" ? `<span>${esc(INSTAGRAM.handle)}</span>` : "");
 }
 
+const SEARCH_ICON = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>`;
+document.querySelector(".search-btn").innerHTML = SEARCH_ICON;
+
+// Recipe search. Lowercases and drops accents (so "nuoc cham" finds "nước chấm"),
+// and every word you type has to show up somewhere in the recipe.
+const fold = t => String(t).normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/gi, "d").toLowerCase().replace(/[^a-z0-9]+/g, " ");
+const words = q => fold(q).split(" ").filter(Boolean).map(w => w.length > 3 && /[^s]s$/.test(w) ? w.slice(0, -1) : w);
+const flat = groups => (groups||[]).map(g => [g.group, ...g.items].join(" ")).join(" ");
+let searchIndex = null;
+function buildIndex(){
+  return RECIPES.map(r => {
+    const sec = SECTIONS.filter(s => s.recipes.includes(r.slug));
+    const pantry = SECTIONS.flatMap(s => (s.links||[]).filter(l => l[1] === r.slug).map(l => l[0]));
+    return {r, f:[
+      [fold(r.title + " " + pantry.join(" ")), 10],
+      [fold([r.cat, r.blurb, ...sec.map(s => s.name)].join(" ")), 4],
+      [fold(flat(r.ingredients)), 3],
+      [fold([r.intro, flat(r.steps), ...(r.tips||[]), ...(r.notes||[]), r.credit ? r.credit.title + " " + r.credit.text : ""].join(" ")), 1]
+    ]};
+  });
+}
+function searchRecipes(q){
+  const ws = words(q);
+  if (!ws.length) return null;
+  searchIndex = searchIndex || buildIndex();
+  return searchIndex.map(({r, f}) => {
+    let score = 0;
+    for (const w of ws){
+      const hit = f.reduce((m, [text, wt]) => text.includes(w) ? Math.max(m, wt) : m, 0);
+      if (!hit) return null;
+      score += hit;
+    }
+    return {r, score};
+  }).filter(Boolean).sort((a, b) => b.score - a.score).map(x => x.r);
+}
+const searchSoon = q => { const ws = words(q); return ws.length ? SECTIONS.flatMap(s => s.soon||[]).filter(x => ws.every(w => fold(x).includes(w))) : []; };
+const searchBox = (id, q, label) => `<div class="search-box" role="search">${SEARCH_ICON}<input id="${id}" type="search" value="${esc(q)}" placeholder="Search recipes, like pizza, lemongrass or sous vide" aria-label="${esc(label)}" autocomplete="off" enterkeyhint="search"></div>`;
+
 function recipeCard(r){
   return `
         <a class="card" href="#${r.slug}">
@@ -1499,6 +1551,32 @@ function renderSection(s){
     ${links ? `<div class="pantry-links">${links}</div>` : ""}
     <div class="grid">${list.map(recipeCard).join("")}${(s.soon||[]).map(x => `<div class="soon">Coming soon: ${esc(x)}</div>`).join("")}</div>
   </section>`;
+}
+
+function renderSearch(q){
+  document.title = "Search · " + SITE;
+  app.innerHTML = `
+  <section class="wrap hero">
+    <h1>Search recipes</h1>
+    <p>Look for a dish, an ingredient or a technique. Try “potato”, “gluten-free”, “fish sauce” or “sous vide”.</p>
+  </section>
+  <section class="wrap sec-body">
+    ${searchBox("q", q, "Search recipes")}
+    <p class="search-count" id="q-count" aria-live="polite"></p>
+    <div class="grid" id="q-grid"></div>
+  </section>`;
+  const input = document.getElementById("q");
+  const draw = () => {
+    const q = input.value, hits = searchRecipes(q), soon = searchSoon(q);
+    history.replaceState(null, "", q.trim() ? "#search?q=" + encodeURIComponent(q.trim()) : "#search");
+    const list = hits || RECIPES;
+    document.getElementById("q-count").textContent = hits ? `${hits.length} ${hits.length === 1 ? "recipe" : "recipes"} for “${q.trim()}”` : `All ${RECIPES.length} recipes`;
+    document.getElementById("q-grid").innerHTML = list.map(recipeCard).join("") + soon.map(x => `<div class="soon">Coming soon: ${esc(x)}</div>`).join("")
+      + (hits && !hits.length && !soon.length ? `<p class="search-empty">Nothing yet. Try another word, or <a href="mailto:${esc(EMAIL)}?subject=${encodeURIComponent("Recipe idea: " + q.trim())}">email me</a> and I'll add it to the list.</p>` : "");
+  };
+  input.addEventListener("input", draw);
+  draw();
+  input.focus();
 }
 
 function placeCard(p){
@@ -1601,6 +1679,7 @@ function renderHome(){
   <section class="band-sec" id="all-recipes">
     <div class="wrap">
       <div class="section-head"><div><h2>All recipes</h2><p>${RECIPES.length} recipes and counting.</p></div></div>
+      ${searchBox("all-q", homeQuery, "Search all recipes")}
       <div class="filters" role="group" aria-label="Filter recipes">${["All", ...SECTIONS.map(s => s.name.replace("Moonlight ",""))].map(k => `<button class="chip" type="button" aria-pressed="${k===filter}" data-f="${esc(k)}">${esc(k)}</button>`).join("")}</div>
       <div class="grid" id="all-grid"></div>
     </div>
@@ -1620,11 +1699,17 @@ function renderHome(){
   </section>`;
   const drawAll = () => {
     const s = SECTIONS.find(x => x.name.replace("Moonlight ","") === filter);
-    const list = s ? s.recipes.map(slug => RECIPES.find(r => r.slug === slug)).filter(Boolean) : RECIPES;
-    document.getElementById("all-grid").innerHTML = list.map(recipeCard).join("");
+    let list = s ? s.recipes.map(slug => RECIPES.find(r => r.slug === slug)).filter(Boolean) : RECIPES;
+    const hits = searchRecipes(homeQuery);
+    if (hits) list = hits.filter(r => list.includes(r));
+    document.getElementById("all-grid").innerHTML = list.length ? list.map(recipeCard).join("")
+      : `<p class="search-empty">No recipes match “${esc(homeQuery)}”${s ? ` in ${esc(filter)}. Try <button class="chip" type="button" data-all>All</button>` : ". Try another word."}</p>`;
+    const all = app.querySelector("[data-all]");
+    if (all) all.addEventListener("click", () => { filter = "All"; drawAll(); });
     app.querySelectorAll(".chip").forEach(b => b.setAttribute("aria-pressed", b.dataset.f === filter));
   };
   app.querySelectorAll(".chip").forEach(b => b.addEventListener("click", () => { filter = b.dataset.f; drawAll(); }));
+  document.getElementById("all-q").addEventListener("input", e => { homeQuery = e.target.value; drawAll(); });
   app.querySelector("[data-jump]").addEventListener("click", e => { e.preventDefault(); document.getElementById("all-recipes").scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"}); });
   drawAll();
 }
@@ -1834,6 +1919,7 @@ function route(){
   const h = location.hash.replace("#","");
   const r = RECIPES.find(x => x.slug === h);
   if (r) renderRecipe(r);
+  else if (h === "search" || h.startsWith("search?")) renderSearch(new URLSearchParams(h.slice(7)).get("q") || "");
   else if (h === "about-david") renderAbout();
   else if (h === "dough-calculator" || h === "dough-calculator-gf") { calc.type = h.endsWith("-gf") ? "gf" : "classic"; if (calc.type === "gf" && !calc.qty["10x14"] && !calc.qty["6x6"] && !calc.qty.custom) calc.qty["8x10"] = 2; renderCalc(); }
   else if (h === "places" || h === "provisions") renderPlaces();
@@ -1842,6 +1928,12 @@ function route(){
   window.scrollTo(0,0);
 }
 window.addEventListener("hashchange", route);
+document.addEventListener("keydown", e => {
+  if (e.key !== "/" || e.metaKey || e.ctrlKey || e.altKey || /^(input|textarea|select)$/i.test(e.target.tagName)) return;
+  e.preventDefault();
+  const box = document.getElementById("q") || document.getElementById("all-q");
+  if (box && location.hash.startsWith("#search")) box.focus(); else location.hash = "#search";
+});
 route();
 </script>
 </body>
