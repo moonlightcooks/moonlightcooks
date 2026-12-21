@@ -345,6 +345,7 @@ footer p{margin:0}
 .place .r-photos img{border-radius:12px}
 .place .kind.sandwich,.place .kind.barbecue{color:var(--lav)}
 .place .kind.pizzeria{color:var(--sky)}
+.place .kind .closed{color:var(--muted);font-weight:500}
 .table-entry{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
 .table-entry .when{color:var(--muted);font-size:.85rem;text-transform:uppercase;letter-spacing:.08em;margin:0 0 4px}
 .table-entry .gal{margin:0}
@@ -531,7 +532,7 @@ const RECIPES = [
   slug:"chicago-tavern-pizza",
   title:"Chicago Tavern-Style Pizza with Sausage and Giardiniera",
   cat:"Pizza", band:"pizza",
-  photo:"img/pizza/tavern-06.jpg", gallery:["img/pizza/tavern-07.jpg","img/pizza/tavern-01.jpg","img/pizza/tavern-02.jpg","img/pizza/tavern-03.jpg","img/pizza/tavern-04.jpg","img/pizza/tavern-05.jpg"],
+  photo:"img/pizza/tavern-06.jpg", gallery:["img/pizza/tavern-07.jpg","img/pizza/tavern-01.jpg","img/pizza/tavern-02.jpg","img/pizza/tavern-03.jpg","img/pizza/tavern-04.jpg","img/pizza/tavern-05.jpg","img/pizza/tavern-08.jpg","img/pizza/tavern-09.jpg","img/pizza/tavern-10.jpg","img/pizza/tavern-11.jpg","img/pizza/tavern-12.jpg","img/pizza/tavern-13.jpg"],
   blurb:"Cracker-thin crust, sauce and cheese all the way to the edge, raw sausage pinched on top, party-cut into little squares. Kenji's recipe; my party pie.",
   intro:"This is the pizza I make when people come over. The crust is cracker-thin, the sauce and cheese go all the way to the edge, and it gets cut into little squares so everybody keeps reaching for one more. The work is easy but spread out: a cold ferment and an overnight cure are what make the crust crisp.",
   credit:{title:"This is Kenji's recipe.", text:"It comes from J. Kenji López-Alt, who spent five months studying Chicago thin-crust pizza for The New York Times. I didn't invent any of it. These are my notes from making it, so go cook from his original for the full method and the reasons behind every step.", links:[["Kenji's recipe on NYT Cooking","https://cooking.nytimes.com/recipes/1023971-chicago-thin-crust-tavern-style-pizza-with-sausage-and-giardiniera"],["Watch Kenji's video","https://share.google/0k3YvCBVQtiekQMEs"]]},
@@ -919,7 +920,7 @@ const RECIPES = [
   slug:"sous-vide-bbq-ribs",
   title:"36-Hour Sous Vide BBQ Ribs",
   cat:"Mains", band:"mains",
-  photo:"img/ribs/ribs-01.jpg", gallery:["img/ribs/ribs-02.jpg","img/ribs/ribs-03.jpg","img/ribs/ribs-04.jpg","img/ribs/ribs-05.jpg","img/ribs/ribs-06.jpg","img/ribs/ribs-07.jpg","img/ribs/ribs-08.jpg","img/ribs/ribs-09.jpg","img/ribs/ribs-10.jpg"],
+  photo:"img/ribs/ribs-01.jpg", gallery:["img/ribs/ribs-02.jpg","img/ribs/ribs-03.jpg","img/ribs/ribs-04.jpg","img/ribs/ribs-05.jpg","img/ribs/ribs-06.jpg","img/ribs/ribs-07.jpg","img/ribs/ribs-08.jpg","img/ribs/ribs-09.jpg","img/ribs/ribs-10.jpg","img/ribs/ribs-11.jpg"],
   blurb:"Two racks of St. Louis spare ribs, salted and rubbed, cooked 36 hours at 145°F, then finished in the oven, on the grill or in the smoker with layers of sticky barbecue sauce. Inspired by Kenji.",
   intro:"This one is all Kenji's inspiration. His Food Lab guide to sous vide ribs is the best thing written on the subject, so I won't pretend to improve on it. I've just simplified it to how I actually make them. No homemade spice rub (a good store-bought pork rub does the job), no liquid smoke, and my own barbecue sauce. I cook mine 36 hours at 145°F, which gives you ribs that are incredibly meaty and juicy but still tender. And I've finished them every way: oven, grill and smoker. They're all great.",
   facts:[["Ribs","2 racks, St. Louis cut"],["Sous vide","36 hr at 145°F"],["Finish","30 min to 2 hr"],["Plan","2 days, mostly hands-off"]],
@@ -1427,6 +1428,20 @@ const PLACES = [
   photos:["img/places/ninfas-01.jpg"]
 },
 {
+  name:"Jim's South St.", kind:"Sandwich shop", where:"South Street, Philadelphia",
+  blurb:"The greatest cheesesteak I've ever had in my life. Thin-sliced steak and a mountain of onions on a huge flat-top, then your pick of Whiz, American or provolone. I can't recommend it enough, and these pictures make me hungry every time.",
+  order:"A cheesesteak with onions",
+  site:"",
+  photos:["img/places/jims-01.jpg","img/places/jims-02.jpg","img/places/jims-03.jpg","img/places/jims-04.jpg"]
+},
+{
+  name:"¡Salud! Tacos", kind:"Restaurant", where:"Barrio Logan, San Diego", closed:true,
+  blurb:"Gone, and still missed. Salud was an amazing taco spot in Barrio Logan, and I recommended it to everyone. A situation with the landlord closed it. If they ever open again, I'll be first in line.",
+  order:"",
+  site:"",
+  photos:["img/places/salud-01.jpg","img/places/salud-02.jpg"]
+},
+{
   name:"Via 313", kind:"Pizzeria", where:"Austin, Texas",
   blurb:"Where my Detroit-style obsession started, in December 2016. I spotted their trailer walking to a team dinner, came back after and bought a pie anyway, ate it in my hotel room, ate the rest cold for breakfast, then went back for a fresh one at lunch. That's when I thought: they're not doing magic in that truck. What are they doing? I've been chasing that pie ever since. I'll admit I make it better now, but Via 313 is the reason I make it at all.",
   order:"A Detroit-style pie, of course",
@@ -1723,12 +1738,12 @@ function placeCard(p){
   const rec = p.recipe ? RECIPES.find(r => r.slug === p.recipe) : null;
   return `<div class="place">
     ${p.photos && p.photos.length ? gallery(p.photos, p.name) : ""}
-    <div class="top"><span class="kind ${p.kind.toLowerCase()}">${esc(p.kind)}</span><span class="where">${esc(p.where)}</span></div>
+    <div class="top"><span class="kind ${p.kind.toLowerCase()}">${esc(p.kind)}${p.closed ? ` <span class="closed">· Closed</span>` : ""}</span><span class="where">${esc(p.where)}</span></div>
     <h3>${esc(p.name)}</h3>
     <p>${esc(p.blurb)}</p>
     ${p.order ? `<p class="order"><b>Get</b>${esc(p.order)}</p>` : ""}
     <div class="links">
-      <a href="${maps}" target="_blank" rel="noopener">Map ↗</a>
+      ${p.closed ? "" : `<a href="${maps}" target="_blank" rel="noopener">Map ↗</a>`}
       ${p.site ? `<a href="${esc(p.site)}" target="_blank" rel="noopener">Website ↗</a>` : ""}
       ${rec ? `<a href="#${rec.slug}">My version at home →</a>` : ""}
     </div>
