@@ -1040,7 +1040,7 @@ const RECIPES = [
   ],
   tips:["Serve it small. With this much marbling, 3 to 4 oz per adult is plenty.","Something bright on the side cuts the richness: asparagus, charred broccolini with lemon, or the roasted garlic butter haricots verts.","Render frozen Wagyu scraps for later: cut into ½-inch cubes, add 2 to 3 tbsp water, and cook on low for 45 to 90 minutes until the bits are golden. Strain and keep it in the fridge for months. Salt the cracklings and snack on them."],
   photo:"img/wagyu/wagyu-01.jpg", gallery:["img/wagyu/wagyu-02.jpg","img/wagyu/wagyu-03.jpg","img/wagyu/wagyu-04.jpg","img/wagyu/wagyu-05.jpg","img/wagyu/wagyu-06.jpg","img/wagyu/wagyu-07.jpg","img/wagyu/wagyu-08.jpg","img/wagyu/wagyu-09.jpg","img/wagyu/wagyu-10.jpg","img/wagyu/wagyu-11.jpg","img/wagyu/wagyu-12.jpg"],
-  related:["a5-wagyu-ny-strip","haricots-verts-garlic-butter","thousand-layer-potatoes"]
+  related:["a5-wagyu-ny-strip","afterburner-steak","haricots-verts-garlic-butter","thousand-layer-potatoes"]
 },
 {
   slug:"beef-fajitas",
@@ -1057,6 +1057,30 @@ const RECIPES = [
   steps:[],
   tips:[],
   related:["crispy-chicken-thigh-tacos","garlic-chili-lime-shrimp"]
+},
+{
+  slug:"afterburner-steak",
+  title:"The Afterburner Method (Chimney-Seared Steak)",
+  cat:"Technique", band:"mains",
+  photo:"img/afterburner/afterburner-01.jpg", gallery:["img/afterburner/afterburner-02.jpg","img/afterburner/afterburner-03.jpg","img/afterburner/afterburner-04.jpg","img/afterburner/afterburner-05.jpg"],
+  blurb:"Sous vide a steak, then scorch it on a grate set right on top of a roaring charcoal chimney. Awesome for camping.",
+  intro:"I used to be all about this. You put a grate on top of a lit chimney starter and scorch a sous vide steak right over the flames. It's really effective, and it's perfect if you're camping. These days I like cast iron better. On a grate, only the bars touch the meat, but in a pan the whole surface sears, and you can cook the steak in better fat, like rendered Wagyu fat.",
+  facts:[["Heat","Charcoal chimney"],["Sear","30–60 sec per side"],["Best for","Camping"]],
+  credit:{title:"The name is Meathead's.", text:"Meathead Goldwyn calls this the Afterburner, because a lit chimney looks like the back end of a fighter jet. His article covers this one and a few other wild ways to get a killer sear.", links:[["Extreme Steak on AmazingRibs.com","https://amazingribs.com/more-technique-and-science/more-cooking-science/extreme-steak-wild-and-crazy-ways-get-killer-sear/"]]},
+  notes:[],
+  ingredients:[
+    {group:"Steak",items:["Steaks, cooked sous vide","Salt and black pepper"]},
+    {group:"Gear",items:["A charcoal chimney starter","Charcoal, about half a chimney","A sturdy grate that sits securely on top of the chimney","Long tongs"]}
+  ],
+  steps:[{group:"",items:[
+    "Cook the steaks sous vide first. The sear only builds the crust, so the inside should already be where you want it.",
+    "Take the steaks out, pat them very dry and season them.",
+    "Set the chimney outside on something that can't burn, like concrete or bare ground, and light about half a chimney of charcoal.",
+    "When the coals are roaring, set the grate on top and make sure it's steady.",
+    "Sear one steak at a time, 30 to 60 seconds per side. Stay right there with your tongs, because it goes from crusty to burnt fast.",
+    "Rest for a few minutes, then slice."]}],
+  tips:["Shift the steak a little as it sears so the grate doesn't leave a few burnt stripes and pale spots in between.","Do this outside only. Charcoal gives off carbon monoxide, so never use it in a tent, a camper or a garage.","Meathead warns that new galvanized chimneys can give off zinc fumes at high heat. He recommends stainless or aluminized steel.","Cooking at home? Use the cast iron method in my Wagyu strip recipe instead."],
+  related:["sous-vide-wagyu-strip","a5-wagyu-ny-strip"]
 },
 {
   slug:"crispy-chicken-thigh-tacos",
@@ -1858,7 +1882,7 @@ const SECTIONS = [
 {id:"meats", name:"Moonlight Meats", tile:"meats", short:"Steak and Wagyu, hot and fast: dry brines, hard sears and the grill.",
   sub:"Hot and fast.",
   intro:"My adventures with steak and Wagyu. This is grilling and searing: a good dry brine, a ripping-hot pan or grill, and a crust worth the smoke alarm. For low-and-slow barbecue, head to the Smokehouse.",
-  recipes:["a5-wagyu-ny-strip","sous-vide-wagyu-strip","korean-bbq-galbi-chicken","lamb-chops","kettle-rotisserie-gyros"], soon:[]},
+  recipes:["a5-wagyu-ny-strip","sous-vide-wagyu-strip","afterburner-steak","korean-bbq-galbi-chicken","lamb-chops","kettle-rotisserie-gyros"], soon:[]},
 {id:"smokehouse", name:"Moonlight Smokehouse", tile:"smoke", short:"Barbecue, low and slow: the smoker, with sous vide doing the long part.",
   sub:"Low and slow, when life allows.",
   intro:"This is barbecue: smoke, bark and patience. I can't babysit an all-day smoke these days, so this is where the smoker and sous vide team up. Steaks and grilling live in Moonlight Meats.",
