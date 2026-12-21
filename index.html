@@ -338,7 +338,12 @@ footer p{margin:0}
 .out .cheese-t td{font-weight:400;font-size:1rem}
 .out .cheese-t td:last-child{font-weight:700;font-size:1.1rem;color:var(--sky)}
 .cheese-t small{display:block;color:var(--muted);font-size:.8rem}
+.table-group + .table-group{margin-top:48px}
 .table-list{display:grid;gap:28px}
+.place .gal{margin:-4px -6px 4px}
+.place .r-photos{grid-auto-columns:100%}
+.place .r-photos img{border-radius:12px}
+.place .kind.sandwich,.place .kind.barbecue{color:var(--lav)}
 .table-entry{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
 .table-entry .when{color:var(--muted);font-size:.85rem;text-transform:uppercase;letter-spacing:.08em;margin:0 0 4px}
 .table-entry .gal{margin:0}
@@ -1354,7 +1359,22 @@ const PLACES = [
   name:"Neighbor Bakehouse", kind:"Bakery", where:"Dogpatch, San Francisco",
   blurb:"My favorite bakery in the world. On a recent work trip to SF I walked an hour to get pastries for my team here, and it was worth every step.",
   order:"",
-  site:"https://neighborsf.com"
+  site:"https://neighborsf.com",
+  photos:["img/places/neighbor-bakehouse-01.jpg"]
+},
+{
+  name:"Deli Board", kind:"Sandwich shop", where:"SoMa, San Francisco",
+  blurb:"One of the great sandwiches in the United States, and a top three sandwich in the country for me. Piled high and wrapped in paper. I could talk about it for hours.",
+  order:"",
+  site:"",
+  photos:["img/places/deli-board-01.jpg"]
+},
+{
+  name:"Hard Eight BBQ", kind:"Barbecue joint", where:"Dallas, Texas",
+  blurb:"Texas barbecue where you pick your meat straight off a huge open pit. When I went around 2016 it was super, super delicious. A recent visit wasn't nearly as good, maybe an off day, but they also catered an event I was part of in Dallas and did a great job.",
+  order:"",
+  site:"",
+  photos:["img/places/hard-eight-01.jpg","img/places/hard-eight-02.jpg"]
 },
 {
   name:"6100 Bread", kind:"Bakery", where:"Santa Ana",
@@ -1432,14 +1452,22 @@ const GEAR = {
 const FEATURED = { slug:"thousand-layer-potatoes", label:"This month's featured recipe" };
 
 // Moonlight Table: food photos from big meals, with or without a recipe.
-// Photos go in img/table/. Add  recipe:"slug"  to link an entry to its recipe page.
+// Photos go in img/table/. Each group is a heading with its own entries (newest first).
+// Add  recipe:"slug"  to an entry to link it to its recipe page.
 const TABLE = [
-  {title:"Thanksgiving 2020", when:"November 2020",
-   text:"Thanksgiving at home: sliced roast beef, mashed potatoes, gravy, stuffing in the blue Dutch oven, a tray of pull-apart rolls, Brussels sprouts with pickled shallots, cranberry sauce and a big green salad. No recipes written down, just a really good dinner.",
-   photos:["img/table/thanksgiving-2020-01.jpg","img/table/thanksgiving-2020-02.jpg","img/table/thanksgiving-2020-03.jpg"]},
-  {title:"Par-baked Sicilian", when:"January 2021",
-   text:"A Sicilian I par-baked before topping, and one of the best pies I've made. I'm cooking it again to write the recipe down.",
-   photos:["img/sicilian/sicilian-01.jpg","img/sicilian/sicilian-06.jpg","img/sicilian/sicilian-03.jpg"], recipe:"par-baked-sicilian-pizza"}
+  {heading:"Thanksgiving through the years", text:"A different table every year, and never a recipe written down.", entries:[
+    {title:"Thanksgiving 2020", when:"November 2020",
+     text:"Sliced roast beef, mashed potatoes, gravy, stuffing in the blue Dutch oven, a tray of pull-apart rolls, Brussels sprouts with pickled shallots, cranberry sauce and a big green salad.",
+     photos:["img/table/thanksgiving-2020-01.jpg","img/table/thanksgiving-2020-02.jpg","img/table/thanksgiving-2020-03.jpg"]},
+    {title:"Thanksgiving 2015", when:"November 2015",
+     text:"A spatchcocked turkey, rubbed and cooked out on the grill until mahogany, then carved for the table with mashed potatoes, roasted Brussels sprouts, cranberry sauce, rolls and a double-crust pie for dessert.",
+     photos:["img/table/thanksgiving-2015-01.jpg","img/table/thanksgiving-2015-02.jpg","img/table/thanksgiving-2015-03.jpg","img/table/thanksgiving-2015-04.jpg","img/table/thanksgiving-2015-05.jpg","img/table/thanksgiving-2015-06.jpg"]}
+  ]},
+  {heading:"Waiting on a recipe", text:"Cooks I loved and will make again, this time with notes.", entries:[
+    {title:"Par-baked Sicilian", when:"January 2021",
+     text:"A Sicilian I par-baked before topping, and one of the best pies I've made. I'm cooking it again to write the recipe down.",
+     photos:["img/sicilian/sicilian-01.jpg","img/sicilian/sicilian-06.jpg","img/sicilian/sicilian-03.jpg"], recipe:"par-baked-sicilian-pizza"}
+  ]}
 ];
 
 const PIZZA_PHOTOS = [
@@ -1623,6 +1651,7 @@ function placeCard(p){
   const maps = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(p.name + " " + p.where);
   const rec = p.recipe ? RECIPES.find(r => r.slug === p.recipe) : null;
   return `<div class="place">
+    ${p.photos && p.photos.length ? gallery(p.photos, p.name) : ""}
     <div class="top"><span class="kind ${p.kind.toLowerCase()}">${esc(p.kind)}</span><span class="where">${esc(p.where)}</span></div>
     <h3>${esc(p.name)}</h3>
     <p>${esc(p.blurb)}</p>
@@ -1644,7 +1673,9 @@ function renderTable(){
     <p>Some of the best things I've cooked never got written down. This is where the photos from those meals live, and where a few of them wait for a recipe.</p>
   </section>
   <section class="wrap sec-body">
-    <div class="table-list">${TABLE.map(t => {
+    ${TABLE.map(g => `<div class="table-group">
+    <div class="section-head"><div><h2>${esc(g.heading)}</h2>${g.text ? `<p>${esc(g.text)}</p>` : ""}</div></div>
+    <div class="table-list">${g.entries.map(t => {
       const r = t.recipe && RECIPES.find(x => x.slug === t.recipe);
       return `<article class="table-entry">
         ${gallery(t.photos, t.title)}
@@ -1656,6 +1687,7 @@ function renderTable(){
         </div>
       </article>`;
     }).join("")}</div>
+    </div>`).join("")}
   </section>`;
   wireGalleries(app);
 }
@@ -1677,6 +1709,7 @@ function renderPlaces(){
     <div class="places">${list.map(placeCard).join("")}</div>
   </section>`;
   app.querySelectorAll(".chip").forEach(b => b.addEventListener("click", () => { placeFilter = b.dataset.kind; renderPlaces(); }));
+  wireGalleries(app);
 }
 
 function renderHome(){
@@ -1686,7 +1719,7 @@ function renderHome(){
   const rest = SECTIONS.filter(s => s.id !== "pizzeria");
   const tiles = [...rest.map(s => ({href:"#"+s.id, name:s.name, short:s.short, photo:s.photo})),
                  {href:"#provisions", name:"Moonlight Provisions", short:"Bakeries and restaurants I love."},
-                 {href:"#table", name:"Moonlight Table", short:"Food photos from big meals, recipe or not.", photo:TABLE[0].photos[0]}];
+                 {href:"#table", name:"Moonlight Table", short:"Food photos from big meals, recipe or not.", photo:TABLE[0].entries[0].photos[0]}];
   app.innerHTML = `
   <section class="hero-pz">
     ${montage()}
@@ -1778,6 +1811,7 @@ function renderHome(){
   document.getElementById("all-q").addEventListener("input", e => { homeQuery = e.target.value; drawAll(); });
   app.querySelector("[data-jump]").addEventListener("click", e => { e.preventDefault(); document.getElementById("all-recipes").scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"}); });
   drawAll();
+  wireGalleries(app);
 }
 
 function groupBlock(groups, kind, slug){
