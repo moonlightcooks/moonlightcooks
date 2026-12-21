@@ -529,6 +529,22 @@ const RECIPES = [
   related:["detroit-classic-pizza","chicago-tavern-pizza"]
 },
 {
+  slug:"cherry-tomato-focaccia",
+  title:"Cherry Tomato Focaccia",
+  cat:"Bread", band:"pizza", gear:"lloyd",
+  photo:"img/bread/focaccia-01.jpg", gallery:["img/bread/focaccia-02.jpg","img/bread/focaccia-03.jpg"],
+  soon:true,
+  soonText:"I made this with my Detroit dough, pressed into the same pans and topped with cherry tomatoes, rosemary and plenty of olive oil. Start with the dough from my base Detroit recipe. I'll write up the focaccia steps the next time I make it.",
+  blurb:"My Detroit dough, dimpled and baked as focaccia with blistered cherry tomatoes, rosemary and olive oil.",
+  intro:"Detroit dough is basically fried focaccia already, so one day I skipped the cheese and made actual focaccia: the same dough in the same pans, dimpled, loaded with halved cherry tomatoes, rosemary and a lot of olive oil.",
+  facts:[["Dough","My Detroit base dough"],["Recipe","Coming soon"]],
+  notes:[],
+  ingredients:[],
+  steps:[],
+  tips:[],
+  related:["detroit-classic-pizza","par-baked-sicilian-pizza"]
+},
+{
   slug:"chicago-tavern-pizza",
   title:"Chicago Tavern-Style Pizza with Sausage and Giardiniera",
   cat:"Pizza", band:"pizza",
@@ -707,7 +723,7 @@ const RECIPES = [
   slug:"detroit-classic-pizza",
   title:"Detroit-Style Pizza (My Base Recipe)",
   cat:"Pizza", band:"pizza", gear:"lloyd",
-  photo:"img/pizza/detroit-11.jpg", gallery:["img/pizza/detroit-05.jpg","img/pizza/detroit-04.jpg","img/pizza/detroit-08.jpg","img/pizza/detroit-03.jpg","img/pizza/detroit-12.jpg","img/pizza/detroit-13.jpg","img/pizza/detroit-14.jpg","img/pizza/detroit-15.jpg"],
+  photo:"img/pizza/detroit-11.jpg", gallery:["img/pizza/detroit-05.jpg","img/pizza/detroit-04.jpg","img/pizza/detroit-08.jpg","img/pizza/detroit-03.jpg","img/pizza/detroit-12.jpg","img/pizza/detroit-13.jpg","img/pizza/detroit-14.jpg","img/pizza/detroit-15.jpg","img/pizza/detroit-16.jpg","img/pizza/detroit-17.jpg"],
   blurb:"My perfected Detroit dough: 74% hydration, an optional 48-hour cold ferment, cheese edge to edge, and sauce on the side. Basically fried focaccia with cheese on top.",
   intro:"Detroit-style is famous for edge-to-edge cheese and sauce that goes on after the bake. It's essentially fried focaccia with cheese on top, and it's incredible. This is my base recipe, the result of years of reading recipes and practice, and the best pizza I've ever eaten. You can make it in a home oven; no pizza oven required. Make a big batch, because it freezes well.",
   facts:[["Makes","One 10×14 pan (other sizes below)"],["Hydration","74%"],["Ferment","Same day, or 48 hr cold"],["Bake","13–16 min at 500–550°F"]],
@@ -1075,6 +1091,35 @@ const RECIPES = [
   ],
   tips:["Use real saffron threads, not powder. 0.6 g is about a loose teaspoon, and a 0.01 g scale makes it easy.","Use Spanish-style chorizo, not soft Mexican chorizo. It's already cooked, so it only needs a minute or two.","Dry-packed scallops sear properly. Wet-packed ones steam.","In a wide 15 to 16-inch paella pan, you'll need closer to 6 cups of stock and a shorter simmer.","Pan con tomate is the perfect starter. Grate a few extra tomatoes while you're making the sofrito.","The socarrat sticks. A simmer of water and baking soda in the pot loosens it for cleanup."],
   related:["roasted-garlic-butter"]
+},
+{
+  slug:"model-bakery-english-muffins",
+  title:"Model Bakery English Muffins",
+  cat:"Breakfast", band:"sides",
+  photo:"img/bread/english-muffins-01.jpg", gallery:["img/bread/english-muffins-02.jpg"],
+  credit:{title:"This is Model Bakery's recipe.", text:"It's from the Model Bakery cookbook (Chronicle Books), shared by Serious Eats, and I follow it as written because it's so good. These are my notes, so cook from the original for the full method.", links:[["The recipe on Serious Eats","https://www.seriouseats.com/model-bakery-napa-english-muffin-recipe"]]},
+  blurb:"Big, puffy English muffins from Napa's Model Bakery, cooked in clarified butter and coated in cornmeal. A starter the night before, then a morning of rising and griddling.",
+  intro:"These are so good. They're the famous oversized English muffins from Model Bakery in Napa Valley, made from their recipe. A small starter sits in the fridge overnight, then the dough rises, gets shaped into rounds coated in cornmeal, and cooks slowly in a cast-iron skillet with clarified butter.",
+  facts:[["Makes","12 muffins"],["Starter","12 to 24 hr in the fridge"],["Rises","About 3 hr"],["Cook","About 12 min per batch"]],
+  notes:[],
+  ingredients:[
+    {group:"Starter (the night before)",items:["75 g bread flour","¼ cup water","¾ tsp instant yeast"]},
+    {group:"Dough",items:["1⅓ cups water","¾ tsp instant yeast","1 tbsp + 1 tsp extra-virgin olive oil","1½ tsp fine sea salt","About 510 g all-purpose flour","35 g yellow cornmeal, for coating","About 6 tbsp clarified butter, for the skillet"]}
+  ],
+  steps:[
+    {group:"The night before",items:[
+      "Stir the starter ingredients into a sticky dough, cover and refrigerate 12 to 24 hours."]},
+    {group:"Dough day",items:[
+      "In a stand mixer with the paddle, mix the starter, water, yeast, oil and salt until creamy, then add most of the flour for a soft, sticky dough. Cover and rest 20 minutes.",
+      "Add just enough of the remaining flour for a soft dough that barely clears the bowl, switch to the dough hook and knead about 8 minutes until smooth and tacky.",
+      "Let it rise in an oiled, covered bowl until nearly doubled, about 2 hours.",
+      "Cut into 12 pieces and shape into rounds. Coat both sides in cornmeal on a sheet pan, cover loosely and let rise until puffy, about 1 hour.",
+      "Cook in batches in a cast-iron skillet with clarified butter over medium heat, about 6 minutes per side, until deep brown and puffed. Add butter as needed and wipe out the cornmeal between batches.",
+      "Let them rest at least 20 minutes on paper towels before splitting. They finish cooking as they cool.",
+      "Split, toast and serve hot."]}
+  ],
+  tips:["They're thick, so toast them under the broiler or in a toaster oven.","Store airtight at room temperature for up to 2 days."],
+  related:["overnight-yeasted-pancakes","oven-bacon"]
 },
 {
   slug:"overnight-yeasted-pancakes",
@@ -1730,11 +1775,11 @@ const SECTIONS = [
 {id:"pizzeria", name:"Moonlight Pizzeria", tile:"pizza", short:"Detroit-style (gluten-free too) and Chicago tavern pies for a crowd.",
   sub:"Open for parties. Never for profit.",
   intro:"Pizza is the thing I'm known for. Detroit-style with crispy cheese edges (including a gluten-free version), and Chicago tavern-style, cracker-thin and party-cut. These are the pies I make for a crowd.",
-  recipes:["detroit-classic-pizza","detroit-supreme-pizza","gluten-free-detroit-pizza","chicago-tavern-pizza","potato-tavern-pizza","par-baked-sicilian-pizza"], soon:[]},
+  recipes:["detroit-classic-pizza","detroit-supreme-pizza","gluten-free-detroit-pizza","chicago-tavern-pizza","potato-tavern-pizza","par-baked-sicilian-pizza","cherry-tomato-focaccia"], soon:[]},
 {id:"kitchen", name:"Moonlight Kitchen", tile:"", short:"Roast chicken, shawarma, paella, baked ziti, pancakes and the sides that go with them.",
   sub:"Weeknights and big Sundays.",
   intro:"The home-cooking staples: dry-brined chicken with cracklings, shawarma off the spit, paella from a family recipe, baked ziti for a crowd, overnight pancakes, crispy thousand-layer potatoes, and the sides that go with all of it. For cookies and the blackberry crisp, head to Moonlight Sweets.",
-  recipes:["herb-chicken-cracklings","vertical-spit-shawarma","paella-mixta","baked-ziti-herb-chicken","thousand-layer-potatoes","brussels-sprouts-bacon-eggs","haricots-verts-garlic-butter","roasted-cauliflower-lemon-parmesan","cherry-feta-salad","overnight-yeasted-pancakes"], soon:[]},
+  recipes:["herb-chicken-cracklings","vertical-spit-shawarma","paella-mixta","baked-ziti-herb-chicken","thousand-layer-potatoes","brussels-sprouts-bacon-eggs","haricots-verts-garlic-butter","roasted-cauliflower-lemon-parmesan","cherry-feta-salad","overnight-yeasted-pancakes","model-bakery-english-muffins"], soon:[]},
 {id:"noodle-bar", name:"Moonlight Noodle Bar", tile:"noodle", short:"Vietnamese, Korean, Chinese, Thai and Japanese I'm learning.",
   sub:"Still learning. Getting better.",
   intro:"Asian cooking I've wanted to get good at for years. Some of these are full moons already; some are still waxing.",
