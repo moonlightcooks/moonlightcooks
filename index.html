@@ -151,6 +151,8 @@ nav.top a.pz{color:var(--ink);background:linear-gradient(135deg,rgba(91,140,255,
 .sec-hero .montage{opacity:.55}
 .sec-hero.has-pz::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(11,16,40,.7),rgba(11,16,40,.95))}
 .sec-hero .wrap{padding-top:64px;padding-bottom:40px}
+.sec-hero .cover{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:18px;border:1px solid var(--line);margin-bottom:22px}
+@media (min-width:761px){.sec-hero.has-cover .wrap{display:grid;grid-template-columns:1fr minmax(0,440px);column-gap:40px;align-content:center}.sec-hero.has-cover .wrap>*{grid-column:1}.sec-hero.has-cover .cover{grid-column:2;grid-row:1/span 5;align-self:center;margin:0}}
 .sec-body{padding-top:32px;padding-bottom:64px}
 .pantry-links{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 28px}
 .pantry-links a{font-size:.92rem;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 16px;text-decoration:none;color:var(--ink)}
@@ -1865,7 +1867,7 @@ const SECTIONS = [
   sub:"Crunch required.",
   intro:"Some of the dishes I'm proudest of live here.",
   recipes:["crispy-chicken-thigh-tacos","bacon-egg-breakfast-tacos","garlic-chili-lime-shrimp","beef-fajitas"], soon:["Hard tacos","Enchiladas","Burritos"]},
-{id:"sweets", name:"Moonlight Sweets", tile:"sweets", short:"Dessert: our wedding chocolate chip cookies and a jammy blackberry crisp.",
+{id:"sweets", name:"Moonlight Sweets", tile:"sweets", photo:"img/sweets/sweets-cover.jpg", photoAlt:"David throwing a shaka next to a giant waving Oreo cookie mascot", short:"Dessert: our wedding chocolate chip cookies and a jammy blackberry crisp.",
   sub:"Save room.",
   intro:"The dessert table. Right now it's the chocolate chip cookies from our wedding cookbook and a blackberry crisp I made from what was in the pantry, with a pecan pie recipe on the way.",
   recipes:["chocolate-chip-cookies","blackberry-oat-crisp","pecan-pie"], soon:[]},
@@ -1881,9 +1883,10 @@ function renderSection(s){
   const links = (s.links||[]).map(([label, slug]) => { const r = RECIPES.find(x => x.slug === slug); return r ? `<a href="#${slug}">${esc(label)}<small>in ${esc(r.title)} →</small></a>` : ""; }).join("");
   const pz = s.id === "pizzeria";
   app.innerHTML = `
-  <section class="sec-hero ${pz ? "has-pz" : ""}">
+  <section class="sec-hero ${pz ? "has-pz" : ""}${s.photo ? " has-cover" : ""}">
     ${pz ? montage() : ""}
     <div class="wrap hero">
+      ${s.photo ? `<img class="cover" src="${esc(s.photo)}" alt="${esc(s.photoAlt || "")}">` : ""}
       <h1>${esc(s.name)}</h1>
       <p class="sub">${esc(s.sub)}</p>
       <p>${esc(s.intro)}</p>
