@@ -903,6 +903,37 @@ const RECIPES = [
   related:["jasmine-rice-garlic-oil","garlicky-green-beans"]
 },
 {
+  slug:"black-cod-miso",
+  title:"Nobu's Black Cod with Miso",
+  cat:"Mains", band:"mains",
+  blurb:"Rich, buttery black cod marinated for two to three days in sweet miso, then broiled until browned and finished in the oven. Straight from Nobu's cookbook.",
+  intro:"This is the famous one from Nobu. Black cod sits in a sweet white miso marinade for a couple of days, then gets browned under the broiler and finished in the oven. There are only five ingredients plus a garnish, and almost all of the time is waiting, so start it two or three days before you want to eat it.",
+  facts:[["Serves","4"],["Marinate","2 to 3 days"],["Oven","400°F, 10–15 min"]],
+  credit:{title:"This is Nobu's recipe.", text:"It comes from Nobu: The Cookbook, by Nobuyuki Matsuhisa. All the credit goes to him. The amounts are from the book and the steps are in my own words, so get a copy for the original and everything else in it.", links:[["Nobu: The Cookbook","https://kodansha.us/book/nobu"]]},
+  notes:[],
+  ingredients:[
+    {group:"Sweet miso marinade (makes about 800 g, or 3 cups)",items:["¾ cup sake","¾ cup mirin","450 g white miso paste (about 2 cups)","225 g granulated sugar (about 1¼ cups)"]},
+    {group:"Fish",items:["4 black cod fillets, about 230 g (½ lb) each"]},
+    {group:"To serve",items:["4 stalks hajikami (Japanese pickled ginger shoots), 1 per plate"]}
+  ],
+  steps:[
+    {group:"2 to 3 days ahead",items:[
+      "Boil the sake and mirin in a medium saucepan over high heat for 20 seconds to cook off the alcohol.",
+      "Drop the heat to low and stir in the miso until it's completely smooth.",
+      "Turn the heat back to high, add the sugar and stir the whole time so the bottom doesn't scorch. As soon as the sugar dissolves, take it off the heat and let it cool to room temperature.",
+      "Spoon a few tablespoons of the cooled miso into a small jar and refrigerate it for serving, so it never touches the raw fish.",
+      "Pat the fillets very dry. Coat them all over with the rest of the miso in a glass dish, put a tight lid on it and refrigerate for 2 to 3 days."]},
+    {group:"Dinner",items:[
+      "Heat the oven to 400°F and get a broiler or grill hot.",
+      "Wipe the extra miso off the fish, but don't rinse it.",
+      "Broil or grill the fish until the surface browns. Stay close, because the sugar in the marinade can burn quickly.",
+      "Move it to the oven and bake 10 to 15 minutes, until it flakes easily.",
+      "Plate each fillet with a stalk of hajikami and a few drops of the miso you set aside."]}
+  ],
+  tips:["Black cod is also sold as sablefish.","If your oven and broiler are the same appliance, broil first, then switch it to bake at 400°F.","The book says the same marinade also works on salmon, beef and toro."],
+  related:["jasmine-rice-garlic-oil","garlicky-green-beans"]
+},
+{
   slug:"sous-vide-smoked-pulled-pork",
   title:"Sous Vide Pulled Pork with a Smoker (or Oven) Finish",
   cat:"Mains", band:"mains",
@@ -1820,7 +1851,7 @@ const SECTIONS = [
 {id:"noodle-bar", name:"Moonlight Noodle Bar", tile:"noodle", short:"Vietnamese, Korean, Chinese, Thai and Japanese I'm learning.",
   sub:"Still learning. Getting better.",
   intro:"Asian cooking I've wanted to get good at for years. Some of these are full moons already; some are still waxing.",
-  recipes:["lemongrass-pork-chops","korean-bbq-galbi-chicken","turkey-lettuce-wraps","garlicky-green-beans","girl-goat-green-beans","jasmine-rice-garlic-oil"], soon:["Garlic noodles","Chicken karaage","Moo shu noodles"]},
+  recipes:["lemongrass-pork-chops","korean-bbq-galbi-chicken","black-cod-miso","turkey-lettuce-wraps","garlicky-green-beans","girl-goat-green-beans","jasmine-rice-garlic-oil"], soon:["Garlic noodles","Chicken karaage","Moo shu noodles"]},
 {id:"meats", name:"Moonlight Meats", tile:"meats", short:"Steak and Wagyu, hot and fast: dry brines, hard sears and the grill.",
   sub:"Hot and fast.",
   intro:"My adventures with steak and Wagyu. This is grilling and searing: a good dry brine, a ripping-hot pan or grill, and a crust worth the smoke alarm. For low-and-slow barbecue, head to the Smokehouse.",
@@ -1840,7 +1871,7 @@ const SECTIONS = [
 {id:"pantry", name:"Moonlight Pantry", tile:"pantry", short:"Sauces, oils, garlic butter, rubs and oven bacon that make everything better.",
   sub:"The stuff that makes everything better.",
   intro:"The sauces, oils, butters and rubs that show up across the site. Some have their own recipe; the rest live inside the recipe they came from.",
-  recipes:["toum","roasted-garlic-butter","kewpie-aioli","meathead-bbq-sauce","oven-bacon"], links:[["Garlic oil","jasmine-rice-garlic-oil"],["Nước chấm","lemongrass-pork-chops"],["Fish sauce vinaigrette","girl-goat-green-beans"],["Italian herb rub","herb-chicken-cracklings"],["Tavern pizza sauce","chicago-tavern-pizza"],["Chicago-style sausage","chicago-tavern-pizza"],["French onion dip","thousand-layer-potatoes"],["Detroit pizza sauce","detroit-classic-pizza"],["Garlic cream sauce","potato-tavern-pizza"],["Ponzu","a5-wagyu-ny-strip"],["Peanut sauce","turkey-lettuce-wraps"],["Korean BBQ marinade","korean-bbq-galbi-chicken"],["Mexican chicken rub","crispy-chicken-thigh-tacos"],["Quick-pickled red onions","sous-vide-smoked-pulled-pork"],["Rendered Wagyu fat","sous-vide-wagyu-strip"]], soon:[]}
+  recipes:["toum","roasted-garlic-butter","kewpie-aioli","meathead-bbq-sauce","oven-bacon"], links:[["Garlic oil","jasmine-rice-garlic-oil"],["Nước chấm","lemongrass-pork-chops"],["Fish sauce vinaigrette","girl-goat-green-beans"],["Italian herb rub","herb-chicken-cracklings"],["Tavern pizza sauce","chicago-tavern-pizza"],["Chicago-style sausage","chicago-tavern-pizza"],["French onion dip","thousand-layer-potatoes"],["Detroit pizza sauce","detroit-classic-pizza"],["Garlic cream sauce","potato-tavern-pizza"],["Ponzu","a5-wagyu-ny-strip"],["Sweet miso marinade","black-cod-miso"],["Peanut sauce","turkey-lettuce-wraps"],["Korean BBQ marinade","korean-bbq-galbi-chicken"],["Mexican chicken rub","crispy-chicken-thigh-tacos"],["Quick-pickled red onions","sous-vide-smoked-pulled-pork"],["Rendered Wagyu fat","sous-vide-wagyu-strip"]], soon:[]}
 ];
 
 function renderSection(s){
