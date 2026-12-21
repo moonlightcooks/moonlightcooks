@@ -338,6 +338,20 @@ footer p{margin:0}
 .out .cheese-t td{font-weight:400;font-size:1rem}
 .out .cheese-t td:last-child{font-weight:700;font-size:1.1rem;color:var(--sky)}
 .cheese-t small{display:block;color:var(--muted);font-size:.8rem}
+.table-group + .table-group{margin-top:48px}
+.table-list{display:grid;gap:28px}
+.place .gal{margin:-4px -6px 4px}
+.place .r-photos{grid-auto-columns:100%}
+.place .r-photos img{border-radius:12px}
+.place .kind.sandwich,.place .kind.barbecue{color:var(--lav)}
+.place .kind.pizzeria{color:var(--sky)}
+.place .kind .closed{color:var(--muted);font-weight:500}
+.table-entry{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.table-entry .when{color:var(--muted);font-size:.85rem;text-transform:uppercase;letter-spacing:.08em;margin:0 0 4px}
+.table-entry .gal{margin:0}
+.table-entry h2{margin:0 0 8px}
+.table-entry .btn{margin-top:8px}
+@media (max-width:760px){.table-entry{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -354,6 +368,7 @@ footer p{margin:0}
       <a href="#sweets">Sweets</a>
       <a href="#pantry">Pantry</a>
       <a href="#provisions">Provisions</a>
+      <a href="#table">Table</a>
       <a href="#about-david">About</a>
     </nav>
     <a class="search-btn" href="#search" aria-label="Search recipes"></a>
@@ -498,10 +513,42 @@ const RECIPES = [
   related:["detroit-classic-pizza","gluten-free-detroit-pizza","chicago-tavern-pizza"]
 },
 {
+  slug:"par-baked-sicilian-pizza",
+  title:"Par-Baked Sicilian Pizza",
+  cat:"Pizza", band:"pizza",
+  photo:"img/sicilian/sicilian-01.jpg", gallery:["img/sicilian/sicilian-02.jpg","img/sicilian/sicilian-03.jpg","img/sicilian/sicilian-04.jpg","img/sicilian/sicilian-05.jpg","img/sicilian/sicilian-06.jpg","img/sicilian/sicilian-07.jpg","img/sicilian/sicilian-08.jpg","img/sicilian/sicilian-09.jpg","img/sicilian/sicilian-10.jpg","img/sicilian/sicilian-11.jpg","img/sicilian/sicilian-12.jpg"],
+  soon:true,
+  soonText:"I didn't write this one down, so the recipe is coming the next time I make it. For now, here's how it went, from dough to pepperoni cups.",
+  blurb:"A thick, airy Sicilian, par-baked until blistered and then loaded with cupped pepperoni. Recipe coming soon.",
+  intro:"A Sicilian pie from January 2021, and one of the best I've made. The dough took a few days, got stretched into pans, and par-baked on its own until it was blistered and golden. Then cheese and a carpet of cupped pepperoni went on for the final bake. I'm making it again so I can write it down properly.",
+  facts:[["Style","Sicilian, par-baked"],["Recipe","Coming soon"]],
+  notes:[],
+  ingredients:[],
+  steps:[],
+  tips:[],
+  related:["detroit-classic-pizza","chicago-tavern-pizza"]
+},
+{
+  slug:"cherry-tomato-focaccia",
+  title:"Cherry Tomato Focaccia",
+  cat:"Bread", band:"pizza", gear:"lloyd",
+  photo:"img/bread/focaccia-01.jpg", gallery:["img/bread/focaccia-02.jpg","img/bread/focaccia-03.jpg"],
+  soon:true,
+  soonText:"I made this with my Detroit dough, pressed into the same pans and topped with cherry tomatoes, rosemary and plenty of olive oil. Start with the dough from my base Detroit recipe. I'll write up the focaccia steps the next time I make it.",
+  blurb:"My Detroit dough, dimpled and baked as focaccia with blistered cherry tomatoes, rosemary and olive oil.",
+  intro:"Detroit dough is basically fried focaccia already, so one day I skipped the cheese and made actual focaccia: the same dough in the same pans, dimpled, loaded with halved cherry tomatoes, rosemary and a lot of olive oil.",
+  facts:[["Dough","My Detroit base dough"],["Recipe","Coming soon"]],
+  notes:[],
+  ingredients:[],
+  steps:[],
+  tips:[],
+  related:["detroit-classic-pizza","par-baked-sicilian-pizza"]
+},
+{
   slug:"chicago-tavern-pizza",
   title:"Chicago Tavern-Style Pizza with Sausage and Giardiniera",
   cat:"Pizza", band:"pizza",
-  photo:"img/pizza/tavern-06.jpg", gallery:["img/pizza/tavern-07.jpg","img/pizza/tavern-01.jpg","img/pizza/tavern-02.jpg","img/pizza/tavern-03.jpg","img/pizza/tavern-04.jpg","img/pizza/tavern-05.jpg"],
+  photo:"img/pizza/tavern-06.jpg", gallery:["img/pizza/tavern-07.jpg","img/pizza/tavern-01.jpg","img/pizza/tavern-02.jpg","img/pizza/tavern-03.jpg","img/pizza/tavern-04.jpg","img/pizza/tavern-05.jpg","img/pizza/tavern-08.jpg","img/pizza/tavern-09.jpg","img/pizza/tavern-10.jpg","img/pizza/tavern-11.jpg","img/pizza/tavern-12.jpg","img/pizza/tavern-13.jpg"],
   blurb:"Cracker-thin crust, sauce and cheese all the way to the edge, raw sausage pinched on top, party-cut into little squares. Kenji's recipe; my party pie.",
   intro:"This is the pizza I make when people come over. The crust is cracker-thin, the sauce and cheese go all the way to the edge, and it gets cut into little squares so everybody keeps reaching for one more. The work is easy but spread out: a cold ferment and an overnight cure are what make the crust crisp.",
   credit:{title:"This is Kenji's recipe.", text:"It comes from J. Kenji López-Alt, who spent five months studying Chicago thin-crust pizza for The New York Times. I didn't invent any of it. These are my notes from making it, so go cook from his original for the full method and the reasons behind every step.", links:[["Kenji's recipe on NYT Cooking","https://cooking.nytimes.com/recipes/1023971-chicago-thin-crust-tavern-style-pizza-with-sausage-and-giardiniera"],["Watch Kenji's video","https://share.google/0k3YvCBVQtiekQMEs"]]},
@@ -693,7 +740,7 @@ const RECIPES = [
   slug:"detroit-classic-pizza",
   title:"Detroit-Style Pizza (My Base Recipe)",
   cat:"Pizza", band:"pizza", gear:"lloyd",
-  photo:"img/pizza/detroit-11.jpg", gallery:["img/pizza/detroit-05.jpg","img/pizza/detroit-04.jpg","img/pizza/detroit-08.jpg","img/pizza/detroit-03.jpg"],
+  photo:"img/pizza/detroit-11.jpg", gallery:["img/pizza/detroit-05.jpg","img/pizza/detroit-04.jpg","img/pizza/detroit-08.jpg","img/pizza/detroit-03.jpg","img/pizza/detroit-12.jpg","img/pizza/detroit-13.jpg","img/pizza/detroit-14.jpg","img/pizza/detroit-15.jpg","img/pizza/detroit-16.jpg","img/pizza/detroit-17.jpg"],
   blurb:"My perfected Detroit dough: 74% hydration, an optional 48-hour cold ferment, cheese edge to edge, and sauce on the side. Basically fried focaccia with cheese on top.",
   intro:"Detroit-style is famous for edge-to-edge cheese and sauce that goes on after the bake. It's essentially fried focaccia with cheese on top, and it's incredible. This is my base recipe, the result of years of reading recipes and practice, and the best pizza I've ever eaten. You can make it in a home oven; no pizza oven required. Make a big batch, because it freezes well.",
   facts:[["Makes","One 10×14 pan (other sizes below)"],["Hydration","74%"],["Ferment","Same day, or 48 hr cold"],["Bake","13–16 min at 500–550°F"]],
@@ -906,7 +953,7 @@ const RECIPES = [
   slug:"sous-vide-bbq-ribs",
   title:"36-Hour Sous Vide BBQ Ribs",
   cat:"Mains", band:"mains",
-  photo:"img/ribs/ribs-01.jpg", gallery:["img/ribs/ribs-02.jpg","img/ribs/ribs-03.jpg","img/ribs/ribs-04.jpg","img/ribs/ribs-05.jpg","img/ribs/ribs-06.jpg","img/ribs/ribs-07.jpg","img/ribs/ribs-08.jpg","img/ribs/ribs-09.jpg","img/ribs/ribs-10.jpg"],
+  photo:"img/ribs/ribs-01.jpg", gallery:["img/ribs/ribs-02.jpg","img/ribs/ribs-03.jpg","img/ribs/ribs-04.jpg","img/ribs/ribs-05.jpg","img/ribs/ribs-06.jpg","img/ribs/ribs-07.jpg","img/ribs/ribs-08.jpg","img/ribs/ribs-09.jpg","img/ribs/ribs-10.jpg","img/ribs/ribs-11.jpg"],
   blurb:"Two racks of St. Louis spare ribs, salted and rubbed, cooked 36 hours at 145°F, then finished in the oven, on the grill or in the smoker with layers of sticky barbecue sauce. Inspired by Kenji.",
   intro:"This one is all Kenji's inspiration. His Food Lab guide to sous vide ribs is the best thing written on the subject, so I won't pretend to improve on it. I've just simplified it to how I actually make them. No homemade spice rub (a good store-bought pork rub does the job), no liquid smoke, and my own barbecue sauce. I cook mine 36 hours at 145°F, which gives you ribs that are incredibly meaty and juicy but still tender. And I've finished them every way: oven, grill and smoker. They're all great.",
   facts:[["Ribs","2 racks, St. Louis cut"],["Sous vide","36 hr at 145°F"],["Finish","30 min to 2 hr"],["Plan","2 days, mostly hands-off"]],
@@ -1063,6 +1110,35 @@ const RECIPES = [
   related:["roasted-garlic-butter"]
 },
 {
+  slug:"model-bakery-english-muffins",
+  title:"Model Bakery English Muffins",
+  cat:"Breakfast", band:"sides",
+  photo:"img/bread/english-muffins-01.jpg", gallery:["img/bread/english-muffins-02.jpg"],
+  credit:{title:"This is Model Bakery's recipe.", text:"It's from the Model Bakery cookbook (Chronicle Books), shared by Serious Eats, and I follow it as written because it's so good. These are my notes, so cook from the original for the full method.", links:[["The recipe on Serious Eats","https://www.seriouseats.com/model-bakery-napa-english-muffin-recipe"]]},
+  blurb:"Big, puffy English muffins from Napa's Model Bakery, cooked in clarified butter and coated in cornmeal. A starter the night before, then a morning of rising and griddling.",
+  intro:"These are so good. They're the famous oversized English muffins from Model Bakery in Napa Valley, made from their recipe. A small starter sits in the fridge overnight, then the dough rises, gets shaped into rounds coated in cornmeal, and cooks slowly in a cast-iron skillet with clarified butter.",
+  facts:[["Makes","12 muffins"],["Starter","12 to 24 hr in the fridge"],["Rises","About 3 hr"],["Cook","About 12 min per batch"]],
+  notes:[],
+  ingredients:[
+    {group:"Starter (the night before)",items:["75 g bread flour","¼ cup water","¾ tsp instant yeast"]},
+    {group:"Dough",items:["1⅓ cups water","¾ tsp instant yeast","1 tbsp + 1 tsp extra-virgin olive oil","1½ tsp fine sea salt","About 510 g all-purpose flour","35 g yellow cornmeal, for coating","About 6 tbsp clarified butter, for the skillet"]}
+  ],
+  steps:[
+    {group:"The night before",items:[
+      "Stir the starter ingredients into a sticky dough, cover and refrigerate 12 to 24 hours."]},
+    {group:"Dough day",items:[
+      "In a stand mixer with the paddle, mix the starter, water, yeast, oil and salt until creamy, then add most of the flour for a soft, sticky dough. Cover and rest 20 minutes.",
+      "Add just enough of the remaining flour for a soft dough that barely clears the bowl, switch to the dough hook and knead about 8 minutes until smooth and tacky.",
+      "Let it rise in an oiled, covered bowl until nearly doubled, about 2 hours.",
+      "Cut into 12 pieces and shape into rounds. Coat both sides in cornmeal on a sheet pan, cover loosely and let rise until puffy, about 1 hour.",
+      "Cook in batches in a cast-iron skillet with clarified butter over medium heat, about 6 minutes per side, until deep brown and puffed. Add butter as needed and wipe out the cornmeal between batches.",
+      "Let them rest at least 20 minutes on paper towels before splitting. They finish cooking as they cool.",
+      "Split, toast and serve hot."]}
+  ],
+  tips:["They're thick, so toast them under the broiler or in a toaster oven.","Store airtight at room temperature for up to 2 days."],
+  related:["overnight-yeasted-pancakes","oven-bacon"]
+},
+{
   slug:"overnight-yeasted-pancakes",
   title:"Overnight Yeasted Pancakes",
   cat:"Breakfast", band:"sides",
@@ -1212,6 +1288,54 @@ const RECIPES = [
     "Set the sheet on a wire rack for 10 minutes, then move the cookies onto the rack to finish cooling."]}],
   tips:[],
   related:["overnight-yeasted-pancakes"]
+},
+{
+  slug:"pecan-pie",
+  title:"Pecan Pie",
+  cat:"Dessert", band:"sauces",
+  photo:"img/sweets/pecan-pie-01.jpg",
+  soon:true,
+  soonText:"I made this a while back and didn't write it down. The recipe is coming the next time I bake one.",
+  blurb:"Rings of pecans with a little chocolate in the middle. Recipe coming soon.",
+  intro:"A pecan pie I made a while back, with the pecans laid out in rings and a little pile of chocolate in the center. I'll write it down properly the next time I make it.",
+  facts:[["Recipe","Coming soon"]],
+  notes:[],
+  ingredients:[],
+  steps:[],
+  tips:[],
+  related:["blackberry-oat-crisp","chocolate-chip-cookies"]
+},
+{
+  slug:"lamb-chops",
+  title:"Lamb Chops",
+  cat:"Mains", band:"mains",
+  photo:"img/lamb/lamb-chops-01.jpg", gallery:["img/lamb/lamb-chops-02.jpg","img/lamb/lamb-chops-03.jpg"],
+  soon:true,
+  soonText:"We made this dinner years ago and it was absolutely delicious. The recipe is coming soon.",
+  blurb:"Lamb chops with a good crust, pink in the middle, with a yogurt sauce, warm pita and a cherry salad. Recipe coming soon.",
+  intro:"A lamb chop dinner we made around 2018: chops with a deep brown crust and pink inside, a yogurt sauce with olive oil, warm pita, and a cherry and feta salad on the side. Eight years later I still think about it.",
+  facts:[["Recipe","Coming soon"]],
+  notes:[],
+  ingredients:[],
+  steps:[],
+  tips:[],
+  related:["cherry-feta-salad","sous-vide-wagyu-strip"]
+},
+{
+  slug:"cherry-feta-salad",
+  title:"Cherry and Feta Salad",
+  cat:"Sides", band:"sides",
+  photo:"img/lamb/cherry-salad-01.jpg", gallery:["img/lamb/lamb-chops-02.jpg"],
+  soon:true,
+  soonText:"We made this with the lamb chops years ago and loved it. The recipe is coming soon.",
+  blurb:"Cherries, crumbled feta and peppery greens in a big wooden bowl. Recipe coming soon.",
+  intro:"The salad from our lamb chop dinner around 2018: cherries, lots of crumbled feta and peppery greens. Bright, salty and sweet, and perfect next to rich lamb.",
+  facts:[["Recipe","Coming soon"]],
+  notes:[],
+  ingredients:[],
+  steps:[],
+  tips:[],
+  related:["lamb-chops"]
 },
 {
   slug:"blackberry-oat-crisp",
@@ -1367,7 +1491,128 @@ const PLACES = [
   name:"Neighbor Bakehouse", kind:"Bakery", where:"Dogpatch, San Francisco",
   blurb:"My favorite bakery in the world. On a recent work trip to SF I walked an hour to get pastries for my team here, and it was worth every step.",
   order:"",
-  site:"https://neighborsf.com"
+  site:"https://neighborsf.com",
+  photos:["img/places/neighbor-bakehouse-01.jpg","img/places/neighbor-bakehouse-02.jpg","img/places/neighbor-bakehouse-03.jpg"]
+},
+{
+  name:"Deli Board", kind:"Sandwich shop", where:"SoMa, San Francisco",
+  blurb:"One of the great sandwiches in the United States, and a top three sandwich in the country for me. Piled high and wrapped in paper. I could talk about it for hours.",
+  order:"",
+  site:"",
+  photos:["img/places/deli-board-02.jpg","img/places/deli-board-01.jpg"]
+},
+{
+  name:"Katz's Delicatessen", kind:"Sandwich shop", where:"Lower East Side, New York",
+  blurb:"The classic New York deli: a sandwich piled high on rye, with pickles on the side. Absolutely delicious, and easily one of my top three sandwiches in the country.",
+  order:"",
+  site:"https://katzsdelicatessen.com",
+  photos:["img/places/katz-01.jpg"]
+},
+{
+  name:"Hard Eight BBQ", kind:"Barbecue joint", where:"Dallas, Texas",
+  blurb:"Texas barbecue where you pick your meat straight off a huge open pit. When I went around 2016 it was super, super delicious. A recent visit wasn't nearly as good, maybe an off day, but they also catered an event I was part of in Dallas and did a great job.",
+  order:"",
+  site:"",
+  photos:["img/places/hard-eight-01.jpg","img/places/hard-eight-02.jpg"]
+},
+{
+  name:"Kabuto", kind:"Restaurant", where:"Chinatown, Las Vegas",
+  blurb:"My favorite Japanese restaurant I've ever been to in my life. Edomae sushi, one piece at a time, across the counter. It's very expensive and it's amazing. Call them for a reservation. I can't recommend it enough.",
+  order:"",
+  site:"",
+  photos:["img/places/kabuto-01.jpg"]
+},
+{
+  name:"Vesta", kind:"Pizzeria", where:"Redwood City",
+  blurb:"An underrated pizza restaurant and one of the best pizza places in the Bay Area, or anywhere, really. Don't skip the grilled carrots.",
+  order:"The grilled carrots",
+  site:"",
+  photos:["img/places/vesta-01.jpg"]
+},
+{
+  name:"Cheese Board Pizza", kind:"Pizzeria", where:"Shattuck Ave, Berkeley",
+  blurb:"Incredible pizza, absolutely incredible. The worker-owned Cheese Board Collective makes one vegetarian pie a day, thin and loaded, with a lime wedge or two to squeeze over the top. I can't recommend it enough.",
+  order:"Whatever pie they're making today",
+  site:"https://cheeseboardcollective.coop",
+  photos:["img/places/cheeseboard-01.jpg"]
+},
+{
+  name:"Garaje", kind:"Restaurant", where:"SoMa, San Francisco",
+  blurb:"A highlight of mine for sure. I've thrown parties here and even bought the place out. The people are great, the food is solid and the beers are super good. I can't recommend it enough.",
+  order:"",
+  site:"",
+  photos:["img/places/garaje-01.jpg"]
+},
+{
+  name:"Seoul Garden", kind:"Restaurant", where:"Japantown, San Francisco",
+  blurb:"The first Korean barbecue I ever had, back around 2001 when we'd just moved to San Francisco. My friend Joeri, who knew Korea, kept bringing me here, and it's where I drank my first Hite. I've had better Korean barbecue since, in Seoul and at Cote in New York, the best I've ever had. But this place has a special spot in my heart.",
+  order:"",
+  site:"",
+  photos:["img/places/seoul-garden-01.jpg"]
+},
+{
+  name:"Bonchon", kind:"Restaurant", where:"Locations across the U.S.",
+  blurb:"Korean fried chicken: shatteringly crisp, glazed in soy garlic or spicy. It's a chain, and I love it anyway. So good. The drumsticks come with pickled radish on the side, and that's me out front, pointing at the sign.",
+  order:"",
+  site:"https://bonchon.com",
+  photos:["img/places/bonchon-02.jpg","img/places/bonchon-01.jpg"]
+},
+{
+  name:"Ninfa's on Navigation", kind:"Restaurant", where:"Navigation Blvd, Houston",
+  blurb:"One of my top recommendations anywhere. A Houston Mexican institution, and the fajitas are the bomb. Part of the reason is right there in the window: the flour tortillas are made by hand all day long.",
+  order:"The fajitas",
+  site:"",
+  photos:["img/places/ninfas-01.jpg"]
+},
+{
+  name:"Mariscos Jalisco", kind:"Restaurant", where:"Downtown Los Angeles",
+  blurb:"A seafood truck that's absolutely ridiculous. The shrimp tacos are unbelievable, and everything that comes off the truck is that good. Grab a plate, find a ledge, squeeze some lime.",
+  order:"The shrimp tacos",
+  site:"",
+  photos:["img/places/mariscos-jalisco-01.jpg","img/places/mariscos-jalisco-02.jpg"]
+},
+{
+  name:"Jim's South St.", kind:"Sandwich shop", where:"South Street, Philadelphia",
+  blurb:"The greatest cheesesteak I've ever had in my life. Thin-sliced steak and a mountain of onions on a huge flat-top, then your pick of Whiz, American or provolone. I can't recommend it enough, and these pictures make me hungry every time.",
+  order:"A cheesesteak with onions",
+  site:"",
+  photos:["img/places/jims-01.jpg","img/places/jims-02.jpg","img/places/jims-03.jpg","img/places/jims-04.jpg"]
+},
+{
+  name:"¡Salud! Tacos", kind:"Restaurant", where:"Barrio Logan, San Diego", closed:true,
+  blurb:"Gone, and still missed. Salud was an amazing taco spot in Barrio Logan, and I recommended it to everyone. A situation with the landlord closed it. If they ever open again, I'll be first in line.",
+  order:"",
+  site:"",
+  photos:["img/places/salud-01.jpg","img/places/salud-02.jpg"]
+},
+{
+  name:"Wursthall", kind:"Restaurant", where:"San Mateo", closed:true,
+  blurb:"Another one gone. I loved Wursthall: a bright German-style beer hall with great beer, a giant soft pretzel, sausages and roasted bone marrow with toast. It closed, unfortunately, and I miss it.",
+  order:"",
+  site:"",
+  photos:["img/places/wursthall-01.jpg","img/places/wursthall-02.jpg","img/places/wursthall-03.jpg","img/places/wursthall-04.jpg"]
+},
+{
+  name:"Animal", kind:"Restaurant", where:"Fairfax Ave, Los Angeles", closed:true,
+  blurb:"My favorite restaurant of all time, anywhere. Animal cooked bold, fearless food: chicken liver toast, spicy beef tendon chips, veal brains with vadouvan, on a menu that changed all the time and never played it safe. It closed, and I miss it so much. This is the corner of a menu I kept from a dinner in June 2018. Thank you, Animal.",
+  order:"",
+  site:"",
+  photos:["img/places/animal-01.jpg"]
+},
+{
+  name:"Via 313", kind:"Pizzeria", where:"Austin, Texas",
+  blurb:"Where my Detroit-style obsession started, in December 2016. I spotted their trailer walking to a team dinner, came back after and bought a pie anyway, ate it in my hotel room, ate the rest cold for breakfast, then went back for a fresh one at lunch. That's when I thought: they're not doing magic in that truck. What are they doing? I've been chasing that pie ever since. I'll admit I make it better now, but Via 313 is the reason I make it at all.",
+  order:"A Detroit-style pie, of course",
+  site:"https://www.via313.com",
+  recipe:"detroit-classic-pizza",
+  photos:["img/places/via-313-01.jpg","img/places/via-313-02.jpg"]
+},
+{
+  name:"Veracruz All Natural", kind:"Restaurant", where:"Austin area, Texas",
+  blurb:"Some incredible breakfast tacos. I found them on the same Austin trip that got me hooked on Via 313, back when they were just this one little truck. They have a few spots around Austin now. Highly recommended if you're anywhere nearby.",
+  order:"Breakfast tacos",
+  site:"",
+  photos:["img/places/veracruz-01.jpg","img/places/veracruz-02.jpg"]
 },
 {
   name:"6100 Bread", kind:"Bakery", where:"Santa Ana",
@@ -1401,7 +1646,8 @@ const ABOUT = {
   body:[
     "I'm David. I live in Capo Beach with my family, and I cook a lot: Detroit-style and tavern-style pizza for parties, sous vide and smoked meats, tacos and burritos, and lately, Asian dishes I've wanted to learn for years.",
     "This site is where I keep the recipes that earned a second round. Most of them I worked out at the stove with Claude, asking questions as I went, then tweaked based on how dinner actually turned out. The notes on each recipe are those tweaks.",
-    "It's also home to Moonlight Provisions, the bakeries and restaurants I'm always telling friends about."
+    "The pizza started on a work trip to Austin in 2016, when a Via 313 trailer served me my first Detroit-style pie. I ate it that night, again cold the next morning, and went back for another at lunch, wondering what they were doing in that truck. I've been working it out at home ever since.",
+    "The site is also home to Moonlight Provisions, the bakeries and restaurants I'm always telling friends about."
   ],
   moon:[
     "I grew up in Encinitas, and Moonlight Beach was the first real beach I knew. It's my happy place and part of my DNA, and the beach has been a big part of my life ever since. There are places in the world I love more, but not many that are more me.",
@@ -1443,6 +1689,30 @@ const GEAR = {
 
 // Featured recipe at the top of the home page. Change the slug to feature another one.
 const FEATURED = { slug:"thousand-layer-potatoes", label:"This month's featured recipe" };
+
+// Moonlight Table: food photos from big meals, with or without a recipe.
+// Photos go in img/table/. Each group is a heading with its own entries (newest first).
+// Add  recipe:"slug"  to an entry to link it to its recipe page.
+const TABLE = [
+  {heading:"Thanksgiving through the years", text:"A different table every year, and never a recipe written down.", entries:[
+    {title:"Thanksgiving 2020", when:"November 2020",
+     text:"Sliced roast beef, mashed potatoes, gravy, stuffing in the blue Dutch oven, a tray of pull-apart rolls, Brussels sprouts with pickled shallots, cranberry sauce and a big green salad.",
+     photos:["img/table/thanksgiving-2020-01.jpg","img/table/thanksgiving-2020-02.jpg","img/table/thanksgiving-2020-03.jpg"]},
+    {title:"Thanksgiving 2015", when:"November 2015",
+     text:"A spatchcocked turkey, rubbed and cooked out on the grill until mahogany, then carved for the table with mashed potatoes, roasted Brussels sprouts, cranberry sauce, rolls and a double-crust pie for dessert.",
+     photos:["img/table/thanksgiving-2015-01.jpg","img/table/thanksgiving-2015-02.jpg","img/table/thanksgiving-2015-03.jpg","img/table/thanksgiving-2015-04.jpg","img/table/thanksgiving-2015-05.jpg","img/table/thanksgiving-2015-06.jpg"]}
+  ]},
+  {heading:"Travel", text:"Favorite things we ate on the road. I don't always remember what they were called.", entries:[
+    {title:"Thailand", when:"March 2017",
+     text:"Some of our favorite plates from the trip: satay skewers served standing up in a pineapple by the pool, and a stir-fry loaded with basil and fresh chilies, with jasmine rice and cucumber on the side.",
+     photos:["img/table/thailand-2017-01.jpg","img/table/thailand-2017-02.jpg","img/table/thailand-2017-03.jpg"]}
+  ]},
+  {heading:"Waiting on a recipe", text:"Cooks I loved and will make again, this time with notes.", entries:[
+    {title:"Par-baked Sicilian", when:"January 2021",
+     text:"A Sicilian I par-baked before topping, and one of the best pies I've made. I'm cooking it again to write the recipe down.",
+     photos:["img/sicilian/sicilian-01.jpg","img/sicilian/sicilian-06.jpg","img/sicilian/sicilian-03.jpg"], recipe:"par-baked-sicilian-pizza"}
+  ]}
+];
 
 const PIZZA_PHOTOS = [
   "img/pizza/detroit-01.jpg",
@@ -1542,11 +1812,11 @@ const SECTIONS = [
 {id:"pizzeria", name:"Moonlight Pizzeria", tile:"pizza", short:"Detroit-style (gluten-free too) and Chicago tavern pies for a crowd.",
   sub:"Open for parties. Never for profit.",
   intro:"Pizza is the thing I'm known for. Detroit-style with crispy cheese edges (including a gluten-free version), and Chicago tavern-style, cracker-thin and party-cut. These are the pies I make for a crowd.",
-  recipes:["detroit-classic-pizza","detroit-supreme-pizza","gluten-free-detroit-pizza","chicago-tavern-pizza","potato-tavern-pizza"], soon:[]},
+  recipes:["detroit-classic-pizza","detroit-supreme-pizza","gluten-free-detroit-pizza","chicago-tavern-pizza","potato-tavern-pizza","par-baked-sicilian-pizza","cherry-tomato-focaccia"], soon:[]},
 {id:"kitchen", name:"Moonlight Kitchen", tile:"", short:"Roast chicken, shawarma, paella, baked ziti, pancakes and the sides that go with them.",
   sub:"Weeknights and big Sundays.",
   intro:"The home-cooking staples: dry-brined chicken with cracklings, shawarma off the spit, paella from a family recipe, baked ziti for a crowd, overnight pancakes, crispy thousand-layer potatoes, and the sides that go with all of it. For cookies and the blackberry crisp, head to Moonlight Sweets.",
-  recipes:["herb-chicken-cracklings","vertical-spit-shawarma","paella-mixta","baked-ziti-herb-chicken","thousand-layer-potatoes","brussels-sprouts-bacon-eggs","haricots-verts-garlic-butter","roasted-cauliflower-lemon-parmesan","overnight-yeasted-pancakes"], soon:[]},
+  recipes:["herb-chicken-cracklings","vertical-spit-shawarma","paella-mixta","baked-ziti-herb-chicken","thousand-layer-potatoes","brussels-sprouts-bacon-eggs","haricots-verts-garlic-butter","roasted-cauliflower-lemon-parmesan","cherry-feta-salad","overnight-yeasted-pancakes","model-bakery-english-muffins"], soon:[]},
 {id:"noodle-bar", name:"Moonlight Noodle Bar", tile:"noodle", short:"Vietnamese, Korean, Chinese, Thai and Japanese I'm learning.",
   sub:"Still learning. Getting better.",
   intro:"Asian cooking I've wanted to get good at for years. Some of these are full moons already; some are still waxing.",
@@ -1554,7 +1824,7 @@ const SECTIONS = [
 {id:"meats", name:"Moonlight Meats", tile:"meats", short:"Steak and Wagyu, hot and fast: dry brines, hard sears and the grill.",
   sub:"Hot and fast.",
   intro:"My adventures with steak and Wagyu. This is grilling and searing: a good dry brine, a ripping-hot pan or grill, and a crust worth the smoke alarm. For low-and-slow barbecue, head to the Smokehouse.",
-  recipes:["a5-wagyu-ny-strip","sous-vide-wagyu-strip","korean-bbq-galbi-chicken","kettle-rotisserie-gyros"], soon:[]},
+  recipes:["a5-wagyu-ny-strip","sous-vide-wagyu-strip","korean-bbq-galbi-chicken","lamb-chops","kettle-rotisserie-gyros"], soon:[]},
 {id:"smokehouse", name:"Moonlight Smokehouse", tile:"smoke", short:"Barbecue, low and slow: the smoker, with sous vide doing the long part.",
   sub:"Low and slow, when life allows.",
   intro:"This is barbecue: smoke, bark and patience. I can't babysit an all-day smoke these days, so this is where the smoker and sous vide team up. Steaks and grilling live in Moonlight Meats.",
@@ -1565,8 +1835,8 @@ const SECTIONS = [
   recipes:["crispy-chicken-thigh-tacos","bacon-egg-breakfast-tacos","garlic-chili-lime-shrimp"], soon:["Hard tacos","Enchiladas","Burritos"]},
 {id:"sweets", name:"Moonlight Sweets", tile:"sweets", short:"Dessert: our wedding chocolate chip cookies and a jammy blackberry crisp.",
   sub:"Save room.",
-  intro:"The dessert table. Right now it's the chocolate chip cookies from our wedding cookbook and a blackberry crisp I made from what was in the pantry. More is on the way.",
-  recipes:["chocolate-chip-cookies","blackberry-oat-crisp"], soon:[]},
+  intro:"The dessert table. Right now it's the chocolate chip cookies from our wedding cookbook and a blackberry crisp I made from what was in the pantry, with a pecan pie recipe on the way.",
+  recipes:["chocolate-chip-cookies","blackberry-oat-crisp","pecan-pie"], soon:[]},
 {id:"pantry", name:"Moonlight Pantry", tile:"pantry", short:"Sauces, oils, garlic butter, rubs and oven bacon that make everything better.",
   sub:"The stuff that makes everything better.",
   intro:"The sauces, oils, butters and rubs that show up across the site. Some have their own recipe; the rest live inside the recipe they came from.",
@@ -1625,16 +1895,45 @@ function placeCard(p){
   const maps = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(p.name + " " + p.where);
   const rec = p.recipe ? RECIPES.find(r => r.slug === p.recipe) : null;
   return `<div class="place">
-    <div class="top"><span class="kind ${p.kind.toLowerCase()}">${esc(p.kind)}</span><span class="where">${esc(p.where)}</span></div>
+    ${p.photos && p.photos.length ? gallery(p.photos, p.name) : ""}
+    <div class="top"><span class="kind ${p.kind.toLowerCase()}">${esc(p.kind)}${p.closed ? ` <span class="closed">· Closed</span>` : ""}</span><span class="where">${esc(p.where)}</span></div>
     <h3>${esc(p.name)}</h3>
     <p>${esc(p.blurb)}</p>
     ${p.order ? `<p class="order"><b>Get</b>${esc(p.order)}</p>` : ""}
     <div class="links">
-      <a href="${maps}" target="_blank" rel="noopener">Map ↗</a>
+      ${p.closed ? "" : `<a href="${maps}" target="_blank" rel="noopener">Map ↗</a>`}
       ${p.site ? `<a href="${esc(p.site)}" target="_blank" rel="noopener">Website ↗</a>` : ""}
       ${rec ? `<a href="#${rec.slug}">My version at home →</a>` : ""}
     </div>
   </div>`;
+}
+
+function renderTable(){
+  document.title = "Moonlight Table · " + SITE;
+  app.innerHTML = `
+  <section class="wrap hero">
+    <h1>Moonlight Table</h1>
+    <p class="sub">No recipe. Still worth a picture.</p>
+    <p>Some of the best things I've cooked never got written down. This is where the photos from those meals live, and where a few of them wait for a recipe.</p>
+  </section>
+  <section class="wrap sec-body">
+    ${TABLE.map(g => `<div class="table-group">
+    <div class="section-head"><div><h2>${esc(g.heading)}</h2>${g.text ? `<p>${esc(g.text)}</p>` : ""}</div></div>
+    <div class="table-list">${g.entries.map(t => {
+      const r = t.recipe && RECIPES.find(x => x.slug === t.recipe);
+      return `<article class="table-entry">
+        ${gallery(t.photos, t.title)}
+        <div class="body">
+          <p class="when">${esc(t.when)}</p>
+          <h2>${esc(t.title)}</h2>
+          <p>${esc(t.text)}</p>
+          ${r ? `<a class="btn ghost" href="#${r.slug}">${r.soon ? "See the cook (recipe coming soon)" : "Get the recipe"} →</a>` : ""}
+        </div>
+      </article>`;
+    }).join("")}</div>
+    </div>`).join("")}
+  </section>`;
+  wireGalleries(app);
 }
 
 function renderPlaces(){
@@ -1654,6 +1953,7 @@ function renderPlaces(){
     <div class="places">${list.map(placeCard).join("")}</div>
   </section>`;
   app.querySelectorAll(".chip").forEach(b => b.addEventListener("click", () => { placeFilter = b.dataset.kind; renderPlaces(); }));
+  wireGalleries(app);
 }
 
 function renderHome(){
@@ -1662,7 +1962,8 @@ function renderHome(){
   const pies = pizzeria.recipes.map(slug => RECIPES.find(r => r.slug === slug)).filter(Boolean);
   const rest = SECTIONS.filter(s => s.id !== "pizzeria");
   const tiles = [...rest.map(s => ({href:"#"+s.id, name:s.name, short:s.short, photo:s.photo})),
-                 {href:"#provisions", name:"Moonlight Provisions", short:"Bakeries and restaurants I love."}];
+                 {href:"#provisions", name:"Moonlight Provisions", short:"Bakeries and restaurants I love."},
+                 {href:"#table", name:"Moonlight Table", short:"Food photos from big meals, recipe or not.", photo:TABLE[0].entries[0].photos[0]}];
   app.innerHTML = `
   <section class="hero-pz">
     ${montage()}
@@ -1754,6 +2055,7 @@ function renderHome(){
   document.getElementById("all-q").addEventListener("input", e => { homeQuery = e.target.value; drawAll(); });
   app.querySelector("[data-jump]").addEventListener("click", e => { e.preventDefault(); document.getElementById("all-recipes").scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"}); });
   drawAll();
+  wireGalleries(app);
 }
 
 function groupBlock(groups, kind, slug){
@@ -1965,6 +2267,7 @@ function route(){
   else if (h === "about-david") renderAbout();
   else if (h === "dough-calculator" || h === "dough-calculator-gf") { calc.type = h.endsWith("-gf") ? "gf" : "classic"; if (calc.type === "gf" && !calc.qty["10x14"] && !calc.qty["6x6"] && !calc.qty.custom) calc.qty["8x10"] = 2; renderCalc(); }
   else if (h === "places" || h === "provisions") renderPlaces();
+  else if (h === "table") renderTable();
   else if (SECTIONS.some(s => s.id === h)) renderSection(SECTIONS.find(s => s.id === h));
   else renderHome();
   window.scrollTo(0,0);
