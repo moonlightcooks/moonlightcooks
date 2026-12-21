@@ -344,6 +344,7 @@ footer p{margin:0}
 .place .r-photos{grid-auto-columns:100%}
 .place .r-photos img{border-radius:12px}
 .place .kind.sandwich,.place .kind.barbecue{color:var(--lav)}
+.place .kind.pizzeria{color:var(--sky)}
 .table-entry{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
 .table-entry .when{color:var(--muted);font-size:.85rem;text-transform:uppercase;letter-spacing:.08em;margin:0 0 4px}
 .table-entry .gal{margin:0}
@@ -1370,11 +1371,39 @@ const PLACES = [
   photos:["img/places/deli-board-01.jpg"]
 },
 {
+  name:"Katz's Delicatessen", kind:"Sandwich shop", where:"Lower East Side, New York",
+  blurb:"The classic New York deli: a sandwich piled high on rye, with pickles on the side. Absolutely delicious, and easily one of my top three sandwiches in the country.",
+  order:"",
+  site:"https://katzsdelicatessen.com",
+  photos:["img/places/katz-01.jpg"]
+},
+{
   name:"Hard Eight BBQ", kind:"Barbecue joint", where:"Dallas, Texas",
   blurb:"Texas barbecue where you pick your meat straight off a huge open pit. When I went around 2016 it was super, super delicious. A recent visit wasn't nearly as good, maybe an off day, but they also catered an event I was part of in Dallas and did a great job.",
   order:"",
   site:"",
   photos:["img/places/hard-eight-01.jpg","img/places/hard-eight-02.jpg"]
+},
+{
+  name:"Kabuto", kind:"Restaurant", where:"Chinatown, Las Vegas",
+  blurb:"My favorite Japanese restaurant I've ever been to in my life. Edomae sushi, one piece at a time, across the counter. It's very expensive and it's amazing. Call them for a reservation. I can't recommend it enough.",
+  order:"",
+  site:"",
+  photos:["img/places/kabuto-01.jpg"]
+},
+{
+  name:"Vesta", kind:"Pizzeria", where:"Redwood City",
+  blurb:"An underrated pizza restaurant and one of the best pizza places in the Bay Area, or anywhere, really. Don't skip the grilled carrots.",
+  order:"The grilled carrots",
+  site:"",
+  photos:["img/places/vesta-01.jpg"]
+},
+{
+  name:"Garaje", kind:"Restaurant", where:"SoMa, San Francisco",
+  blurb:"A highlight of mine for sure. I've thrown parties here and even bought the place out. The people are great, the food is solid and the beers are super good. I can't recommend it enough.",
+  order:"",
+  site:"",
+  photos:["img/places/garaje-01.jpg"]
 },
 {
   name:"6100 Bread", kind:"Bakery", where:"Santa Ana",
