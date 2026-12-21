@@ -596,7 +596,7 @@ const RECIPES = [
   steps:[
     {group:"The night before",items:[
       "Whisk the spice blend, yogurt, olive oil, lemon juice, garlic, salt and vinegar. Coat the thighs and refrigerate overnight.",
-      "Make the toum: blend the garlic and salt in a food processor to a paste. With the motor running, drizzle in the oil very slowly, alternating with splashes of lemon juice and ice water, until thick, white and fluffy (10 to 15 minutes). Refrigerate; it's better the next day."]},
+      "Make the toum: blend the garlic and salt in a food processor to a paste. With the motor running, drizzle in the oil very slowly, alternating with splashes of lemon juice and ice water, until thick, white and fluffy. The oil should take at least 10 minutes; time yourself. Refrigerate; it's better the next day."]},
     {group:"Roast",items:[
       "Heat the oven to 375°F. Spread the potatoes, pepper and cut onion in the pan around the spit base.",
       "Thread the thighs tightly onto the spit, flattening each piece and alternating thick and thin ends so the stack is dense with no air gaps.",
@@ -606,8 +606,8 @@ const RECIPES = [
       "Rest 5 to 10 minutes, then shave thin slices off the outside of the cone."]},
     {group:"Serve",items:["Warm the pita in a dry skillet. Pile on chicken, potatoes and a big spoonful of toum, with Greek salad on the side."]}
   ],
-  tips:["If the toum breaks, start fresh with a spoonful of garlic paste and an ice cube in a clean processor, then slowly drizzle the broken toum back in.","A low probe reading early on is usually the probe touching the rod or an air pocket. Re-probe in a different spot.","Toum keeps 1 to 2 weeks in the fridge."],
-  related:["kettle-rotisserie-gyros","herb-chicken-cracklings"]
+  tips:["If the toum breaks, start fresh with a spoonful of garlic paste and an ice cube in a clean processor, then slowly drizzle the broken toum back in.","A low probe reading early on is usually the probe touching the rod or an air pocket. Re-probe in a different spot.","Toum keeps 1 to 2 weeks in the fridge. The toum has its own page with more detail on the slow drizzle."],
+  related:["toum","kettle-rotisserie-gyros","herb-chicken-cracklings"]
 },
 {
   slug:"kettle-rotisserie-gyros",
@@ -623,7 +623,7 @@ const RECIPES = [
   ingredients:[],
   steps:[],
   tips:[],
-  related:["vertical-spit-shawarma"]
+  related:["vertical-spit-shawarma","toum"]
 },
 {
   slug:"roasted-garlic-butter",
@@ -1300,6 +1300,26 @@ const RECIPES = [
   related:["kewpie-aioli","haricots-verts-garlic-butter"]
 },
 {
+  slug:"toum",
+  title:"Toum (Lebanese Garlic Sauce)",
+  cat:"Pantry", band:"sauces",
+  photo:"img/shawarma/shawarma-10.jpg",
+  blurb:"Garlic, lemon and a slow, slow drizzle of oil whipped into a fluffy white garlic spread. The sauce that makes shawarma night.",
+  intro:"Toum is the Lebanese garlic sauce you get with shawarma: just garlic, salt, lemon and oil, whipped into something thick, white and fluffy, almost like mayonnaise with no egg. It's modeled on the toum at Mazra in San Bruno. The whole trick is patience. The oil has to go in painfully slowly, and if you rush it, it breaks into garlicky soup.",
+  facts:[["Makes","About 3½ cups"],["Drizzle","At least 10 min"],["Keeps","1–2 weeks, fridge"]],
+  notes:["Mine came out really garlicky. Still absolutely delicious, but next time I'd tone it down. Start with about ⅓ cup of garlic instead of ½ cup if you want it milder."],
+  ingredients:[{group:"",items:["½ cup peeled garlic cloves (about ⅓ cup for a milder toum)","1 tsp salt","¼ cup lemon juice","¼ cup ice water","3 cups neutral oil (canola or grapeseed)"]}],
+  steps:[{group:"",items:[
+    "Cut any green germ out of the middle of the garlic cloves; it makes toum bitter.",
+    "Blend the garlic and salt in a food processor to a smooth paste, scraping down the sides a few times.",
+    "Set a timer for 10 minutes. With the motor running, drizzle in the oil in the thinnest possible stream, so the whole 3 cups takes at least the full 10 minutes. Seriously, time yourself.",
+    "Every ½ cup or so of oil, add a splash of lemon juice, then a splash of ice water, alternating, until both are used up.",
+    "Keep going until it's thick, white and fluffy, like whipped mayo. Taste and add a pinch more salt if needed.",
+    "Refrigerate. It's better the next day, once the raw garlic bite settles down."]}],
+  tips:["The slow drizzle is everything. Pouring fast is the number one reason toum breaks.","If it breaks, start fresh with a spoonful of garlic paste and an ice cube in a clean processor, then slowly drizzle the broken toum back in.","Keeps 1 to 2 weeks in the fridge in a glass jar.","Great on shawarma, roast chicken, grilled meat, potatoes, or just on warm pita."],
+  related:["vertical-spit-shawarma","kettle-rotisserie-gyros"]
+},
+{
   slug:"kewpie-aioli",
   title:"Lemon-Garlic Kewpie Aioli",
   cat:"Pantry", band:"sauces",
@@ -1550,7 +1570,7 @@ const SECTIONS = [
 {id:"pantry", name:"Moonlight Pantry", tile:"pantry", short:"Sauces, oils, garlic butter, rubs and oven bacon that make everything better.",
   sub:"The stuff that makes everything better.",
   intro:"The sauces, oils, butters and rubs that show up across the site. Some have their own recipe; the rest live inside the recipe they came from.",
-  recipes:["roasted-garlic-butter","kewpie-aioli","meathead-bbq-sauce","oven-bacon"], links:[["Toum","vertical-spit-shawarma"],["Garlic oil","jasmine-rice-garlic-oil"],["Nước chấm","lemongrass-pork-chops"],["Fish sauce vinaigrette","girl-goat-green-beans"],["Italian herb rub","herb-chicken-cracklings"],["Tavern pizza sauce","chicago-tavern-pizza"],["Chicago-style sausage","chicago-tavern-pizza"],["French onion dip","thousand-layer-potatoes"],["Detroit pizza sauce","detroit-classic-pizza"],["Garlic cream sauce","potato-tavern-pizza"],["Ponzu","a5-wagyu-ny-strip"],["Peanut sauce","turkey-lettuce-wraps"],["Korean BBQ marinade","korean-bbq-galbi-chicken"],["Mexican chicken rub","crispy-chicken-thigh-tacos"],["Quick-pickled red onions","sous-vide-smoked-pulled-pork"],["Rendered Wagyu fat","sous-vide-wagyu-strip"]], soon:[]}
+  recipes:["toum","roasted-garlic-butter","kewpie-aioli","meathead-bbq-sauce","oven-bacon"], links:[["Garlic oil","jasmine-rice-garlic-oil"],["Nước chấm","lemongrass-pork-chops"],["Fish sauce vinaigrette","girl-goat-green-beans"],["Italian herb rub","herb-chicken-cracklings"],["Tavern pizza sauce","chicago-tavern-pizza"],["Chicago-style sausage","chicago-tavern-pizza"],["French onion dip","thousand-layer-potatoes"],["Detroit pizza sauce","detroit-classic-pizza"],["Garlic cream sauce","potato-tavern-pizza"],["Ponzu","a5-wagyu-ny-strip"],["Peanut sauce","turkey-lettuce-wraps"],["Korean BBQ marinade","korean-bbq-galbi-chicken"],["Mexican chicken rub","crispy-chicken-thigh-tacos"],["Quick-pickled red onions","sous-vide-smoked-pulled-pork"],["Rendered Wagyu fat","sous-vide-wagyu-strip"]], soon:[]}
 ];
 
 function renderSection(s){
