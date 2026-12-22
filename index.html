@@ -835,16 +835,30 @@ const RECIPES = [
   title:"Steak Frites with Green Sauce",
   cat:"Mains", band:"mains",
   photo:"img/steak-frites/steak-frites-01.jpg", gallery:["img/steak-frites/steak-frites-02.jpg","img/steak-frites/steak-frites-03.jpg","img/steak-frites/steak-frites-04.jpg"],
-  soon:true,
-  soonText:"I need to dig up the green sauce recipe I used, and then it'll go here. The steak I already have: it's my sous vide Australian Wagyu strip, linked below, seared on the Weber instead of in a pan.",
-  blurb:"My version of the steak and green sauce from Le Relais de l'Entrecôte in Paris. Sauce recipe coming soon.",
-  intro:"This is my version of the steak frites from a restaurant I love in Paris. The steak is Australian, cooked sous vide like I do every single time, then seared on my Weber. The fries were just frozen fries. It was solid.",
-  credit:{title:"Inspired by Le Relais de l'Entrecôte.", text:"They serve steak with a green sauce that's just awesome. Mine is never as good as theirs, so if you're in Paris, go wait in line.", links:[["What I think of the restaurant","#provisions/le-relais-de-lentrecote"]]},
-  facts:[["Steak","Sous vide, then the Weber"],["Fries","Frozen"],["Sauce","Coming soon"]],
+  blurb:"My version of the steak and green sauce from Le Relais de l'Entrecôte in Paris. A buttery herb sauce with tarragon, anchovies and walnuts, over sous vide steak and fries.",
+  intro:"This is my version of the steak frites from a restaurant I love in Paris. The steak is Australian, cooked sous vide like I do every single time, then seared on my Weber. The fries were just frozen fries. It was solid, and the sauce is awesome.",
+  credit:{title:"Sauce recipe by Nata Vacheishvili, inspired by the restaurant.", text:"Nata tested a lot of versions to get close to the restaurant's secret sauce, and this is the one I used. The amounts are Nata's, and the full story is on Medium. At Le Relais de l'Entrecôte, they serve steak with a green sauce that's just awesome. Mine is never as good as theirs, so if you're in Paris, go wait in line.", links:[["Nata's recipe on Medium","https://medium.com/@natashkela/le-relais-de-venise-lentrecote-steak-sauce-recipe-9242ef6ef343"],["What I think of the restaurant","#provisions/le-relais-de-lentrecote"]]},
+  facts:[["Steak","Sous vide, then the Weber"],["Fries","Frozen"],["Sauce","Butter, herbs, anchovy, walnut"]],
   notes:[],
-  ingredients:[],
-  steps:[],
-  tips:[],
+  ingredients:[
+    {group:"Green sauce",items:["200 g butter, preferably unsalted","1 medium shallot, chopped","Leaves from 23 g tarragon","23 g parsley or chervil","4 sage leaves","4 basil leaves","6 large or 8 small anchovy fillets","5 walnut kernels","5 large or 10 small capers","1 tsp ground nutmeg","Ground black pepper","1 egg yolk","1 tbsp Dijon mustard","1 tsp Worcestershire sauce","1 tsp lemon juice or white wine vinegar"]},
+    {group:"Steak and fries",items:["Australian Wagyu strip steaks, salted overnight","Frozen fries"]}],
+  steps:[
+    {group:"Steak",items:[
+      "Dry-brine the steaks overnight and cook them sous vide at 131°F for 1½ to 2 hours. The details are in my sous vide Wagyu strip recipe, linked below."]},
+    {group:"Green sauce",items:[
+      "Melt about 50 g of the butter in a saucepan over low heat. Cook the shallot in it slowly until it's soft and see-through, without letting it brown.",
+      "Add the other 150 g of butter and let it melt, still on low.",
+      "Blend the shallot butter with the tarragon, parsley, sage, basil, anchovies, walnuts, capers, nutmeg and pepper until smooth.",
+      "In a bowl, whisk the egg yolk, mustard, Worcestershire and lemon juice.",
+      "Whisk the herb butter into the yolk a little at a time, until it's thick like mayonnaise.",
+      "Warm about two-thirds of the sauce in the saucepan just until it starts to look a little crumbly. Turn off the heat and wait 30 seconds.",
+      "Whisk the warm sauce back into the rest until it comes together."]},
+    {group:"Put it together",items:[
+      "Cook the fries the way the bag says.",
+      "Pat the steaks very dry and sear them fast on a hot grill. They're already cooked inside, so you're only building a crust.",
+      "Slice the steak, spoon the sauce over it and serve with the fries."]}],
+  tips:["A third of the sauce never goes back on the heat, so the egg yolk isn't fully cooked. Use a pasteurized egg if that matters for anyone at your table.","The sauce has anchovies, walnuts, egg and butter in it, so check for allergies before you serve it."],
   related:["sous-vide-wagyu-strip","afterburner-steak","thousand-layer-potatoes"]
 },
 {
