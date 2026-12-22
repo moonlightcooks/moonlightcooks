@@ -151,6 +151,8 @@ nav.top a.pz{color:var(--ink);background:linear-gradient(135deg,rgba(91,140,255,
 .sec-hero .montage{opacity:.55}
 .sec-hero.has-pz::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(11,16,40,.7),rgba(11,16,40,.95))}
 .sec-hero .wrap{padding-top:64px;padding-bottom:40px}
+.sec-hero .cover{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:18px;border:1px solid var(--line);margin-bottom:22px}
+@media (min-width:761px){.sec-hero.has-cover .wrap{display:grid;grid-template-columns:1fr minmax(0,440px);column-gap:40px;align-content:center}.sec-hero.has-cover .wrap>*{grid-column:1}.sec-hero.has-cover .cover{grid-column:2;grid-row:1/span 5;align-self:center;margin:0}}
 .sec-body{padding-top:32px;padding-bottom:64px}
 .pantry-links{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 28px}
 .pantry-links a{font-size:.92rem;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 16px;text-decoration:none;color:var(--ink)}
@@ -499,7 +501,7 @@ const RECIPES = [
 {
   slug:"detroit-supreme-pizza",
   title:"Detroit-Style Supreme Pizza",
-  cat:"Pizza", band:"pizza", gear:"lloyd",
+  cat:"Pizza", band:"pizza", gear:["lloyd","ezzo"],
   photo:"img/pizza/supreme-01.jpg",
   soon:true,
   blurb:"My loaded Detroit-style supreme. The full recipe is coming soon.",
@@ -512,15 +514,47 @@ const RECIPES = [
   related:["detroit-classic-pizza","gluten-free-detroit-pizza","chicago-tavern-pizza"]
 },
 {
-  slug:"par-baked-sicilian-pizza",
-  title:"Par-Baked Sicilian Pizza",
-  cat:"Pizza", band:"pizza",
-  photo:"img/sicilian/sicilian-01.jpg", gallery:["img/sicilian/sicilian-02.jpg","img/sicilian/sicilian-03.jpg","img/sicilian/sicilian-04.jpg","img/sicilian/sicilian-05.jpg","img/sicilian/sicilian-06.jpg","img/sicilian/sicilian-07.jpg","img/sicilian/sicilian-08.jpg","img/sicilian/sicilian-09.jpg","img/sicilian/sicilian-10.jpg","img/sicilian/sicilian-11.jpg","img/sicilian/sicilian-12.jpg"],
+  slug:"detroit-brisket-pizza",
+  title:"Detroit-Style Brisket Pizza",
+  cat:"Pizza", band:"pizza", gear:"lloyd",
+  photo:"img/pizza/brisket-01.jpg", gallery:["img/pizza/brisket-02.jpg","img/pizza/brisket-03.jpg"],
   soon:true,
-  soonText:"I didn't write this one down, so the recipe is coming the next time I make it. For now, here's how it went, from dough to pepperoni cups.",
-  blurb:"A thick, airy Sicilian, par-baked until blistered and then loaded with cupped pepperoni. Recipe coming soon.",
-  intro:"A Sicilian pie from January 2021, and one of the best I've made. The dough took a few days, got stretched into pans, and par-baked on its own until it was blistered and golden. Then cheese and a carpet of cupped pepperoni went on for the final bake. I'm making it again so I can write it down properly.",
-  facts:[["Style","Sicilian, par-baked"],["Recipe","Coming soon"]],
+  soonText:"I didn't write this one down. For the crust, start with my base Detroit recipe. The brisket part will go up if I ever sign up for that much work again.",
+  blurb:"Sous vide brisket on a Detroit-style pie, with pickled red onions and barbecue sauce. Recipe coming soon.",
+  intro:"I cooked a brisket sous vide and put it on a Detroit-style pizza, with pickled red onions and barbecue sauce over the top. It was pretty good, but it was a lot of work.",
+  facts:[["Brisket","Sous vide"],["Recipe","Coming soon"]],
+  notes:[],
+  ingredients:[],
+  steps:[],
+  tips:[],
+  related:["detroit-classic-pizza","meathead-bbq-sauce","sous-vide-smoked-pulled-pork"]
+},
+{
+  slug:"deep-dish-pizza",
+  title:"Deep Dish Pizza",
+  cat:"Pizza", band:"pizza",
+  photo:"img/pizza/deep-dish-07.jpg", gallery:["img/pizza/deep-dish-08.jpg","img/pizza/deep-dish-09.jpg","img/pizza/deep-dish-10.jpg","img/pizza/deep-dish-11.jpg","img/pizza/deep-dish-12.jpg","img/pizza/deep-dish-01.jpg","img/pizza/deep-dish-02.jpg","img/pizza/deep-dish-03.jpg","img/pizza/deep-dish-04.jpg","img/pizza/deep-dish-05.jpg","img/pizza/deep-dish-06.jpg"],
+  soon:true,
+  soonText:"I've made deep dish a few times, but I want to work out a better recipe before I write it down. For now, here are two of them, from dough to slice.",
+  blurb:"Sliced cheese right up the sides, then sauce and a pile of pepperoni, baked until the edge goes dark and crisp. Recipe coming soon.",
+  intro:"Two of the times I made deep dish and actually took pictures, both from early 2020. The cheese goes on first, in slices right on the dough and up the sides of the pan. Then olives, sauce and pepperoni, plus sausage on one of them. The first pie here is from a night I decided not to do Detroit, and made this and a Sicilian instead. I haven't made it much since, but looking at these again, it was super, super good.",
+  facts:[["Style","Deep dish"],["Recipe","Coming soon"]],
+  notes:[],
+  ingredients:[],
+  steps:[],
+  tips:[],
+  related:["par-baked-sicilian-pizza","chicago-tavern-pizza","detroit-classic-pizza"]
+},
+{
+  slug:"par-baked-sicilian-pizza",
+  title:"Sicilian Pizza",
+  cat:"Pizza", band:"pizza",
+  photo:"img/sicilian/sicilian-01.jpg", gallery:["img/sicilian/sicilian-02.jpg","img/sicilian/sicilian-03.jpg","img/sicilian/sicilian-04.jpg","img/sicilian/sicilian-05.jpg","img/sicilian/sicilian-06.jpg","img/sicilian/sicilian-07.jpg","img/sicilian/sicilian-08.jpg","img/sicilian/sicilian-09.jpg","img/sicilian/sicilian-10.jpg","img/sicilian/sicilian-11.jpg","img/sicilian/sicilian-12.jpg","img/sicilian/sicilian-13.jpg","img/sicilian/sicilian-14.jpg","img/sicilian/sicilian-15.jpg","img/sicilian/sicilian-16.jpg","img/sicilian/sicilian-17.jpg","img/sicilian/sicilian-18.jpg","img/sicilian/sicilian-19.jpg","img/sicilian/sicilian-20.jpg","img/sicilian/sicilian-21.jpg","img/sicilian/sicilian-22.jpg","img/sicilian/sicilian-23.jpg","img/sicilian/sicilian-24.jpg","img/sicilian/sicilian-25.jpg"],
+  soon:true,
+  soonText:"I want to work out a better Sicilian recipe before I write it down. For now, here are a few I've made, from dough to pepperoni cups.",
+  blurb:"A thick, airy Sicilian loaded with cupped pepperoni. Recipe coming soon.",
+  intro:"A Sicilian pie from January 2021, and one of the best I've made. The dough took a few days, got stretched into pans, and par-baked on its own until it was blistered and golden. Then cheese and a carpet of cupped pepperoni went on for the final bake. The rest are from spring 2020, when I was making a lot of Sicilians, some of them right alongside Detroit pies. Those went into the oven with everything already on, and the bottoms came out dark and crisp. I don't really make Sicilians anymore, but I want to get back to them with a better recipe.",
+  facts:[["Style","Sicilian"],["Recipe","Coming soon"]],
   notes:[],
   ingredients:[],
   steps:[],
@@ -635,7 +669,7 @@ const RECIPES = [
   notes:[],
   ingredients:[
     {group:"Chicken",items:["3 lb boneless, skinless chicken thighs","3 tbsp Gaya Chawarma poulet spice blend","⅓ cup plain yogurt","3 tbsp olive oil","1 lemon, juiced","4 garlic cloves, minced","1 tsp salt","1 tbsp white vinegar","1 onion, halved (one half for the cap)"]},
-    {group:"Under the spit",items:["Yukon Gold potatoes, scrubbed and cut into chunks (no need to peel)","1 green bell pepper, cut up","The other onion half, cut up"]},
+    {group:"Under the spit",items:["¾ lb Yukon Gold potatoes, scrubbed and cut into chunks (no need to peel)","1 green bell pepper, cut up","The other onion half, cut up"]},
     {group:"Toum",items:["½ cup peeled garlic cloves","1 tsp salt","¼ cup lemon juice","¼ cup ice water","3 cups neutral oil"]},
     {group:"To serve",items:["Pita (Costco's works great)","Greek salad"]}
   ],
@@ -654,6 +688,22 @@ const RECIPES = [
   ],
   tips:["If the toum breaks, start fresh with a spoonful of garlic paste and an ice cube in a clean processor, then slowly drizzle the broken toum back in.","A low probe reading early on is usually the probe touching the rod or an air pocket. Re-probe in a different spot.","Toum keeps 1 to 2 weeks in the fridge. The toum has its own page with more detail on the slow drizzle."],
   related:["toum","kettle-rotisserie-gyros","herb-chicken-cracklings"]
+},
+{
+  slug:"burnt-ends",
+  title:"Burnt Ends",
+  cat:"Mains", band:"mains",
+  photo:"img/burnt-ends/burnt-ends-01.jpg", gallery:["img/burnt-ends/burnt-ends-02.jpg","img/burnt-ends/burnt-ends-03.jpg","img/burnt-ends/burnt-ends-04.jpg"],
+  soon:true,
+  soonText:"I don't have this one written down yet. For now, here's how the 4th of July went, from the smoker to the table.",
+  blurb:"Brisket point, smoked until the bark goes dark, then cubed up, sauced and sticky. Recipe coming soon.",
+  intro:"Burnt ends for the 4th of July, 2020, on my old MAK 2 Star smoker. The brisket point smoked until it had a dark bark, then got cubed up and sauced until it was sticky. Good memories, and really good food.",
+  facts:[["Cut","Brisket point"],["Smoker","MAK 2 Star"],["Recipe","Coming soon"]],
+  notes:[],
+  ingredients:[],
+  steps:[],
+  tips:[],
+  related:["meathead-bbq-sauce","sous-vide-bbq-ribs","sous-vide-smoked-pulled-pork"]
 },
 {
   slug:"kettle-rotisserie-gyros",
@@ -738,8 +788,8 @@ const RECIPES = [
 {
   slug:"detroit-classic-pizza",
   title:"Detroit-Style Pizza (My Base Recipe)",
-  cat:"Pizza", band:"pizza", gear:"lloyd",
-  photo:"img/pizza/detroit-11.jpg", gallery:["img/pizza/detroit-05.jpg","img/pizza/detroit-04.jpg","img/pizza/detroit-08.jpg","img/pizza/detroit-03.jpg","img/pizza/detroit-12.jpg","img/pizza/detroit-13.jpg","img/pizza/detroit-14.jpg","img/pizza/detroit-15.jpg","img/pizza/detroit-16.jpg","img/pizza/detroit-17.jpg"],
+  cat:"Pizza", band:"pizza", gear:["lloyd","ezzo"],
+  photo:"img/pizza/detroit-11.jpg", gallery:["img/pizza/detroit-05.jpg","img/pizza/detroit-04.jpg","img/pizza/detroit-08.jpg","img/pizza/detroit-03.jpg","img/pizza/detroit-12.jpg","img/pizza/detroit-13.jpg","img/pizza/detroit-14.jpg","img/pizza/detroit-15.jpg","img/pizza/detroit-16.jpg","img/pizza/detroit-17.jpg","img/pizza/detroit-20.jpg","img/pizza/detroit-19.jpg","img/pizza/detroit-18.jpg","img/pizza/detroit-21.jpg","img/pizza/detroit-22.jpg","img/pizza/detroit-23.jpg","img/pizza/detroit-24.jpg","img/pizza/detroit-25.jpg","img/pizza/detroit-26.jpg"],
   blurb:"My perfected Detroit dough: 74% hydration, an optional 48-hour cold ferment, cheese edge to edge, and sauce on the side. Basically fried focaccia with cheese on top.",
   intro:"Detroit-style is famous for edge-to-edge cheese and sauce that goes on after the bake. It's essentially fried focaccia with cheese on top, and it's incredible. This is my base recipe, the result of years of reading recipes and practice, and the best pizza I've ever eaten. You can make it in a home oven; no pizza oven required. Make a big batch, because it freezes well.",
   facts:[["Makes","One 10×14 pan (other sizes below)"],["Hydration","74%"],["Ferment","Same day, or 48 hr cold"],["Bake","13–16 min at 500–550°F"]],
@@ -748,8 +798,8 @@ const RECIPES = [
     {group:"Dough (one 10×14 pan)",items:["368 g high-gluten flour (All Trumps, 14.2% protein, is my favorite; King Arthur bread flour is easier to find)","272 g water (tap water is fine)","4.9 g instant yeast (I like SAF Red)","10.5 g salt (table salt is fine)"]},
     {group:"Dough for other pans",items:["One 8×10: 210 g flour, 155 g water, 2.8 g instant yeast, 6 g salt","Four 8×10 (my usual party bake): 840 g flour, 620 g water, 11.2 g instant yeast, 24 g salt"]},
     {group:"Pan",items:["Butter, for greasing","Avocado oil: about 0.6 tbsp per 8×10, 1.2 tbsp per 10×14"]},
-    {group:"Cheese (60/40 mozzarella and Jack)",items:["8×10: 4.5 oz low-moisture whole-milk mozzarella plus 3 oz Monterey Jack, shredded (7.5 oz total)","10×14: 7.9 oz mozzarella plus 5.25 oz Monterey Jack (about 13 oz total)","Mix it up if you like: all mozzarella is fine, or swap in some provolone. Just land around 7 to 7.5 oz per 8×10."]},
-    {group:"Toppings (anything you like)",items:["Pepperoni: 4.5 to 5 oz per 8×10. I know it's a lot, but it's right for this style. Ezzo if you can get it, Hormel Cup and Crisp if not.","Raw sausage, on top","Mushrooms, cooked down first in butter with salt","Olives and green bell pepper, raw"]},
+    {group:"Cheese (60/40 mozzarella and Jack)",items:["8×10: 4.5 oz low-moisture whole-milk mozzarella plus 3 oz Monterey Jack, shredded (7.5 oz total)","10×14: 7.9 oz mozzarella plus 5.25 oz Monterey Jack (about 13 oz total)","Mix it up if you like: all mozzarella is fine, or go about 50% mozzarella, 30% Jack and 20% provolone. Just land around 7 to 7.5 oz per 8×10."]},
+    {group:"Toppings (anything you like)",items:["Pepperoni: 4.5 to 5 oz per 8×10. I know it's a lot, but it's right for this style. Ezzo if you can get it, Hormel Cup and Crisp as the backup (a very distant one).","Raw sausage, on top","Mushrooms, cooked down first in butter with salt","Olives and green bell pepper, raw"]},
     {group:"Sauce (best made a day ahead)",items:["2 tbsp extra-virgin olive oil","3 medium garlic cloves, minced","2 tsp dried oregano","Dash of red pepper flakes","28 oz can good crushed tomatoes","1 tsp garlic powder","1 tsp onion powder","1 tbsp sugar","Kosher salt, to taste"]}
   ],
   steps:[
@@ -775,7 +825,7 @@ const RECIPES = [
       "Rest 1 to 2 minutes, then lift the pizza out. A fish spatula is perfect for this.",
       "Cut into squares (8 per 8×10) and serve on a board or a wire rack, with warm sauce on the side so everyone can add their own. The corners are the best."]}
   ],
-  tips:["Tools: a baking steel (my pick is a custom-cut one on eBay from Synergy Steel Designs, thicker and cheaper than the big brands), a kitchen scale (critical), and a stand mixer, because this dough is very sticky. A temperature gun to check the steel is nice to have.","Skip Wisconsin brick cheese. It's traditional, but hard to find and expensive. Galbani low-moisture whole-milk mozzarella is cheap and easy to get. Never fresh mozzarella.","Want to find a good pizzeria? Search Yelp for Ezzo pepperoni. Anyone buying Ezzo is serious about their pizza.","Short on time? Rao's marinara works in place of the homemade sauce.","No, NYC water isn't the secret to NYC pizza. Tap water is fine. Give the pizzaiolos the credit.","My older Red Top version used the same dough as a same-day pie, swapped provolone for the Jack, and finished with freshly grated Parmigiano-Reggiano. Still a great move."],
+  tips:["Baking for a party? Proof the dough right in the pans with the lids on, so they stack. After the bake, cut the pies and pile the squares into foil trays for the trip.","Tools: a baking steel (my pick is a custom-cut one on eBay from Synergy Steel Designs, thicker and cheaper than the big brands), a kitchen scale (critical), and a stand mixer, because this dough is very sticky. A temperature gun to check the steel is nice to have.","Skip Wisconsin brick cheese. It's traditional, but hard to find and expensive. Galbani low-moisture whole-milk mozzarella is cheap and easy to get. I buy mine at Smart & Final, about $15 for 5 lb. Never fresh mozzarella.","Want to find a good pizzeria? Search Yelp for Ezzo pepperoni. Anyone buying Ezzo is serious about their pizza.","Short on time? Rao's marinara works in place of the homemade sauce.","No, NYC water isn't the secret to NYC pizza. Tap water is fine. Give the pizzaiolos the credit.","My older Red Top version used the same dough as a same-day pie, swapped provolone for the Jack, and finished with freshly grated Parmigiano-Reggiano. Still a great move."],
   related:["detroit-supreme-pizza","gluten-free-detroit-pizza","roasted-garlic-butter"]
 },
 {
@@ -1052,7 +1102,47 @@ const RECIPES = [
   ],
   tips:["Serve it small. With this much marbling, 3 to 4 oz per adult is plenty.","Something bright on the side cuts the richness: asparagus, charred broccolini with lemon, or the roasted garlic butter haricots verts.","Render frozen Wagyu scraps for later: cut into ½-inch cubes, add 2 to 3 tbsp water, and cook on low for 45 to 90 minutes until the bits are golden. Strain and keep it in the fridge for months. Salt the cracklings and snack on them."],
   photo:"img/wagyu/wagyu-01.jpg", gallery:["img/wagyu/wagyu-02.jpg","img/wagyu/wagyu-03.jpg","img/wagyu/wagyu-04.jpg","img/wagyu/wagyu-05.jpg","img/wagyu/wagyu-06.jpg","img/wagyu/wagyu-07.jpg","img/wagyu/wagyu-08.jpg","img/wagyu/wagyu-09.jpg","img/wagyu/wagyu-10.jpg","img/wagyu/wagyu-11.jpg","img/wagyu/wagyu-12.jpg"],
-  related:["a5-wagyu-ny-strip","haricots-verts-garlic-butter","thousand-layer-potatoes"]
+  related:["a5-wagyu-ny-strip","afterburner-steak","haricots-verts-garlic-butter","thousand-layer-potatoes"]
+},
+{
+  slug:"beef-fajitas",
+  title:"Beef Fajitas",
+  cat:"Mains", band:"mains",
+  photo:"img/fajitas/fajitas-01.jpg",
+  soon:true,
+  soonText:"I didn't write this one down. I'm planning to make beef fajitas again soon, and the recipe will go up after that.",
+  blurb:"Grilled skirt steak over peppers and onions, with all the fixings laid out down the table. Recipe coming soon.",
+  intro:"We grilled up some skirt steak, sliced it and piled it over peppers and onions. Then everything else went on the table so everyone could build their own: rice, salsa, sour cream, cheese, tomatoes and lettuce, plus a few shrimp. Delicious.",
+  facts:[["Cut","Skirt steak"],["Recipe","Coming soon"]],
+  notes:[],
+  ingredients:[],
+  steps:[],
+  tips:[],
+  related:["crispy-chicken-thigh-tacos","garlic-chili-lime-shrimp"]
+},
+{
+  slug:"afterburner-steak",
+  title:"The Afterburner Method (Chimney-Seared Steak)",
+  cat:"Technique", band:"mains",
+  photo:"img/afterburner/afterburner-01.jpg", gallery:["img/afterburner/afterburner-02.jpg","img/afterburner/afterburner-03.jpg","img/afterburner/afterburner-04.jpg","img/afterburner/afterburner-05.jpg"],
+  blurb:"Sous vide a steak, then scorch it on a grate set right on top of a roaring charcoal chimney. Awesome for camping.",
+  intro:"I used to be all about this. You put a grate on top of a lit chimney starter and scorch a sous vide steak right over the flames. It's really effective, and it's perfect if you're camping. These days I like cast iron better. On a grate, only the bars touch the meat, but in a pan the whole surface sears, and you can cook the steak in better fat, like rendered Wagyu fat.",
+  facts:[["Heat","Charcoal chimney"],["Sear","30–40 sec per side, flipping often"],["Best for","Camping"]],
+  credit:{title:"The name is Meathead's.", text:"Meathead Goldwyn calls this the Afterburner, because a lit chimney looks like the back end of a fighter jet. His article covers this one and a few other wild ways to get a killer sear.", links:[["Extreme Steak on AmazingRibs.com","https://amazingribs.com/more-technique-and-science/more-cooking-science/extreme-steak-wild-and-crazy-ways-get-killer-sear/"]]},
+  notes:[],
+  ingredients:[
+    {group:"Steak",items:["Steaks, cooked sous vide","Salt and black pepper"]},
+    {group:"Gear",items:["A charcoal chimney starter","Charcoal, about half a chimney","A sturdy grate that sits securely on top of the chimney","Long tongs"]}
+  ],
+  steps:[{group:"",items:[
+    "Cook the steaks sous vide first. The sear only builds the crust, so the inside should already be where you want it.",
+    "Take the steaks out, pat them very dry and season them.",
+    "Set the chimney outside on something that can't burn, like concrete or bare ground, and light about half a chimney of charcoal.",
+    "When the coals are roaring, set the grate on top and make sure it's steady.",
+    "Sear one steak at a time, 30 to 40 seconds per side depending on how thick it is, and just keep flipping until the crust is where you want it. Stay right there with your tongs.",
+    "Rest for a few minutes, then slice."]}],
+  tips:["The key is flipping often. The chimney is so hot that it will scorch the steak if you leave it sitting.","Shift the steak a little as it sears so the grate doesn't leave a few burnt stripes and pale spots in between.","Do this outside only. Charcoal gives off carbon monoxide, so never use it in a tent, a camper or a garage.","Meathead warns that new galvanized chimneys can give off zinc fumes at high heat. He recommends stainless or aluminized steel.","Cooking at home? Use the cast iron method in my Wagyu strip recipe instead."],
+  related:["sous-vide-wagyu-strip","a5-wagyu-ny-strip"]
 },
 {
   slug:"crispy-chicken-thigh-tacos",
@@ -1302,7 +1392,7 @@ const RECIPES = [
   cat:"Dessert", band:"sauces",
   blurb:"The famous New York Times chocolate chip cookie from Jacques Torres, the way we make it: all-purpose flour, Guittard milk chocolate, and a day or more in the fridge.",
   intro:"My sister Sarah introduced us to this recipe, and we've been addicted ever since. It's the one we chose for the little cookbook we made for our wedding. The dough rests in the fridge for at least a day before baking. Is there anything better than a warm chocolate chip cookie?",
-  photo:{src:"images/chocolate-chip-cookies-wedding-cookbook.jpg", alt:"The Chocolate Chip Cookies page from our wedding cookbook", caption:"The page from the cookbook we made for our wedding."},
+  photo:"img/sweets/cookie-dough-01.jpg", gallery:["images/chocolate-chip-cookies-wedding-cookbook.jpg","img/sweets/skillet-cookie-01.jpg","img/sweets/skillet-cookie-02.jpg","img/sweets/skillet-cookie-03.jpg"],
   credit:{title:"This is the New York Times recipe.", text:"It's Jacques Torres's chocolate chip cookie, published by The New York Times. All the credit goes to them. The original uses a mix of cake flour and bread flour; we make it with all-purpose.", links:[["The recipe on NYT Cooking","https://cooking.nytimes.com/recipes/1015819-chocolate-chip-cookies"]]},
   facts:[["Chill","24 to 36 hr (up to 72)"],["Bake","15–18 min at 350°F"]],
   notes:["For softer, under-done cookies (Bronwyn style, as the cookbook calls it), cut the baking time to about 13 minutes."],
@@ -1316,7 +1406,7 @@ const RECIPES = [
     "To bake, heat the oven to 350°F and line a baking sheet with parchment or a nonstick mat.",
     "Scoop generous golf-ball-size mounds onto the sheet and bake 15 to 18 minutes, until golden brown but still soft. For Bronwyn style, pull them at about 13 minutes.",
     "Set the sheet on a wire rack for 10 minutes, then move the cookies onto the rack to finish cooling."]}],
-  tips:[],
+  tips:["Tempted to bake it as one giant skillet cookie? We tried it once, our own homemade pizookie in a big cast iron pan. It was fun, but it didn't work out that well and I don't recommend it. Just make normal cookies, because every one gets its own crinkly edges."],
   related:["overnight-yeasted-pancakes"]
 },
 {
@@ -1820,7 +1910,8 @@ const FRIENDS = [
 
 // Gear I recommend. Swap url for an affiliate link later if I set one up.
 const GEAR = {
-  lloyd: {title:"The pans I use: Lloyd Pans", text:"Lloyd pans make the best Detroit crust and last forever. They go on sale around the holidays, so sign up for their newsletter and wait.", url:"https://www.lloydpans.com/", cta:"Shop Lloyd Pans", photo:"img/friends/doug-lloyd.jpg", caption:"Doug and me at the Lloyd Pans booth, Pizza Expo 2023."}
+  lloyd: {title:"The pans I use: Lloyd Pans", text:"Lloyd pans make the best Detroit crust and last forever. They go on sale around the holidays, so sign up for their newsletter and wait.", url:"https://www.lloydpans.com/", cta:"Shop Lloyd Pans", photo:"img/friends/doug-lloyd.jpg", caption:"Doug and me at the Lloyd Pans booth, Pizza Expo 2023."},
+  ezzo: {title:"The pepperoni I use: Ezzo", text:"I truly believe Ezzo is the best pepperoni there is, and I make sure I always have some. Do anything you can to get it. It isn't cheap, and ordering it online costs a lot more. If a pizzeria near you uses it, ask if they'll sell you a 5 lb bag. That's how I get mine for about half the online price.", url:"https://ezzo.co/", cta:"Meet Ezzo", photo:"img/pizza/ezzo-01.jpg", caption:"A 5 lb bag of Ezzo GiAntonio, sliced 38 mm. A beautiful sight."}
 };
 
 // Featured recipe at the top of the home page. Change the slug to feature another one.
@@ -1961,7 +2052,7 @@ const SECTIONS = [
 {id:"pizzeria", name:"Moonlight Pizzeria", tile:"pizza", short:"Detroit-style (gluten-free too) and Chicago tavern pies for a crowd.",
   sub:"Open for parties. Never for profit.",
   intro:"Pizza is the thing I'm known for. Detroit-style with crispy cheese edges (including a gluten-free version), and Chicago tavern-style, cracker-thin and party-cut. These are the pies I make for a crowd.",
-  recipes:["detroit-classic-pizza","detroit-supreme-pizza","gluten-free-detroit-pizza","chicago-tavern-pizza","potato-tavern-pizza","par-baked-sicilian-pizza","cherry-tomato-focaccia"], soon:[]},
+  recipes:["detroit-classic-pizza","detroit-supreme-pizza","detroit-brisket-pizza","gluten-free-detroit-pizza","chicago-tavern-pizza","potato-tavern-pizza","deep-dish-pizza","par-baked-sicilian-pizza","cherry-tomato-focaccia"], soon:[]},
 {id:"kitchen", name:"Moonlight Kitchen", tile:"", short:"Roast chicken, shawarma, paella, baked ziti, pancakes and the sides that go with them.",
   sub:"Weeknights and big Sundays.",
   intro:"The home-cooking staples: dry-brined chicken with cracklings, shawarma off the spit, paella from a family recipe, baked ziti for a crowd, overnight pancakes, crispy thousand-layer potatoes, and the sides that go with all of it. For cookies and the blackberry crisp, head to Moonlight Sweets.",
@@ -1973,12 +2064,12 @@ const SECTIONS = [
 {id:"meats", name:"Moonlight Meats", tile:"meats", short:"Steak and Wagyu, ribs and pulled pork: hot and fast or low and slow.",
   sub:"Hot and fast, or low and slow.",
   intro:"Steak and Wagyu, grilling and barbecue, all in one place. Some of it is a good dry brine, a ripping-hot pan or grill, and a crust worth the smoke alarm. The rest is smoke, bark and patience. I can't babysit an all-day smoke these days, so sous vide does the long part.",
-  recipes:["a5-wagyu-ny-strip","sous-vide-bbq-ribs","sous-vide-wagyu-strip","sous-vide-smoked-pulled-pork","korean-bbq-galbi-chicken","lamb-chops","kettle-rotisserie-gyros"], soon:[]},
+  recipes:["a5-wagyu-ny-strip","sous-vide-bbq-ribs","sous-vide-wagyu-strip","afterburner-steak","burnt-ends","sous-vide-smoked-pulled-pork","korean-bbq-galbi-chicken","lamb-chops","kettle-rotisserie-gyros"], soon:[]},
 {id:"taqueria", name:"Moonlight Taqueria", tile:"taco", short:"Crispy chicken tacos, breakfast tacos and shrimp, with hard tacos on the way.",
   sub:"Crunch required.",
   intro:"Some of the dishes I'm proudest of live here.",
-  recipes:["crispy-chicken-thigh-tacos","bacon-egg-breakfast-tacos","garlic-chili-lime-shrimp"], soon:["Hard tacos","Enchiladas","Burritos"]},
-{id:"sweets", name:"Moonlight Sweets", tile:"sweets", short:"Dessert: our wedding chocolate chip cookies and a jammy blackberry crisp.",
+  recipes:["crispy-chicken-thigh-tacos","bacon-egg-breakfast-tacos","garlic-chili-lime-shrimp","beef-fajitas"], soon:["Hard tacos","Enchiladas","Burritos"]},
+{id:"sweets", name:"Moonlight Sweets", tile:"sweets", photo:"img/sweets/sweets-cover.jpg", photoAlt:"David throwing a shaka next to a giant waving Oreo cookie mascot", short:"Dessert: our wedding chocolate chip cookies and a jammy blackberry crisp.",
   sub:"Save room.",
   intro:"The dessert table. Right now it's the chocolate chip cookies from our wedding cookbook and a blackberry crisp I made from what was in the pantry, with a pecan pie recipe on the way.",
   recipes:["chocolate-chip-cookies","blackberry-oat-crisp","pecan-pie"], soon:[]},
@@ -1994,9 +2085,10 @@ function renderSection(s){
   const links = (s.links||[]).map(([label, slug]) => { const r = RECIPES.find(x => x.slug === slug); return r ? `<a href="#${slug}">${esc(label)}<small>in ${esc(r.title)} →</small></a>` : ""; }).join("");
   const pz = s.id === "pizzeria";
   app.innerHTML = `
-  <section class="sec-hero ${pz ? "has-pz" : ""}">
+  <section class="sec-hero ${pz ? "has-pz" : ""}${s.photo ? " has-cover" : ""}">
     ${pz ? montage() : ""}
     <div class="wrap hero">
+      ${s.photo ? `<img class="cover" src="${esc(s.photo)}" alt="${esc(s.photoAlt || "")}">` : ""}
       <h1>${esc(s.name)}</h1>
       <p class="sub">${esc(s.sub)}</p>
       <p>${esc(s.intro)}</p>
@@ -2251,7 +2343,7 @@ function renderRecipe(r){
     ${r.photo && r.photo.src ? `<figure class="photo"><img src="${esc(r.photo.src)}" alt="${esc(r.photo.alt)}" loading="lazy"><figcaption>${esc(r.photo.caption)}</figcaption></figure>` : ""}
     ${r.credit ? `<aside class="credit-box"><h3>${esc(r.credit.title)}</h3><p>${esc(r.credit.text)}</p><div class="btns">${r.credit.links.map(([t,u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)} ↗</a>`).join("")}</div></aside>` : ""}
     ${r.notes && r.notes.length ? `<aside class="note"><h3>Notes from the last time I made it</h3><ul>${r.notes.map(n => `<li>${esc(n)}</li>`).join("")}</ul></aside>` : ""}
-    ${r.gear && GEAR[r.gear] ? (g => `<aside class="gear"><img src="${esc(g.photo)}" alt="${esc(g.caption)}" loading="lazy"><div><h3>${esc(g.title)}</h3><p>${esc(g.text)}</p><a class="btn primary" href="${esc(g.url)}" target="_blank" rel="noopener">${esc(g.cta)} ↗</a><small>${esc(g.caption)}</small></div></aside>`)(GEAR[r.gear]) : ""}
+    ${[].concat(r.gear||[]).map(k => GEAR[k]).filter(Boolean).map(g => `<aside class="gear"><img src="${esc(g.photo)}" alt="${esc(g.caption)}" loading="lazy"><div><h3>${esc(g.title)}</h3><p>${esc(g.text)}</p><a class="btn primary" href="${esc(g.url)}" target="_blank" rel="noopener">${esc(g.cta)} ↗</a><small>${esc(g.caption)}</small></div></aside>`).join("")}
     ${r.soon ? `<aside class="note"><h3>Recipe coming soon</h3><p>${r.soonText ? esc(r.soonText) : `I'm still writing this one up. Start with <a href="#detroit-classic-pizza">my base Detroit recipe</a> in the meantime.`}</p></aside>` : ""}
     ${/detroit/.test(r.slug) ? calcCta(r.slug.startsWith("gluten-free")) : ""}
     <div class="cols${r.soon ? " solo" : ""}">
