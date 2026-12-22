@@ -343,7 +343,7 @@ footer p{margin:0}
 .place .gal{margin:-4px -6px 4px}
 .place .r-photos{grid-auto-columns:100%}
 .place .r-photos img{border-radius:12px}
-.place .kind.sandwich,.place .kind.barbecue{color:var(--lav)}
+.place .kind.sandwich,.place .kind.barbecue,.place .kind.butcher{color:var(--lav)}
 .place .kind.pizzeria{color:var(--sky)}
 .place .kind .closed{color:var(--muted);font-weight:500}
 .table-entry{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
@@ -1508,6 +1508,13 @@ const PLACES = [
   photos:["img/places/katz-01.jpg"]
 },
 {
+  name:"Turkey and the Wolf", kind:"Sandwich shop", where:"Jackson Avenue, New Orleans",
+  blurb:"A+. So good. I loved Turkey and the Wolf, and it's one of my top three sandwiches in America, along with Katz's in New York and Deli Board in San Francisco. This one is the fried bologna, piled with chips on thick toasted bread. I've also had their collard green melt. Oh my God, ridiculous, absolutely ridiculous.",
+  order:"The fried bologna sandwich or the collard green melt",
+  site:"https://www.turkeyandthewolf.com/",
+  photos:["img/places/turkey-wolf-01.jpg","img/places/turkey-wolf-02.jpg","img/places/turkey-wolf-03.jpg"]
+},
+{
   name:"Hard Eight BBQ", kind:"Barbecue joint", where:"Dallas, Texas",
   blurb:"Texas barbecue where you pick your meat straight off a huge open pit. When I went around 2016 it was super, super delicious. A recent visit wasn't nearly as good, maybe an off day, but they also catered an event I was part of in Dallas and did a great job.",
   order:"",
@@ -1522,6 +1529,14 @@ const PLACES = [
   photos:["img/places/kabuto-01.jpg"]
 },
 {
+  name:"Angler", kind:"Restaurant", where:"The Embarcadero, San Francisco",
+  blurb:"Highly approved. Iconic, with a Michelin star, and one of the better restaurants I've ever been to. The potato is incredible: they told me one person on staff comes in just to make it. It was the best potato dish I'd ever had in my life, until we made our thousand-layer potatoes. I can't recommend it enough. And save room for the ice cream at the end of the meal. It's so good that Bronwyn and I each got our own.",
+  order:"The Angler potato, then the ice cream",
+  site:"https://anglersf.com",
+  recipe:"thousand-layer-potatoes",
+  photos:["img/places/angler-01.jpg","img/places/angler-04.jpg","img/places/angler-02.jpg","img/places/angler-03.jpg"]
+},
+{
   name:"Vesta", kind:"Pizzeria", where:"Redwood City",
   blurb:"An underrated pizza restaurant and one of the best pizza places in the Bay Area, or anywhere, really. Don't skip the grilled carrots.",
   order:"The grilled carrots",
@@ -1534,6 +1549,13 @@ const PLACES = [
   order:"Whatever pie they're making today",
   site:"https://cheeseboardcollective.coop",
   photos:["img/places/cheeseboard-01.jpg"]
+},
+{
+  name:"Swan Oyster Depot", kind:"Restaurant", where:"Polk Street, San Francisco",
+  blurb:"An iconic San Francisco seafood joint, and it's incredible. I absolutely love it and can't say enough good things about it.",
+  order:"",
+  site:"",
+  photos:["img/places/swan-oyster-depot-01.jpg"]
 },
 {
   name:"Garaje", kind:"Restaurant", where:"SoMa, San Francisco",
@@ -1557,11 +1579,67 @@ const PLACES = [
   photos:["img/places/bonchon-02.jpg","img/places/bonchon-01.jpg"]
 },
 {
+  name:"Café du Monde", kind:"Restaurant", where:"New Orleans",
+  blurb:"Iconic New Orleans. Hot beignets buried in powdered sugar, on the same October 2019 trip as Turkey and the Wolf. This is my one picture of them.",
+  order:"The beignets",
+  site:"https://shop.cafedumonde.com",
+  photos:["img/places/cafe-du-monde-01.jpg"]
+},
+{
+  name:"Shake Shack", kind:"Restaurant", where:"Locations all over",
+  blurb:"I'm a huge Shake Shack fan, and I approve of all Shake Shacks. What I don't love is a long line, like the one out front when I took this in London in September 2019.",
+  order:"",
+  site:"https://shakeshack.com",
+  photos:["img/places/shake-shack-01.jpg"]
+},
+{
+  name:"Din Tai Fung", kind:"Restaurant", where:"Locations all over",
+  blurb:"I approve of all Din Tai Fungs too. It's amazing, especially when there's no line. This is the one at Marina Bay Sands in Singapore, in November 2019. No line at all, so I went right in and ate.",
+  order:"",
+  site:"",
+  photos:["img/places/din-tai-fung-01.jpg"]
+},
+{
+  name:"Hattie B's Hot Chicken", kind:"Restaurant", where:"Locations all over",
+  blurb:"So good, delicious. I'm a huge Hattie B's fan, and I approve of all of them. I've been to one in Nashville, where it all started, and to the one at the Cosmopolitan in Las Vegas.",
+  order:"",
+  site:"https://www.hattieb.com",
+  photos:["img/places/hattie-bs-01.jpg"]
+},
+{
+  name:"Killen's Barbecue", kind:"Barbecue joint", where:"Pearland, Texas",
+  blurb:"My highest recommendation. It's just outside Houston, and it's incredible, so good. I've been to Ronnie Killen's barbecue place and his taco place, Killen's TMX, which has since closed. Both were really, really, really good. I can't recommend Killen's enough.",
+  order:"",
+  site:"https://www.killensbarbecue.com",
+  photos:["img/places/killens-01.jpg"]
+},
+{
   name:"Ninfa's on Navigation", kind:"Restaurant", where:"Navigation Blvd, Houston",
   blurb:"One of my top recommendations anywhere. A Houston Mexican institution, and the fajitas are the bomb. Part of the reason is right there in the window: the flour tortillas are made by hand all day long.",
   order:"The fajitas",
   site:"",
   photos:["img/places/ninfas-01.jpg"]
+},
+{
+  name:"Schaub's Meat, Fish & Poultry", kind:"Butcher shop", where:"Stanford Shopping Center, Palo Alto",
+  blurb:"The home of Fred's Steak, a marinated tri-tip that comes jet black, like magic. You don't even need to barbecue it. Just bake it and it's super good. I almost always got the wagyu when they had it. I've tried to make imposter Fred's Steaks and they've never worked out. In Southern California, the Cardiff Crack tri-tip at Seaside Market in Cardiff is very, very similar.",
+  order:"Fred's Steak",
+  site:"",
+  photos:["img/places/schaubs-01.jpg"]
+},
+{
+  name:"Takahashi Market", kind:"Restaurant", where:"Downtown San Mateo",
+  blurb:"Super delicious, and super nondescript. It's a really weird little place: a family-run Japanese and Hawaiian market, more than a century old, with a whole wall of plate lunches and musubi to pick from. Things sell out.",
+  order:"The salmon musubi",
+  site:"",
+  photos:["img/places/takahashi-04.jpg","img/places/takahashi-01.jpg","img/places/takahashi-02.jpg","img/places/takahashi-03.jpg"]
+},
+{
+  name:"Ricardo's Place", kind:"Restaurant", where:"San Juan Capistrano",
+  blurb:"Solid, inexpensive Mexican food. The best Mexican restaurant I've ever been to is Fidel's in Solana Beach, which I grew up with, and Ricardo's is like the San Juan Capistrano version of it. I wouldn't call it amazing, but it's really good. These plates are from my first visit in 2018, with my friend Kevin, who used to play music there.",
+  order:"",
+  site:"https://www.ricardosplacesjc.com/",
+  photos:["img/places/ricardos-01.jpg","img/places/ricardos-02.jpg"]
 },
 {
   name:"Mariscos Jalisco", kind:"Restaurant", where:"Downtown Los Angeles",
@@ -1572,17 +1650,17 @@ const PLACES = [
 },
 {
   name:"Jim's South St.", kind:"Sandwich shop", where:"South Street, Philadelphia",
-  blurb:"The greatest cheesesteak I've ever had in my life. Thin-sliced steak and a mountain of onions on a huge flat-top, then your pick of Whiz, American or provolone. I can't recommend it enough, and these pictures make me hungry every time.",
+  blurb:"The greatest cheesesteak I've ever had in my life, and in the running to join my top three sandwiches in America as number four. Thin-sliced steak and a mountain of onions on a huge flat-top, then your pick of Whiz, American or provolone. I can't recommend it enough, and these pictures make me hungry every time.",
   order:"A cheesesteak with onions",
   site:"",
   photos:["img/places/jims-01.jpg","img/places/jims-02.jpg","img/places/jims-03.jpg","img/places/jims-04.jpg"]
 },
 {
   name:"¡Salud! Tacos", kind:"Restaurant", where:"Barrio Logan, San Diego", closed:true,
-  blurb:"Gone, and still missed. Salud was an amazing taco spot in Barrio Logan, and I recommended it to everyone. A situation with the landlord closed it. If they ever open again, I'll be first in line.",
+  blurb:"Gone, and still missed. Salud was an amazing taco spot in Barrio Logan, and I recommended it to everyone. A situation with the landlord closed it. They still do catering, which I've used, and it's delicious. These pictures bring back memories. If they ever open again, I'll be first in line.",
   order:"",
   site:"",
-  photos:["img/places/salud-01.jpg","img/places/salud-02.jpg"]
+  photos:["img/places/salud-01.jpg","img/places/salud-02.jpg","img/places/salud-03.jpg","img/places/salud-04.jpg","img/places/salud-05.jpg"]
 },
 {
   name:"Wursthall", kind:"Restaurant", where:"San Mateo", closed:true,
@@ -1590,6 +1668,20 @@ const PLACES = [
   order:"",
   site:"",
   photos:["img/places/wursthall-01.jpg","img/places/wursthall-02.jpg","img/places/wursthall-03.jpg","img/places/wursthall-04.jpg"]
+},
+{
+  name:"Del Popolo", kind:"Pizzeria", where:"Bush Street, San Francisco", closed:true,
+  blurb:"Delicious pizza, and Bronwyn and I both loved it. One night in July 2019 I was working in downtown San Francisco, and we hadn't been out to dinner in a while, so I picked up a pie and Ubered it all the way home to San Mateo. She was stoked. That's it riding next to me in the cab. The restaurant closed in May 2026, but they still sell frozen pizzas.",
+  order:"",
+  site:"https://www.delpopolo.com/",
+  photos:["img/places/del-popolo-01.jpg","img/places/del-popolo-02.jpg"]
+},
+{
+  name:"Old Port Lobster Shack", kind:"Restaurant", where:"Redwood City", closed:true,
+  blurb:"Closed now, and I still miss it. This place was super, super awesome: lobster rolls piled high, with fries, slaw, melted butter, mac and cheese and a mug of chowder, all on a red-checked tablecloth.",
+  order:"",
+  site:"",
+  photos:["img/places/old-port-lobster-shack-01.jpg","img/places/old-port-lobster-shack-02.jpg"]
 },
 {
   name:"Animal", kind:"Restaurant", where:"Fairfax Ave, Los Angeles", closed:true,
@@ -1604,7 +1696,7 @@ const PLACES = [
   order:"A Detroit-style pie, of course",
   site:"https://www.via313.com",
   recipe:"detroit-classic-pizza",
-  photos:["img/places/via-313-01.jpg","img/places/via-313-02.jpg"]
+  photos:["img/places/via-313-01.jpg","img/places/via-313-02.jpg","img/places/via-313-03.jpg","img/places/via-313-04.jpg","img/places/via-313-05.jpg"]
 },
 {
   name:"Veracruz All Natural", kind:"Restaurant", where:"Austin area, Texas",
@@ -1612,6 +1704,20 @@ const PLACES = [
   order:"Breakfast tacos",
   site:"",
   photos:["img/places/veracruz-01.jpg","img/places/veracruz-02.jpg"]
+},
+{
+  name:"b. patisserie", kind:"Bakery", where:"San Francisco and Honolulu",
+  blurb:"Incredible, and I approve of all of them. I know them from San Francisco, but these photos are from their spot in Honolulu, inside Kona Coffee Purveyors in Waikiki. Everybody's pick is the kouign-amann, and it's absolutely delicious, but they have so many other good items. It's just a fabulous bakery.",
+  order:"The kouign-amann",
+  site:"https://bpatisserie.com",
+  photos:["img/places/b-patisserie-01.jpg","img/places/b-patisserie-02.jpg","img/places/b-patisserie-03.jpg","img/places/b-patisserie-04.jpg"]
+},
+{
+  name:"Backhaus", kind:"Bakery", where:"San Mateo and Burlingame",
+  blurb:"A good, solid bakery. Not amazing, but good. I remember when they were at the farmers market, before they opened their own shop in downtown San Mateo. To help raise money for it, they sold spots in baking classes on Kickstarter, and in September 2019 I went to two of them: croissants, then bread. The croissant class was awesome, and it was really fun to see how they get made from the inside.",
+  order:"",
+  site:"https://www.backhausbread.com",
+  photos:["img/places/backhaus-01.jpg","img/places/backhaus-02.jpg","img/places/backhaus-03.jpg","img/places/backhaus-04.jpg","img/places/backhaus-05.jpg","img/places/backhaus-06.jpg","img/places/backhaus-07.jpg","img/places/backhaus-08.jpg","img/places/backhaus-09.jpg"]
 },
 {
   name:"6100 Bread", kind:"Bakery", where:"Santa Ana",
@@ -1705,6 +1811,19 @@ const TABLE = [
     {title:"Thailand", when:"March 2017",
      text:"Some of our favorite plates from the trip: satay skewers served standing up in a pineapple by the pool, and a stir-fry loaded with basil and fresh chilies, with jasmine rice and cucumber on the side.",
      photos:["img/table/thailand-2017-01.jpg","img/table/thailand-2017-02.jpg","img/table/thailand-2017-03.jpg"]}
+  ]},
+  {heading:"Dinners at home", text:"Nights that came out great and never got written down.", entries:[
+    {title:"Beef short ribs", when:"March 2019",
+     text:"Big bone-in beef short ribs, cooked sous vide, then finished (on the grill outside, I'm pretty sure) until the outside went dark and crusty. Served over mashed potatoes in a pool of jus, with a chopped salad on the side.",
+     photos:["img/table/short-ribs-2019-01.jpg","img/table/short-ribs-2019-02.jpg","img/table/short-ribs-2019-03.jpg","img/table/short-ribs-2019-04.jpg"]}
+  ]},
+  {heading:"The recipe I never got", text:"Somebody else's cooking, and I still think about it.", entries:[
+    {title:"My friend's mom's bulema", when:"No recipe, just a great photo",
+     text:"She calls it spanakopita. In the Sephardic world there's a very similar dish called a bulema, and hers are ridiculously delicious. I went over to her house to learn how to make them, and we made regular spanakopita with store-bought phyllo instead. I was like, this is not what I came over for. I wanted these! She told me, \"Oh, I'm not teaching you how to make this. This takes all day.\" I never got the recipe out of her.",
+     photos:["img/table/bulema-01.jpg"]},
+    {title:"My version of bulema", when:"March 2019",
+     text:"So I tried making them myself: rolls of dough filled with greens and cheese, with more grated cheese on top, baked until golden. But nothing I made looks as good as hers.",
+     photos:["img/table/my-bulema-01.jpg","img/table/my-bulema-02.jpg","img/table/my-bulema-03.jpg"]}
   ]},
   {heading:"Waiting on a recipe", text:"Cooks I loved and will make again, this time with notes.", entries:[
     {title:"Par-baked Sicilian", when:"January 2021",
