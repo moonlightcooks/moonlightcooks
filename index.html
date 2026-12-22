@@ -1842,11 +1842,11 @@ const PLACES = [
 {
   name:"Angler", kind:"Restaurant", where:"The Embarcadero, San Francisco",
   at:[[37.79308,-122.39219]],
-  blurb:"Highly approved. Iconic, with a Michelin star, and one of the better restaurants I've ever been to. The potato is incredible: they told me one person on staff comes in just to make it. It was the best potato dish I'd ever had in my life, until we made our thousand-layer potatoes. I can't recommend it enough. And save room for the ice cream at the end of the meal. It's so good that Bronwyn and I each got our own.",
+  blurb:"Highly approved. Iconic, with a Michelin star, and one of the better restaurants I've ever been to. The potato is incredible: they told me one person on staff comes in just to make it. It was the best potato dish I'd ever had in my life, until we made our thousand-layer potatoes. I can't recommend it enough. The lobster roll and the frog legs are absolutely incredible, too. Save room for the ice cream at the end of the meal. It's so good that Bronwyn and I each got our own.",
   order:"The Angler potato, then the ice cream",
   site:"https://anglersf.com",
   recipe:"thousand-layer-potatoes",
-  photos:["img/places/angler-01.jpg","img/places/angler-04.jpg","img/places/angler-02.jpg","img/places/angler-03.jpg"]
+  photos:["img/places/angler-01.jpg","img/places/angler-04.jpg","img/places/angler-02.jpg","img/places/angler-03.jpg","img/places/angler-05.jpg","img/places/angler-06.jpg","img/places/angler-07.jpg"]
 },
 {
   name:"Vesta", kind:"Pizzeria", where:"Redwood City",
@@ -1960,6 +1960,14 @@ const PLACES = [
   photos:["img/places/schaubs-01.jpg"]
 },
 {
+  name:"The Butcher Shop by Niku Steakhouse", kind:"Butcher shop", where:"Division St, San Francisco",
+  at:[[37.76974,-122.4035]],
+  blurb:"On my wish list. This is the butcher shop next door to Niku Steakhouse, and the Wagyu looks incredible. I've never bought anything from them, because I only found out about them after I moved away from San Francisco, and as far as I know they don't ship. If you live nearby, go look at that case.",
+  order:"",
+  site:"https://niku-butcher-shop.squarespace.com",
+  photos:["img/places/niku-butcher-01.jpg","img/places/niku-butcher-03.jpg","img/places/niku-butcher-04.jpg","img/places/niku-butcher-05.jpg","img/places/niku-butcher-02.jpg"]
+},
+{
   name:"Pappasito's Cantina", kind:"Restaurant", where:"Houston and around Texas",
   at:[[29.75206,-95.36121,"Downtown Houston, one of many"]],
   blurb:"A Texas chain of Mexican food, and it's awesome. I first had it in Houston. The fajitas are awesome, and all the Pappasito's are great. Definitely on my recommended list. My photo, unfortunately, is from an airport.",
@@ -1986,10 +1994,10 @@ const PLACES = [
 {
   name:"Chili", kind:"Restaurant", where:"E 37th St, New York",
   at:[[40.75004,-73.98214]],
-  blurb:"Not Chili's, the chain. This is Chili, a Chinese restaurant in New York City, and it's so good. I've been there a bunch of times and taken a lot of colleagues. A+ Chinese restaurant.",
+  blurb:"Not Chili's, the chain. This is Chili, a Chinese restaurant in New York City, and it's so good. I've been there a bunch of times and taken a lot of colleagues. That's me with my colleague Mark. A+ Chinese restaurant.",
   order:"",
   site:"https://www.chilinyc.com",
-  photos:["img/places/chili-nyc-01.jpg"]
+  photos:["img/places/chili-nyc-02.jpg","img/places/chili-nyc-01.jpg"]
 },
 {
   name:"Balthazar", kind:"Restaurant", where:"SoHo, New York",
@@ -2553,7 +2561,11 @@ function renderTable(){
   wireGalleries(app);
 }
 
-function renderPlaces(){
+// Every place has its own link to share, such as #provisions/chili
+const placeSlug = p => p.name.normalize("NFD").replace(/[\u0300-\u036f'’]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+function renderPlaces(slug){
+  const target = slug ? PLACES.findIndex(p => placeSlug(p) === slug) : -1;
+  if (target >= 0) placeFilter = "All";
   document.title = "Moonlight Provisions · " + SITE;
   const kinds = ["All", ...new Set(PLACES.map(p => p.kind))];
   const shown = p => placeFilter === "All" || p.kind === placeFilter;
@@ -2582,13 +2594,15 @@ function renderPlaces(){
   };
   chips.forEach(b => b.addEventListener("click", () => show(b.dataset.kind)));
   show(placeFilter);
-  placeMap(document.getElementById("pmap"), shown, i => {
+  const goTo = (i, smooth) => {
     if (!shown(PLACES[i])) show("All");
     const card = list.querySelector(`[data-place="${i}"]`);
-    card.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block:"start"});
+    card.scrollIntoView({behavior: !smooth || matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block:"start"});
     card.classList.add("found");
     setTimeout(() => card.classList.remove("found"), 2600);
-  }).then(m => { map = m; }).catch(e => { console.error("Map did not load", e); document.getElementById("pmap")?.remove(); });
+  };
+  if (target >= 0) requestAnimationFrame(() => goTo(target, false)); // after route() scrolls to the top
+  placeMap(document.getElementById("pmap"), shown, i => goTo(i, true)).then(m => { map = m; if (target >= 0 && window.scrollY > 0) goTo(target, false); }).catch(e => { console.error("Map did not load", e); document.getElementById("pmap")?.remove(); });
 }
 
 // ---- Provisions map ---------------------------------------------------------
@@ -3032,6 +3046,7 @@ function route(){
   else if (h === "about-david") renderAbout();
   else if (h === "dough-calculator" || h === "dough-calculator-gf") { calc.type = h.endsWith("-gf") ? "gf" : "classic"; if (calc.type === "gf" && !calc.qty["10x14"] && !calc.qty["6x6"] && !calc.qty.custom) calc.qty["8x10"] = 2; renderCalc(); }
   else if (h === "places" || h === "provisions") renderPlaces();
+  else if (h.startsWith("provisions/")) renderPlaces(h.slice(11));
   else if (h === "table") renderTable();
   else if (SECTIONS.some(s => s.id === h)) renderSection(SECTIONS.find(s => s.id === h));
   else renderHome();
