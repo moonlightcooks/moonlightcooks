@@ -639,6 +639,41 @@ const RECIPES = [
   related:["baked-ziti-herb-chicken"]
 },
 {
+  slug:"chicken-parmesan",
+  title:"Kenji's Chicken Parmesan",
+  cat:"Mains", band:"mains",
+  photo:"img/chicken-parm/chicken-parm-01.jpg", gallery:["img/chicken-parm/chicken-parm-02.jpg","img/chicken-parm/chicken-parm-03.jpg","img/chicken-parm/chicken-parm-04.jpg","img/chicken-parm/chicken-parm-05.jpg"],
+  credit:{title:"All the credit goes to Kenji.", text:"This is J. Kenji López-Alt's recipe from Serious Eats, and it's one of his greatest ever. I follow it all the way through except for the sauce. These are my notes, so go to the original for the full method and the why behind it.", links:[["The recipe on Serious Eats","https://www.seriouseats.com/the-best-chicken-parmesan-recipe"]]},
+  blurb:"Buttermilk-brined chicken in a craggy Parmesan crust, fried crisp, then baked with red sauce and mozzarella. One of Kenji's greatest recipes.",
+  intro:"I absolutely love this one. The chicken sits in garlicky buttermilk so it stays juicy, and the breading has Parmesan mixed right into it. I do everything Kenji says except make the sauce. I use a jar of Rao's, so I cheat. In my defense, his recipe recommends Rao's too.",
+  facts:[["Serves","4 to 6"],["Brine","4 hr to overnight"],["Fry","About 2 min per side"],["Bake","425°F, about 20 min"]],
+  notes:[],
+  ingredients:[
+    {group:"Chicken and brine",items:["3 boneless, skinless chicken breasts","1½ cups buttermilk","2 garlic cloves, minced","2 tbsp kosher salt","1 tsp black pepper"]},
+    {group:"Breading",items:["½ loaf crusty Italian bread, crust off, in ½-inch slices","4 oz (113 g) Parmesan, grated","1½ cups (about 190 g) all-purpose flour","2 large eggs","¼ cup buttermilk, divided","½ cup vegetable or canola oil, for frying"]},
+    {group:"To finish",items:["1 quart (32 oz) red sauce. I use Rao's.","10 oz (285 g) fresh mozzarella, in ½-inch cubes","1 oz (28 g) Parmesan, plus more for the table","2 tbsp chopped parsley or basil"]}
+  ],
+  steps:[
+    {group:"The night before",items:[
+      "Slice each breast in half horizontally to make 6 cutlets. Pound them between two sheets of parchment until they're an even ¼ inch thick.",
+      "Mix the brine in a glass dish, turn the chicken in it until coated, then cover and refrigerate at least 4 hours or overnight.",
+      "Leave the bread slices out on a rack so they dry."]},
+    {group:"Bread and fry",items:[
+      "Blitz the dried bread with the 4 oz of Parmesan and some black pepper into fine crumbs. Rub in 2 tbsp of the buttermilk with your fingers until it clumps. Those clumps turn into the crispy bits.",
+      "Set up three dishes: the flour, the eggs whisked with the other 2 tbsp of buttermilk and 1 tbsp of the flour, and the crumbs.",
+      "Take each cutlet through flour, egg and crumbs, pressing the crumbs on hard. Rest them on a rack.",
+      "Heat the oven to 425°F and warm the sauce. Heat the oil in a cast-iron or nonstick skillet to 375–400°F.",
+      "Fry 2 or 3 at a time, laying them in away from you, until golden, about 2 minutes per side. Drain on paper towels."]},
+    {group:"Bake",items:[
+      "Spread about a third of the sauce in a baking dish and overlap the chicken on top. Spoon more sauce down the middle, leaving the edges bare so they stay crisp.",
+      "Toss the mozzarella with 1 tbsp of the remaining Parmesan and lay it over the sauce.",
+      "Bake about 20 minutes, until the cheese is bubbling and the chicken is at least 165°F inside.",
+      "Grate more Parmesan over the top, rest 3 minutes, add the herbs and serve."]}
+  ],
+  tips:["Glass containers work great for single portions: sauce, cutlet, more sauce, cheese, then into the oven.","Skip mozzarella packed in water. It lets out too much liquid.","I serve it with spaghetti in the same sauce and garlic bread."],
+  related:["baked-ziti-herb-chicken","herb-chicken-cracklings"]
+},
+{
   slug:"baked-ziti-herb-chicken",
   title:"Baked Ziti with Herb Chicken (No Ricotta)",
   cat:"Mains", band:"mains",
@@ -2059,8 +2094,8 @@ const SECTIONS = [
   recipes:["detroit-classic-pizza","detroit-supreme-pizza","detroit-brisket-pizza","gluten-free-detroit-pizza","chicago-tavern-pizza","potato-tavern-pizza","deep-dish-pizza","par-baked-sicilian-pizza","cherry-tomato-focaccia"], soon:[]},
 {id:"kitchen", name:"Moonlight Kitchen", tile:"", short:"Roast chicken, shawarma, paella, baked ziti, pancakes and the sides that go with them.",
   sub:"Weeknights and big Sundays.",
-  intro:"The home-cooking staples: dry-brined chicken with cracklings, shawarma off the spit, paella from a family recipe, baked ziti for a crowd, overnight pancakes, crispy thousand-layer potatoes, and the sides that go with all of it. For cookies and the blackberry crisp, head to Moonlight Sweets.",
-  recipes:["herb-chicken-cracklings","vertical-spit-shawarma","paella-mixta","baked-ziti-herb-chicken","thousand-layer-potatoes","brussels-sprouts-bacon-eggs","haricots-verts-garlic-butter","roasted-cauliflower-lemon-parmesan","cherry-feta-salad","overnight-yeasted-pancakes","model-bakery-english-muffins"], soon:[]},
+  intro:"The home-cooking staples: dry-brined chicken with cracklings, shawarma off the spit, paella from a family recipe, Kenji's chicken parm, baked ziti for a crowd, overnight pancakes, crispy thousand-layer potatoes, and the sides that go with all of it. For cookies and the blackberry crisp, head to Moonlight Sweets.",
+  recipes:["herb-chicken-cracklings","vertical-spit-shawarma","paella-mixta","chicken-parmesan","baked-ziti-herb-chicken","thousand-layer-potatoes","brussels-sprouts-bacon-eggs","haricots-verts-garlic-butter","roasted-cauliflower-lemon-parmesan","cherry-feta-salad","overnight-yeasted-pancakes","model-bakery-english-muffins"], soon:[]},
 {id:"noodle-bar", name:"Moonlight Noodle Bar", tile:"noodle", short:"Vietnamese, Korean, Chinese, Thai and Japanese I'm learning.",
   sub:"Still learning. Getting better.",
   intro:"Asian cooking I've wanted to get good at for years. Some of these are full moons already; some are still waxing.",
