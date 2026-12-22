@@ -802,6 +802,33 @@ const RECIPES = [
   related:["herb-chicken-cracklings","detroit-supreme-pizza"]
 },
 {
+  slug:"hasselback-potato-gratin",
+  title:"Kenji's Hasselback Potato Gratin",
+  cat:"Sides", band:"sides",
+  photo:"img/potatoes/hasselback-gratin-01.jpg",
+  credit:{title:"This is Kenji's recipe.", text:"It's from J. Kenji López-Alt at Serious Eats, and it's super, super good. I didn't change anything except adding more cheese. The steps here are in my own words, so go to the original for the full method and the why behind it.", links:[["The recipe on Serious Eats","https://www.seriouseats.com/hasselback-potato-gratin-casserole-holiday-food-lab"]]},
+  blurb:"Potato slices standing on their edges in garlic cream and cheese, so the tops go crispy and the bottoms stay creamy.",
+  intro:"It's a potato gratin turned on its side. The slices stand up instead of lying flat, so you get rows of crispy edges on top and soft, creamy potato underneath. This one was for New Year's Eve 2022, next to a couple of big steaks.",
+  facts:[["Serves","4 to 6"],["Oven","400°F"],["Time","About 1 hr 50 min"],["Pan","2-quart baking dish"]],
+  notes:["I make it cheesier than the recipe says. The amounts below are Kenji's, so add more if you like it that way too."],
+  ingredients:[
+    {group:"Gratin",items:["1.4–1.6 kg (3 to 3½ lb) russet potatoes, plus a couple extra","85 g (3 oz) Gruyère or Comté, finely grated","60 g (2 oz) Parmigiano-Reggiano, finely grated","2 cups heavy cream","1 tbsp fresh thyme leaves, chopped","2 garlic cloves, minced","Kosher salt and black pepper","30 g (2 tbsp) unsalted butter, for the dish"]}
+  ],
+  steps:[
+    {items:[
+      "Heat the oven to 400°F and butter a 2-quart baking dish.",
+      "Peel the potatoes and slice them ⅛ inch thick on a mandoline. Use the guard.",
+      "Mix the two cheeses and set a third aside for the top. Stir the rest with the cream, thyme, garlic and plenty of salt and pepper.",
+      "Toss the potatoes in the cream with your hands. Pull apart any slices that stick, so every one gets coated.",
+      "Stack the slices in handfuls and stand them on edge in the dish. Go around the outside first, then fill the middle. Pack them in tight, and slice another potato if there's room.",
+      "Pour in the leftover cream until it comes halfway up the dish. You may not need it all.",
+      "Cover tightly with foil and bake 30 minutes. Take the foil off and bake about 30 more, until the top is light gold.",
+      "Sprinkle on the cheese you saved and bake about 30 minutes more, until it's deep brown and crisp. Let it rest a few minutes."]}
+  ],
+  tips:["Long, thin potatoes pack the dish better than short, round ones.","For a smaller crowd, halve everything and use a 10-inch skillet."],
+  related:["afterburner-steak","sous-vide-wagyu-strip","thousand-layer-potatoes"]
+},
+{
   slug:"thousand-layer-potatoes",
   title:"Crispy Thousand-Layer Duck Fat Potatoes",
   cat:"Sides", band:"sides",
@@ -2169,7 +2196,7 @@ const FEATURED = { slug:"thousand-layer-potatoes", label:"This month's featured 
 
 // Moonlight Table: food photos from big meals, with or without a recipe.
 // Photos go in img/table/. Each group is a heading with its own entries (newest first).
-// Add  recipe:"slug"  to an entry to link it to its recipe page.
+// Add  recipe:"slug"  to an entry to link it to its recipe page, or  recipe:["slug","slug"]  for several.
 const TABLE = [
   {heading:"Thanksgiving through the years", text:"A different table every year, and never a recipe written down.", entries:[
     {title:"Thanksgiving 2023", when:"November 2023",
@@ -2197,7 +2224,7 @@ const TABLE = [
      photos:["img/table/valentines-2023-01.jpg"]},
     {title:"New Year's Eve 2022", when:"December 2022",
      text:"A big bone-in steak and a strip, cooked sous vide and then scorched with the afterburner method, with asparagus and an extra-cheesy hasselback potato gratin.",
-     photos:["img/table/new-years-eve-2022-01.jpg","img/table/new-years-eve-2022-02.jpg","img/table/new-years-eve-2022-03.jpg"], recipe:"afterburner-steak"}
+     photos:["img/table/new-years-eve-2022-01.jpg","img/table/new-years-eve-2022-02.jpg","img/table/new-years-eve-2022-03.jpg"], recipe:["hasselback-potato-gratin","afterburner-steak"]}
   ]},
   {heading:"Travel", text:"Favorite things we ate on the road. I don't always remember what they were called.", entries:[
     {title:"Thailand", when:"March 2017",
@@ -2326,7 +2353,7 @@ const SECTIONS = [
 {id:"kitchen", name:"Moonlight Kitchen", tile:"", short:"Roast chicken, shawarma, paella, baked ziti, pancakes and the sides that go with them.",
   sub:"Weeknights and big Sundays.",
   intro:"The home-cooking staples: dry-brined chicken with cracklings, shawarma off the spit, paella from a family recipe, Kenji's chicken parm, baked ziti for a crowd, overnight pancakes, crispy thousand-layer potatoes, and the sides that go with all of it. For cookies and the blackberry crisp, head to Moonlight Sweets.",
-  recipes:["herb-chicken-cracklings","vertical-spit-shawarma","paella-mixta","chicken-parmesan","creamy-tomato-soup","baked-ziti-herb-chicken","thousand-layer-potatoes","brussels-sprouts-bacon-eggs","haricots-verts-garlic-butter","roasted-cauliflower-lemon-parmesan","cherry-feta-salad","overnight-yeasted-pancakes","model-bakery-english-muffins"], soon:[]},
+  recipes:["herb-chicken-cracklings","vertical-spit-shawarma","paella-mixta","chicken-parmesan","creamy-tomato-soup","baked-ziti-herb-chicken","thousand-layer-potatoes","hasselback-potato-gratin","brussels-sprouts-bacon-eggs","haricots-verts-garlic-butter","roasted-cauliflower-lemon-parmesan","cherry-feta-salad","overnight-yeasted-pancakes","model-bakery-english-muffins"], soon:[]},
 {id:"noodle-bar", name:"Moonlight Noodle Bar", tile:"noodle", short:"Vietnamese, Korean, Chinese, Thai and Japanese I'm learning.",
   sub:"Still learning. Getting better.",
   intro:"Asian cooking I've wanted to get good at for years. Some of these are full moons already; some are still waxing.",
@@ -2427,14 +2454,14 @@ function renderTable(){
     ${TABLE.map(g => `<div class="table-group">
     <div class="section-head"><div><h2>${esc(g.heading)}</h2>${g.text ? `<p>${esc(g.text)}</p>` : ""}</div></div>
     <div class="table-list">${g.entries.map(t => {
-      const r = t.recipe && RECIPES.find(x => x.slug === t.recipe);
+      const rs = [].concat(t.recipe || []).map(slug => RECIPES.find(x => x.slug === slug)).filter(Boolean);
       return `<article class="table-entry">
         ${gallery(t.photos, t.title)}
         <div class="body">
           <p class="when">${esc(t.when)}</p>
           <h2>${esc(t.title)}</h2>
           <p>${esc(t.text)}</p>
-          ${r ? `<a class="btn ghost" href="#${r.slug}">${r.soon ? "See the cook (recipe coming soon)" : "Get the recipe"} →</a>` : ""}
+          ${rs.map(r => `<a class="btn ghost" href="#${r.slug}">${rs.length > 1 ? esc(r.title) : r.soon ? "See the cook (recipe coming soon)" : "Get the recipe"} →</a>`).join(" ")}
         </div>
       </article>`;
     }).join("")}</div>
