@@ -1762,6 +1762,7 @@ const RECIPES = [
 
 // Each place's dot on the Provisions map is `at:[[lat, lng]]`. Use the public shop address, never a home.
 // Several spots? `at:[[lat, lng, "San Mateo"], [lat, lng, "Burlingame"]]`. A chain with no particular spot: leave `at` out.
+// No public address at all, like a home baker: `noMap:true`, which also hides the card's map link.
 const PLACES = [
 {
   name:"Neighbor Bakehouse", kind:"Bakery", where:"Dogpatch, San Francisco",
@@ -2566,7 +2567,7 @@ const MAP_VIEWS = [["U.S.", [[25,-124],[49,-68]]], ["Bay Area", [[37.4,-122.52],
 async function placeMap(el, shown, openCard){
   const [world] = await Promise.all([getMap("world"), loadLeaflet()]);
   if (!el.isConnected) return null;
-  const everywhere = PLACES.filter(p => !p.at && !p.closed);
+  const everywhere = PLACES.filter(p => !p.at && !p.closed && !p.noMap);
   el.innerHTML = `
     <div class="pmap-jump" role="group" aria-label="Move the map">${MAP_VIEWS.map(([n], i) => `<button class="chip" type="button" data-view="${i}">${n}</button>`).join("")}</div>
     <div class="pmap-box"><div class="pmap-view" role="region" aria-label="Map of the places on this page"></div><div class="pmap-hint" aria-hidden="true">Use two fingers to move the map</div></div>
@@ -2613,7 +2614,7 @@ async function placeMap(el, shown, openCard){
   });
 
   // Dots: close ones join into a number that opens up when you zoom in
-  const spots = PLACES.flatMap((p, i) => (p.at || []).map(([lat, lng, label]) => ({p, i, at:L.latLng(lat, lng), where:label || p.where})));
+  const spots = PLACES.flatMap((p, i) => (p.noMap ? [] : p.at || []).map(([lat, lng, label]) => ({p, i, at:L.latLng(lat, lng), where:label || p.where})));
   const dots = L.layerGroup().addTo(map), labels = L.layerGroup().addTo(map);
   const icon = (cls, size, html = "") => L.divIcon({className:"pdot " + cls, iconSize:[size,size], html:`<i>${html}</i>`});
   const popup = s => {
