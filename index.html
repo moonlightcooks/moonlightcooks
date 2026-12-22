@@ -354,6 +354,39 @@ footer p{margin:0}
 .table-entry h2{margin:0 0 8px}
 .table-entry .btn{margin-top:8px}
 @media (max-width:760px){.table-entry{grid-template-columns:1fr}}
+/* Provisions map */
+.pmap{margin:0 0 26px}
+.pmap-box{position:relative;isolation:isolate}
+.pmap-view{height:min(62vh,520px);border-radius:18px;border:1px solid var(--line);background:#090D21;overflow:hidden;font-family:var(--font-body)}
+.pmap-jump{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.pmap-note{margin:10px 2px 0;color:var(--muted);font-size:.88rem;line-height:1.5}
+.pmap-key{display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--sky);margin-right:5px;vertical-align:-1px}
+.pmap-key.shut,.pdot.shut i{background:#090D21;box-shadow:inset 0 0 0 2.5px var(--violet)}
+.pmap-hint{position:absolute;inset:0;z-index:1000;display:grid;place-items:center;text-align:center;padding:20px;border-radius:18px;background:rgba(9,13,33,.72);font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s}
+.pmap-hint.on{opacity:1}
+.pdot{display:grid;place-items:center;cursor:pointer}
+.pdot i{width:15px;height:15px;border-radius:50%;background:var(--sky);box-shadow:0 0 0 4px rgba(140,203,255,.22),0 0 16px 3px rgba(140,203,255,.55)}
+.pdot.many i{width:32px;height:32px;display:grid;place-items:center;font:700 .85rem/1 var(--font-body);color:var(--bg);background:linear-gradient(135deg,var(--sky),var(--violet))}
+.pdot:hover i{filter:brightness(1.2)}
+.leaflet-container .pdot:focus-visible{outline:3px solid var(--ink);outline-offset:-4px;border-radius:50%}
+.plabel{white-space:nowrap;pointer-events:none!important;font-size:12px;line-height:16px;color:#8C97C6;text-align:center;text-shadow:0 0 4px #090D21,0 0 4px #090D21}
+.plabel.spot{color:var(--ink);font-weight:600;text-align:left}
+.pmap .leaflet-bar{border:1px solid var(--line)}
+.pmap .leaflet-bar a{background:var(--card);color:var(--ink);border-color:var(--line);width:38px;height:38px;line-height:36px}
+.pmap .leaflet-bar a:hover{background:var(--card-2)}
+.pmap .leaflet-bar a.leaflet-disabled{color:var(--muted);opacity:.6}
+.pmap .leaflet-control-attribution{background:rgba(9,13,33,.7);color:var(--muted);font-size:10.5px}
+.pmap .leaflet-control-attribution a{color:var(--muted)}
+.pmap .leaflet-popup-content-wrapper,.pmap .leaflet-popup-tip{background:var(--card-2);color:var(--ink);box-shadow:0 8px 30px rgba(0,0,0,.5)}
+.pmap .leaflet-popup-content{margin:12px;width:210px!important;font:400 .92rem/1.45 var(--font-body)}
+.pmap .leaflet-popup-content img{display:block;width:100%;height:112px;object-fit:cover;border-radius:10px;margin-bottom:10px}
+.pmap .leaflet-popup-content b{display:block;font:600 1.1rem/1.2 var(--font-display)}
+.pmap .leaflet-popup-content span{display:block;color:var(--muted);font-size:.84rem;margin:3px 0 4px}
+.pmap .leaflet-popup-content a{display:inline-block;padding:6px 0;color:var(--sky);font-weight:600}
+.pmap .leaflet-container a.leaflet-popup-close-button{width:32px;height:32px;line-height:32px;border-radius:50%;background:rgba(11,16,40,.75);color:var(--ink);top:6px;right:6px}
+.place{scroll-margin-top:90px}
+.place.found{border-color:var(--sky);box-shadow:0 0 0 2px var(--sky)}
+@media (max-width:760px){.pmap-view{height:380px}.place{scroll-margin-top:120px}}
 </style>
 </head>
 <body>
@@ -1711,9 +1744,12 @@ const RECIPES = [
 
 ];
 
+// Each place's dot on the Provisions map is `at:[[lat, lng]]`. Use the public shop address, never a home.
+// Several spots? `at:[[lat, lng, "San Mateo"], [lat, lng, "Burlingame"]]`. A chain with no particular spot: leave `at` out.
 const PLACES = [
 {
   name:"Neighbor Bakehouse", kind:"Bakery", where:"Dogpatch, San Francisco",
+  at:[[37.75965,-122.38828]],
   blurb:"My favorite bakery in the world. On a recent work trip to SF I walked an hour to get pastries for my team here, and it was worth every step.",
   order:"",
   site:"https://neighborsf.com",
@@ -1721,6 +1757,7 @@ const PLACES = [
 },
 {
   name:"Deli Board", kind:"Sandwich shop", where:"SoMa, San Francisco",
+  at:[[37.77757,-122.40704]],
   blurb:"One of the great sandwiches in the United States, and a top three sandwich in the country for me. Piled high and wrapped in paper. I could talk about it for hours.",
   order:"",
   site:"",
@@ -1728,6 +1765,7 @@ const PLACES = [
 },
 {
   name:"Katz's Delicatessen", kind:"Sandwich shop", where:"Lower East Side, New York",
+  at:[[40.72227,-73.98741]],
   blurb:"Iconic, and so good. The classic New York deli: a sandwich piled high on rye, with pickles on the side. Absolutely delicious, and easily one of my top three sandwiches in the country.",
   order:"",
   site:"https://katzsdelicatessen.com",
@@ -1735,6 +1773,7 @@ const PLACES = [
 },
 {
   name:"Turkey and the Wolf", kind:"Sandwich shop", where:"Jackson Avenue, New Orleans",
+  at:[[29.92724,-90.07443]],
   blurb:"A+. So good. I loved Turkey and the Wolf, and it's one of my top three sandwiches in America, along with Katz's in New York and Deli Board in San Francisco. This one is the fried bologna, piled with chips on thick toasted bread. I've also had their collard green melt. Oh my God, ridiculous, absolutely ridiculous.",
   order:"The fried bologna sandwich or the collard green melt",
   site:"https://www.turkeyandthewolf.com/",
@@ -1742,6 +1781,7 @@ const PLACES = [
 },
 {
   name:"Hard Eight BBQ", kind:"Barbecue joint", where:"Dallas, Texas",
+  at:[[32.95443,-97.0099]],
   blurb:"Texas barbecue where you pick your meat straight off a huge open pit. When I went around 2016 it was super, super delicious. A recent visit wasn't nearly as good, maybe an off day, but they also catered an event I was part of in Dallas and did a great job.",
   order:"",
   site:"",
@@ -1749,6 +1789,7 @@ const PLACES = [
 },
 {
   name:"Kabuto", kind:"Restaurant", where:"Chinatown, Las Vegas",
+  at:[[36.12654,-115.20987]],
   blurb:"My favorite Japanese restaurant I've ever been to in my life. Edomae sushi, one piece at a time, across the counter. It's very expensive and it's amazing. Call them for a reservation. I can't recommend it enough.",
   order:"",
   site:"",
@@ -1756,6 +1797,7 @@ const PLACES = [
 },
 {
   name:"Angler", kind:"Restaurant", where:"The Embarcadero, San Francisco",
+  at:[[37.79308,-122.39219]],
   blurb:"Highly approved. Iconic, with a Michelin star, and one of the better restaurants I've ever been to. The potato is incredible: they told me one person on staff comes in just to make it. It was the best potato dish I'd ever had in my life, until we made our thousand-layer potatoes. I can't recommend it enough. And save room for the ice cream at the end of the meal. It's so good that Bronwyn and I each got our own.",
   order:"The Angler potato, then the ice cream",
   site:"https://anglersf.com",
@@ -1764,6 +1806,7 @@ const PLACES = [
 },
 {
   name:"Vesta", kind:"Pizzeria", where:"Redwood City",
+  at:[[37.48672,-122.22674]],
   blurb:"An underrated pizza restaurant and one of the best pizza places in the Bay Area, or anywhere, really. Don't skip the grilled carrots.",
   order:"The grilled carrots",
   site:"",
@@ -1771,6 +1814,7 @@ const PLACES = [
 },
 {
   name:"Cheese Board Pizza", kind:"Pizzeria", where:"Shattuck Ave, Berkeley",
+  at:[[37.87987,-122.26949]],
   blurb:"Incredible pizza, absolutely incredible. The worker-owned Cheese Board Collective makes one vegetarian pie a day, thin and loaded, with a lime wedge or two to squeeze over the top. I can't recommend it enough.",
   order:"Whatever pie they're making today",
   site:"https://cheeseboardcollective.coop",
@@ -1778,6 +1822,7 @@ const PLACES = [
 },
 {
   name:"Swan Oyster Depot", kind:"Restaurant", where:"Polk Street, San Francisco",
+  at:[[37.79088,-122.42093]],
   blurb:"An iconic San Francisco seafood joint, and it's incredible. I absolutely love it and can't say enough good things about it.",
   order:"",
   site:"",
@@ -1785,6 +1830,7 @@ const PLACES = [
 },
 {
   name:"Garaje", kind:"Restaurant", where:"SoMa, San Francisco",
+  at:[[37.78174,-122.39613]],
   blurb:"A highlight of mine for sure. I've thrown parties here and even bought the place out. The people are great, the food is solid and the beers are super good. I can't recommend it enough.",
   order:"",
   site:"",
@@ -1792,6 +1838,7 @@ const PLACES = [
 },
 {
   name:"Seoul Garden", kind:"Restaurant", where:"Japantown, San Francisco",
+  at:[[37.78537,-122.42912]],
   blurb:"The first Korean barbecue I ever had, back around 2001 when we'd just moved to San Francisco. My friend Joeri, who knew Korea, kept bringing me here, and it's where I drank my first Hite. I've had better Korean barbecue since, in Seoul and at Cote in New York, the best I've ever had. But this place has a special spot in my heart.",
   order:"",
   site:"",
@@ -1806,6 +1853,7 @@ const PLACES = [
 },
 {
   name:"Café du Monde", kind:"Restaurant", where:"New Orleans",
+  at:[[29.95784,-90.06152]],
   blurb:"Iconic New Orleans. Hot beignets buried in powdered sugar, on the same October 2019 trip as Turkey and the Wolf. This is my one picture of them.",
   order:"The beignets",
   site:"https://shop.cafedumonde.com",
@@ -1813,6 +1861,7 @@ const PLACES = [
 },
 {
   name:"Shake Shack", kind:"Restaurant", where:"Locations all over",
+  at:[[51.51047,-0.13163,"Coventry Street, London"]],
   blurb:"I'm a huge Shake Shack fan, and I approve of all Shake Shacks. What I don't love is a long line, like the one out front when I took this in London in September 2019.",
   order:"",
   site:"https://shakeshack.com",
@@ -1820,6 +1869,7 @@ const PLACES = [
 },
 {
   name:"Din Tai Fung", kind:"Restaurant", where:"Locations all over",
+  at:[[1.28331,103.85857,"Marina Bay Sands, Singapore"]],
   blurb:"I approve of all Din Tai Fungs too. It's amazing, especially when there's no line. This is the one at Marina Bay Sands in Singapore, in November 2019. No line at all, so I went right in and ate.",
   order:"",
   site:"",
@@ -1827,6 +1877,7 @@ const PLACES = [
 },
 {
   name:"Hattie B's Hot Chicken", kind:"Restaurant", where:"Locations all over",
+  at:[[36.15141,-86.79668,"Nashville"],[36.10954,-115.1742,"The Cosmopolitan, Las Vegas"]],
   blurb:"So good, delicious. I'm a huge Hattie B's fan, and I approve of all of them. I've been to one in Nashville, where it all started, and to the one at the Cosmopolitan in Las Vegas.",
   order:"",
   site:"https://www.hattieb.com",
@@ -1834,6 +1885,7 @@ const PLACES = [
 },
 {
   name:"Killen's Barbecue", kind:"Barbecue joint", where:"Pearland, Texas",
+  at:[[29.56405,-95.28217]],
   blurb:"My highest recommendation. It's just outside Houston, and it's incredible, so good. I've been to Ronnie Killen's barbecue place and his taco place, Killen's TMX, which has since closed. Both were really, really, really good. I can't recommend Killen's enough.",
   order:"",
   site:"https://www.killensbarbecue.com",
@@ -1841,6 +1893,7 @@ const PLACES = [
 },
 {
   name:"Ninfa's on Navigation", kind:"Restaurant", where:"Navigation Blvd, Houston",
+  at:[[29.75701,-95.34253]],
   blurb:"One of my top recommendations anywhere. A Houston Mexican institution, and the fajitas are the bomb. Part of the reason is right there in the window: the flour tortillas are made by hand all day long.",
   order:"The fajitas",
   site:"",
@@ -1848,6 +1901,7 @@ const PLACES = [
 },
 {
   name:"Schaub's Meat, Fish & Poultry", kind:"Butcher shop", where:"Stanford Shopping Center, Palo Alto",
+  at:[[37.44244,-122.17303]],
   blurb:"The home of Fred's Steak, a marinated tri-tip that comes jet black, like magic. You don't even need to barbecue it. Just bake it and it's super good. I almost always got the wagyu when they had it. I've tried to make imposter Fred's Steaks and they've never worked out. In Southern California, the Cardiff Crack tri-tip at Seaside Market in Cardiff is very, very similar.",
   order:"Fred's Steak",
   site:"",
@@ -1855,6 +1909,7 @@ const PLACES = [
 },
 {
   name:"Vaca", kind:"Restaurant", where:"Costa Mesa",
+  at:[[33.69225,-117.88428]],
   blurb:"A Spanish restaurant right near the mall. It's delicious, and highly recommended. It used to be open for lunch, but now it's usually only dinner. I wish they'd bring regular lunch back.",
   order:"",
   site:"https://vacarestaurant.com/costa-mesa/",
@@ -1862,6 +1917,7 @@ const PLACES = [
 },
 {
   name:"Balthazar", kind:"Restaurant", where:"SoHo, New York",
+  at:[[40.72262,-73.99826]],
   blurb:"Iconic, and through the roof on vibe. The steak tartare is incredible. I've had a bunch of the rest of the menu, and it's just okay. But going to the bar for a couple of drinks and a steak tartare is a magical start to your night. For that, it's a 10 out of 10. That's me with my colleague Bree, on an incredible night there.",
   order:"A drink and the steak tartare at the bar",
   site:"https://balthazarny.com",
@@ -1869,6 +1925,7 @@ const PLACES = [
 },
 {
   name:"Le Relais de l'Entrecôte", kind:"Restaurant", where:"Paris, several locations",
+  at:[[48.85463,2.33281,"Paris, one of several"]],
   blurb:"Absolutely incredible, and highly recommended. They serve steak with a green sauce that is just awesome. I've tried to recreate it, and it's never as good as theirs. The fries are all you can eat. The steak used to be too. They don't take reservations and it gets really busy, so you just have to wait in line, but it's worth the wait.",
   order:"The steak frites with the green sauce",
   site:"https://www.lerelaisdelentrecote.com/",
@@ -1876,6 +1933,7 @@ const PLACES = [
 },
 {
   name:"Dash Japanese Tapas & Sushi", kind:"Restaurant", where:"Downtown San Mateo",
+  at:[[37.56591,-122.32366]],
   blurb:"Highly recommended, and I think people should go. This is their crispy rice, with spicy tuna on top. I love this dish. It's absolutely delicious, and this is one of my favorite pictures.",
   order:"The Top Secret, their spicy tuna on crispy rice",
   site:"",
@@ -1883,6 +1941,7 @@ const PLACES = [
 },
 {
   name:"Takahashi Market", kind:"Restaurant", where:"Downtown San Mateo",
+  at:[[37.56702,-122.32079]],
   blurb:"Super delicious, and super nondescript. It's a really weird little place: a family-run Japanese and Hawaiian market, more than a century old, with a whole wall of plate lunches and musubi to pick from. Things sell out.",
   order:"The salmon musubi",
   site:"",
@@ -1890,6 +1949,7 @@ const PLACES = [
 },
 {
   name:"Ricardo's Place", kind:"Restaurant", where:"San Juan Capistrano",
+  at:[[33.49666,-117.66223]],
   blurb:"Solid, inexpensive Mexican food. The best Mexican restaurant I've ever been to is Fidel's in Solana Beach, which I grew up with, and Ricardo's is like the San Juan Capistrano version of it. I wouldn't call it amazing, but it's really good. These plates are from my first visit in 2018, with my friend Kevin, who used to play music there.",
   order:"",
   site:"https://www.ricardosplacesjc.com/",
@@ -1897,6 +1957,7 @@ const PLACES = [
 },
 {
   name:"Mariscos Jalisco", kind:"Restaurant", where:"Downtown Los Angeles",
+  at:[[34.03402,-118.24941]],
   blurb:"A seafood truck that's absolutely ridiculous. The shrimp tacos are unbelievable, and everything that comes off the truck is that good. Grab a plate, find a ledge, squeeze some lime.",
   order:"The shrimp tacos",
   site:"",
@@ -1904,6 +1965,7 @@ const PLACES = [
 },
 {
   name:"Schwartz's Deli", kind:"Sandwich shop", where:"Boulevard Saint-Laurent, Montreal",
+  at:[[45.5163,-73.57769]],
   blurb:"The famous sandwich shop in Montreal, and another one I highly recommend. It's not as good as Katz's, but it was still absolutely delicious. Really wonderful, with a good vibe. Great place to go.",
   order:"The smoked meat sandwich, with fries",
   site:"https://www.schwartzsdeli.com",
@@ -1911,6 +1973,7 @@ const PLACES = [
 },
 {
   name:"Jim's South St.", kind:"Sandwich shop", where:"South Street, Philadelphia",
+  at:[[39.9416,-75.14931]],
   blurb:"The greatest cheesesteak I've ever had in my life, and in the running to join my top three sandwiches in America as number four. Thin-sliced steak and a mountain of onions on a huge flat-top, then your pick of Whiz, American or provolone. I can't recommend it enough, and these pictures make me hungry every time.",
   order:"A cheesesteak with onions",
   site:"",
@@ -1918,6 +1981,7 @@ const PLACES = [
 },
 {
   name:"¡Salud! Tacos", kind:"Restaurant", where:"Barrio Logan, San Diego", closed:true,
+  at:[[32.69822,-117.13936]],
   blurb:"Gone, and still missed. Salud was an amazing taco spot in Barrio Logan, and I recommended it to everyone. A situation with the landlord closed it. They still do catering, which I've used, and it's delicious. These pictures bring back memories. If they ever open again, I'll be first in line.",
   order:"",
   site:"",
@@ -1925,6 +1989,7 @@ const PLACES = [
 },
 {
   name:"Wursthall", kind:"Restaurant", where:"San Mateo", closed:true,
+  at:[[37.56725,-122.32462]],
   blurb:"Another one gone. I loved Wursthall: a bright German-style beer hall with great beer, a giant soft pretzel, sausages and roasted bone marrow with toast. It closed, unfortunately, and I miss it.",
   order:"",
   site:"",
@@ -1932,6 +1997,7 @@ const PLACES = [
 },
 {
   name:"aPizza Doho", kind:"Pizzeria", where:"Dana Point",
+  at:[[33.46574,-117.69176]],
   blurb:"A super underrated, incredible pizza place. A lot of people around here view Truly Pizza as the best in the area. I'm telling you, aPizza Doho is not that far behind. So good.",
   order:"",
   site:"https://toast.app/r/apizzadoho/order",
@@ -1939,6 +2005,7 @@ const PLACES = [
 },
 {
   name:"Del Popolo", kind:"Pizzeria", where:"Bush Street, San Francisco", closed:true,
+  at:[[37.78953,-122.41129]],
   blurb:"Delicious pizza, and Bronwyn and I both loved it. One night in July 2019 I was working in downtown San Francisco, and we hadn't been out to dinner in a while, so I picked up a pie and Ubered it all the way home to San Mateo. She was stoked. That's it riding next to me in the cab. The restaurant closed in May 2026, but they still sell frozen pizzas.",
   order:"",
   site:"https://www.delpopolo.com/",
@@ -1946,6 +2013,7 @@ const PLACES = [
 },
 {
   name:"Old Port Lobster Shack", kind:"Restaurant", where:"Redwood City", closed:true,
+  at:[[37.45602,-122.22969]],
   blurb:"Closed now, and I still miss it. This place was super, super awesome: lobster rolls piled high, with fries, slaw, melted butter, mac and cheese and a mug of chowder, all on a red-checked tablecloth.",
   order:"",
   site:"",
@@ -1953,6 +2021,7 @@ const PLACES = [
 },
 {
   name:"Animal", kind:"Restaurant", where:"Fairfax Ave, Los Angeles", closed:true,
+  at:[[34.0792,-118.36163]],
   blurb:"My favorite restaurant of all time, anywhere. Animal cooked bold, fearless food: chicken liver toast, spicy beef tendon chips, veal brains with vadouvan, on a menu that changed all the time and never played it safe. It closed, and I miss it so much. This is the corner of a menu I kept from a dinner in June 2018. Thank you, Animal.",
   order:"",
   site:"",
@@ -1960,6 +2029,7 @@ const PLACES = [
 },
 {
   name:"Via 313", kind:"Pizzeria", where:"Austin, Texas",
+  at:[[30.25786,-97.73875]],
   blurb:"Where my Detroit-style obsession started, in December 2016. I spotted their trailer walking to a team dinner, came back after and bought a pie anyway, ate it in my hotel room, ate the rest cold for breakfast, then went back for a fresh one at lunch. That's when I thought: they're not doing magic in that truck. What are they doing? I've been chasing that pie ever since. I'll admit I make it better now, but Via 313 is the reason I make it at all.",
   order:"A Detroit-style pie, of course",
   site:"https://www.via313.com",
@@ -1968,6 +2038,7 @@ const PLACES = [
 },
 {
   name:"Veracruz All Natural", kind:"Restaurant", where:"Austin area, Texas",
+  at:[[30.25759,-97.72577]],
   blurb:"Some incredible breakfast tacos. I found them on the same Austin trip that got me hooked on Via 313, back when they were just this one little truck. They have a few spots around Austin now. Highly recommended if you're anywhere nearby.",
   order:"Breakfast tacos",
   site:"",
@@ -1975,6 +2046,7 @@ const PLACES = [
 },
 {
   name:"b. patisserie", kind:"Bakery", where:"San Francisco and Honolulu",
+  at:[[37.7879,-122.44086,"San Francisco"],[21.27887,-157.82562,"Waikiki, Honolulu"]],
   blurb:"Incredible, and I approve of all of them. I know them from San Francisco, but these photos are from their spot in Honolulu, inside Kona Coffee Purveyors in Waikiki. Everybody's pick is the kouign-amann, and it's absolutely delicious, but they have so many other good items. It's just a fabulous bakery.",
   order:"The kouign-amann",
   site:"https://bpatisserie.com",
@@ -1982,6 +2054,7 @@ const PLACES = [
 },
 {
   name:"Backhaus", kind:"Bakery", where:"San Mateo and Burlingame",
+  at:[[37.56343,-122.32519,"San Mateo"],[37.57929,-122.34502,"Burlingame"]],
   blurb:"A good, solid bakery. Not amazing, but good. I remember when they were at the farmers market, before they opened their own shop in downtown San Mateo. To help raise money for it, they sold spots in baking classes on Kickstarter, and in September 2019 I went to two of them: croissants, then bread. The croissant class was awesome, and it was really fun to see how they get made from the inside.",
   order:"",
   site:"https://www.backhausbread.com",
@@ -1989,6 +2062,7 @@ const PLACES = [
 },
 {
   name:"JD Flannel Donuts", kind:"Bakery", where:"San Juan Capistrano",
+  at:[[33.49703,-117.66013]],
   blurb:"Some of the best donuts I've ever had in my life. One time, I'd say it was the best donut I've ever had in my life. Super, super delicious.",
   order:"",
   site:"https://jdflannel.com",
@@ -1996,6 +2070,7 @@ const PLACES = [
 },
 {
   name:"St-Viateur Bagel", kind:"Bakery", where:"Mile End, Montreal",
+  at:[[45.52266,-73.60192]],
   blurb:"A bagel shop in Montreal that was really super, super good. You can watch them roll the dough by hand and pull the bagels out of the wood-fired oven. Delicious.",
   order:"",
   site:"https://stviateurbagel.com",
@@ -2003,6 +2078,7 @@ const PLACES = [
 },
 {
   name:"Liberty Bagels", kind:"Bakery", where:"All over New York City",
+  at:[[40.75254,-73.99251,"Midtown, New York"]],
   blurb:"It's a chain, and they make delicious bagels. The signatures are the Liberty Bagel and the Rainbow Bagel, both swirled with lots of colors. But gimmicky colors aside, these are really solid bagels, a little bigger than at most bagel shops. It's on my hit list anytime I'm near one.",
   order:"The Liberty Bagel or the Rainbow Bagel",
   site:"https://libertybagels.com/",
@@ -2010,6 +2086,7 @@ const PLACES = [
 },
 {
   name:"6100 Bread", kind:"Bakery", where:"Santa Ana",
+  at:[[33.75275,-117.8598]],
   blurb:"A fresh-milled-flour bakery that started out of the owner's house. Back then you'd go right to his house to pick up your order, and his babka was incredible. I wish he'd make it again. Now there's a real shop in Santa Ana, open Thursday through Sunday until it sells out, so go early. You can't order ahead unless it's a holiday.",
   order:"",
   site:"https://www.61hundredbread.com/",
@@ -2017,18 +2094,21 @@ const PLACES = [
 },
 {
   name:"State Bird Provisions", kind:"Restaurant", where:"Fillmore, San Francisco",
+  at:[[37.78365,-122.43298]],
   blurb:"Exactly my kind of restaurant: rustic, bold and full of great vibes, with none of the stuffiness. Hard to book, worth it. Their cookbook is on my shelf.",
   order:"",
   site:""
 },
 {
   name:"Bestia", kind:"Restaurant", where:"Arts District, Los Angeles",
+  at:[[34.03367,-118.22921]],
   blurb:"Another favorite whose cookbook I own and cook from. Big flavors, loud room, a great night out.",
   order:"",
   site:""
 },
 {
   name:"Mazra", kind:"Restaurant", where:"San Bruno",
+  at:[[37.62952,-122.41554]],
   blurb:"Family-run Levantine spot near SFO. Their toum is the garlic sauce I model mine on, and the reason my shawarma night exists.",
   order:"",
   site:"",
@@ -2313,7 +2393,7 @@ function renderSearch(q){
 function placeCard(p){
   const maps = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(p.name + " " + p.where);
   const rec = p.recipe ? RECIPES.find(r => r.slug === p.recipe) : null;
-  return `<div class="place">
+  return `<div class="place" data-place="${PLACES.indexOf(p)}">
     ${p.photos && p.photos.length ? gallery(p.photos, p.name) : ""}
     <div class="top"><span class="kind ${p.kind.toLowerCase()}">${esc(p.kind)}${p.closed ? ` <span class="closed">· Closed</span>` : ""}</span><span class="where">${esc(p.where)}</span></div>
     <h3>${esc(p.name)}</h3>
@@ -2358,7 +2438,7 @@ function renderTable(){
 function renderPlaces(){
   document.title = "Moonlight Provisions · " + SITE;
   const kinds = ["All", ...new Set(PLACES.map(p => p.kind))];
-  const list = PLACES.filter(p => placeFilter === "All" || p.kind === placeFilter);
+  const shown = p => placeFilter === "All" || p.kind === placeFilter;
   app.innerHTML = `
   <section class="wrap hero">
     <h1>Moonlight Provisions</h1>
@@ -2366,13 +2446,160 @@ function renderPlaces(){
     <p>The bakeries and restaurants I can't stop talking about, the places I'd send a friend to, from the Bay Area where I lived for 20 years to Southern California where I live now.</p>
   </section>
   <section class="wrap sec-body">
+    <div class="pmap" id="pmap"></div>
     <div class="filters" role="group" aria-label="Filter places">
       ${kinds.map(k => `<button class="chip" type="button" aria-pressed="${k===placeFilter}" data-kind="${esc(k)}">${esc(k === "All" ? "All" : k + (k.endsWith("y") ? "" : "s"))}</button>`).join("").replace(/>Bakery</g, ">Bakeries<")}
     </div>
-    <div class="places">${list.map(placeCard).join("")}</div>
+    <div class="places" id="place-list"></div>
   </section>`;
-  app.querySelectorAll(".chip").forEach(b => b.addEventListener("click", () => { placeFilter = b.dataset.kind; renderPlaces(); }));
-  wireGalleries(app);
+  const list = document.getElementById("place-list");
+  const chips = app.querySelectorAll(".chip[data-kind]");
+  let map = null;
+  const show = kind => {
+    placeFilter = kind;
+    chips.forEach(b => b.setAttribute("aria-pressed", b.dataset.kind === kind));
+    list.innerHTML = PLACES.filter(shown).map(placeCard).join("");
+    wireGalleries(list);
+    if (map) map.draw();
+  };
+  chips.forEach(b => b.addEventListener("click", () => show(b.dataset.kind)));
+  show(placeFilter);
+  placeMap(document.getElementById("pmap"), shown, i => {
+    if (!shown(PLACES[i])) show("All");
+    const card = list.querySelector(`[data-place="${i}"]`);
+    card.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block:"start"});
+    card.classList.add("found");
+    setTimeout(() => card.classList.remove("found"), 2600);
+  }).then(m => { map = m; }).catch(e => { console.error("Map did not load", e); document.getElementById("pmap")?.remove(); });
+}
+
+// ---- Provisions map ---------------------------------------------------------
+// Dots come from `at` in PLACES. The background is drawn from map/*.json, built by tools/build-map.py.
+let leafletReady = null;
+const loadLeaflet = () => leafletReady ||= new Promise((ok, no) => {
+  const css = document.createElement("link");
+  css.rel = "stylesheet"; css.href = "vendor/leaflet/leaflet.css";
+  document.head.prepend(css); // before our own styles, so ours win
+  const js = document.createElement("script");
+  js.src = "vendor/leaflet/leaflet.js"; js.onload = ok;
+  js.onerror = () => { leafletReady = null; no(new Error("leaflet")); };
+  document.head.append(js);
+});
+const mapData = {};
+const getMap = name => mapData[name] ||= fetch(`map/${name}.json`).then(r => { if (!r.ok) throw new Error(name); return r.json(); }).catch(e => { delete mapData[name]; throw e; });
+const MAP_VIEWS = [["U.S.", [[25,-124],[49,-68]]], ["Bay Area", [[37.4,-122.52],[37.92,-122.1]]], ["SoCal", [[32.6,-118.5],[34.15,-117]]], ["World", [[-8,-160],[60,112]]]];
+
+async function placeMap(el, shown, openCard){
+  const [world] = await Promise.all([getMap("world"), loadLeaflet()]);
+  if (!el.isConnected) return null;
+  const everywhere = PLACES.filter(p => !p.at && !p.closed);
+  el.innerHTML = `
+    <div class="pmap-jump" role="group" aria-label="Move the map">${MAP_VIEWS.map(([n], i) => `<button class="chip" type="button" data-view="${i}">${n}</button>`).join("")}</div>
+    <div class="pmap-box"><div class="pmap-view" role="region" aria-label="Map of the places on this page"></div><div class="pmap-hint" aria-hidden="true">Use two fingers to move the map</div></div>
+    <p class="pmap-note"><span class="pmap-key"></span>Open &nbsp; <span class="pmap-key shut"></span>Closed, still missed${everywhere.length ? `<br>No dot, because it's a chain with spots all over: ${everywhere.map(p => esc(p.name)).join(", ")}.` : ""}</p>`;
+  const touch = matchMedia("(pointer: coarse)").matches;
+  const map = L.map(el.querySelector(".pmap-view"), {zoomSnap:.25, minZoom:.5, maxZoom:16, dragging:!touch, scrollWheelZoom:false, maxBounds:[[-75,-250],[84,210]], maxBoundsViscosity:.8});
+  map.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>').addAttribution('© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, <a href="https://overturemaps.org">Overture</a>');
+  // On phones one finger scrolls the page and two move the map. On a computer the wheel zooms only after a click.
+  const box = map.getContainer(), hint = el.querySelector(".pmap-hint");
+  let hintTimer;
+  if (touch) box.addEventListener("touchmove", e => {
+    hint.classList.toggle("on", e.touches.length === 1);
+    clearTimeout(hintTimer); hintTimer = setTimeout(() => hint.classList.remove("on"), 900);
+  }, {passive:true});
+  else { map.on("click", () => map.scrollWheelZoom.enable()); box.addEventListener("mouseleave", () => map.scrollWheelZoom.disable()); }
+
+  // Background: whole-number steps back to [lat, lng]
+  const line = (a, k) => { const o = []; let x = 0, y = 0; for (let i = 0; i < a.length; i += 2) o.push([(y += a[i+1]) / k, (x += a[i]) / k]); return o; };
+  const lines = (g, k) => g.map(a => line(a, k)), areas = (g, k) => g.map(p => lines(p, k));
+  ["ground","metro"].forEach((n, i) => { map.createPane(n).style.zIndex = 210 + i * 10; });
+  const draw = pane => { const renderer = L.canvas({pane, padding:.3}); return {
+    fill: (g, c) => L.polygon(g, {renderer, pane, interactive:false, stroke:false, fillColor:c, fillOpacity:1, smoothFactor:1}),
+    line: (g, c, weight) => L.polyline(g, {renderer, pane, interactive:false, color:c, weight, smoothFactor:1.2}) }; };
+  const SEA = "#090D21", LAND = "#1A2350";
+  const g = draw("ground"), K0 = 200, K = 10000;
+  g.fill(areas(world.land, K0), LAND).addTo(map);
+  g.fill(areas(world.lakes, K0), SEA).addTo(map);
+  g.line(lines(world.states, K0), "#2C376E", 1).addTo(map);
+  g.line(lines(world.borders, K0), "#46529A", 1).addTo(map);
+  const m = draw("metro"), metros = {};
+  const loadMetros = () => world.metros.forEach(async (b, i) => {
+    const r = L.latLngBounds([b[1], b[0]], [b[3], b[2]]), near = map.getZoom() >= 8;
+    if (near && !metros[i] && map.getBounds().intersects(r)) {
+      metros[i] = L.layerGroup();
+      try {
+        const d = await getMap("metro-" + i);
+        metros[i].addLayer(L.rectangle(r, {...m.fill([], LAND).options}))
+          .addLayer(m.fill(areas(d.water, K), SEA))
+          .addLayer(m.line(lines(d.main, K), "#33407F", 1.2)).addLayer(m.line(lines(d.big, K), "#5060B0", 1.8));
+      } catch { delete metros[i]; return; }
+      if (!el.isConnected) return;
+    }
+    if (metros[i]) map.getZoom() >= 8 ? metros[i].addTo(map) : metros[i].remove();
+  });
+
+  // Dots: close ones join into a number that opens up when you zoom in
+  const spots = PLACES.flatMap((p, i) => (p.at || []).map(([lat, lng, label]) => ({p, i, at:L.latLng(lat, lng), where:label || p.where})));
+  const dots = L.layerGroup().addTo(map), labels = L.layerGroup().addTo(map);
+  const icon = (cls, size, html = "") => L.divIcon({className:"pdot " + cls, iconSize:[size,size], html:`<i>${html}</i>`});
+  const popup = s => {
+    const d = document.createElement("div");
+    d.innerHTML = `${s.p.photos?.length ? `<img src="${esc(s.p.photos[0])}" alt="">` : ""}<b>${esc(s.p.name)}</b><span>${esc(s.p.kind)}${s.p.closed ? " · Closed" : ""} · ${esc(s.where)}</span><a href="#provisions">What I think of it ↓</a>`;
+    d.querySelector("a").onclick = e => { e.preventDefault(); map.closePopup(); openCard(s.i); };
+    return d;
+  };
+  let drawnAt = null;
+  const drawDots = () => {
+    drawnAt = map.getZoom();
+    dots.clearLayers();
+    const groups = spots.filter(s => shown(s.p)).map(s => ({xy:map.project(s.at), list:[s]}));
+    // Join the closest pair until nothing overlaps
+    for (;;) {
+      let best = 40, pair = null;
+      groups.forEach((q, i) => { for (let j = i + 1; j < groups.length; j++) { const d = q.xy.distanceTo(groups[j].xy); if (d < best) { best = d; pair = [i, j]; } } });
+      if (!pair) break;
+      const [q] = groups.splice(pair[1], 1), into = groups[pair[0]];
+      into.list.push(...q.list);
+      into.xy = map.project(L.latLngBounds(into.list.map(s => s.at)).getCenter());
+    }
+    for (const q of groups) {
+      if (q.list.length === 1) {
+        const s = q.list[0];
+        q.mark = L.marker(s.at, {icon:icon(s.p.closed ? "shut" : "", 40), title:s.p.name, alt:`${s.p.name}, ${s.where}`}).bindPopup(() => popup(s), {minWidth:210, maxWidth:210, autoPanPadding:[16,16]});
+      } else {
+        const b = L.latLngBounds(q.list.map(s => s.at)), name = `${q.list.length} places: ${q.list.map(s => s.p.name).join(", ")}`;
+        q.mark = L.marker(b.getCenter(), {icon:icon("many", 44, q.list.length), title:name, alt:name, zIndexOffset:500})
+          .on("click", () => map.flyToBounds(b, {padding:[60,60], maxZoom:16, duration:.7}));
+      }
+      q.mark.addTo(dots);
+    }
+    drawDots.groups = groups;
+  };
+  // Names: the places first, then towns wherever there's room
+  const drawLabels = () => {
+    labels.clearLayers();
+    const z = map.getZoom(), view = map.getBounds(), taken = [];
+    const fits = (x, y, w, h) => { if (taken.some(t => x < t[2] && x + w > t[0] && y < t[3] && y + h > t[1])) return false; taken.push([x, y, x + w, y + h]); return true; };
+    const put = (at, text, cls, w, anchor) => L.marker(at, {interactive:false, keyboard:false, icon:L.divIcon({className:"plabel " + cls, html:esc(text), iconSize:[w,16], iconAnchor:anchor})}).addTo(labels);
+    for (const q of drawDots.groups) { const c = map.latLngToContainerPoint(q.mark.getLatLng()), r = q.list.length > 1 ? 20 : 12; taken.push([c.x - r, c.y - r, c.x + r, c.y + r]); }
+    if (z >= 12) for (const q of drawDots.groups) {
+      const s = q.list[0]; if (q.list.length > 1 || !view.contains(s.at)) continue;
+      const c = map.latLngToContainerPoint(s.at), w = s.p.name.length * 7.2 + 4;
+      if (fits(c.x + 14, c.y - 8, w, 16)) put(s.at, s.p.name, "spot", w, [-14,8]);
+    }
+    for (const [name, lat, lng, from] of world.towns) {
+      if (z < from || !view.contains([lat, lng])) continue;
+      const c = map.latLngToContainerPoint([lat, lng]), w = name.length * 7 + 6;
+      if (fits(c.x - w / 2, c.y - 8, w, 16)) put([lat, lng], name, "", w, [w / 2, 8]);
+    }
+  };
+  const settle = () => { if (map.getZoom() !== drawnAt) drawDots(); drawLabels(); loadMetros(); };
+  map.fitBounds(MAP_VIEWS[0][1]);
+  drawDots(); settle();
+  map.on("moveend", settle);
+  el.querySelectorAll("[data-view]").forEach(b => b.onclick = () => { map.closePopup(); map.flyToBounds(MAP_VIEWS[b.dataset.view][1], {duration:.8}); });
+  window.addEventListener("hashchange", () => map.remove(), {once:true});
+  return {draw: () => { map.closePopup(); drawDots(); drawLabels(); }, map};
 }
 
 function renderHome(){
