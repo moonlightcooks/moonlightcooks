@@ -2049,6 +2049,14 @@ const PLACES = [
   photos:["img/places/rose-donuts-01.jpg"]
 },
 {
+  name:"Morika's Southern Delights", kind:"Bakery", where:"Orange County",
+  noMap:true, // home baker with no storefront: no map link or dot
+  blurb:"A home baker here in Orange County who makes really, really delicious pies. I got ours for New Year's. There's no shop to walk into, so you order ahead.",
+  order:"Pie",
+  site:"https://www.morikassoutherndelights.com",
+  photos:["img/places/morikas-01.jpg"]
+},
+{
   name:"St-Viateur Bagel", kind:"Bakery", where:"Mile End, Montreal",
   blurb:"A bagel shop in Montreal that was really super, super good. You can watch them roll the dough by hand and pull the bagels out of the wood-fired oven. Delicious.",
   order:"",
@@ -2381,7 +2389,7 @@ function placeCard(p){
     <p>${esc(p.blurb)}</p>
     ${p.order ? `<p class="order"><b>Get</b>${esc(p.order)}</p>` : ""}
     <div class="links">
-      ${p.closed ? "" : `<a href="${maps}" target="_blank" rel="noopener">Map ↗</a>`}
+      ${p.closed || p.noMap ? "" : `<a href="${maps}" target="_blank" rel="noopener">Map ↗</a>`}
       ${p.site ? `<a href="${esc(p.site)}" target="_blank" rel="noopener">Website ↗</a>` : ""}
       ${rec ? `<a href="#${rec.slug}">My version at home →</a>` : ""}
     </div>
