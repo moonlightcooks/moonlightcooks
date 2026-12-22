@@ -800,6 +800,37 @@ const RECIPES = [
   related:["korean-bbq-galbi-chicken","black-cod-miso","afterburner-steak"]
 },
 {
+  slug:"sous-vide-tri-tip",
+  title:"Sous Vide Tri-Tip, Then Sandwiches",
+  cat:"Mains", band:"mains",
+  photo:"img/tri-tip/tri-tip-01.jpg", gallery:["img/tri-tip/tri-tip-02.jpg","img/tri-tip/tri-tip-03.jpg"],
+  blurb:"Tri-tip dry-brined overnight, cooked 5 hours at 131°F, and finished on the grill. Eat it like a steak the first night, then shave the cold leftovers for sandwiches.",
+  intro:"I'm a huge fan of this one, because it's really two meals. The first night I cook it sous vide, grill it, and eat it like a steak. The rest cools in the fridge overnight, and the next day I shave it and make some delicious sandwiches.",
+  credit:{title:"The timing comes from a Reddit test.", text:"A cook who goes by u/b1e on r/sousvide ran tri-tips at 131°F for different lengths of time and compared them. It's in the comments of a post called \"Sous vide Tri-Tip, is the best Tri-Tip.\" Five hours was the winner, and that's how I do it. The timing tips below are their results, in my words.", links:[["r/sousvide on Reddit","https://www.reddit.com/r/sousvide/"]]},
+  facts:[["Dry brine","Overnight"],["Sous vide","5 hr at 131°F"],["Finish","Hot grill"],["Day two","Shaved sandwiches"]],
+  notes:[],
+  ingredients:[
+    {group:"Tri-tip",items:["1 beef tri-tip","Salt and pepper"]},
+    {group:"Day two",items:["Bread or rolls","Your favorite sandwich fixings"]}
+  ],
+  steps:[
+    {group:"The night before",items:[
+      "Season the tri-tip all over with salt and pepper, and dry brine it in the fridge overnight. Always salt before the sous vide."]},
+    {group:"Night one: steak",items:[
+      "Vacuum seal the tri-tip.",
+      "Cook it sous vide at 131°F for 5 hours. Weigh it down if it floats.",
+      "Take it out and pat it very dry, so it browns instead of steaming.",
+      "Grill it over high heat just until there's a good crust on all sides. The inside is already cooked.",
+      "Slice it against the grain. The grain changes direction partway through a tri-tip, so turn it when you get there."]},
+    {group:"Day two: sandwiches",items:[
+      "Put what's left in the fridge, whole, and leave it overnight.",
+      "Shave it cold, as thin as you can, against the grain.",
+      "Pile it on a sandwich."]}
+  ],
+  tips:["Want it more like a steak? The test liked 4 hours almost as much, with a bit more chew.","Don't go much past 6 hours. By 8 it had lost its bite, and at 12 it was mushy.","Two or 3 hours came out on the tough side."],
+  related:["afterburner-steak","sous-vide-wagyu-strip","sous-vide-smoked-pulled-pork"]
+},
+{
   slug:"burnt-ends",
   title:"Burnt Ends",
   cat:"Mains", band:"mains",
@@ -2470,7 +2501,7 @@ const SECTIONS = [
 {id:"meats", name:"Moonlight Meats", tile:"meats", short:"Steak and Wagyu, ribs and pulled pork: hot and fast or low and slow.",
   sub:"Hot and fast, or low and slow.",
   intro:"Steak and Wagyu, grilling and barbecue, all in one place. Some of it is a good dry brine, a ripping-hot pan or grill, and a crust worth the smoke alarm. The rest is smoke, bark and patience. I can't babysit an all-day smoke these days, so sous vide does the long part.",
-  recipes:["a5-wagyu-ny-strip","sous-vide-bbq-ribs","sous-vide-wagyu-strip","afterburner-steak","wagyu-short-rib-lettuce-wraps","burnt-ends","sous-vide-smoked-pulled-pork","korean-bbq-galbi-chicken","lamb-chops","kettle-rotisserie-gyros"], soon:[]},
+  recipes:["a5-wagyu-ny-strip","sous-vide-bbq-ribs","sous-vide-wagyu-strip","afterburner-steak","sous-vide-tri-tip","wagyu-short-rib-lettuce-wraps","burnt-ends","sous-vide-smoked-pulled-pork","korean-bbq-galbi-chicken","lamb-chops","kettle-rotisserie-gyros"], soon:[]},
 {id:"taqueria", name:"Moonlight Taqueria", tile:"taco", short:"Crispy chicken tacos, breakfast tacos and shrimp, with hard tacos on the way.",
   sub:"Crunch required.",
   intro:"Some of the dishes I'm proudest of live here.",
