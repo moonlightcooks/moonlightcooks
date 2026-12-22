@@ -1548,6 +1548,22 @@ const RECIPES = [
   related:["chocolate-chip-cookies","blackberry-oat-crisp"]
 },
 {
+  slug:"chocolate-chip-scones",
+  title:"Chocolate Chip Scones",
+  cat:"Dessert", band:"sauces",
+  photo:"img/sweets/scones-01.jpg", gallery:["img/sweets/scones-02.jpg","img/sweets/scones-03.jpg"],
+  soon:true,
+  soonText:"I don't know if I can find the recipe I used. If it turns up, it's going here.",
+  blurb:"Super good, and really not very good for you. Recipe coming soon, if I can find it.",
+  intro:"I made these in March 2023: one big round of dough packed with chocolate, cut into eight wedges and baked until golden. They were awesome. They were also really not very good for you.",
+  facts:[["Makes","8 scones"],["Recipe","Hunting for it"]],
+  notes:[],
+  ingredients:[],
+  steps:[],
+  tips:[],
+  related:["chocolate-chip-cookies","banana-bread"]
+},
+{
   slug:"pecan-pie",
   title:"Pecan Pie",
   cat:"Dessert", band:"sauces",
@@ -1884,6 +1900,13 @@ const PLACES = [
   photos:["img/places/hattie-bs-01.jpg"]
 },
 {
+  name:"la Barbecue", kind:"Barbecue joint", where:"East Cesar Chavez, Austin",
+  blurb:"Incredible. I can't say enough good things about it. I went when they had a truck, and I used to call in my order when I was coming to town. I went to their first brick and mortar, and now they're in a new one. I've taken my colleagues there too. It's as good as anything. They earned a Michelin star in 2024 and 2025, for a barbecue place!",
+  order:"",
+  site:"https://labarbecue.com",
+  photos:["img/places/la-barbecue-01.jpg"]
+},
+{
   name:"Killen's Barbecue", kind:"Barbecue joint", where:"Pearland, Texas",
   at:[[29.56405,-95.28217]],
   blurb:"My highest recommendation. It's just outside Houston, and it's incredible, so good. I've been to Ronnie Killen's barbecue place and his taco place, Killen's TMX, which has since closed. Both were really, really, really good. I can't recommend Killen's enough.",
@@ -1906,6 +1929,13 @@ const PLACES = [
   order:"Fred's Steak",
   site:"",
   photos:["img/places/schaubs-01.jpg"]
+},
+{
+  name:"Pappasito's Cantina", kind:"Restaurant", where:"Houston and around Texas",
+  blurb:"A Texas chain of Mexican food, and it's awesome. I first had it in Houston. The fajitas are awesome, and all the Pappasito's are great. Definitely on my recommended list. My photo, unfortunately, is from an airport.",
+  order:"The fajitas",
+  site:"https://www.pappasitos.com",
+  photos:["img/places/pappasitos-01.jpg"]
 },
 {
   name:"Vaca", kind:"Restaurant", where:"Costa Mesa",
@@ -2155,6 +2185,7 @@ const INSTAGRAM = { url:"https://www.instagram.com/moonlight_pizzeria/", handle:
 const FRIENDS = [
   {name:"Costa", photo:"img/friends/costa.jpg", text:"One of my best friends in the world, giving a slice his official thumbs up."},
   {name:"Doug", photo:"img/friends/doug.jpg", more:["img/friends/doug-lloyd.jpg","img/friends/doug-2.jpg","img/friends/doug-3.jpg","img/friends/doug-4.jpg"], text:"Doug and me at Pizza Expo in 2023. He was the pizzaiolo at Wayfarer Bakery in San Diego and is one of the best pizza makers I know."},
+  {name:"Pizza Expo", photo:"img/friends/expo-ezzo.jpg", more:["img/friends/expo-flour.jpg","img/friends/expo-italy.jpg"], text:"An awesome time in 2023, with a lot of my favorites in one place: Ezzo pepperoni, Lloyd Pans, and General Mills, who make the All Trumps flour I love. I'd love to go again."},
   {name:"Bree", photo:"img/friends/bree.jpg", text:"No pizza this time. My colleague Bree and me at Balthazar in New York, on an incredible night."},
   {name:"The Katz's crew", photo:"img/friends/katz-dinner.jpg", text:"Our first dinner together at a work offsite in New York, at Katz's. Iconic, and so good."}
 ];
@@ -2183,7 +2214,10 @@ const TABLE = [
      text:"A spatchcocked turkey, rubbed and cooked out on the grill until mahogany, then carved for the table with mashed potatoes, roasted Brussels sprouts, cranberry sauce, rolls and a double-crust pie for dessert.",
      photos:["img/table/thanksgiving-2015-01.jpg","img/table/thanksgiving-2015-02.jpg","img/table/thanksgiving-2015-03.jpg","img/table/thanksgiving-2015-04.jpg","img/table/thanksgiving-2015-05.jpg","img/table/thanksgiving-2015-06.jpg"]}
   ]},
-  {heading:"Celebration dinners", text:"When there's something to celebrate, there's usually steak.", entries:[
+  {heading:"Celebration dinners", text:"Birthdays, holidays and a lot of steak.", entries:[
+    {title:"Birthday dinner, 2023", when:"2023",
+     text:"Such a good meal. Pan con tomate, cured meats, cheese, ripe tomatoes in every color, and halloumi we fried until it was golden.",
+     photos:["img/table/birthday-dinner-01.jpg"]},
     {title:"Valentine's dinner 2023", when:"February 2023",
      text:"It wasn't actually Valentine's Day, but it was our Valentine's dinner. Steak with butter melting over the top, a stuffed baked potato with cheese, and roasted Brussels sprouts. Delicious meal.",
      photos:["img/table/valentines-2023-01.jpg"]},
@@ -2334,7 +2368,7 @@ const SECTIONS = [
 {id:"sweets", name:"Moonlight Sweets", tile:"sweets", photo:"img/sweets/sweets-cover.jpg", photoAlt:"David throwing a shaka next to a giant waving Oreo cookie mascot", short:"Dessert: our wedding chocolate chip cookies, banana bread and a jammy blackberry crisp.",
   sub:"Save room.",
   intro:"The dessert table. Right now it's the chocolate chip cookies from our wedding cookbook, banana bread baked in a pizza pan and a blackberry crisp I made from what was in the pantry, with a pecan pie recipe on the way.",
-  recipes:["chocolate-chip-cookies","banana-bread","blackberry-oat-crisp","pecan-pie"], soon:[]},
+  recipes:["chocolate-chip-cookies","banana-bread","blackberry-oat-crisp","chocolate-chip-scones","pecan-pie"], soon:[]},
 {id:"pantry", name:"Moonlight Pantry", tile:"pantry", short:"Sauces, oils, garlic butter, rubs and oven bacon that make everything better.",
   sub:"The stuff that makes everything better.",
   intro:"The sauces, oils, butters and rubs that show up across the site. Some have their own recipe; the rest live inside the recipe they came from.",
