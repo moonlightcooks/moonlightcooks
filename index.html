@@ -784,6 +784,22 @@ const RECIPES = [
   related:["toum","kettle-rotisserie-gyros","herb-chicken-cracklings"]
 },
 {
+  slug:"wagyu-short-rib-lettuce-wraps",
+  title:"Wagyu Short Rib Lettuce Wraps",
+  cat:"Mains", band:"mains",
+  photo:"img/short-rib/short-rib-01.jpg", gallery:["img/short-rib/short-rib-02.jpg","img/short-rib/short-rib-03.jpg","img/short-rib/short-rib-04.jpg","img/short-rib/short-rib-05.jpg","img/short-rib/short-rib-06.jpg"],
+  soon:true,
+  soonText:"I don't remember the time and temperature I used, so I need to make this again and write it down. For now, here's how it went, from the package to the table.",
+  blurb:"Boneless American Wagyu chuck short rib, cooked sous vide, grilled with barbecue sauce, and wrapped in lettuce. Recipe coming soon.",
+  intro:"This is boneless American Wagyu chuck short rib from Costco. I cooked it sous vide, then grilled it up. It got cubed and served in lettuce wraps with rice and a barbecue sauce I made. Absolutely delicious.",
+  facts:[["Cut","Boneless chuck short rib"],["Method","Sous vide, then grilled"],["Recipe","Coming soon"]],
+  notes:[],
+  ingredients:[],
+  steps:[],
+  tips:[],
+  related:["korean-bbq-galbi-chicken","black-cod-miso","afterburner-steak"]
+},
+{
   slug:"burnt-ends",
   title:"Burnt Ends",
   cat:"Mains", band:"mains",
@@ -909,7 +925,7 @@ const RECIPES = [
 {
   slug:"detroit-classic-pizza",
   title:"Detroit-Style Pizza (My Base Recipe)",
-  cat:"Pizza", band:"pizza", gear:["lloyd","ezzo"],
+  cat:"Pizza", band:"pizza", gear:["lloyd","ezzo","mozzarella"],
   photo:"img/pizza/detroit-11.jpg", gallery:["img/pizza/detroit-05.jpg","img/pizza/detroit-04.jpg","img/pizza/detroit-08.jpg","img/pizza/detroit-03.jpg","img/pizza/detroit-12.jpg","img/pizza/detroit-13.jpg","img/pizza/detroit-14.jpg","img/pizza/detroit-15.jpg","img/pizza/detroit-16.jpg","img/pizza/detroit-17.jpg","img/pizza/detroit-20.jpg","img/pizza/detroit-19.jpg","img/pizza/detroit-18.jpg","img/pizza/detroit-21.jpg","img/pizza/detroit-22.jpg","img/pizza/detroit-23.jpg","img/pizza/detroit-24.jpg","img/pizza/detroit-25.jpg","img/pizza/detroit-26.jpg"],
   blurb:"My perfected Detroit dough: 74% hydration, an optional 48-hour cold ferment, cheese edge to edge, and sauce on the side. Basically fried focaccia with cheese on top.",
   intro:"Detroit-style is famous for edge-to-edge cheese and sauce that goes on after the bake. It's essentially fried focaccia with cheese on top, and it's incredible. This is my base recipe, the result of years of reading recipes and practice, and the best pizza I've ever eaten. You can make it in a home oven; no pizza oven required. Make a big batch, because it freezes well.",
@@ -2279,7 +2295,8 @@ const FRIENDS = [
 // Gear I recommend. Swap url for an affiliate link later if I set one up.
 const GEAR = {
   lloyd: {title:"The pans I use: Lloyd Pans", text:"Lloyd pans make the best Detroit crust and last forever. They go on sale around the holidays, so sign up for their newsletter and wait.", url:"https://www.lloydpans.com/", cta:"Shop Lloyd Pans", photo:"img/friends/doug-lloyd.jpg", caption:"Doug and me at the Lloyd Pans booth, Pizza Expo 2023."},
-  ezzo: {title:"The pepperoni I use: Ezzo", text:"I truly believe Ezzo is the best pepperoni there is, and I make sure I always have some. Do anything you can to get it. It isn't cheap, and ordering it online costs a lot more. If a pizzeria near you uses it, ask if they'll sell you a 5 lb bag. That's how I get mine for about half the online price.", url:"https://ezzo.co/", cta:"Meet Ezzo", photo:"img/pizza/ezzo-01.jpg", caption:"A 5 lb bag of Ezzo GiAntonio, sliced 38 mm. A beautiful sight."}
+  ezzo: {title:"The pepperoni I use: Ezzo", text:"I truly believe Ezzo is the best pepperoni there is, and I make sure I always have some. Do anything you can to get it. It isn't cheap, and ordering it online costs a lot more. If a pizzeria near you uses it, ask if they'll sell you a 5 lb bag. That's how I get mine for about half the online price.", url:"https://ezzo.co/", cta:"Meet Ezzo", photo:"img/pizza/ezzo-01.jpg", caption:"A 5 lb bag of Ezzo GiAntonio, sliced 38 mm. A beautiful sight."},
+  mozzarella: {title:"The mozzarella I use: Galbani", text:"I once got a deal on Grande mozzarella and bought a bunch. It's amazing, but I don't think it's worth it, because it's a lot of work to get. Galbani is super good, cheap, and easy to find at a regular store.", photo:"img/pizza/grande-mozzarella.jpg", caption:"The Grande I got a deal on. Great cheese, just hard to get."}
 };
 
 // Featured recipe at the top of the home page. Change the slug to feature another one.
@@ -2452,7 +2469,7 @@ const SECTIONS = [
 {id:"meats", name:"Moonlight Meats", tile:"meats", short:"Steak and Wagyu, ribs and pulled pork: hot and fast or low and slow.",
   sub:"Hot and fast, or low and slow.",
   intro:"Steak and Wagyu, grilling and barbecue, all in one place. Some of it is a good dry brine, a ripping-hot pan or grill, and a crust worth the smoke alarm. The rest is smoke, bark and patience. I can't babysit an all-day smoke these days, so sous vide does the long part.",
-  recipes:["a5-wagyu-ny-strip","sous-vide-bbq-ribs","sous-vide-wagyu-strip","afterburner-steak","burnt-ends","sous-vide-smoked-pulled-pork","korean-bbq-galbi-chicken","lamb-chops","kettle-rotisserie-gyros"], soon:[]},
+  recipes:["a5-wagyu-ny-strip","sous-vide-bbq-ribs","sous-vide-wagyu-strip","afterburner-steak","wagyu-short-rib-lettuce-wraps","burnt-ends","sous-vide-smoked-pulled-pork","korean-bbq-galbi-chicken","lamb-chops","kettle-rotisserie-gyros"], soon:[]},
 {id:"taqueria", name:"Moonlight Taqueria", tile:"taco", short:"Crispy chicken tacos, breakfast tacos and shrimp, with hard tacos on the way.",
   sub:"Crunch required.",
   intro:"Some of the dishes I'm proudest of live here.",
@@ -2884,7 +2901,7 @@ function renderRecipe(r){
     ${r.photo && r.photo.src ? `<figure class="photo"><img src="${esc(r.photo.src)}" alt="${esc(r.photo.alt)}" loading="lazy"><figcaption>${esc(r.photo.caption)}</figcaption></figure>` : ""}
     ${r.credit ? `<aside class="credit-box"><h3>${esc(r.credit.title)}</h3><p>${esc(r.credit.text)}</p><div class="btns">${r.credit.links.map(([t,u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)} ↗</a>`).join("")}</div></aside>` : ""}
     ${r.notes && r.notes.length ? `<aside class="note"><h3>Notes from the last time I made it</h3><ul>${r.notes.map(n => `<li>${esc(n)}</li>`).join("")}</ul></aside>` : ""}
-    ${[].concat(r.gear||[]).map(k => GEAR[k]).filter(Boolean).map(g => `<aside class="gear"><img src="${esc(g.photo)}" alt="${esc(g.caption)}" loading="lazy"><div><h3>${esc(g.title)}</h3><p>${esc(g.text)}</p><a class="btn primary" href="${esc(g.url)}" target="_blank" rel="noopener">${esc(g.cta)} ↗</a><small>${esc(g.caption)}</small></div></aside>`).join("")}
+    ${[].concat(r.gear||[]).map(k => GEAR[k]).filter(Boolean).map(g => `<aside class="gear"><img src="${esc(g.photo)}" alt="${esc(g.caption)}" loading="lazy"><div><h3>${esc(g.title)}</h3><p>${esc(g.text)}</p>${g.url ? `<a class="btn primary" href="${esc(g.url)}" target="_blank" rel="noopener">${esc(g.cta)} ↗</a>` : ""}<small>${esc(g.caption)}</small></div></aside>`).join("")}
     ${r.soon ? `<aside class="note"><h3>Recipe coming soon</h3><p>${r.soonText ? esc(r.soonText) : `I'm still writing this one up. Start with <a href="#detroit-classic-pizza">my base Detroit recipe</a> in the meantime.`}</p></aside>` : ""}
     ${/detroit/.test(r.slug) ? calcCta(r.slug.startsWith("gluten-free")) : ""}
     <div class="cols${r.soon ? " solo" : ""}">
