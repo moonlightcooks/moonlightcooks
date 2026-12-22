@@ -363,7 +363,6 @@ footer p{margin:0}
       <a href="#kitchen">Kitchen</a>
       <a href="#noodle-bar">Noodle Bar</a>
       <a href="#meats">Meats</a>
-      <a href="#smokehouse">Smokehouse</a>
       <a href="#taqueria">Taqueria</a>
       <a href="#sweets">Sweets</a>
       <a href="#pantry">Pantry</a>
@@ -1821,14 +1820,10 @@ const SECTIONS = [
   sub:"Still learning. Getting better.",
   intro:"Asian cooking I've wanted to get good at for years. Some of these are full moons already; some are still waxing.",
   recipes:["lemongrass-pork-chops","korean-bbq-galbi-chicken","turkey-lettuce-wraps","garlicky-green-beans","girl-goat-green-beans","jasmine-rice-garlic-oil"], soon:["Garlic noodles","Chicken karaage","Moo shu noodles"]},
-{id:"meats", name:"Moonlight Meats", tile:"meats", short:"Steak and Wagyu, hot and fast: dry brines, hard sears and the grill.",
-  sub:"Hot and fast.",
-  intro:"My adventures with steak and Wagyu. This is grilling and searing: a good dry brine, a ripping-hot pan or grill, and a crust worth the smoke alarm. For low-and-slow barbecue, head to the Smokehouse.",
-  recipes:["a5-wagyu-ny-strip","sous-vide-wagyu-strip","korean-bbq-galbi-chicken","lamb-chops","kettle-rotisserie-gyros"], soon:[]},
-{id:"smokehouse", name:"Moonlight Smokehouse", tile:"smoke", short:"Barbecue, low and slow: the smoker, with sous vide doing the long part.",
-  sub:"Low and slow, when life allows.",
-  intro:"This is barbecue: smoke, bark and patience. I can't babysit an all-day smoke these days, so this is where the smoker and sous vide team up. Steaks and grilling live in Moonlight Meats.",
-  recipes:["sous-vide-smoked-pulled-pork","sous-vide-bbq-ribs"], soon:[]},
+{id:"meats", name:"Moonlight Meats", tile:"meats", short:"Steak and Wagyu, ribs and pulled pork: hot and fast or low and slow.",
+  sub:"Hot and fast, or low and slow.",
+  intro:"Steak and Wagyu, grilling and barbecue, all in one place. Some of it is a good dry brine, a ripping-hot pan or grill, and a crust worth the smoke alarm. The rest is smoke, bark and patience. I can't babysit an all-day smoke these days, so sous vide does the long part.",
+  recipes:["a5-wagyu-ny-strip","sous-vide-bbq-ribs","sous-vide-wagyu-strip","sous-vide-smoked-pulled-pork","korean-bbq-galbi-chicken","lamb-chops","kettle-rotisserie-gyros"], soon:[]},
 {id:"taqueria", name:"Moonlight Taqueria", tile:"taco", short:"Crispy chicken tacos, breakfast tacos and shrimp, with hard tacos on the way.",
   sub:"Crunch required.",
   intro:"Some of the dishes I'm proudest of live here.",
@@ -2260,7 +2255,8 @@ function renderCalc(){
 const calcCta = (gf = false) => `<aside class="calc-cta"><p><b>Detroit dough calculator</b>Pick your pans and get the exact dough and cheese.</p><a class="btn primary" href="#dough-calculator${gf ? "-gf" : ""}">Open the calculator</a></aside>`;
 
 function route(){
-  const h = location.hash.replace("#","");
+  let h = location.hash.replace("#","");
+  if (h === "smokehouse"){ h = "meats"; history.replaceState(null, "", "#meats"); } // Smokehouse was folded into Meats; keep old links working
   const r = RECIPES.find(x => x.slug === h);
   if (r) renderRecipe(r);
   else if (h === "search" || h.startsWith("search?")) renderSearch(new URLSearchParams(h.slice(7)).get("q") || "");
