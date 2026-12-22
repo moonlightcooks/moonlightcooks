@@ -343,7 +343,7 @@ footer p{margin:0}
 .place .gal{margin:-4px -6px 4px}
 .place .r-photos{grid-auto-columns:100%}
 .place .r-photos img{border-radius:12px}
-.place .kind.sandwich,.place .kind.barbecue{color:var(--lav)}
+.place .kind.sandwich,.place .kind.barbecue,.place .kind.butcher{color:var(--lav)}
 .place .kind.pizzeria{color:var(--sky)}
 .place .kind .closed{color:var(--muted);font-weight:500}
 .table-entry{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
@@ -1615,6 +1615,13 @@ const PLACES = [
   photos:["img/places/ninfas-01.jpg"]
 },
 {
+  name:"Schaub's Meat, Fish & Poultry", kind:"Butcher shop", where:"Stanford Shopping Center, Palo Alto",
+  blurb:"The home of Fred's Steak, a marinated tri-tip that comes jet black, like magic. You don't even need to barbecue it. Just bake it and it's super good. I almost always got the wagyu when they had it. I've tried to make imposter Fred's Steaks and they've never worked out. In Southern California, the Cardiff Crack tri-tip at Seaside Market in Cardiff is very, very similar.",
+  order:"Fred's Steak",
+  site:"",
+  photos:["img/places/schaubs-01.jpg"]
+},
+{
   name:"Takahashi Market", kind:"Restaurant", where:"Downtown San Mateo",
   blurb:"Super delicious, and super nondescript. It's a really weird little place: a family-run Japanese and Hawaiian market, more than a century old, with a whole wall of plate lunches and musubi to pick from. Things sell out.",
   order:"The salmon musubi",
@@ -1683,7 +1690,7 @@ const PLACES = [
   order:"A Detroit-style pie, of course",
   site:"https://www.via313.com",
   recipe:"detroit-classic-pizza",
-  photos:["img/places/via-313-01.jpg","img/places/via-313-02.jpg"]
+  photos:["img/places/via-313-01.jpg","img/places/via-313-02.jpg","img/places/via-313-03.jpg","img/places/via-313-04.jpg","img/places/via-313-05.jpg"]
 },
 {
   name:"Veracruz All Natural", kind:"Restaurant", where:"Austin area, Texas",
