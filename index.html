@@ -2195,6 +2195,7 @@ const RECIPES = [
 
 // Each place's dot on the Provisions map is `at:[[lat, lng]]`. Use the public shop address, never a home.
 // Several spots? `at:[[lat, lng, "San Mateo"], [lat, lng, "Burlingame"]]`. A chain with no particular spot: leave `at` out.
+// `see:"Cote"` links a card to another place's card.
 // No public address at all, like a home baker: `noMap:true`, which also hides the card's map link.
 const PLACES = [
 {
@@ -2292,7 +2293,8 @@ const PLACES = [
   blurb:"The first Korean barbecue I ever had, back around 2001 when we'd just moved to San Francisco. My friend Joeri, who knew Korea, kept bringing me here, and it's where I drank my first Hite. I've had better Korean barbecue since, in Seoul and at Cote in New York, the best I've ever had. But this place has a special spot in my heart.",
   order:"",
   site:"",
-  photos:["img/places/seoul-garden-01.jpg"]
+  photos:["img/places/seoul-garden-01.jpg"],
+  see:"Cote"
 },
 {
   name:"Bonchon", kind:"Restaurant", where:"Locations across the U.S.",
@@ -2452,6 +2454,14 @@ const PLACES = [
   order:"",
   site:"https://unapizza.com",
   photos:["img/places/una-01.jpg","img/places/una-02.jpg","img/places/una-03.jpg","img/places/una-04.jpg","img/places/una-05.jpg"]
+},
+{
+  name:"Cote", kind:"Restaurant", where:"Flatiron, New York City",
+  at:[[40.7413,-73.99126]],
+  blurb:"Absolutely delicious, and the best Korean barbecue I've ever had. It's a Korean steakhouse with a Michelin star. They all recommended the sirloin, and it was incredibly good. I added a Wagyu course, too. The kimchi and all the banchan were absolutely insane, and the bean paste was the best I've ever had. It was addicting, so I kept getting more of it. Can't wait to go back.",
+  order:"The sirloin, and extra bean paste",
+  site:"https://www.cotekoreansteakhouse.com",
+  photos:["img/places/cote-01.jpg","img/places/cote-02.jpg"]
 },
 {
   name:"Tacos El Gordo", kind:"Restaurant", where:"Gaslamp Quarter, San Diego",
@@ -3041,6 +3051,7 @@ function renderSearch(q){
 function placeCard(p){
   const maps = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(p.name + " " + p.where);
   const rec = p.recipe ? RECIPES.find(r => r.slug === p.recipe) : null;
+  const see = p.see ? PLACES.find(x => x.name === p.see) : null;
   return `<div class="place" data-place="${PLACES.indexOf(p)}">
     ${p.photos && p.photos.length ? gallery(p.photos, p.name) : ""}
     <div class="top"><span class="kind ${p.kind.toLowerCase()}">${esc(p.kind)}${p.closed ? ` <span class="closed">· Closed</span>` : ""}</span><span class="where">${esc(p.where)}</span></div>
@@ -3051,6 +3062,7 @@ function placeCard(p){
       ${p.closed || p.noMap ? "" : `<a href="${maps}" target="_blank" rel="noopener">Map ↗</a>`}
       ${p.site ? `<a href="${esc(p.site)}" target="_blank" rel="noopener">Website ↗</a>` : ""}
       ${rec ? `<a href="#${rec.slug}">My version at home →</a>` : ""}
+      ${see ? `<a href="#provisions/${placeSlug(see)}">See ${esc(see.name)} →</a>` : ""}
     </div>
   </div>`;
 }
