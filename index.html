@@ -1481,23 +1481,61 @@ const RECIPES = [
   ingredients:[],
   steps:[],
   tips:[],
-  related:["beef-fajitas","crispy-chicken-thigh-tacos"]
+  related:["mexican-rice","beef-fajitas","crispy-chicken-thigh-tacos"]
+},
+{
+  slug:"mexican-rice",
+  title:"Mexican Rice",
+  cat:"Sides", band:"sides",
+  blurb:"My go-to Mexican rice: toasted in oil, then baked with puréed tomato and onion. With the one thing I do differently.",
+  intro:"This is my go-to Mexican rice, and it's fantastic. The rice gets fried until it's golden, then it finishes in the oven with tomato, onion and chicken stock. I follow the recipe except for one thing: the tomato and onion go in on their own for a minute before the stock.",
+  facts:[["Time","About 55 min"],["Bake","30–35 min at 350°F"],["My change","Purée first, then stock"]],
+  credit:{title:"This is Pot Scrubber's recipe.", text:"It's from a home cook called Pot Scrubber on Food.com. All the credit goes there. The order in step 5 is mine.", links:[["The recipe on Food.com","https://www.food.com/recipe/mexican-rice-117892"]]},
+  notes:["Stir the tomato and onion purée into the rice by itself for 1 minute, and mix it really well. Then add the stock.","Pour the stock into the container the purée was in, swirl it around, then pour it into the rice. You get every last bit out."],
+  ingredients:[
+    {items:["12 oz very ripe tomatoes, cored (or canned)","1 medium white onion","3 medium jalapeños","2 cups long-grain white rice","⅓ cup canola oil","4 garlic cloves, minced","2 cups chicken stock","1 tbsp tomato paste (skip it with canned tomatoes)","1½ tsp salt","½ cup chopped fresh cilantro","1 lime, in wedges"]}
+  ],
+  steps:[
+    {items:[
+      "Heat the oven to 350°F with a rack in the middle. Purée the tomatoes and onion until very smooth, and measure out 2 cups.",
+      "Seed and mince 2 of the jalapeños. Mince the third one separately and save it for the end. Rinse the rice under cold water until it runs clear, then shake it dry.",
+      "Heat the oil in a Dutch oven or a deep ovenproof pan with a tight lid, over medium-low, until a grain of rice sizzles. Add the rice and stir for 6 to 8 minutes, until it's lightly golden.",
+      "Turn it to medium. Add the garlic and the 2 seeded jalapeños and stir for about 1½ minutes.",
+      "Add the 2 cups of purée and stir it through the rice for 1 minute. Rinse out the purée container with the stock and pour that in, then add the tomato paste and salt.",
+      "Turn it up to medium-high and bring it to a boil. Cover and bake 30 to 35 minutes, stirring well after 15, until the liquid is gone and the rice is tender.",
+      "Stir in the cilantro, and as much of the last jalapeño as you like. Serve with the lime wedges."]}
+  ],
+  tips:[],
+  related:["beef-fajitas","crispy-chicken-thigh-tacos","enchiladas"]
 },
 {
   slug:"beef-fajitas",
   title:"Beef Fajitas",
   cat:"Mains", band:"mains",
   photo:"img/fajitas/fajitas-01.jpg",
-  soon:true,
-  soonText:"I didn't write this one down. I'm planning to make beef fajitas again soon, and the recipe will go up after that.",
-  blurb:"Grilled skirt steak over peppers and onions, with all the fixings laid out down the table. Recipe coming soon.",
+  blurb:"Grilled skirt steak over peppers and onions, with all the fixings laid out down the table. The recipe is Kenji's.",
   intro:"We grilled up some skirt steak, sliced it and piled it over peppers and onions. Then everything else went on the table so everyone could build their own: rice, salsa, sour cream, cheese, tomatoes and lettuce, plus a few shrimp. Delicious.",
-  facts:[["Cut","Skirt steak"],["Recipe","Coming soon"]],
+  facts:[["Cut","Skirt steak"],["Marinate","3 to 10 hours"],["Serves","4 to 6"]],
+  credit:{title:"This is Kenji's recipe.", text:"It's J. Kenji López-Alt's grilled skirt steak fajitas, from The Food Lab on Serious Eats. All the credit goes to him.", links:[["The recipe on Serious Eats","https://www.seriouseats.com/recipes/2013/06/grilled-skirt-steak-fajitas-food-lab-recipe.html"]]},
   notes:[],
-  ingredients:[],
-  steps:[],
-  tips:[],
-  related:["crispy-chicken-thigh-tacos","garlic-chili-lime-shrimp"]
+  ingredients:[
+    {group:"Marinade",items:["½ cup soy sauce","½ cup lime juice (6 to 8 limes)","½ cup canola oil","¼ cup (55 g) packed brown sugar","1 tbsp chili powder","2 tsp ground cumin","2 tsp freshly ground black pepper","3 garlic cloves, finely minced"]},
+    {group:"Fajitas",items:["2 lb (900 g) trimmed skirt steak, cut into 5 to 6 inch pieces","1 large red bell pepper, in ½ inch strips","1 large yellow bell pepper, in ½ inch strips","1 large green bell pepper, in ½ inch strips","1 white or yellow onion, in ½ inch slices","12 to 16 flour or corn tortillas, warmed"]},
+    {group:"For the table",items:["Mexican rice","Salsa or pico de gallo","Guacamole","Sour cream","Shredded cheese"]}
+  ],
+  steps:[
+    {group:"Marinate",items:[
+      "Whisk the marinade together. Pour ½ cup of it over the peppers and onion, toss, and refrigerate them.",
+      "Put the steak in a covered container with the rest of the marinade and refrigerate for 3 to 10 hours, turning it every couple of hours."]},
+    {group:"Grill",items:[
+      "Light a full chimney of charcoal and pile the coals on one side of the grill. Cover and heat for 5 minutes, then clean and oil the grate. Set a large cast iron skillet on the cooler side.",
+      "Lift the steak out of the marinade, wipe off the extra, and grill it over the coals, turning it every minute and covering between turns. Pull it at 115 to 120°F for medium-rare, or 125 to 130°F for medium.",
+      "Rest the steak under foil for 10 to 15 minutes.",
+      "Move the skillet over the coals for 2 minutes. Add the peppers and onion and cook about 10 minutes, until they're soft and charred in spots. Stir in the juices from the steak.",
+      "Slice the steak thin, against the grain, and pile it over the vegetables. Serve with warm tortillas and everything else."]}
+  ],
+  tips:["Cutting against the grain is what keeps skirt steak tender, so look for the lines in the meat before you slice.","Throw out the marinade the raw steak sat in."],
+  related:["mexican-rice","crispy-chicken-thigh-tacos","garlic-chili-lime-shrimp"]
 },
 {
   slug:"afterburner-steak",
@@ -1550,7 +1588,7 @@ const RECIPES = [
       "Spoon some pan drippings over the meat. Warm the tortillas in a dry skillet and build the tacos, with the crispy skin crumbled on top."]}
   ],
   tips:["Thin corn tortillas tear easily, so double them up.","Leftover drippings keep 4 to 5 days in the fridge. Skim the fat for frying eggs or toasting rice, and stir the jelly underneath into beans or soup.","Good sides: Mexican or cilantro-lime rice, charro or refried beans, and elote."],
-  related:["herb-chicken-cracklings","garlic-chili-lime-shrimp"]
+  related:["mexican-rice","herb-chicken-cracklings","garlic-chili-lime-shrimp"]
 },
 {
   slug:"garlic-chili-lime-shrimp",
@@ -2912,7 +2950,7 @@ const SECTIONS = [
 {id:"taqueria", name:"Moonlight Taqueria", tile:"taco", short:"Crispy chicken tacos, breakfast tacos and shrimp, with hard tacos on the way.",
   sub:"Crunch required.",
   intro:"Some of the dishes I'm proudest of live here.",
-  recipes:["crispy-chicken-thigh-tacos","bacon-egg-breakfast-tacos","garlic-chili-lime-shrimp","beef-fajitas","enchiladas"], soon:["Hard tacos","Burritos"]},
+  recipes:["crispy-chicken-thigh-tacos","bacon-egg-breakfast-tacos","garlic-chili-lime-shrimp","beef-fajitas","enchiladas","mexican-rice"], soon:["Hard tacos","Burritos"]},
 {id:"sweets", name:"Moonlight Sweets", tile:"sweets", photo:"img/sweets/sweets-cover.jpg", photoAlt:"David throwing a shaka next to a giant waving Oreo cookie mascot", short:"Dessert: our wedding chocolate chip cookies, banana bread and a jammy blackberry crisp.",
   sub:"Save room.",
   intro:"The dessert table. Right now it's the chocolate chip cookies from our wedding cookbook, banana bread baked in a pizza pan and a blackberry crisp I made from what was in the pantry, with a pecan pie recipe on the way.",
