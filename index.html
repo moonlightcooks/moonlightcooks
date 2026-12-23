@@ -427,6 +427,7 @@ footer p{margin:0}
 .atile p{margin:0 4px;font-size:.92rem;line-height:1.45}
 .atile .where{color:var(--muted);font-size:.85rem}
 .atile a{margin:auto 4px 0;padding:4px 0;font-size:.9rem;font-weight:500;text-decoration:none}
+.atile a+a{margin-top:0}
 .place.found{border-color:var(--sky);box-shadow:0 0 0 2px var(--sky)}
 @media (max-width:760px){.pmap-view{height:380px}.place,.atile{scroll-margin-top:120px}}
 @media (max-width:480px){.atiles{grid-template-columns:1fr 1fr;grid-auto-flow:dense;gap:10px}.atile.said{grid-column:1/-1}.atile{padding:7px 7px 10px}.dart{padding:10px}.dart b{font-size:1rem}}
@@ -2245,7 +2246,7 @@ const RECIPES = [
 
 // Each place's dot on the Provisions map is `at:[[lat, lng]]`. Use the public shop address, never a home.
 // Several spots? `at:[[lat, lng, "San Mateo"], [lat, lng, "Burlingame"]]`. A chain with no particular spot: leave `at` out.
-// `see:"Cote"` links a card to another place's card.
+// `see:"Cote"` links a card to another place's card, in PLACES or in map/approved.json.
 // No public address at all, like a home baker: `noMap:true`, which also hides the card's map link.
 const PLACES = [
 {
@@ -2576,8 +2577,9 @@ const PLACES = [
 {
   name:"Ironside Fish & Oyster", kind:"Restaurant", where:"Little Italy, San Diego",
   at:[[32.72267,-117.16847]],
-  blurb:"Love this place. It's not the greatest food in the world, but for what it is, it's really delicious. They have lots of fresh clams and oysters, and great drinks. It's a really good, fun place when the weather's nice, right in the middle of Little Italy.",
+  blurb:"Love this place. It's not the greatest food in the world, but for what it is, it's really delicious. They have lots of fresh clams and oysters, and great drinks. It's a really good, fun place when the weather's nice, right in the middle of Little Italy. The chowder fries are awesome, and this is the first place I realized that chowder and fries together are an incredible combination.",
   order:"The chowder fries",
+  see:"Fish District",
   site:"http://www.ironsidefishandoyster.com",
   photos:["img/places/ironside-01.jpg"]
 },
@@ -3168,10 +3170,10 @@ function renderSearch(q){
   input.focus();
 }
 
+const seeLink = p => p.see ? `<a href="#provisions/${placeSlug({name:p.see})}">See ${esc(p.see)} →</a>` : "";
 function placeCard(p){
   const maps = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(p.name + " " + p.where);
   const rec = p.recipe ? RECIPES.find(r => r.slug === p.recipe) : null;
-  const see = p.see ? PLACES.find(x => x.name === p.see) : null;
   return `<div class="place" data-place="${PLACES.indexOf(p)}">
     ${p.photos && p.photos.length ? gallery(p.photos, p.name) : ""}
     <div class="top"><span class="kind ${p.kind.toLowerCase()}">${esc(p.kind)}${p.closed ? ` <span class="closed">· Closed</span>` : ""}</span><span class="where">${esc(p.where)}</span></div>
@@ -3182,7 +3184,7 @@ function placeCard(p){
       ${p.closed || p.noMap ? "" : `<a href="${maps}" target="_blank" rel="noopener">Map ↗</a>`}
       ${p.site ? `<a href="${esc(p.site)}" target="_blank" rel="noopener">Website ↗</a>` : ""}
       ${rec ? `<a href="#${rec.slug}">My version at home →</a>` : ""}
-      ${see ? `<a href="#provisions/${placeSlug(see)}">See ${esc(see.name)} →</a>` : ""}
+      ${seeLink(p)}
     </div>
   </div>`;
 }
@@ -3217,7 +3219,7 @@ function renderTable(){
 
 // ---- "David approved" places ------------------------------------------------
 // map/approved.json has the favorites that don't have a full card in PLACES yet:
-//   places: {name, kind, icon, where, area, at:[[lat,lng,label]], blurb?, photos?}
+//   places: {name, kind, icon, where, area, at:[[lat,lng,label]], blurb?, photos?, see?}
 //   more:   extra locations for chains that do have a card, by card name
 // A blurb or photo added there shows up in the list and on the map. A photo replaces the drawn tile.
 let approvedReady = null;
@@ -3256,6 +3258,7 @@ const approvedCard = p => `<div class="atile${p.blurb ? " said" : ""}" id="ap-${
   <p class="where">${esc(p.kind)} · ${esc(p.where)}</p>
   ${p.blurb ? `<p>${esc(p.blurb)}</p>` : ""}
   <a href="${mapsLink(p, p.at.length > 1 ? "" : p.where)}" target="_blank" rel="noopener" aria-label="${esc(p.name)} on Google Maps">Map ↗</a>
+  ${seeLink(p)}
 </div>`;
 
 // Every place has its own link to share, such as #provisions/chili
