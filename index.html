@@ -429,6 +429,23 @@ footer p{margin:0}
 .atile a{margin:auto 4px 0;padding:4px 0;font-size:.9rem;font-weight:500;text-decoration:none}
 .atile a+a{margin-top:0}
 .place.found{border-color:var(--sky);box-shadow:0 0 0 2px var(--sky)}
+/* Near me: the closest places to wherever you're standing */
+.near{margin:0 0 26px}
+.near-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+.near .btn{border:0;font-family:var(--font-body);cursor:pointer}
+.near .btn[disabled]{opacity:.7;cursor:default}
+.near .btn.ghost{border:1px solid rgba(238,241,255,.35);min-height:44px;margin-top:14px}
+.near-bar p,.near-note{margin:0;color:var(--muted);font-size:.92rem;line-height:1.5}
+.near-out h2{margin:22px 0 4px;font-size:1.4rem}
+.near-list{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:10px}
+.near-list li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;align-items:center;padding:10px 14px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.near-list button{padding:4px 0;border:0;background:none;color:var(--ink);font:600 1.08rem/1.25 var(--font-display);text-align:left;cursor:pointer;overflow-wrap:anywhere}
+.near-list button:hover{color:var(--sky)}
+.near-list b{color:var(--sky);font-size:.95rem;white-space:nowrap;text-align:right}
+.near-list span{color:var(--muted);font-size:.86rem;line-height:1.4}
+.near-list a{padding:6px 0;font-size:.9rem;font-weight:500;text-decoration:none;white-space:nowrap}
+.pdot.me{pointer-events:none}
+.pdot.me i{width:18px;height:18px;background:#fff;box-shadow:0 0 0 4px var(--blue),0 0 0 12px rgba(91,140,255,.3)}
 @media (max-width:760px){.pmap-view{height:380px}.place,.atile{scroll-margin-top:120px}}
 @media (max-width:480px){.atiles{grid-template-columns:1fr 1fr;grid-auto-flow:dense;gap:10px}.atile.said{grid-column:1/-1}.atile{padding:7px 7px 10px}.dart{padding:10px}.dart b{font-size:1rem}}
 </style>
@@ -3275,6 +3292,7 @@ function renderPlaces(slug){
     <p>The bakeries and restaurants I can't stop talking about, the places I'd send a friend to, from the Bay Area where I lived for 20 years to Southern California where I live now.</p>
   </section>
   <section class="wrap sec-body">
+    <div class="near" id="near"></div>
     <div class="pmap" id="pmap"></div>
     <div class="filters" id="place-kinds" role="group" aria-label="Filter places"></div>
     <div class="places" id="place-list"></div>
@@ -3304,6 +3322,7 @@ function renderPlaces(slug){
     wireGalleries(list);
     drawApproved();
     if (map) map.draw();
+    near.draw();
   };
   chips.addEventListener("click", e => { const b = e.target.closest(".chip"); if (b) show(b.dataset.kind); });
   const goTo = (p, smooth) => {
@@ -3316,6 +3335,7 @@ function renderPlaces(slug){
     card.classList.add("found");
     setTimeout(() => card.classList.remove("found"), 2600);
   };
+  const near = nearMe(document.getElementById("near"), shown, p => goTo(p, true), () => map);
   drawChips();
   show(placeFilter);
   let target = slug ? PLACES.find(p => placeSlug(p) === slug) : null;
@@ -3335,8 +3355,70 @@ function renderPlaces(slug){
       if (slug && !target && (target = approved.find(p => placeSlug(p) === slug))) goTo(target, false);
     }
     return placeMap(document.getElementById("pmap"), shown, p => goTo(p, true), extra);
-  }).then(m => { map = m || null; if (target && window.scrollY > 0) goTo(target, false); })
+  }).then(m => { map = m || null; near.toMap(); if (target && window.scrollY > 0) goTo(target, false); })
     .catch(e => { console.error("Map did not load", e); document.getElementById("pmap")?.remove(); });
+}
+
+// Every spot with a dot. A chain has one for each location.
+const placeSpots = extra => [...PLACES, ...extra.places].flatMap(p => (p.noMap ? [] : [...(p.at || []), ...(p.approved ? [] : extra.more[p.name] || [])]).map(([lat, lng, label]) => ({p, lat, lng, where:label || p.where})));
+
+// ---- Near me ----------------------------------------------------------------
+// The visitor's location stays in their browser: it is only used here to sort the list, and is never saved or sent.
+const milesApart = (a, b) => {
+  const rad = Math.PI / 180, h = Math.sin((b.lat - a.lat) * rad / 2) ** 2 + Math.cos(a.lat * rad) * Math.cos(b.lat * rad) * Math.sin((b.lng - a.lng) * rad / 2) ** 2;
+  return 7917.5 * Math.asin(Math.min(1, Math.sqrt(h)));
+};
+const milesText = m => m < .1 ? `${Math.max(50, Math.round(m * 5280 / 50) * 50)} ft` : `${m < 10 ? m.toFixed(1) : Math.round(m).toLocaleString("en-US")} mi`;
+function nearMe(el, shown, openCard, getMap){
+  const STEP = 6, FAR = 50;
+  let here = null, extra = null, count = STEP, found = [];
+  el.innerHTML = `
+    <div class="near-bar"><button class="btn primary" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Near me</span></button><p role="status">See the David approved spots closest to you.</p></div>
+    <div class="near-out"></div>`;
+  const btn = el.querySelector("button"), label = btn.querySelector("span"), status = el.querySelector("[role=status]"), out = el.querySelector(".near-out");
+  // A chain counts once, at its closest location
+  const draw = () => {
+    if (!here) return;
+    const best = new Map();
+    for (const s of placeSpots(extra)) {
+      if (s.p.closed || !shown(s.p)) continue;
+      const mi = milesApart(here, s);
+      if (!best.has(s.p) || mi < best.get(s.p).mi) best.set(s.p, {...s, mi});
+    }
+    found = [...best.values()].sort((a, b) => a.mi - b.mi);
+    const close = found.filter(s => s.mi <= FAR), list = (close.length ? close : found.slice(0, 3)).slice(0, count);
+    out.innerHTML = !found.length ? `<p class="near-note">None of these have a spot on the map yet. Try another filter below.</p>` : `
+      <h2 tabindex="-1">${close.length ? "Closest to you" : "Nothing close by yet"}</h2>
+      ${close.length ? "" : `<p class="near-note">I don't have a pick within ${FAR} miles of you. These are the nearest.</p>`}
+      ${here.rough ? `<p class="near-note">Your device only gave a rough location, so the distances may be off.</p>` : ""}
+      <ol class="near-list">${list.map((s, i) => `<li><button type="button" data-i="${i}">${esc(s.p.name)}</button><b>${milesText(s.mi)}</b><span>${esc(s.p.kind)} · ${esc(s.where)}</span><a href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(s.p.name + " " + s.where)}" target="_blank" rel="noopener" aria-label="Directions to ${esc(s.p.name)}">Directions ↗</a></li>`).join("")}</ol>
+      ${close.length > count ? `<button class="btn ghost" type="button" data-more>Show more</button>` : ""}`;
+    out.querySelectorAll("[data-i]").forEach(b => b.onclick = () => openCard(list[b.dataset.i].p));
+    const more = out.querySelector("[data-more]");
+    if (more) more.onclick = () => { const from = count; count += STEP; draw(); out.querySelector(`[data-i="${from}"]`)?.focus(); };
+  };
+  const toMap = () => { if (here && getMap()) getMap().here(here, found.slice(0, 4).filter((s, i) => !i || s.mi <= Math.max(1, found[0].mi * 4))); };
+  const fail = text => { status.textContent = text; };
+  const ready = () => { btn.disabled = false; label.textContent = here ? "Update my location" : "Near me"; };
+  btn.onclick = () => {
+    if (!navigator.geolocation) return fail("This browser can't share a location. You can still search by town below.");
+    btn.disabled = true; label.textContent = "Finding you…"; status.textContent = "";
+    navigator.geolocation.getCurrentPosition(async pos => {
+      extra = await loadApproved();
+      if (!el.isConnected) return;
+      here = {lat:pos.coords.latitude, lng:pos.coords.longitude, rough:pos.coords.accuracy > 2000};
+      count = STEP;
+      draw(); ready(); toMap();
+      status.textContent = "This site never saves or sends your location.";
+      out.querySelector("h2")?.focus({preventScroll:true});
+    }, e => {
+      if (!el.isConnected) return;
+      ready();
+      fail(e.code === 1 ? "Location is turned off for this site. Allow it in your browser or phone settings, then try again. You can also search by town below."
+        : "I couldn't find your location. Try again in a moment, or search by town below.");
+    }, {enableHighAccuracy:true, timeout:12000, maximumAge:60000});
+  };
+  return {draw, toMap};
 }
 
 // ---- Provisions map ---------------------------------------------------------
@@ -3405,7 +3487,7 @@ async function placeMap(el, shown, openCard, extra){
   });
 
   // Dots: close ones join into a number that opens up when you zoom in
-  const spots = [...PLACES, ...extra.places].flatMap(p => (p.noMap ? [] : [...(p.at || []), ...(p.approved ? [] : extra.more[p.name] || [])]).map(([lat, lng, label]) => ({p, at:L.latLng(lat, lng), where:label || p.where})));
+  const spots = placeSpots(extra).map(s => ({...s, at:L.latLng(s.lat, s.lng)}));
   const dots = L.layerGroup().addTo(map), labels = L.layerGroup().addTo(map);
   const icon = (cls, size, html = "") => L.divIcon({className:"pdot " + cls, iconSize:[size,size], html:`<i>${html}</i>`});
   const popup = s => {
@@ -3488,7 +3570,14 @@ async function placeMap(el, shown, openCard, extra){
   map.on("moveend", settle);
   el.querySelectorAll("[data-view]").forEach(b => b.onclick = () => { map.closePopup(); map.flyToBounds(MAP_VIEWS[b.dataset.view][1], {duration:.8}); });
   window.addEventListener("hashchange", () => map.remove(), {once:true});
-  return {draw: () => { map.closePopup(); drawDots(); drawLabels(); }, map};
+  let me = null;
+  const here = (at, closest) => {
+    map.closePopup();
+    me?.remove();
+    me = L.marker(at, {icon:icon("me", 40), interactive:false, keyboard:false, zIndexOffset:1000}).addTo(map);
+    map.flyToBounds(L.latLngBounds([at, ...closest]), {padding:[50,50], maxZoom:15, duration:.8});
+  };
+  return {draw: () => { map.closePopup(); drawDots(); drawLabels(); }, here, map};
 }
 
 function renderHome(){
