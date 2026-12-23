@@ -572,7 +572,7 @@ const RECIPES = [
   cat:"Pizza", band:"pizza", gear:"lloyd",
   photo:"img/pizza/brisket-01.jpg", gallery:["img/pizza/brisket-02.jpg","img/pizza/brisket-03.jpg"],
   soon:true,
-  soonText:"I didn't write this one down. For the crust, start with my base Detroit recipe. The brisket part will go up if I ever sign up for that much work again.",
+  soonText:"I didn't write this one down. For the crust, start with my base Detroit recipe. For the meat, see my sous vide brisket page, linked below.",
   blurb:"Sous vide brisket on a Detroit-style pie, with pickled red onions and barbecue sauce. Recipe coming soon.",
   intro:"I cooked a brisket sous vide and put it on a Detroit-style pizza, with pickled red onions and barbecue sauce over the top. It was pretty good, but it was a lot of work.",
   facts:[["Brisket","Sous vide"],["Recipe","Coming soon"]],
@@ -580,7 +580,7 @@ const RECIPES = [
   ingredients:[],
   steps:[],
   tips:[],
-  related:["detroit-classic-pizza","meathead-bbq-sauce","sous-vide-smoked-pulled-pork"]
+  related:["sous-vide-brisket","detroit-classic-pizza","meathead-bbq-sauce","sous-vide-smoked-pulled-pork"]
 },
 {
   slug:"deep-dish-pizza",
@@ -994,7 +994,7 @@ const RECIPES = [
   ingredients:[],
   steps:[],
   tips:[],
-  related:["meathead-bbq-sauce","sous-vide-bbq-ribs","sous-vide-smoked-pulled-pork"]
+  related:["sous-vide-brisket","meathead-bbq-sauce","sous-vide-bbq-ribs","sous-vide-smoked-pulled-pork"]
 },
 {
   slug:"kettle-rotisserie-gyros",
@@ -1300,6 +1300,22 @@ const RECIPES = [
   ],
   tips:["For lettuce wraps, break the fish into big pieces and pile it on a lettuce leaf with sticky rice.","Broil it on a wire rack over a foil-lined sheet pan, since the marinade drips and burns.","Black cod is also sold as sablefish.","If your oven and broiler are the same appliance, broil first, then switch it to bake at 400°F.","The book says the same marinade also works on salmon, beef and toro."],
   related:["jasmine-rice-garlic-oil","garlicky-green-beans"]
+},
+{
+  slug:"sous-vide-brisket",
+  title:"Sous Vide Smoked Brisket",
+  cat:"Mains", band:"mains",
+  soon:true,
+  soonText:"This is Kenji's recipe, so go to the original for the full method, times and temperatures. I'll add my own steps and photos soon.",
+  credit:{title:"This is Kenji's recipe.", text:"It's J. Kenji López-Alt's sous vide barbecue brisket from Serious Eats, and it's how I always make brisket now.", links:[["The recipe on Serious Eats","https://www.seriouseats.com/sous-vide-barbecue-smoked-bbq-brisket-texas-recipe"]]},
+  blurb:"How I always make brisket now. It takes a lot of time, but it's worth it. My steps and photos are coming soon.",
+  intro:"This is how I always do my brisket right now: sous vide, following Kenji's recipe. It takes a lot of time, but in general it's worth it. The one thing to watch is the flat. It has less fat than the point, so sous vide can leave it a little dry.",
+  facts:[["Method","Sous vide"],["Best with","A fatty brisket, like Wagyu"],["My steps","Coming soon"]],
+  notes:[],
+  ingredients:[],
+  steps:[],
+  tips:["Buy a really fatty, well-marbled brisket. Something like a Wagyu brisket does much better here than a lean one.","Be careful with the flat. It's leaner than the point, so it's the part that can come out a little dry."],
+  related:["detroit-brisket-pizza","burnt-ends","sous-vide-smoked-pulled-pork","sous-vide-tri-tip"]
 },
 {
   slug:"sous-vide-smoked-pulled-pork",
@@ -2865,7 +2881,7 @@ const SECTIONS = [
 {id:"meats", name:"Moonlight Meats", tile:"meats", short:"Steak and Wagyu, ribs and pulled pork: hot and fast or low and slow.",
   sub:"Hot and fast, or low and slow.",
   intro:"Steak and Wagyu, grilling and barbecue, all in one place. Some of it is a good dry brine, a ripping-hot pan or grill, and a crust worth the smoke alarm. The rest is smoke, bark and patience. I can't babysit an all-day smoke these days, so sous vide does the long part.",
-  recipes:["a5-wagyu-ny-strip","sous-vide-bbq-ribs","sous-vide-wagyu-strip","afterburner-steak","steak-frites-green-sauce","sous-vide-tri-tip","wagyu-short-rib-lettuce-wraps","burnt-ends","sous-vide-smoked-pulled-pork","korean-bbq-galbi-chicken","lamb-chops","kettle-rotisserie-gyros"], soon:[]},
+  recipes:["a5-wagyu-ny-strip","sous-vide-bbq-ribs","sous-vide-wagyu-strip","afterburner-steak","steak-frites-green-sauce","sous-vide-tri-tip","wagyu-short-rib-lettuce-wraps","sous-vide-brisket","burnt-ends","sous-vide-smoked-pulled-pork","korean-bbq-galbi-chicken","lamb-chops","kettle-rotisserie-gyros"], soon:[]},
 {id:"taqueria", name:"Moonlight Taqueria", tile:"taco", short:"Crispy chicken tacos, breakfast tacos and shrimp, with hard tacos on the way.",
   sub:"Crunch required.",
   intro:"Some of the dishes I'm proudest of live here.",
