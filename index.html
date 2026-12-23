@@ -425,7 +425,7 @@ footer p{margin:0}
 .atile a{margin:auto 4px 0;padding:4px 0;font-size:.9rem;font-weight:500;text-decoration:none}
 .place.found{border-color:var(--sky);box-shadow:0 0 0 2px var(--sky)}
 @media (max-width:760px){.pmap-view{height:380px}.place,.atile{scroll-margin-top:120px}}
-@media (max-width:480px){.atiles{grid-template-columns:1fr 1fr;gap:10px}.atile{padding:7px 7px 10px}.dart{padding:10px}.dart b{font-size:1rem}}
+@media (max-width:480px){.atiles{grid-template-columns:1fr 1fr;grid-auto-flow:dense;gap:10px}.atile.said{grid-column:1/-1}.atile{padding:7px 7px 10px}.dart{padding:10px}.dart b{font-size:1rem}}
 </style>
 </head>
 <body>
@@ -2836,7 +2836,7 @@ const PLACES = [
 {
   name:"Bestia", kind:"Restaurant", where:"Arts District, Los Angeles",
   at:[[34.03367,-118.22921]],
-  blurb:"Another favorite whose cookbook I own and cook from. Big flavors, loud room, a great night out.",
+  blurb:"A really, really awesome upscale spot, and hard to get into. It's another favorite whose cookbook I own and cook from. Big flavors, loud room, a great night out.",
   order:"",
   site:""
 },
@@ -3216,11 +3216,11 @@ const FOOD_ICONS = {
 };
 const approvedTile = p => p.photos?.length ? `<img src="${esc(p.photos[0])}" alt="" loading="lazy">` : "";
 const approvedArt = (p, tag = "b") => `<div class="dart">
-  <svg class="sky" viewBox="0 0 210 124" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><path d="M185 14a21 21 0 1 0 12 34 18 18 0 0 1-12-34z" fill="#EEF1FF" opacity=".92"/><g fill="#D6CCFF"><circle cx="78" cy="22" r="1.3"/><circle cx="104" cy="44" r="1"/><circle cx="128" cy="18" r="1.6"/><circle cx="146" cy="66" r="1.1"/><circle cx="196" cy="84" r="1.4"/><circle cx="92" cy="70" r=".9"/></g></svg>
+  <svg class="sky" viewBox="0 0 210 124" preserveAspectRatio="xMaxYMin meet" aria-hidden="true"><path d="M185 14a21 21 0 1 0 12 34 18 18 0 0 1-12-34z" fill="#EEF1FF" opacity=".92"/><g fill="#D6CCFF"><circle cx="78" cy="22" r="1.3"/><circle cx="104" cy="44" r="1"/><circle cx="128" cy="18" r="1.6"/><circle cx="146" cy="66" r="1.1"/><circle cx="196" cy="84" r="1.4"/><circle cx="92" cy="70" r=".9"/></g></svg>
   <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${FOOD_ICONS[p.icon] || FOOD_ICONS.fork}"/></svg>
   <${tag}>${esc(p.name)}</${tag}><span>David approved</span></div>`;
 const mapsLink = (p, where) => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(p.name + " " + where);
-const approvedCard = p => `<div class="atile" id="ap-${placeSlug(p)}">
+const approvedCard = p => `<div class="atile${p.blurb ? " said" : ""}" id="ap-${placeSlug(p)}">
   ${approvedTile(p)}${p.photos?.length ? `<b>${esc(p.name)}</b>` : approvedArt(p)}
   <p class="where">${esc(p.kind)} · ${esc(p.where)}</p>
   ${p.blurb ? `<p>${esc(p.blurb)}</p>` : ""}
