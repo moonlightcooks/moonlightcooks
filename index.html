@@ -1326,7 +1326,7 @@ const RECIPES = [
   title:"Sous Vide Smoked Brisket",
   cat:"Mains", band:"mains",
   photo:"img/pizza/brisket-03.jpg", gallery:["img/pizza/brisket-01.jpg"],
-  credit:{title:"This is Kenji's recipe.", text:"It's J. Kenji López-Alt's sous vide barbecue brisket from Serious Eats, and it's how I always make brisket now. These are just my notes, so go to the original for the full method, including the smoking times.", links:[["The recipe on Serious Eats","https://www.seriouseats.com/sous-vide-barbecue-smoked-bbq-brisket-texas-recipe"]]},
+  credit:{title:"This is Kenji's recipe.", text:"It's J. Kenji López-Alt's sous vide barbecue brisket from Serious Eats, and it's how I always make brisket now. The rub is my own swap; he uses salt and coarse black pepper.", links:[["The recipe on Serious Eats","https://www.seriouseats.com/sous-vide-barbecue-smoked-bbq-brisket-texas-recipe"]]},
   blurb:"How I always make brisket now. Rubbed, cooked 36 hours at 155°F, then finished on the smoker. It takes a lot of time, but it's worth it.",
   intro:"This is how I always do my brisket right now: sous vide at 155°F for 36 hours, following Kenji's recipe. It takes a lot of time, but in general it's worth it. The one thing to watch is the flat. It has less fat than the point, so sous vide can leave it a little dry.",
   facts:[["Sous vide","36 hr at 155°F"],["Best with","A fatty brisket, like Wagyu"],["Finish","On the smoker"]],
@@ -1337,11 +1337,11 @@ const RECIPES = [
   steps:[
     {items:[
       "Coat the brisket all over with the rub and vacuum seal it. Cut it into pieces first if it won't fit in your bags.",
-      "Cook it sous vide at 155°F for 36 hours. Cover the bath so the water doesn't evaporate.",
-      "Finish it on the smoker to set a dark bark. Go by Kenji's recipe for that part.",
-      "Slice it across the grain."]}
+      "Cook it sous vide at 155°F for 36 hours. Cover the bath so the water doesn't evaporate. Let the brisket cool to room temperature in the bag before you go on. An ice bath speeds it up.",
+      "Blot it dry and put on a little more rub. Smoke it fat side up at 275 to 300°F for about 3 hours, until the bark is deep and dark.",
+      "Rest it under foil for about 30 minutes, then slice it thin, across the grain."]}
   ],
-  tips:["I always used a Meat Church rub, but I can't remember which one. Holy Cow is a suggestion, since it's the one they make for beef.","No smoker? I don't have one anymore either. I've finished it in the oven too, but only once.","Buy a really fatty, well-marbled brisket. Something like a Wagyu brisket does much better here than a lean one.","Be careful with the flat. It's leaner than the point, so it's the part that can come out a little dry."],
+  tips:["I always used a Meat Church rub, but I can't remember which one. Holy Cow is a suggestion, since it's the one they make for beef.","No smoker? I don't have one anymore either. I've finished it in the oven too, but only once. Kenji's way is on a rack at 300°F for about 2 hours.","Buy a really fatty, well-marbled brisket. Something like a Wagyu brisket does much better here than a lean one.","Be careful with the flat. It's leaner than the point, so it's the part that can come out a little dry."],
   related:["detroit-brisket-pizza","burnt-ends","sous-vide-smoked-pulled-pork","sous-vide-tri-tip"]
 },
 {
@@ -1837,7 +1837,23 @@ const RECIPES = [
       "Use a cast iron or ridged grill pan over medium-high. Galbi 2 to 3 minutes on the first side and 1½ to 2½ on the second, chicken 4 to 6 minutes per side to 175°F. Wipe the pan between batches."]}
   ],
   tips:["Serve with short-grain rice and lettuce, and roll it all up at the table.","Want a dip that isn't from the marinade? Stir 3 tbsp toasted sesame oil with 3 g salt and a pinch of black pepper. It's the classic galbi dip.","A quick cucumber salad (thin cucumbers, rice vinegar, salt, sesame oil) is a great cool, crunchy side when you don't have kimchi."],
-  related:["jasmine-rice-garlic-oil","garlicky-green-beans"]
+  related:["korean-bbq-fried-rice","jasmine-rice-garlic-oil","garlicky-green-beans"]
+},
+{
+  slug:"korean-bbq-fried-rice",
+  title:"Leftover Korean BBQ Fried Rice",
+  cat:"Mains", band:"mains",
+  photo:"img/fried-rice/fried-rice-01.jpg",
+  soon:true,
+  soonText:"I haven't written down how I made this one yet. It's on the way.",
+  blurb:"The night after Korean barbecue: leftover rice, leftover galbi and chicken, and the same dipping sauce. Recipe coming soon.",
+  intro:"This is what I made the night after my Korean barbecue. I turned the leftover rice, galbi and chicken into fried rice, with the same sauce from the night before. It's a really good, interesting second dinner.",
+  facts:[["Uses up","Rice, galbi and chicken"],["Sauce","The same one from the night before"],["Recipe","Coming soon"]],
+  notes:[],
+  ingredients:[],
+  steps:[],
+  tips:[],
+  related:["korean-bbq-galbi-chicken","jasmine-rice-garlic-oil"]
 },
 {
   slug:"chocolate-chip-cookies",
@@ -2942,7 +2958,7 @@ const SECTIONS = [
 {id:"noodle-bar", name:"Moonlight Noodle Bar", tile:"noodle", short:"Vietnamese, Korean, Chinese, Thai and Japanese I'm learning.",
   sub:"Still learning. Getting better.",
   intro:"Asian cooking I've wanted to get good at for years. Some of these are full moons already; some are still waxing.",
-  recipes:["lemongrass-pork-chops","korean-bbq-galbi-chicken","black-cod-miso","turkey-lettuce-wraps","garlicky-green-beans","girl-goat-green-beans","jasmine-rice-garlic-oil"], soon:["Garlic noodles","Chicken karaage","Moo shu noodles"]},
+  recipes:["lemongrass-pork-chops","korean-bbq-galbi-chicken","korean-bbq-fried-rice","black-cod-miso","turkey-lettuce-wraps","garlicky-green-beans","girl-goat-green-beans","jasmine-rice-garlic-oil"], soon:["Garlic noodles","Chicken karaage","Moo shu noodles"]},
 {id:"meats", name:"Moonlight Meats", tile:"meats", short:"Steak and Wagyu, ribs and pulled pork: hot and fast or low and slow.",
   sub:"Hot and fast, or low and slow.",
   intro:"Steak and Wagyu, grilling and barbecue, all in one place. Some of it is a good dry brine, a ripping-hot pan or grill, and a crust worth the smoke alarm. The rest is smoke, bark and patience. I can't babysit an all-day smoke these days, so sous vide does the long part.",
