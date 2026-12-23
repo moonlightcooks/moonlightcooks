@@ -376,6 +376,7 @@ footer p{margin:0}
 .pdot{display:grid;place-items:center;cursor:pointer}
 .pdot i{width:15px;height:15px;border-radius:50%;background:var(--sky);box-shadow:0 0 0 4px rgba(140,203,255,.22),0 0 16px 3px rgba(140,203,255,.55)}
 .pdot.many i{width:32px;height:32px;display:grid;place-items:center;font:700 .85rem/1 var(--font-body);color:var(--bg);background:linear-gradient(135deg,var(--sky),var(--violet))}
+.pdot.lots i{width:40px;height:40px;font-size:.8rem}
 .pdot:hover i{filter:brightness(1.2)}
 .leaflet-container .pdot:focus-visible{outline:3px solid var(--ink);outline-offset:-4px;border-radius:50%}
 .plabel{white-space:nowrap;pointer-events:none!important;font-size:12px;line-height:16px;color:#8C97C6;text-align:center;text-shadow:0 0 4px #090D21,0 0 4px #090D21}
@@ -391,11 +392,40 @@ footer p{margin:0}
 .pmap .leaflet-popup-content img{display:block;width:100%;height:112px;object-fit:cover;border-radius:10px;margin-bottom:10px}
 .pmap .leaflet-popup-content b{display:block;font:600 1.1rem/1.2 var(--font-display)}
 .pmap .leaflet-popup-content span{display:block;color:var(--muted);font-size:.84rem;margin:3px 0 4px}
+.pmap .leaflet-popup-content .dart{margin-bottom:8px}
+.pmap .leaflet-popup-content .dart b,.pmap .leaflet-popup-content .dart span{margin:0;color:var(--ink)}
+.pmap .leaflet-popup-content .dart span{color:var(--lav);font-size:.74rem}
+.pmap .leaflet-popup-content p{margin:4px 0}
+.pmap .leaflet-popup-content ul{margin:6px 0 0;padding:0;list-style:none;max-height:180px;overflow:auto}
 .pmap .leaflet-popup-content a{display:inline-block;padding:6px 0;color:var(--sky);font-weight:600}
 .pmap .leaflet-container a.leaflet-popup-close-button{width:32px;height:32px;line-height:32px;border-radius:50%;background:rgba(11,16,40,.75);color:var(--ink);top:6px;right:6px}
 .place{scroll-margin-top:90px}
+/* "David approved" places: a drawn tile stands in until there's a photo */
+.dart{position:relative;display:grid;align-content:end;gap:2px;height:124px;padding:12px 14px;border-radius:12px;overflow:hidden;background:linear-gradient(155deg,#10173A 0%,#27357C 62%,#6B57B8 100%);color:var(--ink)}
+.dart .sky{position:absolute;inset:0;width:100%;height:100%}
+.dart .icon{position:absolute;left:14px;top:12px;width:36px;height:36px;color:var(--sky)}
+.dart b{position:relative;font:600 1.12rem/1.15 var(--font-display);overflow-wrap:anywhere;text-shadow:0 1px 6px rgba(9,13,33,.7)}
+.dart span{position:relative;color:var(--lav);font:600 .74rem/1.3 var(--font-body);letter-spacing:.03em}
+.approved{margin-top:52px}
+.approved>h2{margin:0 0 6px}
+.approved>p{margin:0 0 18px;color:var(--muted);max-width:64ch}
+.area{border-top:1px solid var(--line)}
+.area:last-child{border-bottom:1px solid var(--line)}
+.area summary{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:56px;cursor:pointer;font:600 1.12rem/1.3 var(--font-display);list-style:none}
+.area summary::-webkit-details-marker{display:none}
+.area summary span{color:var(--muted);font:500 .9rem/1 var(--font-body)}
+.area summary span::after{content:"+";display:inline-block;width:1.4em;text-align:right;color:var(--sky);font-size:1.15rem}
+.area[open] summary span::after{content:"–"}
+.atiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:14px;padding:4px 0 24px}
+.atile{display:flex;flex-direction:column;gap:6px;padding:10px 10px 12px;border:1px solid var(--line);border-radius:18px;background:var(--card);scroll-margin-top:90px}
+.atile.found{border-color:var(--sky);box-shadow:0 0 0 2px var(--sky)}
+.atile img{width:100%;height:124px;object-fit:cover;border-radius:12px}
+.atile p{margin:0 4px;font-size:.92rem;line-height:1.45}
+.atile .where{color:var(--muted);font-size:.85rem}
+.atile a{margin:auto 4px 0;padding:4px 0;font-size:.9rem;font-weight:500;text-decoration:none}
 .place.found{border-color:var(--sky);box-shadow:0 0 0 2px var(--sky)}
-@media (max-width:760px){.pmap-view{height:380px}.place{scroll-margin-top:120px}}
+@media (max-width:760px){.pmap-view{height:380px}.place,.atile{scroll-margin-top:120px}}
+@media (max-width:480px){.atiles{grid-template-columns:1fr 1fr;gap:10px}.atile{padding:7px 7px 10px}.dart{padding:10px}.dart b{font-size:1rem}}
 </style>
 </head>
 <body>
@@ -3154,13 +3184,55 @@ function renderTable(){
   wireGalleries(app);
 }
 
+// ---- "David approved" places ------------------------------------------------
+// map/approved.json has the favorites that don't have a full card in PLACES yet:
+//   places: {name, kind, icon, where, area, at:[[lat,lng,label]], blurb?, photos?}
+//   more:   extra locations for chains that do have a card, by card name
+// A blurb or photo added there shows up in the list and on the map. A photo replaces the drawn tile.
+let approvedReady = null;
+const loadApproved = () => approvedReady ||= fetch("map/approved.json").then(r => { if (!r.ok) throw new Error("approved " + r.status); return r.json(); })
+  .then(d => { d.places.forEach(p => p.approved = true); return d; })
+  .catch(e => { approvedReady = null; console.error("Approved places did not load", e); return {places:[], more:{}}; });
+const FOOD_ICONS = {
+  fork:"M7 3v7a2 2 0 0 0 4 0V3M9 3v18M17 21V3c-2.5 1.5-3.5 5-3.5 8.5H17",
+  pizza:"M3.5 7.5C8.5 4 15.5 4 20.5 7.5L12 21zM5 9.8c4.5-2.8 9.5-2.8 14 0M10 12.5h.01M14 12h.01M12 16h.01",
+  bread:"M4 11a4 4 0 0 1 3-6.5h10A4 4 0 0 1 20 11v8.5H4zM9 9l1.5 2.5M13.5 9l1.5 2.5",
+  bagel:"M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM7 8.5l.6.6M16.5 7.5l-.5.8M7.5 16l.7-.5M16.8 15.8l-.7-.5",
+  donut:"M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17zM12 9.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM4 13c2-1.5 2.5 2 4.5 1.5s1.5 3 3.5 3 1.5-2.5 3.5-3 2.5-3 4.5-1.5",
+  sandwich:"M3 10.5C3 7 7 5 12 5s9 2 9 5.5zM3 13.5c2 0 2 1.5 4.5 1.5S10 13.5 12 13.5s2 1.5 4.5 1.5 2.5-1.5 4.5-1.5M4 17.5h16v1a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18.5z",
+  burger:"M3.5 10.5C3.5 6.5 7 4.5 12 4.5s8.5 2 8.5 6zM3 13.5h18M4 16.5h16c0 2-1 3.5-3 3.5H7c-2 0-3-1.5-3-3.5zM9 7.5h.01M13 7h.01",
+  taco:"M2.5 18a9.5 9.5 0 0 1 19 0zM6 11.5c0-2 1.5-2 2-3.5 1.5.5 2-1 4-1.5 1.5 1.5 3 .5 4 1.5.5 1.5 2 1.5 2 3.5",
+  sushi:"M4 9.5c0-2 3.5-3.5 8-3.5s8 1.5 8 3.5-3.5 3.5-8 3.5-8-1.5-8-3.5zM4 9.5V16c0 2 3.5 3.5 8 3.5s8-1.5 8-3.5V9.5M9.5 9.5h5",
+  bowl:"M3 11.5h18a9 9 0 0 1-5 7.5v1.5H8V19a9 9 0 0 1-5-7.5zM8 8c-1-1.5 1-2 0-3.5M12 8c-1-1.5 1-2 0-3.5M16 8c-1-1.5 1-2 0-3.5",
+  fish:"M3 12c3-4.5 6.5-6 10-6 3 0 5 1.5 6 3l3-2.5v11L19 15c-1 1.5-3 3-6 3-3.5 0-7-1.5-10-6zM8 11h.01M12 9c1 2 1 4 0 6",
+  chicken:"M14 4a6 6 0 0 1 3.5 10.5c-2 1.5-4.5 1-6 2L8 20a2 2 0 1 1-2.5-1.5A2 2 0 1 1 7 16l2.5-3c1-1.5.5-4 1.5-6.5A5 5 0 0 1 14 4z",
+  flame:"M12 3c1 3.5 5.5 5.5 5.5 11a5.5 5.5 0 0 1-11 0c0-2.5 1.5-3.5 2-5.5 1.5.5 2 1.5 2 2.5C12.5 9 12.5 6 12 3z",
+  steak:"M5 8c2.5-4 9-5 12.5-2S21 14 17 16.5 10 17 8 19s-4 .5-4.5-2S3.5 11 5 8zM14 8a2 2 0 1 0 0 4 2 2 0 0 0 0-4z",
+  cup:"M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 10.5h1.5a2.5 2.5 0 0 1 0 5H17M8 6c-.8-1 .8-1.8 0-3M12.5 6c-.8-1 .8-1.8 0-3",
+  cone:"M7 11a5 5 0 1 1 10 0zM7.5 11 12 21l4.5-10M9.5 15l4-4M14.5 15l-4-4",
+  glass:"M4.5 4.5h15L12 12.5zM12 12.5V20M8 20h8M8 8h8",
+  egg:"M13 4c4.5 0 8 3 8 7.5S18 19 14 19c-2 0-2.5 1-5 1-3.5 0-6-3-6-6 0-4 3-4 4.5-6.5S10 4 13 4zM12.5 8.5a3 3 0 1 0 0 6 3 3 0 0 0 0-6z",
+  basket:"M3 9.5h18l-2 10H5zM8 9.5 11 4M16 9.5 13 4M9 13v3M12 13v3M15 13v3"
+};
+const approvedTile = p => p.photos?.length ? `<img src="${esc(p.photos[0])}" alt="" loading="lazy">` : "";
+const approvedArt = (p, tag = "b") => `<div class="dart">
+  <svg class="sky" viewBox="0 0 210 124" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><path d="M185 14a21 21 0 1 0 12 34 18 18 0 0 1-12-34z" fill="#EEF1FF" opacity=".92"/><g fill="#D6CCFF"><circle cx="78" cy="22" r="1.3"/><circle cx="104" cy="44" r="1"/><circle cx="128" cy="18" r="1.6"/><circle cx="146" cy="66" r="1.1"/><circle cx="196" cy="84" r="1.4"/><circle cx="92" cy="70" r=".9"/></g></svg>
+  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${FOOD_ICONS[p.icon] || FOOD_ICONS.fork}"/></svg>
+  <${tag}>${esc(p.name)}</${tag}><span>David approved</span></div>`;
+const mapsLink = (p, where) => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(p.name + " " + where);
+const approvedCard = p => `<div class="atile" id="ap-${placeSlug(p)}">
+  ${approvedTile(p)}${p.photos?.length ? `<b>${esc(p.name)}</b>` : approvedArt(p)}
+  <p class="where">${esc(p.kind)} · ${esc(p.where)}</p>
+  ${p.blurb ? `<p>${esc(p.blurb)}</p>` : ""}
+  <a href="${mapsLink(p, p.at.length > 1 ? "" : p.where)}" target="_blank" rel="noopener" aria-label="${esc(p.name)} on Google Maps">Map ↗</a>
+</div>`;
+
 // Every place has its own link to share, such as #provisions/chili
 const placeSlug = p => p.name.normalize("NFD").replace(/[\u0300-\u036f'’]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const PLURAL = {Bakery:"Bakeries", "Butcher shop":"Butcher shops"};
 function renderPlaces(slug){
-  const target = slug ? PLACES.findIndex(p => placeSlug(p) === slug) : -1;
-  if (target >= 0) placeFilter = "All";
+  if (slug) placeFilter = "All";
   document.title = "Moonlight Provisions · " + SITE;
-  const kinds = ["All", ...new Set(PLACES.map(p => p.kind))];
   const shown = p => placeFilter === "All" || p.kind === placeFilter;
   app.innerHTML = `
   <section class="wrap hero">
@@ -3170,36 +3242,71 @@ function renderPlaces(slug){
   </section>
   <section class="wrap sec-body">
     <div class="pmap" id="pmap"></div>
-    <div class="filters" role="group" aria-label="Filter places">
-      ${kinds.map(k => `<button class="chip" type="button" aria-pressed="${k===placeFilter}" data-kind="${esc(k)}">${esc(k === "All" ? "All" : k + (k.endsWith("y") ? "" : "s"))}</button>`).join("").replace(/>Bakery</g, ">Bakeries<")}
-    </div>
+    <div class="filters" id="place-kinds" role="group" aria-label="Filter places"></div>
     <div class="places" id="place-list"></div>
+    <div class="approved" id="approved" hidden></div>
   </section>`;
-  const list = document.getElementById("place-list");
-  const chips = app.querySelectorAll(".chip[data-kind]");
-  let map = null;
+  const list = document.getElementById("place-list"), chips = document.getElementById("place-kinds"), more = document.getElementById("approved");
+  let map = null, approved = [], query = "";
+  const drawChips = () => {
+    const kinds = ["All", ...new Set([...PLACES, ...approved].map(p => p.kind))];
+    chips.innerHTML = kinds.map(k => `<button class="chip" type="button" aria-pressed="${k === placeFilter}" data-kind="${esc(k)}">${esc(k === "All" ? k : PLURAL[k] || k + "s")}</button>`).join("");
+  };
+  // Grouped by area and closed to start, so the page stays short. A search or a filter opens the groups.
+  const drawApproved = () => {
+    const box = more.querySelector(".areas");
+    if (!box) return;
+    const fold = t => t.normalize("NFD").replace(/[\u0300-\u036f'’]/g, "").toLowerCase();
+    const words = fold(query).split(/\s+/).filter(Boolean);
+    const hits = approved.filter(p => shown(p) && words.every(w => fold([p.name, p.kind, p.where, p.area, p.blurb || "", ...p.at.map(a => a[2] || "")].join(" ")).includes(w)));
+    const open = words.length || placeFilter !== "All";
+    box.innerHTML = [...new Set(hits.map(p => p.area))].map(a => { const g = hits.filter(p => p.area === a); return `<details class="area"${open ? " open" : ""}><summary>${esc(a)}<span>${g.length}</span></summary><div class="atiles">${g.map(approvedCard).join("")}</div></details>`; }).join("")
+      || `<p class="search-empty">${words.length ? "Nothing here matches that. Try another word." : "None of these yet."}</p>`;
+  };
   const show = kind => {
     placeFilter = kind;
-    chips.forEach(b => b.setAttribute("aria-pressed", b.dataset.kind === kind));
+    chips.querySelectorAll(".chip").forEach(b => b.setAttribute("aria-pressed", b.dataset.kind === kind));
     list.innerHTML = PLACES.filter(shown).map(placeCard).join("");
     wireGalleries(list);
+    drawApproved();
     if (map) map.draw();
   };
-  chips.forEach(b => b.addEventListener("click", () => show(b.dataset.kind)));
-  show(placeFilter);
-  const goTo = (i, smooth) => {
-    if (!shown(PLACES[i])) show("All");
-    const card = list.querySelector(`[data-place="${i}"]`);
+  chips.addEventListener("click", e => { const b = e.target.closest(".chip"); if (b) show(b.dataset.kind); });
+  const goTo = (p, smooth) => {
+    if (!shown(p)) show("All");
+    let card = p.approved ? document.getElementById("ap-" + placeSlug(p)) : list.querySelector(`[data-place="${PLACES.indexOf(p)}"]`);
+    if (!card) { query = more.querySelector("input").value = ""; drawApproved(); card = document.getElementById("ap-" + placeSlug(p)); }
+    const group = card.closest("details");
+    if (group) group.open = true;
     card.scrollIntoView({behavior: !smooth || matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block:"start"});
     card.classList.add("found");
     setTimeout(() => card.classList.remove("found"), 2600);
   };
-  if (target >= 0) requestAnimationFrame(() => goTo(target, false)); // after route() scrolls to the top
-  placeMap(document.getElementById("pmap"), shown, i => goTo(i, true)).then(m => { map = m; if (target >= 0 && window.scrollY > 0) goTo(target, false); }).catch(e => { console.error("Map did not load", e); document.getElementById("pmap")?.remove(); });
+  drawChips();
+  show(placeFilter);
+  let target = slug ? PLACES.find(p => placeSlug(p) === slug) : null;
+  if (target) requestAnimationFrame(() => goTo(target, false)); // after route() scrolls to the top
+  loadApproved().then(extra => {
+    if (!list.isConnected) return;
+    approved = extra.places;
+    if (approved.length) {
+      more.hidden = false;
+      more.innerHTML = `<h2>David approved</h2>
+        <p>${approved.length} more places I love and would send you to. My notes and photos are coming as I get to them.</p>
+        <div class="search-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input type="search" aria-label="Search the approved places" placeholder="Search by name or town" autocomplete="off"></div>
+        <div class="areas"></div>`;
+      more.querySelector("input").addEventListener("input", e => { query = e.target.value; drawApproved(); });
+      drawChips();
+      drawApproved();
+      if (slug && !target && (target = approved.find(p => placeSlug(p) === slug))) goTo(target, false);
+    }
+    return placeMap(document.getElementById("pmap"), shown, p => goTo(p, true), extra);
+  }).then(m => { map = m || null; if (target && window.scrollY > 0) goTo(target, false); })
+    .catch(e => { console.error("Map did not load", e); document.getElementById("pmap")?.remove(); });
 }
 
 // ---- Provisions map ---------------------------------------------------------
-// Dots come from `at` in PLACES. The background is drawn from map/*.json, built by tools/build-map.py.
+// Dots come from `at` in PLACES, plus map/approved.json. The background is drawn from map/*.json, built by tools/build-map.py.
 let leafletReady = null;
 const loadLeaflet = () => leafletReady ||= new Promise((ok, no) => {
   const css = document.createElement("link");
@@ -3214,10 +3321,10 @@ const mapData = {};
 const getMap = name => mapData[name] ||= fetch(`map/${name}.json`).then(r => { if (!r.ok) throw new Error(name); return r.json(); }).catch(e => { delete mapData[name]; throw e; });
 const MAP_VIEWS = [["U.S.", [[25,-124],[49,-68]]], ["Bay Area", [[37.4,-122.52],[37.92,-122.1]]], ["SoCal", [[32.6,-118.5],[34.15,-117]]], ["World", [[-8,-160],[60,112]]]];
 
-async function placeMap(el, shown, openCard){
+async function placeMap(el, shown, openCard, extra){
   const [world] = await Promise.all([getMap("world"), loadLeaflet()]);
   if (!el.isConnected) return null;
-  const everywhere = PLACES.filter(p => !p.at && !p.closed && !p.noMap);
+  const everywhere = PLACES.filter(p => !p.at && !extra.more[p.name] && !p.closed && !p.noMap);
   el.innerHTML = `
     <div class="pmap-jump" role="group" aria-label="Move the map">${MAP_VIEWS.map(([n], i) => `<button class="chip" type="button" data-view="${i}">${n}</button>`).join("")}</div>
     <div class="pmap-box"><div class="pmap-view" role="region" aria-label="Map of the places on this page"></div><div class="pmap-hint" aria-hidden="true">Use two fingers to move the map</div></div>
@@ -3264,41 +3371,64 @@ async function placeMap(el, shown, openCard){
   });
 
   // Dots: close ones join into a number that opens up when you zoom in
-  const spots = PLACES.flatMap((p, i) => (p.noMap ? [] : p.at || []).map(([lat, lng, label]) => ({p, i, at:L.latLng(lat, lng), where:label || p.where})));
+  const spots = [...PLACES, ...extra.places].flatMap(p => (p.noMap ? [] : [...(p.at || []), ...(p.approved ? [] : extra.more[p.name] || [])]).map(([lat, lng, label]) => ({p, at:L.latLng(lat, lng), where:label || p.where})));
   const dots = L.layerGroup().addTo(map), labels = L.layerGroup().addTo(map);
   const icon = (cls, size, html = "") => L.divIcon({className:"pdot " + cls, iconSize:[size,size], html:`<i>${html}</i>`});
   const popup = s => {
-    const d = document.createElement("div");
-    d.innerHTML = `${s.p.photos?.length ? `<img src="${esc(s.p.photos[0])}" alt="">` : ""}<b>${esc(s.p.name)}</b><span>${esc(s.p.kind)}${s.p.closed ? " · Closed" : ""} · ${esc(s.where)}</span><a href="#provisions">What I think of it ↓</a>`;
-    d.querySelector("a").onclick = e => { e.preventDefault(); map.closePopup(); openCard(s.i); };
+    const d = document.createElement("div"), art = s.p.approved && !s.p.photos?.length;
+    d.innerHTML = `${art ? approvedArt(s.p) : `${s.p.photos?.length ? `<img src="${esc(s.p.photos[0])}" alt="">` : ""}<b>${esc(s.p.name)}</b>`}<span>${esc(s.p.kind)}${s.p.closed ? " · Closed" : ""} · ${esc(s.where)}</span>${s.p.approved && s.p.blurb ? `<p>${esc(s.p.blurb)}</p>` : ""}<a href="#provisions" data-card>${s.p.approved ? "Find it in the list ↓" : "What I think of it ↓"}</a>${s.p.approved ? ` &nbsp; <a href="${mapsLink(s.p, s.where)}" target="_blank" rel="noopener">Map ↗</a>` : ""}`;
+    d.querySelector("[data-card]").onclick = e => { e.preventDefault(); map.closePopup(); openCard(s.p); };
     return d;
+  };
+  // Places at one address never come apart, so a number at full zoom opens a list instead
+  const listPopup = q => {
+    const d = document.createElement("div");
+    d.innerHTML = `<b>${q.list.length} places here</b><ul>${q.list.map((s, i) => `<li><a href="#provisions" data-i="${i}">${esc(s.p.name)}</a></li>`).join("")}</ul>`;
+    d.querySelectorAll("[data-i]").forEach(a => a.onclick = e => { e.preventDefault(); map.closePopup(); openCard(q.list[a.dataset.i].p); });
+    return d;
+  };
+  // Join dots that would overlap. A grid means each one is only compared with its neighbors.
+  const NEAR = 40;
+  const join = groups => {
+    const grid = new Map(), out = [];
+    const cell = (x, y) => Math.floor(x / NEAR) + "," + Math.floor(y / NEAR);
+    let joined = false;
+    for (const q of groups) {
+      let into = null, best = NEAR;
+      for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++)
+        for (const o of grid.get(cell(q.xy.x + dx * NEAR, q.xy.y + dy * NEAR)) || []) { const d = q.xy.distanceTo(o.xy); if (d < best) { best = d; into = o; } }
+      if (into) { into.list.push(...q.list); joined = true; }
+      else { const o = {xy:q.xy, list:[...q.list]}, k = cell(o.xy.x, o.xy.y); out.push(o); grid.has(k) ? grid.get(k).push(o) : grid.set(k, [o]); }
+    }
+    for (const o of out) if (o.list.length > 1) o.xy = map.project(L.latLngBounds(o.list.map(s => s.at)).getCenter());
+    return joined ? join(out) : out;
+  };
+  const mark = q => {
+    if (q.list.length === 1) {
+      const s = q.list[0];
+      return L.marker(s.at, {icon:icon(s.p.closed ? "shut" : "", 40), title:s.p.name, alt:`${s.p.name}, ${s.where}`}).bindPopup(() => popup(s), {minWidth:210, maxWidth:210, autoPanPadding:[16,16]});
+    }
+    const b = L.latLngBounds(q.list.map(s => s.at)), names = [...new Set(q.list.map(s => s.p.name))];
+    const name = `${q.list.length} places: ${names.slice(0, 6).join(", ")}${names.length > 6 ? " and more" : ""}`;
+    const m = L.marker(b.getCenter(), {icon:icon("many" + (q.list.length > 99 ? " lots" : ""), 44, q.list.length), title:name, alt:name, zIndexOffset:500});
+    if (map.getZoom() >= 16) return m.bindPopup(() => listPopup(q), {minWidth:210, maxWidth:210, autoPanPadding:[16,16]});
+    return m.on("click", () => map.flyToBounds(b, {padding:[60,60], maxZoom:16, duration:.7}));
   };
   let drawnAt = null;
   const drawDots = () => {
     drawnAt = map.getZoom();
     dots.clearLayers();
-    const groups = spots.filter(s => shown(s.p)).map(s => ({xy:map.project(s.at), list:[s]}));
-    // Join the closest pair until nothing overlaps
-    for (;;) {
-      let best = 40, pair = null;
-      groups.forEach((q, i) => { for (let j = i + 1; j < groups.length; j++) { const d = q.xy.distanceTo(groups[j].xy); if (d < best) { best = d; pair = [i, j]; } } });
-      if (!pair) break;
-      const [q] = groups.splice(pair[1], 1), into = groups[pair[0]];
-      into.list.push(...q.list);
-      into.xy = map.project(L.latLngBounds(into.list.map(s => s.at)).getCenter());
+    drawDots.groups = join(spots.filter(s => shown(s.p)).map(s => ({xy:map.project(s.at), list:[s]})));
+    inView();
+  };
+  // Only the dots near the screen are on the page
+  const inView = () => {
+    const view = map.getBounds().pad(.4);
+    for (const q of drawDots.groups) {
+      const c = q.list.length > 1 ? map.unproject(q.xy) : q.list[0].at;
+      if (view.contains(c)) { if (!q.mark) q.mark = mark(q).addTo(dots); }
+      else if (q.mark && !q.mark.isPopupOpen()) { q.mark.remove(); dots.removeLayer(q.mark); q.mark = null; }
     }
-    for (const q of groups) {
-      if (q.list.length === 1) {
-        const s = q.list[0];
-        q.mark = L.marker(s.at, {icon:icon(s.p.closed ? "shut" : "", 40), title:s.p.name, alt:`${s.p.name}, ${s.where}`}).bindPopup(() => popup(s), {minWidth:210, maxWidth:210, autoPanPadding:[16,16]});
-      } else {
-        const b = L.latLngBounds(q.list.map(s => s.at)), name = `${q.list.length} places: ${q.list.map(s => s.p.name).join(", ")}`;
-        q.mark = L.marker(b.getCenter(), {icon:icon("many", 44, q.list.length), title:name, alt:name, zIndexOffset:500})
-          .on("click", () => map.flyToBounds(b, {padding:[60,60], maxZoom:16, duration:.7}));
-      }
-      q.mark.addTo(dots);
-    }
-    drawDots.groups = groups;
   };
   // Names: the places first, then towns wherever there's room
   const drawLabels = () => {
@@ -3306,7 +3436,7 @@ async function placeMap(el, shown, openCard){
     const z = map.getZoom(), view = map.getBounds(), taken = [];
     const fits = (x, y, w, h) => { if (taken.some(t => x < t[2] && x + w > t[0] && y < t[3] && y + h > t[1])) return false; taken.push([x, y, x + w, y + h]); return true; };
     const put = (at, text, cls, w, anchor) => L.marker(at, {interactive:false, keyboard:false, icon:L.divIcon({className:"plabel " + cls, html:esc(text), iconSize:[w,16], iconAnchor:anchor})}).addTo(labels);
-    for (const q of drawDots.groups) { const c = map.latLngToContainerPoint(q.mark.getLatLng()), r = q.list.length > 1 ? 20 : 12; taken.push([c.x - r, c.y - r, c.x + r, c.y + r]); }
+    for (const q of drawDots.groups) { if (!q.mark) continue; const c = map.latLngToContainerPoint(q.mark.getLatLng()), r = q.list.length > 1 ? 20 : 12; taken.push([c.x - r, c.y - r, c.x + r, c.y + r]); }
     if (z >= 12) for (const q of drawDots.groups) {
       const s = q.list[0]; if (q.list.length > 1 || !view.contains(s.at)) continue;
       const c = map.latLngToContainerPoint(s.at), w = s.p.name.length * 7.2 + 4;
@@ -3318,7 +3448,7 @@ async function placeMap(el, shown, openCard){
       if (fits(c.x - w / 2, c.y - 8, w, 16)) put([lat, lng], name, "", w, [w / 2, 8]);
     }
   };
-  const settle = () => { if (map.getZoom() !== drawnAt) drawDots(); drawLabels(); loadMetros(); };
+  const settle = () => { if (map.getZoom() !== drawnAt) drawDots(); else inView(); drawLabels(); loadMetros(); };
   map.fitBounds(MAP_VIEWS[0][1]);
   drawDots(); settle();
   map.on("moveend", settle);
