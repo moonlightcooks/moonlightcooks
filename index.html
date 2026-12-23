@@ -226,6 +226,10 @@ nav.top a.pz{color:var(--ink);background:linear-gradient(135deg,rgba(91,140,255,
 .steps li:last-child{border-bottom:0}
 .steps li::before{content:counter(step);font-weight:700;font-size:.95rem;width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--sky),var(--violet));color:var(--bg);display:grid;place-items:center;margin-top:1px}
 .steps ol.restart{counter-reset:step}
+.step-photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:16px 0 28px;max-width:68ch}
+.step-photos figure{margin:0}
+.step-photos img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px;display:block;background:var(--card)}
+.step-photos figcaption{font-size:.9rem;color:var(--muted);margin-top:6px}
 .tips{margin-top:36px;max-width:68ch}
 .tips h2{font-size:1.5rem;margin-bottom:8px}
 .tips ul{padding-left:22px;margin:0}
@@ -574,7 +578,7 @@ const RECIPES = [
   slug:"detroit-supreme-pizza",
   title:"Detroit-Style Supreme Pizza",
   cat:"Pizza", band:"pizza", gear:["lloyd","ezzo"],
-  photo:"img/pizza/supreme-02.jpg", gallery:["img/pizza/supreme-01.jpg","img/pizza/supreme-03.jpg"],
+  photo:"img/pizza/supreme-02.jpg", gallery:["img/pizza/supreme-04.jpg","img/pizza/supreme-01.jpg","img/pizza/supreme-03.jpg"],
   blurb:"My loaded Detroit-style supreme: Italian sausage, mushrooms, olives and green pepper, over cheese that goes edge to edge.",
   intro:"The supreme is pretty easy. It's my base Detroit pizza with mushrooms, olives, green bell pepper and Italian sausage on top. Sometimes, if I'm feeling really crazy, I add a few slices of Ezzo pepperoni too.",
   facts:[["Base","My Detroit dough"],["Bake","13–16 min at 500–550°F"]],
@@ -584,7 +588,7 @@ const RECIPES = [
     {group:"Toppings (as much as you like)",items:["Mushrooms, cooked my way (linked below)","Canned olives, cut up","Green bell pepper, diced into small cubes","Raw Italian sausage, in little pieces","A few slices of Ezzo pepperoni (optional)"]}
   ],
   steps:[
-    {items:[
+    {photos:[{src:"img/pizza/supreme-step-01.jpg",alt:"An unbaked supreme pizza in its pan, topped with mushrooms, olives, green pepper and raw sausage",caption:"Ready for the oven, with the raw sausage on top."}],items:[
       "Make the dough and sauce from my base Detroit recipe, and proof the dough in the pan.",
       "Heat the oven as hot as it goes (500 to 550°F) with a baking steel inside for 1 hour.",
       "Cook the mushrooms: dry pan first until the water is gone, then butter and oil, then salt and pepper. The full method is on my Mushrooms for Pizza page, linked below.",
@@ -1159,7 +1163,7 @@ const RECIPES = [
   slug:"detroit-classic-pizza",
   title:"Detroit-Style Pizza (My Base Recipe)",
   cat:"Pizza", band:"pizza", gear:["lloyd","ezzo","mozzarella"],
-  photo:"img/pizza/detroit-11.jpg", gallery:["img/pizza/detroit-28.jpg","img/pizza/detroit-05.jpg","img/pizza/detroit-27.jpg","img/pizza/detroit-29.jpg","img/pizza/detroit-04.jpg","img/pizza/detroit-08.jpg","img/pizza/detroit-03.jpg","img/pizza/detroit-12.jpg","img/pizza/detroit-13.jpg","img/pizza/detroit-14.jpg","img/pizza/detroit-15.jpg","img/pizza/detroit-16.jpg","img/pizza/detroit-17.jpg","img/pizza/detroit-20.jpg","img/pizza/detroit-19.jpg","img/pizza/detroit-18.jpg","img/pizza/detroit-21.jpg","img/pizza/detroit-22.jpg","img/pizza/detroit-23.jpg","img/pizza/detroit-24.jpg","img/pizza/detroit-25.jpg","img/pizza/detroit-26.jpg"],
+  photo:"img/pizza/detroit-11.jpg", gallery:["img/pizza/detroit-28.jpg","img/pizza/detroit-30.jpg","img/pizza/detroit-05.jpg","img/pizza/detroit-27.jpg","img/pizza/detroit-29.jpg","img/pizza/detroit-04.jpg","img/pizza/detroit-08.jpg","img/pizza/detroit-03.jpg","img/pizza/detroit-12.jpg","img/pizza/detroit-13.jpg","img/pizza/detroit-14.jpg","img/pizza/detroit-15.jpg","img/pizza/detroit-16.jpg","img/pizza/detroit-17.jpg","img/pizza/detroit-20.jpg","img/pizza/detroit-19.jpg","img/pizza/detroit-18.jpg","img/pizza/detroit-21.jpg","img/pizza/detroit-22.jpg","img/pizza/detroit-23.jpg","img/pizza/detroit-24.jpg","img/pizza/detroit-25.jpg","img/pizza/detroit-26.jpg"],
   blurb:"My perfected Detroit dough: 74% hydration, an optional 48-hour cold ferment, cheese edge to edge, and sauce on the side. Basically fried focaccia with cheese on top.",
   intro:"Detroit-style is famous for edge-to-edge cheese and sauce that goes on after the bake. It's essentially fried focaccia with cheese on top, and it's incredible. This is my base recipe, the result of years of reading recipes and practice, and the best pizza I've ever eaten. You can make it in a home oven; no pizza oven required. Make a big batch, because it freezes well.",
   facts:[["Makes","One 10×14 pan (other sizes below)"],["Hydration","74%"],["Ferment","Same day, or 48 hr cold"],["Bake","13–16 min at 500–550°F"]],
@@ -1177,17 +1181,17 @@ const RECIPES = [
       "Heat the olive oil in a medium saucepan over medium heat until shimmering.",
       "Add the garlic, oregano and pepper flakes and stir until fragrant, about 30 seconds.",
       "Add the tomatoes, garlic powder, onion powder and sugar. Simmer until reduced to about 3 cups, about 30 minutes. Salt to taste. It's best made a day ahead so the flavors meld."]},
-    {group:"Dough",items:[
+    {group:"Dough",photos:[{src:"img/pizza/detroit-step-01.jpg",alt:"Bubbly pizza dough in a clear 6-quart tub, risen past the 2-quart line",caption:"Risen, bubbly and ready to divide."}],items:[
       "Mix the flour and water in a stand mixer until well combined. Cover and rest 30 to 60 minutes.",
       "Add the yeast and salt and mix for 10 minutes until smooth, stopping often to make sure they're fully worked in.",
       "Wet your hand and pat the top of the dough smooth; it's extremely sticky. Cover and leave at room temperature 3 to 4 hours, until it rises 2 to 3 times. If it doesn't rise, the yeast is dead. Start over with fresh yeast.",
       "Fork in the road. Same-day: go straight to the pan, and plan on about 4 more hours. Cold ferment: put the dough in an oiled container 2 to 3 times its size, oil the top, and refrigerate 48 hours."]},
-    {group:"Pan and proof",items:[
+    {group:"Pan and proof",photos:[{src:"img/pizza/detroit-step-02.jpg",alt:"Four rectangular Detroit pizza pans smeared with butter",caption:"Four 8×10 pans, buttered liberally."},{src:"img/pizza/detroit-step-03.jpg",alt:"A small mound of dough in the middle of a buttered pan",caption:"Just in the pan. It won't come close to filling it."},{src:"img/pizza/detroit-step-04.jpg",alt:"Dough that has relaxed to cover about half of the pan",caption:"About an hour later."},{src:"img/pizza/detroit-step-05.jpg",alt:"Dough stretched almost to the edges of the pan",caption:"After about 3 hours, nearly there."}],items:[
       "Butter the pan liberally and brush the oil over the bottom.",
       "Weigh the dough and divide it, about 350 g per 8×10. My four-pan batch weighs about 1,428 g, so 357 g each. Oil or wet your hands first: same-day dough is super sticky, and cold dough isn't much better.",
       "Put the dough in the pan, flip it to coat both sides, and gently stretch it toward the corners. It will snap back and won't come close to filling the pan. Cover with the proofing lid.",
       "Every 60 minutes, gently push from the middle out to spread it further. From a cold ferment it takes about 4 hours to (almost) fill the pan; same-day dough goes faster."]},
-    {group:"Bake",items:[
+    {group:"Bake",photos:[{src:"img/pizza/detroit-step-06.jpg",alt:"Two unbaked pizzas in pans, topped with cheese, pepperoni, olives and mushrooms",caption:"Cheese to the edges, toppings on, ready for the oven."},{src:"img/pizza/detroit-step-07.jpg",alt:"The same two pizzas after baking, browned with dark, crisp edges",caption:"The same two pies, out of the oven."}],items:[
       "Heat the oven as hot as it goes (500 to 550°F) with a baking steel inside for 1 hour.",
       "Pop any big bubbles with a fork or knife.",
       "Cover the whole pan with cheese, all the way to the edges, then add your toppings, with any raw sausage on top. It's a long, hot bake, so the sausage has plenty of time to cook.",
@@ -3584,7 +3588,8 @@ function groupBlock(groups, kind, slug){
     if (kind === "ing"){
       return head + `<ul>${g.items.map(it => { n++; const id = `${slug}-i${n}`; return `<li><label for="${id}"><input type="checkbox" id="${id}"><span>${esc(it)}</span></label></li>`; }).join("")}</ul>`;
     }
-    return head + `<ol class="restart">${g.items.map(it => `<li><span>${esc(it)}</span></li>`).join("")}</ol>`;
+    const pics = (g.photos||[]).length ? `<div class="step-photos">${g.photos.map(p => `<figure><img src="${esc(p.src)}" alt="${esc(p.alt)}" loading="lazy"><figcaption>${esc(p.caption)}</figcaption></figure>`).join("")}</div>` : "";
+    return head + `<ol class="restart">${g.items.map(it => `<li><span>${esc(it)}</span></li>`).join("")}</ol>` + pics;
   }).join("");
 }
 
