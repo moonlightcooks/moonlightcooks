@@ -2301,8 +2301,8 @@ const PLACES = [
 {
   name:"Hard Eight BBQ", kind:"Barbecue joint", where:"Dallas, Texas",
   at:[[32.95443,-97.0099]],
-  blurb:"Texas barbecue where you pick your meat straight off a huge open pit. When I went around 2016 it was super, super delicious. A recent visit wasn't nearly as good, maybe an off day, but they also catered an event I was part of in Dallas and did a great job.",
-  order:"",
+  blurb:"Texas barbecue where you pick your meat straight off a huge open pit. When I went around 2016 it was incredible. These days it's good, solid food, but it has fallen off a bit, and friends of mine say the same. They also catered an event I was part of in Dallas and did a great job. The spicy pork sausage was the best I'd ever had, and it was still good when I went back recently. I still like every location.",
+  order:"The spicy pork sausage",
   site:"",
   photos:["img/places/hard-eight-01.jpg","img/places/hard-eight-02.jpg"]
 },
@@ -3236,7 +3236,7 @@ function renderTable(){
 
 // ---- "David approved" places ------------------------------------------------
 // map/approved.json has the favorites that don't have a full card in PLACES yet:
-//   places: {name, kind, icon, where, area, at:[[lat,lng,label]], blurb?, photos?, see?}
+//   places: {name, kind, icon, where, area, at:[[lat,lng,label]], blurb?, photos?, see?, recipe?}
 //   more:   extra locations for chains that do have a card, by card name
 // A blurb or photo added there shows up in the list and on the map. A photo replaces the drawn tile.
 let approvedReady = null;
@@ -3275,6 +3275,7 @@ const approvedCard = p => `<div class="atile${p.blurb ? " said" : ""}" id="ap-${
   <p class="where">${esc(p.kind)} · ${esc(p.where)}</p>
   ${p.blurb ? `<p>${esc(p.blurb)}</p>` : ""}
   <a href="${mapsLink(p, p.at.length > 1 ? "" : p.where)}" target="_blank" rel="noopener" aria-label="${esc(p.name)} on Google Maps">Map ↗</a>
+  ${p.recipe ? `<a href="#${p.recipe}">${esc(RECIPES.find(r => r.slug === p.recipe)?.title || "The recipe")} →</a>` : ""}
   ${seeLink(p)}
 </div>`;
 
