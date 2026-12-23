@@ -26,6 +26,7 @@
   --blue:#5B8CFF;
   --violet:#A98BFF;      /* soft purple */
   --lav:#D6CCFF;
+  --pop:#FFC93C;         /* David approved badges and dots only */
   --crust:#F2B66D;       /* pizza tag only */
   --font-display:"Fraunces", Georgia, "Times New Roman", serif;
   --font-body:"Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -373,13 +374,14 @@ footer p{margin:0}
 .pmap-view{height:min(62vh,520px);border-radius:18px;border:1px solid var(--line);background:#090D21;overflow:hidden;font-family:var(--font-body)}
 .pmap-jump{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
 .pmap-note{margin:10px 2px 0;color:var(--muted);font-size:.88rem;line-height:1.5}
-.pmap-key{display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--sky);margin-right:5px;vertical-align:-1px}
+.pmap-key{display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--pop);margin-right:5px;vertical-align:-1px}
 .pmap-key.shut,.pdot.shut i{background:#090D21;box-shadow:inset 0 0 0 2.5px var(--violet)}
+.pmap-key.future,.pdot.future i{background:#090D21;box-shadow:inset 0 0 0 3px var(--pop)}
 .pmap-hint{position:absolute;inset:0;z-index:1000;display:grid;place-items:center;text-align:center;padding:20px;border-radius:18px;background:rgba(9,13,33,.72);font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s}
 .pmap-hint.on{opacity:1}
 .pdot{display:grid;place-items:center;cursor:pointer}
-.pdot i{width:15px;height:15px;border-radius:50%;background:var(--sky);box-shadow:0 0 0 4px rgba(140,203,255,.22),0 0 16px 3px rgba(140,203,255,.55)}
-.pdot.many i{width:32px;height:32px;display:grid;place-items:center;font:700 .85rem/1 var(--font-body);color:var(--bg);background:linear-gradient(135deg,var(--sky),var(--violet))}
+.pdot i{width:15px;height:15px;border-radius:50%;background:var(--pop);box-shadow:0 0 0 4px color-mix(in srgb,var(--pop) 25%,transparent),0 0 16px 3px color-mix(in srgb,var(--pop) 50%,transparent)}
+.pdot.many i{width:32px;height:32px;display:grid;place-items:center;font:700 .85rem/1 var(--font-body);color:#141003;background:var(--pop)}
 .pdot.lots i{width:40px;height:40px;font-size:.8rem}
 .pdot:hover i{filter:brightness(1.2)}
 .leaflet-container .pdot:focus-visible{outline:3px solid var(--ink);outline-offset:-4px;border-radius:50%}
@@ -409,7 +411,18 @@ footer p{margin:0}
 .dart .sky{position:absolute;inset:0;width:100%;height:100%}
 .dart .icon{position:absolute;left:14px;top:12px;width:36px;height:36px;color:var(--sky)}
 .dart b{position:relative;font:600 1.12rem/1.15 var(--font-display);overflow-wrap:anywhere;text-shadow:0 1px 6px rgba(9,13,33,.7)}
-.dart span{position:relative;color:var(--lav);font:600 .74rem/1.3 var(--font-body);letter-spacing:.03em}
+/* The badge: solid for David approved, only the outline for Future David approved */
+.stamp{display:inline-flex;align-items:center;gap:6px;width:fit-content;max-width:100%;padding:5px 11px 5px 8px;border:2px solid var(--pop);border-radius:99px;background:var(--pop);color:#141003;font:700 .78rem/1.2 var(--font-body);letter-spacing:.01em;box-shadow:0 2px 14px rgba(0,0,0,.35)}
+.stamp svg{width:14px;height:14px;flex:none}
+.stamp.future{background:rgba(9,13,33,.88);color:var(--pop)}
+.dart .stamp{position:relative;margin-top:5px}
+.dart.future{background:none;border:2px dashed var(--pop);padding:10px 12px}
+.dart.future .sky path{fill:none;stroke:#EEF1FF;stroke-width:1.6;opacity:.8}
+.place,.atile{position:relative}
+.place>.stamp{position:absolute;z-index:2;left:24px;top:26px}
+.place>.stamp+.top{padding-top:0}
+.place.plain>.stamp{position:static}
+.atile>.stamp{position:absolute;z-index:2;left:18px;top:18px}
 .approved{margin-top:52px}
 .approved>h2{margin:0 0 6px}
 .approved>p{margin:0 0 18px;color:var(--muted);max-width:64ch}
@@ -3191,7 +3204,8 @@ const seeLink = p => p.see ? `<a href="#provisions/${placeSlug({name:p.see})}">S
 function placeCard(p){
   const maps = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(p.name + " " + p.where);
   const rec = p.recipe ? RECIPES.find(r => r.slug === p.recipe) : null;
-  return `<div class="place" data-place="${PLACES.indexOf(p)}">
+  return `<div class="place${p.photos?.length ? "" : " plain"}" data-place="${PLACES.indexOf(p)}">
+    ${p.closed ? "" : stamp(p)}
     ${p.photos && p.photos.length ? gallery(p.photos, p.name) : ""}
     <div class="top"><span class="kind ${p.kind.toLowerCase()}">${esc(p.kind)}${p.closed ? ` <span class="closed">· Closed</span>` : ""}</span><span class="where">${esc(p.where)}</span></div>
     <h3>${esc(p.name)}</h3>
@@ -3236,7 +3250,8 @@ function renderTable(){
 
 // ---- "David approved" places ------------------------------------------------
 // map/approved.json has the favorites that don't have a full card in PLACES yet:
-//   places: {name, kind, icon, where, area, at:[[lat,lng,label]], blurb?, photos?, see?, recipe?}
+//   places: {name, kind, icon, where, area, at:[[lat,lng,label]], blurb?, photos?, see?, recipe?, future?}
+//           future:true = David hasn't been yet but is sure about it, so it gets an outlined badge and a hollow dot
 //   more:   extra locations for chains that do have a card, by card name
 // A blurb or photo added there shows up in the list and on the map. A photo replaces the drawn tile.
 let approvedReady = null;
@@ -3265,14 +3280,17 @@ const FOOD_ICONS = {
   basket:"M3 9.5h18l-2 10H5zM8 9.5 11 4M16 9.5 13 4M9 13v3M12 13v3M15 13v3"
 };
 const approvedTile = p => p.photos?.length ? `<img src="${esc(p.photos[0])}" alt="" loading="lazy">` : "";
-const approvedArt = (p, tag = "b") => `<div class="dart">
+const stamp = p => `<span class="stamp${p.future ? " future" : ""}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${p.future ? "M12 6v6l4 2.5M12 2.5a9.5 9.5 0 1 0 0 19 9.5 9.5 0 0 0 0-19z" : "M4 12.5l5.5 5.5L20 6.5"}"/></svg>${p.future ? "Future David approved" : "David approved"}</span>`;
+const approvedArt = (p, tag = "b") => `<div class="dart${p.future ? " future" : ""}">
   <svg class="sky" viewBox="0 0 210 124" preserveAspectRatio="xMaxYMin meet" aria-hidden="true"><path d="M185 14a21 21 0 1 0 12 34 18 18 0 0 1-12-34z" fill="#EEF1FF" opacity=".92"/><g fill="#D6CCFF"><circle cx="78" cy="22" r="1.3"/><circle cx="104" cy="44" r="1"/><circle cx="128" cy="18" r="1.6"/><circle cx="146" cy="66" r="1.1"/><circle cx="196" cy="84" r="1.4"/><circle cx="92" cy="70" r=".9"/></g></svg>
   <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${FOOD_ICONS[p.icon] || FOOD_ICONS.fork}"/></svg>
-  <${tag}>${esc(p.name)}</${tag}><span>David approved</span></div>`;
+  <${tag}>${esc(p.name)}</${tag}>${stamp(p)}</div>`;
 const mapsLink = (p, where) => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(p.name + " " + where);
+const FUTURE_LINE = "Haven't been yet, but I'm sure it's incredible.";
 const approvedCard = p => `<div class="atile${p.blurb ? " said" : ""}" id="ap-${placeSlug(p)}">
-  ${approvedTile(p)}${p.photos?.length ? `<b>${esc(p.name)}</b>` : approvedArt(p)}
+  ${approvedTile(p)}${p.photos?.length ? `${stamp(p)}<b>${esc(p.name)}</b>` : approvedArt(p)}
   <p class="where">${esc(p.kind)} · ${esc(p.where)}</p>
+  ${p.future ? `<p>${FUTURE_LINE}</p>` : ""}
   ${p.blurb ? `<p>${esc(p.blurb)}</p>` : ""}
   <a href="${mapsLink(p, p.at.length > 1 ? "" : p.where)}" target="_blank" rel="noopener" aria-label="${esc(p.name)} on Google Maps">Map ↗</a>
   ${p.recipe ? `<a href="#${p.recipe}">${esc(RECIPES.find(r => r.slug === p.recipe)?.title || "The recipe")} →</a>` : ""}
@@ -3445,7 +3463,7 @@ async function placeMap(el, shown, openCard, extra){
   el.innerHTML = `
     <div class="pmap-jump" role="group" aria-label="Move the map">${MAP_VIEWS.map(([n], i) => `<button class="chip" type="button" data-view="${i}">${n}</button>`).join("")}</div>
     <div class="pmap-box"><div class="pmap-view" role="region" aria-label="Map of the places on this page"></div><div class="pmap-hint" aria-hidden="true">Use two fingers to move the map</div></div>
-    <p class="pmap-note"><span class="pmap-key"></span>Open &nbsp; <span class="pmap-key shut"></span>Closed, still missed${everywhere.length ? `<br>No dot, because it's a chain with spots all over: ${everywhere.map(p => esc(p.name)).join(", ")}.` : ""}</p>`;
+    <p class="pmap-note"><span class="pmap-key"></span>Open &nbsp; <span class="pmap-key shut"></span>Closed, still missed${extra.places.some(p => p.future) ? ` &nbsp; <span class="pmap-key future"></span>Future David approved` : ""}${everywhere.length ? `<br>No dot, because it's a chain with spots all over: ${everywhere.map(p => esc(p.name)).join(", ")}.` : ""}</p>`;
   const touch = matchMedia("(pointer: coarse)").matches;
   const map = L.map(el.querySelector(".pmap-view"), {zoomSnap:.25, minZoom:.5, maxZoom:16, dragging:!touch, scrollWheelZoom:false, maxBounds:[[-75,-250],[84,210]], maxBoundsViscosity:.8});
   map.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>').addAttribution('© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, <a href="https://overturemaps.org">Overture</a>');
@@ -3493,7 +3511,7 @@ async function placeMap(el, shown, openCard, extra){
   const icon = (cls, size, html = "") => L.divIcon({className:"pdot " + cls, iconSize:[size,size], html:`<i>${html}</i>`});
   const popup = s => {
     const d = document.createElement("div"), art = s.p.approved && !s.p.photos?.length;
-    d.innerHTML = `${art ? approvedArt(s.p) : `${s.p.photos?.length ? `<img src="${esc(s.p.photos[0])}" alt="">` : ""}<b>${esc(s.p.name)}</b>`}<span>${esc(s.p.kind)}${s.p.closed ? " · Closed" : ""} · ${esc(s.where)}</span>${s.p.approved && s.p.blurb ? `<p>${esc(s.p.blurb)}</p>` : ""}<a href="#provisions" data-card>${s.p.approved ? "Find it in the list ↓" : "What I think of it ↓"}</a>${s.p.approved ? ` &nbsp; <a href="${mapsLink(s.p, s.where)}" target="_blank" rel="noopener">Map ↗</a>` : ""}`;
+    d.innerHTML = `${art ? approvedArt(s.p) : `${s.p.photos?.length ? `<img src="${esc(s.p.photos[0])}" alt="">` : ""}<b>${esc(s.p.name)}</b>`}<span>${esc(s.p.kind)}${s.p.closed ? " · Closed" : ""} · ${esc(s.where)}</span>${s.p.future ? `<p>${FUTURE_LINE}</p>` : ""}${s.p.approved && s.p.blurb ? `<p>${esc(s.p.blurb)}</p>` : ""}<a href="#provisions" data-card>${s.p.approved ? "Find it in the list ↓" : "What I think of it ↓"}</a>${s.p.approved ? ` &nbsp; <a href="${mapsLink(s.p, s.where)}" target="_blank" rel="noopener">Map ↗</a>` : ""}`;
     d.querySelector("[data-card]").onclick = e => { e.preventDefault(); map.closePopup(); openCard(s.p); };
     return d;
   };
@@ -3523,7 +3541,7 @@ async function placeMap(el, shown, openCard, extra){
   const mark = q => {
     if (q.list.length === 1) {
       const s = q.list[0];
-      return L.marker(s.at, {icon:icon(s.p.closed ? "shut" : "", 40), title:s.p.name, alt:`${s.p.name}, ${s.where}`}).bindPopup(() => popup(s), {minWidth:210, maxWidth:210, autoPanPadding:[16,16]});
+      return L.marker(s.at, {icon:icon(s.p.closed ? "shut" : s.p.future ? "future" : "", 40), title:s.p.name, alt:`${s.p.name}, ${s.where}`}).bindPopup(() => popup(s), {minWidth:210, maxWidth:210, autoPanPadding:[16,16]});
     }
     const b = L.latLngBounds(q.list.map(s => s.at)), names = [...new Set(q.list.map(s => s.p.name))];
     const name = `${q.list.length} places: ${names.slice(0, 6).join(", ")}${names.length > 6 ? " and more" : ""}`;
