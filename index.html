@@ -918,16 +918,25 @@ const RECIPES = [
   title:"Wagyu Short Rib Lettuce Wraps",
   cat:"Mains", band:"mains",
   photo:"img/short-rib/short-rib-01.jpg", gallery:["img/short-rib/short-rib-02.jpg","img/short-rib/short-rib-03.jpg","img/short-rib/short-rib-04.jpg","img/short-rib/short-rib-05.jpg","img/short-rib/short-rib-06.jpg"],
-  soon:true,
-  soonText:"I don't remember the time and temperature I used, so I need to make this again and write it down. For now, here's how it went, from the package to the table.",
-  blurb:"Boneless American Wagyu chuck short rib, cooked sous vide, grilled with barbecue sauce, and wrapped in lettuce. Recipe coming soon.",
+  blurb:"Boneless American Wagyu chuck short rib, cooked sous vide, grilled with barbecue sauce, and wrapped in lettuce. 48 hours in the bath, 4 minutes on the grill.",
   intro:"This is boneless American Wagyu chuck short rib from Costco. I cooked it sous vide, then grilled it up. It got cubed and served in lettuce wraps with rice and a barbecue sauce I made. Absolutely delicious.",
-  facts:[["Cut","Boneless chuck short rib"],["Method","Sous vide, then grilled"],["Recipe","Coming soon"]],
+  facts:[["Cut","Boneless chuck short rib"],["Sous vide","48 hr at 140°F"],["Grill","About 4 min, very hot"]],
+  credit:{title:"The method is from DadCooksDinner.", text:"I don't remember the exact time and temperature I used, so these numbers are from Mike Vrobel's sous vide grilled short ribs. It's a close match for how I made mine. His are bone-in and mine were boneless.", links:[["48-hour short ribs on DadCooksDinner","https://www.dadcooksdinner.com/48-hour-sous-vide-grilled-short-ribs-with-sous-vide-qa"]]},
   notes:[],
-  ingredients:[],
-  steps:[],
-  tips:[],
-  related:["korean-bbq-galbi-chicken","black-cod-miso","afterburner-steak"]
+  ingredients:[
+    {group:"Short rib",items:["Boneless Wagyu chuck short rib (mine was from Costco)","Salt and black pepper","Barbecue sauce (I use Meathead's)"]},
+    {group:"To serve",items:["Big lettuce leaves","Cooked rice","More barbecue sauce"]}
+  ],
+  steps:[
+    {items:[
+      "Season the short rib all over with salt and pepper, then vacuum seal it.",
+      "Cook it sous vide at 140°F for 48 hours. Cover the bath so the water doesn't evaporate.",
+      "Get the grill very hot, 450°F or more. Take the meat out of the bag and pat it really dry.",
+      "Grill it right over the heat for about 4 minutes total, turning it every minute, until it's browned all over. Brush on barbecue sauce near the end.",
+      "Cut it into cubes and serve it in lettuce leaves with rice and more sauce."]}
+  ],
+  tips:["The long cook is what makes this cut tender, so start two days ahead."],
+  related:["meathead-bbq-sauce","korean-bbq-galbi-chicken","black-cod-miso","afterburner-steak"]
 },
 {
   slug:"sous-vide-tri-tip",
