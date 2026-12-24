@@ -108,7 +108,7 @@
 {"name":"Alchemist","kind":"Restaurant","icon":"fork","where":"Copenhagen","area":"Denmark","at":[[55.69376,12.6136,"Refshalevej 173C, Copenhagen"]]},
 {"name":"Quintonil","kind":"Restaurant","icon":"fork","where":"Mexico City","area":"Mexico","at":[[19.43089,-99.19176,"Av. Isaac Newton 55, Mexico City"]]},
 {"name":"Wing","kind":"Restaurant","icon":"fork","where":"Hong Kong","area":"Hong Kong","at":[[22.28492,114.15296,"29/F, The Wellington, 198 Wellington St, Hong Kong"]]},
-{"name":"The Chairman","kind":"Restaurant","icon":"fork","where":"Hong Kong","area":"Hong Kong","at":[[22.2847,114.15286,"3/F, The Wellington, 198 Wellington St, Hong Kong"]],"future":true,"blurb":"I'm dying to go here someday."},
+{"name":"The Chairman","kind":"Restaurant","icon":"fork","where":"Hong Kong","area":"Hong Kong","at":[[22.2847,114.15286,"3/F, The Wellington, 198 Wellington St, Hong Kong"]],"price":4,"future":true,"blurb":"I'm dying to go here someday."},
 {"name":"Kjolle","kind":"Restaurant","icon":"fork","where":"Lima","area":"Peru","at":[[-12.15279,-77.02256,"Av. Pedro de Osma 301, Barranco, Lima"]]},
 {"name":"Kadeau","kind":"Restaurant","icon":"fork","where":"Copenhagen","area":"Denmark","at":[[55.67221,12.58885,"Wildersgade 10B, Copenhagen"]]},
 {"name":"DiverXO","kind":"Restaurant","icon":"fork","where":"Madrid","area":"Spain","at":[[40.4578,-3.68613,"NH Eurobuilding, C. del Padre Damián 23, Madrid"]]},

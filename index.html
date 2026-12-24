@@ -452,6 +452,18 @@ footer p{margin:0}
 .atile .where{color:var(--muted);font-size:.85rem}
 .atile a{margin:auto 4px 0;padding:4px 0;font-size:.9rem;font-weight:500;text-decoration:none}
 .atile a+a{margin-top:0}
+.price{color:var(--ink);font-weight:600;letter-spacing:.03em}
+.place .spot{font-size:.9rem;margin-top:-4px}
+.atile .look{display:flex;flex-wrap:wrap;gap:0 12px;margin:auto 4px 0}
+.atile .look{padding-top:4px}
+.atile .look a{margin:0}
+.place .links,.atile .look{align-items:center}
+.place .links .g,.atile .look .g{padding:5px 12px;border:1px solid var(--sky);border-radius:999px}
+.atile .look{gap:0 9px}.atile .look .g{padding:4px 9px}
+.place .links .g:hover,.atile .look .g:hover{background:var(--card-2)}
+.price-key span{white-space:nowrap;margin-left:10px}
+.price-key{margin:0 0 16px;color:var(--muted);font-size:.88rem}
+.price-key b{color:var(--ink)}
 .place.found{border-color:var(--sky);box-shadow:0 0 0 2px var(--sky)}
 /* Near me: the closest places to wherever you're standing */
 .near{margin:0 0 26px}
@@ -2296,10 +2308,13 @@ const RECIPES = [
 // Each place's dot on the Provisions map is `at:[[lat, lng]]`. Use the public shop address, never a home.
 // Several spots? `at:[[lat, lng, "San Mateo"], [lat, lng, "Burlingame"]]`. A chain with no particular spot: leave `at` out.
 // `see:"Cote"` links a card to another place's card, in PLACES or in map/approved.json.
+// `address` is the street address, `price` is 1 to 4 (see PRICES), and `site` is their own website.
 // No public address at all, like a home baker: `noMap:true`, which also hides the card's map link.
 const PLACES = [
 {
   name:"Neighbor Bakehouse", kind:"Bakery", where:"Dogpatch, San Francisco",
+  address:"2343 3rd St, San Francisco",
+  price:1,
   at:[[37.75965,-122.38828]],
   blurb:"My favorite bakery in the world. On a recent work trip to SF I walked an hour to get pastries for my team here, and it was worth every step.",
   order:"",
@@ -2308,14 +2323,18 @@ const PLACES = [
 },
 {
   name:"Deli Board", kind:"Sandwich shop", where:"SoMa, San Francisco",
+  address:"1058 Folsom St, San Francisco",
+  price:2,
   at:[[37.77757,-122.40704]],
   blurb:"One of the great sandwiches in the United States, and a top three sandwich in the country for me. Piled high and wrapped in paper. I could talk about it for hours. There are no reservations and no online orders, so you go and wait in line, and I think there's a six-sandwich limit per order.",
   order:"",
-  site:"",
+  site:"http://www.deliboardsf.com",
   photos:["img/places/deli-board-02.jpg","img/places/deli-board-01.jpg"]
 },
 {
   name:"Katz's Delicatessen", kind:"Sandwich shop", where:"Lower East Side, New York",
+  address:"205 E Houston St, New York",
+  price:2,
   at:[[40.72227,-73.98741]],
   blurb:"Iconic, and so good. The classic New York deli: a sandwich piled high on rye, with pickles on the side. Absolutely delicious, and easily one of my top three sandwiches in the country. I think it's one of the greatest sandwiches in the world.",
   order:"",
@@ -2324,6 +2343,7 @@ const PLACES = [
 },
 {
   name:"Turkey and the Wolf", kind:"Sandwich shop", where:"New Orleans, Las Vegas and Nashville",
+  price:1,
   at:[[29.92724,-90.07443]],
   blurb:"A+. So good. I loved Turkey and the Wolf, and it's one of my top three sandwiches in America, along with Katz's in New York and Deli Board in San Francisco. This one is the fried bologna, piled with chips on thick toasted bread. I've also had their collard green melt. Oh my God, ridiculous, absolutely ridiculous. The original is on Jackson Avenue in New Orleans, and there's one in Las Vegas now too, in the Via Via Food Hall at the Venetian.",
   order:"The fried bologna sandwich or the collard green melt",
@@ -2332,14 +2352,17 @@ const PLACES = [
 },
 {
   name:"Hard Eight BBQ", kind:"Barbecue joint", where:"Dallas, Texas",
+  price:2,
   at:[[32.95443,-97.0099]],
   blurb:"Texas barbecue where you pick your meat straight off a huge open pit. When I went around 2016 it was incredible. These days it's good, solid food, but it has fallen off a bit, and friends of mine say the same. They also catered an event I was part of in Dallas and did a great job. The spicy pork sausage was the best I'd ever had, and it was still good when I went back recently. I still like every location.",
   order:"The spicy pork sausage",
-  site:"",
+  site:"http://www.hardeightbbq.com",
   photos:["img/places/hard-eight-01.jpg","img/places/hard-eight-02.jpg"]
 },
 {
   name:"Kabuto", kind:"Restaurant", where:"Chinatown, Las Vegas",
+  address:"5040 W Spring Mountain Rd, Las Vegas",
+  price:4,
   at:[[36.12654,-115.20987]],
   blurb:"My favorite Japanese restaurant I've ever been to in my life. Edomae sushi, one piece at a time, across the counter. It's very expensive and it's amazing. Call them for a reservation. I can't recommend it enough.",
   order:"",
@@ -2348,6 +2371,8 @@ const PLACES = [
 },
 {
   name:"Angler", kind:"Restaurant", where:"The Embarcadero, San Francisco",
+  address:"132 The Embarcadero, San Francisco",
+  price:4,
   at:[[37.79308,-122.39219]],
   blurb:"Highly approved. Iconic, with a Michelin star, and one of the better restaurants I've ever been to. The potato is incredible: they told me one person on staff comes in just to make it. It was the best potato dish I'd ever had in my life, until we made our thousand-layer potatoes. I can't recommend it enough. The lobster roll and the frog legs are absolutely incredible, too. Save room for the ice cream at the end of the meal. It's so good that Bronwyn and I each got our own.",
   order:"The Angler potato, then the ice cream",
@@ -2357,14 +2382,18 @@ const PLACES = [
 },
 {
   name:"Vesta", kind:"Pizzeria", where:"Redwood City",
+  address:"2022 Broadway, Redwood City",
+  price:2,
   at:[[37.48672,-122.22674]],
   blurb:"One of the best pizza restaurants in all the U.S., and still underrated. I love it so much, and I wish they had more than one location. Don't skip the grilled carrots. Delicious.",
   order:"The grilled carrots",
-  site:"",
+  site:"http://www.vestarwc.com",
   photos:["img/places/vesta-02.jpg","img/places/vesta-03.jpg","img/places/vesta-01.jpg"]
 },
 {
   name:"Cheese Board Pizza", kind:"Pizzeria", where:"Shattuck Ave, Berkeley",
+  address:"1512 Shattuck Ave., Berkeley",
+  price:1,
   at:[[37.87987,-122.26949]],
   blurb:"Incredible pizza, absolutely incredible. The worker-owned Cheese Board Collective makes one vegetarian pie a day, thin and loaded, with a lime wedge or two to squeeze over the top. I can't recommend it enough.",
   order:"Whatever pie they're making today",
@@ -2374,6 +2403,8 @@ const PLACES = [
 },
 {
   name:"Swan Oyster Depot", kind:"Restaurant", where:"Polk Street, San Francisco",
+  address:"1517 Polk St, San Francisco",
+  price:2,
   at:[[37.79088,-122.42093]],
   blurb:"An iconic San Francisco raw seafood bar, and it's ridiculously good. I absolutely love it and can't say enough good things about it. The line is long, and it's worth it.",
   order:"",
@@ -2382,23 +2413,28 @@ const PLACES = [
 },
 {
   name:"Garaje", kind:"Restaurant", where:"SoMa, San Francisco",
+  address:"475 3rd St, San Francisco",
+  price:2,
   at:[[37.78174,-122.39613]],
   blurb:"A highlight of mine for sure. I've thrown parties here and even bought the place out. The people are great, the food is solid and the beers are super good. I can't recommend it enough.",
   order:"",
-  site:"",
+  site:"http://garaje475.co",
   photos:["img/places/garaje-01.jpg"]
 },
 {
   name:"Seoul Garden", kind:"Restaurant", where:"Japantown, San Francisco",
+  address:"1655 Post St, San Francisco",
+  price:3,
   at:[[37.78537,-122.42912]],
   blurb:"The first Korean barbecue I ever had, back around 2001 when we'd just moved to San Francisco. My friend Joeri, who knew Korea, kept bringing me here, and it's where I drank my first Hite. I've had better Korean barbecue since, in Seoul and at Cote in New York, the best I've ever had. But this place has a special spot in my heart.",
   order:"",
-  site:"",
+  site:"http://www.seoulgardenbbq.com",
   photos:["img/places/seoul-garden-01.jpg"],
   see:"Cote"
 },
 {
   name:"Bonchon", kind:"Restaurant", where:"Locations across the U.S.",
+  price:2,
   blurb:"Korean fried chicken: shatteringly crisp, glazed in soy garlic or spicy. It's a chain, and I love it anyway. So good. The drumsticks come with pickled radish on the side, and that's me out front, pointing at the sign.",
   order:"",
   site:"https://bonchon.com",
@@ -2406,6 +2442,8 @@ const PLACES = [
 },
 {
   name:"Café du Monde", kind:"Restaurant", where:"New Orleans",
+  address:"800 Decatur St, New Orleans",
+  price:1,
   at:[[29.95784,-90.06152]],
   blurb:"Iconic New Orleans. Hot beignets buried in powdered sugar, on the same October 2019 trip as Turkey and the Wolf. Expect a long line. This is my one picture of them.",
   order:"The beignets",
@@ -2414,6 +2452,7 @@ const PLACES = [
 },
 {
   name:"Shake Shack", kind:"Restaurant", where:"Locations all over",
+  price:1,
   at:[[51.51047,-0.13163,"Coventry Street, London"],[40.68316,-74.18764,"Newark airport"]],
   blurb:"I'm a huge Shake Shack fan, and I approve of all Shake Shacks. Really good smash burgers, and my go-to is always the Smoke Shack. In New Orleans I'd skip it, because there are so many great restaurants, and in New York it's for late at night. What I don't love is a long line, like the one out front in London in September 2019. I may start taking a picture of every Shake Shack I go to. So far: London and Newark airport.",
   order:"The Smoke Shack",
@@ -2422,14 +2461,16 @@ const PLACES = [
 },
 {
   name:"Din Tai Fung", kind:"Restaurant", where:"Locations all over",
+  price:2,
   at:[[1.28331,103.85857,"Marina Bay Sands, Singapore"]],
   blurb:"I approve of all Din Tai Fungs too. It's amazing, especially when there's no line. This is the one at Marina Bay Sands in Singapore, in November 2019. No line at all, so I went right in and ate. Most of them get way too packed, and it's usually expensive, but you know you're going to have a good meal. Some of the places doing their own version are just as good or even better, and easier to enjoy.",
   order:"",
-  site:"",
+  site:"http://dintaifungusa.com",
   photos:["img/places/din-tai-fung-01.jpg"]
 },
 {
   name:"Hattie B's Hot Chicken", kind:"Restaurant", where:"Locations all over",
+  price:1,
   at:[[36.15141,-86.79668,"Nashville"],[36.10954,-115.1742,"The Cosmopolitan, Las Vegas"]],
   blurb:"So good, delicious. I'm a huge Hattie B's fan, and I approve of all of them. I've been to one in Nashville, where it all started, and to the one at the Cosmopolitan in Las Vegas.",
   order:"",
@@ -2438,6 +2479,8 @@ const PLACES = [
 },
 {
   name:"la Barbecue", kind:"Barbecue joint", where:"East Cesar Chavez, Austin",
+  address:"2401 E Cesar Chavez St, Austin",
+  price:2,
   at:[[30.25456,-97.71758]],
   blurb:"Incredible. I can't say enough good things about it. I went when they had a truck, and I used to call in my order when I was coming to town. I went to their first brick and mortar, and now they're in a new one. I've taken my colleagues there too. It's as good as anything. I pick it over Franklin just for the experience: it gets really busy, but it's a lot easier to get your food, sit down and eat. They earned a Michelin star in 2024 and 2025, for a barbecue place!",
   order:"",
@@ -2446,6 +2489,7 @@ const PLACES = [
 },
 {
   name:"Killen's Barbecue", kind:"Barbecue joint", where:"Pearland, Texas",
+  price:2,
   at:[[29.56405,-95.28217]],
   blurb:"My highest recommendation. It's just outside Houston, and it's incredible, so good. I've been to Ronnie Killen's barbecue place and his taco place, Killen's TMX, which has since closed. Both were really, really, really good. I can't recommend Killen's enough.",
   order:"",
@@ -2454,14 +2498,17 @@ const PLACES = [
 },
 {
   name:"Ninfa's on Navigation", kind:"Restaurant", where:"Navigation Blvd, Houston",
+  address:"2704 Navigation Blvd, Houston",
+  price:2,
   at:[[29.75701,-95.34253]],
   blurb:"One of my top recommendations anywhere. A Houston Mexican institution, and the fajitas are the bomb. Part of the reason is right there in the window: the flour tortillas are made by hand all day long. It's probably my favorite Tex-Mex restaurant there is. The drinks are amazing and so is the vibe. It's a big place, but it gets super busy, so make a reservation, and know that parking can be a pain.",
   order:"The fajitas",
-  site:"",
+  site:"http://www.ninfas.com",
   photos:["img/places/ninfas-01.jpg"]
 },
 {
   name:"Schaub's Meat, Fish & Poultry", kind:"Butcher shop", where:"Stanford Shopping Center, Palo Alto",
+  address:"395 Stanford Shopping Center, Palo Alto",
   at:[[37.44244,-122.17303]],
   blurb:"The home of Fred's Steak, a marinated tri-tip that comes jet black, like magic. You don't even need to barbecue it. Just bake it and it's super good. I almost always got the wagyu when they had it. I've tried to make imposter Fred's Steaks and they've never worked out. In Southern California, the Cardiff Crack tri-tip at Seaside Market in Cardiff is very, very similar.",
   order:"Fred's Steak",
@@ -2470,6 +2517,7 @@ const PLACES = [
 },
 {
   name:"The Butcher Shop by Niku Steakhouse", kind:"Butcher shop", where:"Division St, San Francisco",
+  address:"61 Division St, San Francisco",
   future:true, // on the wish list, not tried yet
   at:[[37.76974,-122.4035]],
   blurb:"On my wish list. This is the butcher shop next door to Niku Steakhouse, and the Wagyu looks incredible. I've never bought anything from them, because I only found out about them after I moved away from San Francisco, and as far as I know they don't ship. If you live nearby, go look at that case.",
@@ -2487,6 +2535,7 @@ const PLACES = [
 },
 {
   name:"Pappasito's Cantina", kind:"Restaurant", where:"Houston and around Texas",
+  price:2,
   at:[[29.75206,-95.36121,"Downtown Houston, one of many"]],
   blurb:"A Texas chain of Mexican food, and it's awesome. I first had it in Houston. The fajitas are awesome, and all the Pappasito's are great. Definitely on my recommended list. My photo, unfortunately, is from an airport.",
   order:"The fajitas",
@@ -2495,6 +2544,8 @@ const PLACES = [
 },
 {
   name:"Vaca", kind:"Restaurant", where:"Costa Mesa",
+  address:"695 Town Center Dr, Costa Mesa",
+  price:3,
   at:[[33.69225,-117.88428]],
   blurb:"A Spanish restaurant right near the mall. It's delicious, and highly recommended. We just fill up on the tapas and love all of them. The patatas bravas are pretty spicy, and the sauce is awesome. It used to be open for lunch, but now it's usually only dinner. I wish they'd bring regular lunch back.",
   order:"",
@@ -2503,6 +2554,8 @@ const PLACES = [
 },
 {
   name:"Per Se", kind:"Restaurant", where:"Columbus Circle, New York",
+  address:"10 Columbus Cir, New York",
+  price:4,
   at:[[40.76819,-73.98276]],
   blurb:"Three Michelin stars, and it's incredible. I've done a bunch of parties in the back room, and I highly recommend doing one there. I love the little treats they leave you with, too. It's a little on the pricier side. After dinner, walk over to Ascent Lounge, a cocktail lounge with a great view that's maybe a couple hundred feet away, and have a nightcap.",
   order:"",
@@ -2511,6 +2564,7 @@ const PLACES = [
 },
 {
   name:"Chili", kind:"Restaurant", where:"E 37th St, New York",
+  address:"13 E 37th St, New York",
   at:[[40.75004,-73.98214]],
   blurb:"Not Chili's, the chain. This is Chili, a Chinese restaurant in New York City, and it's so good. I've been there a bunch of times and taken a lot of colleagues. That's me with my colleague Mark. The soup dumplings are amazing, and the beef roll is one of my favorite Asian dishes ever. I order more than one every time I go. A+ Chinese restaurant.",
   order:"The beef roll and the soup dumplings",
@@ -2519,6 +2573,8 @@ const PLACES = [
 },
 {
   name:"Balthazar", kind:"Restaurant", where:"SoHo, New York",
+  address:"80 Spring St, New York",
+  price:3,
   at:[[40.72262,-73.99826]],
   blurb:"Iconic, and through the roof on vibe. The steak tartare is incredible. I've had a bunch of the rest of the menu, and it's just okay. But going to the bar for a couple of drinks and a steak tartare is a magical start to your night. For that, it's a 10 out of 10. That's me with my colleague Bree, on an incredible night there.",
   order:"A drink and the steak tartare at the bar",
@@ -2527,6 +2583,8 @@ const PLACES = [
 },
 {
   name:"Buttermilk Kitchen", kind:"Restaurant", where:"Roswell Road, Atlanta",
+  address:"4225 Roswell Rd NE, Atlanta",
+  price:2,
   at:[[33.86989,-84.38074]],
   blurb:"So awesome. I went with a colleague, and it was delicious. It's really heavy Southern food, gluttonous for sure: I had something like the biscuits and gravy, and I think my colleague had the fried chicken and waffle. Oh my God, it was so good. This is the only picture I have from it.",
   order:"",
@@ -2535,6 +2593,8 @@ const PLACES = [
 },
 {
   name:"Superica", kind:"Restaurant", where:"Ashford Lane, Dunwoody (Atlanta)",
+  address:"1220 Ashford Xing, Dunwoody",
+  price:2,
   at:[[33.92958,-84.34461]],
   blurb:"So good. Super, super good. I did an event here and bought out the whole place. It's Tex-Mex from Ford Fry, and there are several around Atlanta. Highly recommended.",
   order:"",
@@ -2543,6 +2603,8 @@ const PLACES = [
 },
 {
   name:"Brodard Express", kind:"Restaurant", where:"John Wayne Airport, Santa Ana",
+  address:"John Wayne Airport, Santa Ana",
+  price:1,
   at:[[33.67683,-117.86327]],
   blurb:"Some of the best airport food you'll find anywhere. It's a Vietnamese restaurant inside the Santa Ana airport, near Gate 13, and it's super, super, super, super good. My favorite is the House Special Bowl: charbroiled prawns, pork and crispy egg rolls. You can get it with noodles or rice, and I get the rice. I love their egg rolls and their pork. The Brodard Special Rolls are super good too: fresh Vietnamese spring rolls that come with a peanut sauce, in versions like breakfast, grilled pork, grilled shrimp, prawn and eggplant. If I'm super hungry, I'll get the prawn one and the rice bowl.",
   order:"The House Special Bowl with rice",
@@ -2551,6 +2613,8 @@ const PLACES = [
 },
 {
   name:"Una Pizza Napoletana", kind:"Pizzeria", where:"Orchard Street, New York City",
+  address:"175 Orchard St, New York",
+  price:2,
   at:[[40.72173,-73.98859]],
   blurb:"My favorite pizza place in New York, for sure. So good, absolutely delicious. It's one of my favorite pizza restaurants of all time, maybe the favorite, next to Capo's in North Beach. It's straight-up Neapolitan, and the desserts are insane, just as amazing as the pizza. I went to test it out first, and then we held an event there. It's only open Thursday through Saturday and reservations go really fast, so be ready when they open two weeks ahead.",
   order:"",
@@ -2559,6 +2623,8 @@ const PLACES = [
 },
 {
   name:"Gramercy Tavern", kind:"Restaurant", where:"East 20th Street, New York City",
+  address:"42 E 20th St, New York",
+  price:3,
   at:[[40.73843,-73.98848]],
   blurb:"Iconic, and so good. A+. It's really two places: the tavern in the bar area up front, and the Michelin-starred dining room in the back. I've eaten in both and love both. The food is American, and they've been at it for a really long time. It's definitely pricey, so think of it as a celebration restaurant. The photo is the private room in the back, which you can rent. I've done events there.",
   order:"",
@@ -2567,6 +2633,8 @@ const PLACES = [
 },
 {
   name:"Shukette", kind:"Restaurant", where:"Chelsea, New York City",
+  address:"230 9th Ave, New York",
+  price:2,
   at:[[40.74724,-74.00060]],
   blurb:"I loved it. Maybe not quite as good as the hype, but delicious. We sat at the bar and got to watch them cook, so the whole experience was super cool. It's super popular, really expensive and packed, so reservations are a must.",
   order:"Seats at the bar",
@@ -2575,6 +2643,7 @@ const PLACES = [
 },
 {
   name:"Restaurant Gertrudhof", kind:"Restaurant", where:"Gertrudstrasse, Zürich",
+  address:"Gertrudstrasse 26, Zürich",
   at:[[47.37389,8.51582]],
   blurb:"This place is incredible. It's a little neighborhood spot that makes the most incredible cordon bleu I've ever had, and I've been a few times. On one trip I went at the beginning and loved it so much that I went back for my birthday. You can get your cordon bleu with fries, salad or hash browns, and they're all good, but the hash browns make it a gluttonous, delicious meal. Make a reservation. You used to have to go in person and talk your way onto the list, but now you can do it on their website.",
   order:"The cordon bleu with hash browns",
@@ -2584,6 +2653,8 @@ const PLACES = [
 },
 {
   name:"Cote", kind:"Restaurant", where:"Flatiron, New York City",
+  address:"16 W 22nd St, New York",
+  price:3,
   at:[[40.7413,-73.99126]],
   blurb:"Absolutely delicious, and the best Korean barbecue I've ever had. It's billed as America's only Michelin-starred Korean steakhouse. They all recommended the sirloin, and it was incredibly good. I added a Wagyu course, too. The kimchi and all the banchan were absolutely insane, and the bean paste was the best I've ever had. It was addicting, so I kept getting more of it. I've done events there, too, and I could talk about Cote for hours. Can't wait to go back.",
   order:"The sirloin, and extra bean paste",
@@ -2592,6 +2663,8 @@ const PLACES = [
 },
 {
   name:"Los de Juarez Burritos", kind:"Restaurant", where:"Avenida Palizada, San Clemente",
+  address:"111 W Avenida Palizada, San Clemente",
+  price:1,
   at:[[33.42906,-117.6153]],
   blurb:"A burrito place in San Clemente that's absolutely delicious. The shrimp burrito is by far the best. It's so good that next time I'm just getting the shrimp, two or three of them. The birria was pretty good, too.",
   order:"The shrimp burrito",
@@ -2600,6 +2673,8 @@ const PLACES = [
 },
 {
   name:"Relic Bakery & Kitchen", kind:"Bakery", where:"East Village, San Diego",
+  address:"845 15th St, San Diego",
+  price:1,
   at:[[32.71399,-117.15015]],
   blurb:"It was so good. I remember liking everything. Really, really well done, with really creative croissants. The line was long: they were already open when I got there, and it was still a 35 to 40 minute wait. It would be hard for me to decide between Relic and Izola. They're both top tier.",
   order:"",
@@ -2609,6 +2684,7 @@ const PLACES = [
 },
 {
   name:"Sei Pizza Bar", kind:"Pizzeria", where:"Pico Boulevard, Los Angeles",
+  price:2,
   at:[[34.05490,-118.38352]],
   blurb:"Awesome, delicious and super creative. It's on par with Una Pizza Napoletana, and I can't say enough good things about it. It's Japanese-style Neapolitan pizza, and it's hard to get into, but they do takeout. I got mine to go and ate it in the car right away, which is how to do it: eat it quickly. This is the original Pizzeria Sei, under its new name. They have a second spot in Palms.",
   order:"",
@@ -2618,6 +2694,7 @@ const PLACES = [
 },
 {
   name:"Girl & the Goat", kind:"Restaurant", where:"Los Angeles and Chicago",
+  price:3,
   at:[[34.04024,-118.23311,"Los Angeles"],[41.88415,-87.64796,"Chicago"]],
   blurb:"This and State Bird Provisions are probably my top two restaurants in the United States. I can't say enough good things about it. Stephanie Izard is the chef, and she's just incredible. I love the vibe the moment you walk in: great music, great energy. I've been to the one in Chicago many times. It's really popular, right on Randolph Street across from Au Cheval. The photos are from my first time at the Los Angeles one, which is huge and beautiful, and was quiet late on a weeknight. The pork shank with the strawberry salad and little tortillas was unbelievably good. A+ meal.",
   order:"The pork shank",
@@ -2627,6 +2704,8 @@ const PLACES = [
 },
 {
   name:"Ironside Fish & Oyster", kind:"Restaurant", where:"Little Italy, San Diego",
+  address:"1654 India St, San Diego",
+  price:2,
   at:[[32.72267,-117.16847]],
   blurb:"Love this place. It's not the greatest food in the world, but for what it is, it's really delicious. They have lots of fresh clams and oysters, and great drinks. It's a really good, fun place when the weather's nice, right in the middle of Little Italy. The chowder fries are awesome, and this is the first place I realized that chowder and fries together are an incredible combination. Go on a Saturday, when the farmers market is a couple of blocks away and the San Diego weather is beautiful. Nothing beats it.",
   order:"The chowder fries",
@@ -2636,6 +2715,8 @@ const PLACES = [
 },
 {
   name:"Tacos El Gordo", kind:"Restaurant", where:"F Street, Gaslamp, San Diego",
+  address:"511 F St, San Diego",
+  price:1,
   at:[[32.71354,-117.15991]],
   blurb:"One of my most recommended places for tacos in all of California, and I approve every location, Las Vegas included. It's absolutely delicious, and absolute madness, especially late at night, or after a Padres game or a concert. The line is either 5 minutes or 45. Every kind of taco has its own line: the adobada, sliced right off the spit, is the long one, and the carne asada is super quick. Pro tip: hold your spot in the adobada line and send a buddy to the carne asada line. They bring you a taco, and you eat it while you wait.",
   order:"The adobada tacos",
@@ -2644,6 +2725,8 @@ const PLACES = [
 },
 {
   name:"Las Cuatro Milpas", kind:"Restaurant", where:"Barrio Logan, San Diego",
+  address:"1985 National Ave, San Diego",
+  price:1,
   at:[[32.69989,-117.14487]],
   blurb:"So good, so delicious. They're awesome. Really old school and homey, and iconic. It's not the best Mexican food I've ever had, but it is good. The lines are very, very long, and it was cash only when I went. They've been at it in Barrio Logan since 1933. My photo is from before they moved to their new spot on National Avenue in 2026.",
   order:"",
@@ -2652,6 +2735,8 @@ const PLACES = [
 },
 {
   name:"Izola", kind:"Bakery", where:"East Village, downtown San Diego",
+  address:"1429 Island Ave, San Diego",
+  price:1,
   at:[[32.71029,-117.15171]],
   blurb:"On my absolute love list for croissants and sourdough. A++++. One of the magical things in all food is a fresh croissant, and most bakeries just sell you what they made that morning. Izola bakes them all day, so everything comes to your table fresh. Even when you order ahead, it's hot and ready, and they'll bring it out to your car. It's on the higher end, but it's one of my top bakeries of all time: Bay Area level, Paris level, right in San Diego. It would be hard for me to decide between Izola and Relic. They're both top tier.",
   order:"A fresh croissant",
@@ -2661,6 +2746,8 @@ const PLACES = [
 },
 {
   name:"Tony's Pizza Napoletana", kind:"Pizzeria", where:"North Beach, San Francisco",
+  address:"1570 Stockton St, San Francisco",
+  price:2,
   at:[[37.80041,-122.40909]],
   blurb:"Probably my favorite pizza restaurant in the world. It's Tony Gemignani's signature place, and they make a million different types of pizza. The day after Bronwyn and I got married, our first big lunch was here, and it was incredible. Capo's, right nearby, is its sister restaurant, and both of them are just awesome.",
   order:"",
@@ -2669,6 +2756,8 @@ const PLACES = [
 },
 {
   name:"Capo's", kind:"Pizzeria", where:"North Beach, San Francisco",
+  address:"641 Vallejo St, San Francisco",
+  price:2,
   at:[[37.79857,-122.40843]],
   blurb:"Right up there with Tony's, its older sister restaurant, as probably my favorite pizza in the U.S., just because they can do so much. The deep dish is incredible, the Chicago tavern is incredible, and everything they do is super awesome. We go all the time as a group, usually in the summer when it's beautiful out, and it's dark and old school inside, with no windows. Great drinks too. They're just really rad.",
   order:"The deep dish or the Chicago tavern",
@@ -2677,6 +2766,8 @@ const PLACES = [
 },
 {
   name:"Limón", kind:"Restaurant", where:"Downtown Mountain View",
+  address:"800 California St, Mountain View",
+  price:2,
   at:[[37.39161,-122.08069]],
   blurb:"Awesome, super good Peruvian food from a mini chain in the Bay Area, and all of them are fantastic. The lomo saltado is delicious, the roast chicken is incredible, and I'd eat their yellow ají sauce on anything. I've gone with groups and just with Bronwyn for a date, and it's good takeout too. My photo is from a dinner with my colleagues, and really that one was just about enjoying life with them.",
   order:"The ají sauce",
@@ -2685,6 +2776,8 @@ const PLACES = [
 },
 {
   name:"Mont Bar", kind:"Restaurant", where:"Carrer de la Diputació, Barcelona",
+  address:"Carrer de la Diputació, 220, Barcelona",
+  price:4,
   at:[[41.38624,2.16168]],
   blurb:"So delicious. An absolutely awesome restaurant, with two Michelin stars. That's me out front, with my colleague behind me. Highly recommended.",
   order:"",
@@ -2701,14 +2794,17 @@ const PLACES = [
 },
 {
   name:"Munich Airport", kind:"Restaurant", where:"Munich, Germany",
+  address:"Munich Airport",
   at:[[48.3538,11.7861]],
   blurb:"I had a connection here, and at like 6 in the morning I was having a pretzel and a beer at the airport.",
   order:"A pretzel and a beer, whatever time it is",
-  site:"",
+  site:"https://www.munich-airport.com",
   photos:["img/places/munich-airport-01.jpg"]
 },
 {
   name:"Bar Bodega Can Ros", kind:"Restaurant", where:"Roger de Flor, Barcelona",
+  address:"Carrer de Roger de Flor 303, Barcelona",
+  price:2,
   at:[[41.40507,2.16409]],
   blurb:"I've been here a bunch of times. I fly in on a Sunday, get into town in the morning, and just want to walk around Barcelona and find some tapas somewhere. You walk in here and it's only locals, everybody's speaking Spanish, and there are no tourists anywhere except for me. They bring out little plates, and it's just an awesome little place. Highly recommended. Makes me miss Barcelona.",
   order:"",
@@ -2717,6 +2813,7 @@ const PLACES = [
 },
 {
   name:"Enrique Tomás", kind:"Butcher shop", where:"Barcelona airport",
+  address:"Barcelona Airport, Terminal 1",
   at:[[41.28954,2.07603]],
   blurb:"I love Spanish ham. Absolutely love it, everywhere I can get it. This is the ham shop at the Barcelona airport, with whole legs on the wall and even a vending machine full of jamón. So good. The last photo is me in front of another wall of it. I love it.",
   order:"The jamón",
@@ -2725,6 +2822,7 @@ const PLACES = [
 },
 {
   name:"Le Relais de l'Entrecôte", kind:"Restaurant", where:"Paris, several locations",
+  price:2,
   at:[[48.85463,2.33281,"Paris, one of several"]],
   blurb:"Absolutely incredible, and highly recommended. They serve steak with a green sauce that is just awesome. I've tried to recreate it, and it's never as good as theirs. The fries are all you can eat. The steak used to be too, but now you kind of have to beg for more, or pay for it. When you sit down, all they ask is what you want to drink, because everybody gets the same thing. They don't take reservations and it gets really busy, so you just have to wait in line, but it's worth the wait.",
   order:"The steak frites with the green sauce",
@@ -2734,22 +2832,28 @@ const PLACES = [
 },
 {
   name:"Dash Japanese Tapas & Sushi", kind:"Restaurant", where:"Downtown San Mateo",
+  address:"204A 2nd Ave, San Mateo",
+  price:2,
   at:[[37.56591,-122.32366]],
   blurb:"Highly recommended, and I think people should go. This is their crispy rice, with spicy tuna on top. I love this dish. It's absolutely delicious, and this is one of my favorite pictures.",
   order:"The Top Secret, their spicy tuna on crispy rice",
-  site:"",
+  site:"http://www.dashjapanese.com",
   photos:["img/places/dash-01.jpg"]
 },
 {
   name:"Takahashi Market", kind:"Restaurant", where:"Downtown San Mateo",
+  address:"221 S Claremont St, San Mateo",
+  price:1,
   at:[[37.56702,-122.32079]],
   blurb:"Super delicious, and super nondescript. It's a really weird little place: a family-run Japanese and Hawaiian market, more than a century old, with a whole wall of plate lunches and musubi to pick from. Things sell out.",
   order:"The salmon musubi",
-  site:"",
+  site:"http://www.takahashimarket.com",
   photos:["img/places/takahashi-04.jpg","img/places/takahashi-01.jpg","img/places/takahashi-02.jpg","img/places/takahashi-03.jpg"]
 },
 {
   name:"Ricardo's Place", kind:"Restaurant", where:"San Juan Capistrano",
+  address:"32082 Camino Capistrano, San Juan Capistrano",
+  price:2,
   at:[[33.49666,-117.66223]],
   blurb:"Solid, inexpensive Mexican food. The best Mexican restaurant I've ever been to is Fidel's in Solana Beach, which I grew up with, and Ricardo's is like the San Juan Capistrano version of it. I wouldn't call it amazing, but it's really good. These plates are from my first visit in 2018, with my friend Kevin, who used to play music there.",
   order:"",
@@ -2758,6 +2862,8 @@ const PLACES = [
 },
 {
   name:"Mariscos Jalisco", kind:"Restaurant", where:"Downtown Los Angeles",
+  address:"899 E 10th St #801, Los Angeles",
+  price:1,
   at:[[34.03402,-118.24941]],
   blurb:"A seafood truck that's absolutely ridiculous. The shrimp tacos are unbelievable, and everything that comes off the truck is that good. Grab a plate, find a ledge, squeeze some lime. The shrimp tostada is iconic too. I could have eaten there forever. I've only been to the truck, but I approve all of their locations.",
   order:"The shrimp tacos",
@@ -2766,6 +2872,8 @@ const PLACES = [
 },
 {
   name:"Schwartz's Deli", kind:"Sandwich shop", where:"Boulevard Saint-Laurent, Montreal",
+  address:"3895 Boul. Saint-Laurent, Montréal",
+  price:2,
   at:[[45.5163,-73.57769]],
   blurb:"The famous sandwich shop in Montreal, like the Katz's of Canada, and another one I highly recommend. It's not as good as Katz's, but it was still absolutely delicious. Really wonderful, with a good vibe. Great place to go.",
   order:"The smoked meat sandwich, with fries",
@@ -2774,10 +2882,12 @@ const PLACES = [
 },
 {
   name:"Jim's South St.", kind:"Sandwich shop", where:"South Street, Philadelphia",
+  address:"400 South St, Philadelphia",
+  price:1,
   at:[[39.9416,-75.14931]],
   blurb:"The greatest cheesesteak I've ever had in my life, and in my top four sandwiches in the whole country. I absolutely love Jim's. Thin-sliced steak and a mountain of onions on a huge flat-top, then your pick of Whiz, American or provolone. I went late on a weeknight and it was fine, but I hear weekend nights get super busy. I can't recommend it enough, and these pictures make me hungry every time.",
   order:"A cheesesteak with onions",
-  site:"",
+  site:"http://www.jimssouthstreet.com",
   photos:["img/places/jims-01.jpg","img/places/jims-02.jpg","img/places/jims-03.jpg","img/places/jims-04.jpg"]
 },
 {
@@ -2798,6 +2908,8 @@ const PLACES = [
 },
 {
   name:"aPizza Doho", kind:"Pizzeria", where:"Dana Point",
+  address:"34255 CA-1, Dana Point",
+  price:2,
   at:[[33.46574,-117.69176]],
   blurb:"A super underrated, incredible pizza place. A lot of people around here view Truly Pizza as the best in the area. I'm telling you, aPizza Doho is not that far behind. So good.",
   order:"",
@@ -2837,6 +2949,7 @@ const PLACES = [
 },
 {
   name:"Via 313", kind:"Pizzeria", where:"Austin, Texas",
+  price:2,
   at:[[30.25786,-97.73875]],
   blurb:"Where my Detroit-style obsession started, in December 2016. I spotted their trailer walking to a team dinner, came back after and bought a pie anyway, ate it in my hotel room, ate the rest cold for breakfast, then went back for a fresh one at lunch. That's when I thought: they're not doing magic in that truck. What are they doing? I've been chasing that pie ever since. I'll admit I make it better now, but I'm only making a few at a time and they're making tons, so all my respect. Via 313 is the reason I make it at all, and I approve every location. The 313 is Detroit's area code.",
   order:"A Detroit-style pie, of course",
@@ -2846,14 +2959,16 @@ const PLACES = [
 },
 {
   name:"Veracruz All Natural", kind:"Restaurant", where:"Austin area, Texas",
+  price:1,
   at:[[30.25759,-97.72577]],
   blurb:"Some incredible breakfast tacos. I found them on the same Austin trip that got me hooked on Via 313, back when they were just this one little truck. I've only been to the truck, but they have a few spots around Austin now. Highly recommended if you're anywhere nearby.",
   order:"Breakfast tacos",
-  site:"",
+  site:"http://veracruzallnatural.com",
   photos:["img/places/veracruz-01.jpg","img/places/veracruz-02.jpg"]
 },
 {
   name:"b. patisserie", kind:"Bakery", where:"San Francisco and Honolulu",
+  price:1,
   at:[[37.7879,-122.44086,"San Francisco"],[21.27887,-157.82562,"Waikiki, Honolulu"]],
   blurb:"Incredible, and I approve of all of them. I know them from San Francisco, but these photos are from their spot in Honolulu, inside Kona Coffee Purveyors in Waikiki. Everybody's pick is the kouign-amann, and it's absolutely delicious, but they have so many other good items. It's just a fabulous bakery.",
   order:"The kouign-amann",
@@ -2862,6 +2977,7 @@ const PLACES = [
 },
 {
   name:"Backhaus", kind:"Bakery", where:"San Mateo and Burlingame",
+  price:1,
   at:[[37.56343,-122.32519,"San Mateo"],[37.57929,-122.34502,"Burlingame"]],
   blurb:"A good, solid bakery. Not amazing, but good. I remember when they were at the farmers market, before they opened their own shop in downtown San Mateo. To help raise money for it, they sold spots in baking classes on Kickstarter, and in September 2019 I went to two of them: croissants, then bread. The croissant class was awesome, and it was really fun to see how they get made from the inside.",
   order:"",
@@ -2870,6 +2986,7 @@ const PLACES = [
 },
 {
   name:"JD Flannel Donuts", kind:"Bakery", where:"San Juan Capistrano and Salt Lake City",
+  price:1,
   at:[[33.49703,-117.66013,"San Juan Capistrano"],[40.73853,-111.82675,"1400 S Foothill Dr, Salt Lake City"]],
   blurb:"Some of the best donuts I've ever had in my life. The best donut moment I ever had was here: a fresh chocolate old-fashioned, eaten in my car in the parking lot right after I picked it up. It was the regular one, not the gluten-free, and I think they only make it for a month, once or twice a year. It's expensive and the lines are long, but it's an A+ place. There's one in Salt Lake City now too, and that city is lucky to have it.",
   order:"The chocolate old-fashioned, if they have it",
@@ -2878,10 +2995,12 @@ const PLACES = [
 },
 {
   name:"Rose Donuts & Cafe", kind:"Bakery", where:"San Clemente",
+  address:"624 Camino De Los Mares, San Clemente",
+  price:1,
   at:[[33.45952,-117.65277]],
   blurb:"Really popular with kids. They absolutely love it. I don't think the donuts are amazing, but they're good.",
   order:"",
-  site:"",
+  site:"http://rosecafesanclemente.com",
   photos:["img/places/rose-donuts-01.jpg"]
 },
 {
@@ -2894,6 +3013,8 @@ const PLACES = [
 },
 {
   name:"St-Viateur Bagel", kind:"Bakery", where:"Mile End, Montreal",
+  address:"263 Rue St-Viateur O, Montréal",
+  price:1,
   at:[[45.52266,-73.60192]],
   blurb:"A bagel shop in Montreal that was really super, super good. You can watch them roll the dough by hand and pull the bagels out of the wood-fired oven. Delicious.",
   order:"",
@@ -2902,6 +3023,7 @@ const PLACES = [
 },
 {
   name:"Liberty Bagels", kind:"Bakery", where:"All over New York City",
+  price:1,
   at:[[40.75254,-73.99251,"Midtown, New York"]],
   blurb:"It's a chain, and they make delicious bagels. The signatures are the Liberty Bagel and the Rainbow Bagel, both swirled with lots of colors. But gimmicky colors aside, these are really solid bagels, a little bigger than at most bagel shops. It's on my hit list anytime I'm near one. I've even brought a few home from New York.",
   order:"The Liberty Bagel or the Rainbow Bagel",
@@ -2910,6 +3032,8 @@ const PLACES = [
 },
 {
   name:"6100 Bread", kind:"Bakery", where:"Santa Ana",
+  address:"728 Poinsettia St N, Santa Ana",
+  price:1,
   at:[[33.75275,-117.8598]],
   blurb:"The best focaccia I've ever had. It's a fresh-milled-flour bakery that started out of the owner's house. Back then you'd go right to his house to pick up your order, and his babka was incredible. I wish he'd make it again. Now there's a real shop in Santa Ana, open Thursday through Sunday until it sells out, so go early. You can't order ahead unless it's a holiday.",
   order:"",
@@ -2918,25 +3042,31 @@ const PLACES = [
 },
 {
   name:"State Bird Provisions", kind:"Restaurant", where:"Fillmore, San Francisco",
+  address:"1529 Fillmore St, San Francisco",
+  price:3,
   at:[[37.78365,-122.43298]],
   blurb:"My favorite restaurant in the world. If I could eat anywhere for my birthday, it would be here. Girl & the Goat is right up there with it. Exactly my kind of restaurant: rustic, bold and full of great vibes, with none of the stuffiness. Hard to book, worth it. Their cookbook is on my shelf.",
   order:"",
   see:"Girl & the Goat",
-  site:""
+  site:"http://statebirdsf.com"
 },
 {
   name:"Bestia", kind:"Restaurant", where:"Arts District, Los Angeles",
+  address:"2121 E 7th Pl, Los Angeles",
+  price:3,
   at:[[34.03367,-118.22921]],
   blurb:"A really, really awesome upscale Italian restaurant, and hard to get into. Everything is really good. It's open late and gets busier as the night goes on. It's another favorite whose cookbook I own and cook from. Big flavors, loud room, a great night out.",
   order:"",
-  site:""
+  site:"http://www.bestiala.com"
 },
 {
   name:"Mazra", kind:"Restaurant", where:"San Bruno",
+  address:"504 San Bruno Ave W, San Bruno",
+  price:2,
   at:[[37.62952,-122.41554]],
   blurb:"I love Mazra in a million ways. I could marry Mazra, it's that good. It's a family-run Levantine spot near SFO with awesome sauces, and their toum is the one I model mine on. The cauliflower is awesome, the wraps are amazing, and my sister says the salmon is too. I haven't been to the Redwood City one, but it's across the street from Vesta, and I've always dreamed of a mashup: a Vesta pizza with Mazra's meats on top.",
   order:"",
-  site:"",
+  site:"https://www.eatmazra.com",
   recipe:"toum",
   see:"Vesta"
 }
@@ -3230,19 +3360,29 @@ function renderSearch(q){
 }
 
 const seeLink = p => p.see ? `<a href="#provisions/${placeSlug({name:p.see})}">See ${esc(p.see)} →</a>` : "";
+// What one person spends on a meal, in US dollars. `price:2` on a card or in map/approved.json is $$. Leave it out if unsure.
+const PRICES = [["$", "under $20"], ["$$", "$20 to $50"], ["$$$", "$50 to $100"], ["$$$$", "over $100"]];
+const priceTag = p => p.price ? `<span class="price" role="img" aria-label="${PRICES[p.price - 1][1]} a person" title="${PRICES[p.price - 1][1]} a person">${PRICES[p.price - 1][0]}</span>` : "";
+// Google has the hours, menu and reviews, so none of that is typed in here. A chain searches by name alone, which finds the closest one.
+function lookUp(p, chain){
+  const spot = chain ? "" : p.address || (p.approved && p.at[0][2]) || p.where;
+  const link = (href, text) => `<a${text === "Google" ? ' class="g"' : ""} href="${esc(href)}" target="_blank" rel="noopener" aria-label="${esc(p.name)}: ${text}">${text} ↗</a>`;
+  const yelp = "https://www.yelp.com/search?find_desc=" + encodeURIComponent(p.name) + (spot ? "&find_loc=" + encodeURIComponent(spot) : "");
+  return (p.closed || p.noMap ? "" : link(mapsLink(p, spot), "Google")) + (p.site ? link(p.site, "Website") : "") + (p.closed || p.noMap ? "" : link(yelp, "Yelp"));
+}
+
 function placeCard(p){
-  const maps = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(p.name + " " + p.where);
   const rec = p.recipe ? RECIPES.find(r => r.slug === p.recipe) : null;
   return `<div class="place" data-place="${PLACES.indexOf(p)}">
     ${p.photos?.length ? gallery(p.photos, p.name, p.closed ? "" : stamp(p)) : p.closed ? "" : stamp(p)}
     ${p.tags ? `<div class="ltags">${listTags(p)}</div>` : ""}
     <div class="top"><span class="kind ${p.kind.toLowerCase()}">${esc(p.kind)}${p.closed ? ` <span class="closed">· Closed</span>` : ""}</span><span class="where">${esc(p.where)}</span></div>
     <h3>${esc(p.name)}</h3>
+    ${p.closed || !(p.price || p.address) ? "" : `<p class="spot">${[priceTag(p), esc(p.address || "")].filter(Boolean).join(" · ")}</p>`}
     <p>${esc(p.blurb)}</p>
     ${p.order ? `<p class="order"><b>Get</b>${esc(p.order)}</p>` : ""}
     <div class="links">
-      ${p.closed || p.noMap ? "" : `<a href="${maps}" target="_blank" rel="noopener">Map ↗</a>`}
-      ${p.site ? `<a href="${esc(p.site)}" target="_blank" rel="noopener">Website ↗</a>` : ""}
+      ${lookUp(p, !p.address)}
       ${rec ? `<a href="#${rec.slug}">My version at home →</a>` : ""}
       ${seeLink(p)}
     </div>
@@ -3279,7 +3419,8 @@ function renderTable(){
 
 // ---- "David approved" places ------------------------------------------------
 // map/approved.json has the favorites that don't have a full card in PLACES yet:
-//   places: {name, kind, icon, where, area, at:[[lat,lng,label]], blurb?, photos?, see?, recipe?, future?}
+//   places: {name, kind, icon, where, area, at:[[lat,lng,label]], blurb?, photos?, see?, recipe?, future?, site?, price?, address?}
+//           address is only needed when the label in `at` isn't a street address
 //           future:true = David hasn't been yet but is sure about it, so it gets an outlined badge and a hollow dot
 //   more:   extra locations for chains that do have a card, by card name
 // A blurb or photo added there shows up in the list and on the map. A photo replaces the drawn tile.
@@ -3337,15 +3478,15 @@ const approvedArt = (p, tag = "b") => `<div class="dart${p.future ? " future" : 
   <svg class="sky" viewBox="0 0 210 124" preserveAspectRatio="xMaxYMin meet" aria-hidden="true"><path d="M185 14a21 21 0 1 0 12 34 18 18 0 0 1-12-34z" fill="#EEF1FF" opacity=".92"/><g fill="#D6CCFF"><circle cx="78" cy="22" r="1.3"/><circle cx="104" cy="44" r="1"/><circle cx="128" cy="18" r="1.6"/><circle cx="146" cy="66" r="1.1"/><circle cx="196" cy="84" r="1.4"/><circle cx="92" cy="70" r=".9"/></g></svg>
   <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${FOOD_ICONS[p.icon] || FOOD_ICONS.fork}"/></svg>
   <${tag}>${esc(p.name)}</${tag}>${stamp(p)}${listTags(p)}</div>`;
-const mapsLink = (p, where) => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(p.name + " " + where);
+const mapsLink = (p, where) => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent((p.name + " " + where).trim());
 const LISTED_LINE = "I haven't been. It's here because it made the list.";
 const FUTURE_LINE = "Haven't been yet, but I'm sure it's incredible.";
 const approvedCard = p => `<div class="atile${p.blurb || p.future ? " said" : ""}" id="ap-${placeSlug(p)}">
   ${approvedTile(p)}${p.photos?.length ? `${stamp(p)}<b>${esc(p.name)}</b>${p.tags ? `<div class="ltags">${listTags(p)}</div>` : ""}` : approvedArt(p)}
-  <p class="where">${esc(p.kind)} · ${esc(p.where)}</p>
+  <p class="where">${esc(p.kind)}${p.price ? " · " + priceTag(p) : ""}<br>${esc(p.address || (p.at.length === 1 && /\d/.test(p.at[0][2]) ? p.at[0][2] : p.where))}</p>
   ${p.future ? `<p>${FUTURE_LINE}</p>` : ""}
   ${p.blurb ? `<p>${esc(p.blurb)}</p>` : ""}
-  <a href="${mapsLink(p, p.at.length > 1 ? "" : p.tags && p.at[0][2] || p.where)}" target="_blank" rel="noopener" aria-label="${esc(p.name)} on Google Maps">Map ↗</a>
+  <div class="look">${lookUp(p, p.at.length > 1)}</div>
   ${p.recipe ? `<a href="#${p.recipe}">${esc(RECIPES.find(r => r.slug === p.recipe)?.title || "The recipe")} →</a>` : ""}
   ${seeLink(p)}
 </div>`;
@@ -3378,6 +3519,7 @@ function renderPlaces(slug){
     <div class="pmap" id="pmap"></div>
     <div class="filters" id="place-sources" role="group" aria-label="Whose picks" hidden></div>
     <div class="filters" id="place-kinds" role="group" aria-label="Filter places"></div>
+    <p class="price-key">A meal for one, in US dollars: ${PRICES.map(([d, t]) => `<span><b>${d}</b> ${t}</span>`).join(" ")}<br>Google has each place's hours, menu and reviews.</p>
     <div class="places" id="place-list"></div>
     <div class="approved" id="approved" hidden></div>
   </section>`;
