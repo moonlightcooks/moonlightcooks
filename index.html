@@ -3287,6 +3287,7 @@ function renderTable(){
 //
 // map/lists.json has the "best restaurants" lists, so anyone can look up a city David hasn't been to:
 //   lists:  {name, url, ranked, years:{"2026":["The Chairman, Hong Kong", ...]}} with places as "name, where", best first if ranked
+//           for a list with ties or gaps, write the rank too: [4, "Confine, Milan"]
 //   places: the ones without a card or an approved.json entry, in the same shape as above
 // A new year goes in as another entry in `years`, and a new list as another entry in `lists`. The tags build themselves,
 // on every kind of card. A place that is only in lists.json gets the list tag and no David approved badge.
@@ -3299,17 +3300,17 @@ const loadApproved = () => approvedReady ||= Promise.all([getPlaces("approved"),
     for (const p of l.places) if (!known.has(key(p))) { p.listed = !p.future; known.set(key(p), p); d.places.push(p); }
     d.places.forEach(p => p.approved = true);
     PLACES.forEach(p => delete p.tags);
-    for (const list of l.lists) for (const [year, names] of Object.entries(list.years).sort((a, b) => b[0] - a[0])) names.forEach((n, i) => {
-      const p = known.get(n);
+    for (const list of l.lists) for (const [year, names] of Object.entries(list.years).sort((a, b) => b[0] - a[0])) names.forEach((entry, i) => {
+      const [rank, n] = Array.isArray(entry) ? entry : [i + 1, entry], p = known.get(n);
       if (!p) return console.warn(`${list.name} ${year}: no place called "${n}"`);
       const tag = (p.tags ||= []).find(t => t.name === list.name) || p.tags[p.tags.push({name:list.name, years:[]}) - 1];
-      tag.years.push([year, list.ranked ? i + 1 : 0]);
+      tag.years.push([year, list.ranked ? rank : 0]);
     });
     return {...d, lists:l.lists};
   })
   .catch(e => { approvedReady = null; console.error("Approved places did not load", e); return {places:[], more:{}, lists:[]}; });
 // "World's 50 Best 2026 · #6", or with more years "World's 50 Best · 2027 #4, 2026 #6"
-const tagText = t => t.years.length === 1 ? `${t.name} ${t.years[0][0]}${t.years[0][1] ? ` ·\u00a0#${t.years[0][1]}` : ""}` : `${t.name} · ${t.years.map(([y, n]) => y + (n ? ` #${n}` : "")).join(", ")}`;
+const tagText = t => t.years.length === 1 ? `${t.name} ${t.years[0][0]}${t.years[0][1] ? ` ·\u00a0#${t.years[0][1]}` : ""}` : `${t.name} · ${t.years.map(([y, n]) => y + (n ? `\u00a0#${n}` : "")).join(", ")}`;
 const listTags = p => (p.tags || []).map(t => `<span class="ltag">${esc(tagText(t))}</span>`).join(" ");
 const FOOD_ICONS = {
   fork:"M7 3v7a2 2 0 0 0 4 0V3M9 3v18M17 21V3c-2.5 1.5-3.5 5-3.5 8.5H17",
@@ -3356,10 +3357,11 @@ const placeSlug = p => p.name.normalize("NFD").replace(/[\u0300-\u036f'’]/g, "
 const PLURAL = {Bakery:"Bakeries", "Butcher shop":"Butcher shops"};
 // Areas outside the U.S., for the headings in the list. Any area not named here goes under United States.
 const REGIONS = {
-  Europe:["Austria","Barcelona","Belgium","Canary Islands","Denmark","France","Germany","Italy","London","Monaco","Paris","Portugal","Slovenia","Spain","Sweden","Switzerland"],
-  Asia:["China","Hong Kong","India","Japan","Macau","Singapore","South Korea","Thailand"],
-  "Mexico and South America":["Argentina","Brazil","Chile","Colombia","Ecuador","Mexico","Peru"],
-  "Middle East, Africa and Australia":["Australia","Egypt","South Africa","Turkey","United Arab Emirates"]
+  Europe:["Austria","Barcelona","Belgium","Canary Islands","Croatia","Denmark","England","France","Germany","Ireland","Italy","London","Monaco","Netherlands","North Macedonia","Paris","Poland","Portugal","Slovakia","Slovenia","Spain","Sweden","Switzerland"],
+  Asia:["China","Hong Kong","India","Japan","Macau","Philippines","Singapore","South Korea","Thailand","Vietnam"],
+  Canada:["Canada"],
+  "Mexico, Central and South America":["Argentina","Bolivia","Brazil","Chile","Colombia","Costa Rica","Ecuador","El Salvador","Mexico","Peru","Uruguay","Venezuela"],
+  "Middle East, Africa and Oceania":["Australia","Egypt","Morocco","New Zealand","Senegal","South Africa","Turkey","United Arab Emirates"]
 };
 const regionOf = area => Object.keys(REGIONS).find(r => REGIONS[r].includes(area)) || "United States";
 function renderPlaces(slug){
