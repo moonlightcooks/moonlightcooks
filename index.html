@@ -3172,7 +3172,7 @@ function renderSection(s){
     </div>
   </section>
   <section class="wrap sec-body">
-    ${pz ? calcCta() : ""}
+    ${pz ? calcCta() + calcCta("tavern") : ""}
     ${links ? `<div class="pantry-links">${links}</div>` : ""}
     <div class="grid">${list.map(recipeCard).join("")}${(s.soon||[]).map(x => `<div class="soon">Coming soon: ${esc(x)}</div>`).join("")}</div>
   </section>`;
@@ -3757,7 +3757,7 @@ function renderRecipe(r){
     ${r.notes && r.notes.length ? `<aside class="note"><h3>Notes from the last time I made it</h3><ul>${r.notes.map(n => `<li>${esc(n)}</li>`).join("")}</ul></aside>` : ""}
     ${[].concat(r.gear||[]).map(k => GEAR[k]).filter(Boolean).map(g => `<aside class="gear"><img src="${esc(g.photo)}" alt="${esc(g.caption)}" loading="lazy"><div><h3>${esc(g.title)}</h3><p>${esc(g.text)}</p>${g.url ? `<a class="btn primary" href="${esc(g.url)}" target="_blank" rel="noopener">${esc(g.cta)} ↗</a>` : ""}<small>${esc(g.caption)}</small></div></aside>`).join("")}
     ${r.soon ? `<aside class="note"><h3>Recipe coming soon</h3><p>${r.soonText ? esc(r.soonText) : `I'm still writing this one up. Start with <a href="#detroit-classic-pizza">my base Detroit recipe</a> in the meantime.`}</p></aside>` : ""}
-    ${/detroit/.test(r.slug) ? calcCta(r.slug.startsWith("gluten-free")) : ""}
+    ${/detroit/.test(r.slug) ? calcCta(r.slug.startsWith("gluten-free") ? "gf" : "classic") : /tavern/.test(r.slug) ? calcCta("tavern") : ""}
     <div class="cols${r.soon ? " solo" : ""}">
       ${r.soon ? "" : `<section class="ingredients" aria-labelledby="ing-h">
         <h2 id="ing-h">Ingredients</h2>
@@ -3906,7 +3906,108 @@ function renderCalc(){
   for (const id of ["cw","cl"]) document.getElementById(id).oninput = e => { calc[id] = e.target.value; drawCalc(); };
   drawCalc();
 }
-const calcCta = (gf = false) => `<aside class="calc-cta"><p><b>Detroit dough calculator</b>Pick your pans and get the exact dough and cheese.</p><a class="btn primary" href="#dough-calculator${gf ? "-gf" : ""}">Open the calculator</a></aside>`;
+/* Tavern dough calculator (#tavern-dough-calculator). Everything scales by area from one 14-inch pie
+   in the chicago-tavern-pizza recipe (its dough makes two, so these are half of that list). */
+const TAVERN = {
+  ref14: {flour:150, water:75, oil:15, sugar:3.5, salt:3.5, yeast:.5}, // 50% hydration
+  // Toppings for one 14-inch pie, from the same recipe. sauce and giard are cups, the rest ounces.
+  top14: {sauceLo:.75, sauceHi:1, hard:2, sausage:8, giard:.75},
+  mozz: [["8","Light"],["10","Medium"],["12","Loaded"]]
+};
+const ROUNDS = [[10,"Personal pie"],[12,"Fits a smaller stone"],[14,"The size in the recipe"],[16,"Check that your stone is big enough"]];
+const tav = {qty:{10:0,12:0,14:2,16:0,custom:0}, cd:13, hyd:50, mozz:10};
+
+function tavResults(){
+  const sizes = ROUNDS.map(([d]) => ({name:`${d}-inch`, d, n:tav.qty[d]}));
+  const cd = Math.max(0, +tav.cd || 0);
+  sizes.push({name:`${cd}-inch`, d:cd, n:tav.qty.custom});
+  const pies = sizes.filter(p => p.n && p.d), tot = {};
+  let pie14 = 0; // how many 14-inch pies this adds up to, by area
+  for (const p of pies) {
+    const f = (p.d / 14) ** 2, a = {...TAVERN.ref14, water:TAVERN.ref14.flour * tav.hyd / 100};
+    p.ball = Object.values(a).reduce((x,y) => x + y, 0) * f;
+    for (const k in a) tot[k] = (tot[k]||0) + a[k] * f * p.n;
+    pie14 += f * p.n;
+  }
+  return {pies, tot, pie14};
+}
+const fmtCups = c => { // nearest quarter cup, never zero
+  const q = Math.max(1, Math.round(c * 4)), w = Math.floor(q / 4);
+  return (w || "") + ["","¼","½","¾"][q % 4];
+};
+
+function drawTavern(){
+  const out = document.getElementById("tav-out"), top = document.getElementById("tav-top"); if (!out) return;
+  const {pies, tot, pie14} = tavResults();
+  for (const k in tav.qty) document.getElementById("q-"+k).textContent = tav.qty[k];
+  document.getElementById("hyd-val").textContent = tav.hyd + "%";
+  document.querySelectorAll("[data-m]").forEach(b => b.setAttribute("aria-pressed", +b.dataset.m === tav.mozz));
+  if (!pies.length) {
+    out.innerHTML = `<h2>Your dough</h2><p class="empty">Add a pizza to see the amounts.</p>`;
+    top.innerHTML = `<p class="empty">Add a pizza above to see what to buy.</p>`; return;
+  }
+  const rows = [["Bread flour",tot.flour],["Cold water",tot.water],["Neutral oil",tot.oil,1],["Sugar",tot.sugar,1],["Salt",tot.salt,1],["Instant yeast",tot.yeast,1]];
+  out.innerHTML = `<h2>Your dough</h2>
+    <table>${rows.map(([n,g,d]) => `<tr><td>${n}</td><td>${fmtG(g,d)}</td></tr>`).join("")}
+    <tr class="total"><td>Total dough</td><td>${fmtG(Object.values(tot).reduce((x,y) => x + y, 0))}</td></tr></table>
+    <h3>Dividing it</h3><ul>${pies.map(p => `<li>${p.n} × ${esc(p.name)}: about ${Math.round(p.ball)} g of dough${p.n > 1 ? " each" : ""}</li>`).join("")}</ul>
+    <p class="hint" style="margin-top:6px">Roll each ball to its full size, very thin. Plan on 3 to 5 days in the fridge, then an overnight cure on the counter. The <a href="#chicago-tavern-pizza">recipe</a> has every step.</p>
+    <p class="hint" style="margin-top:10px"><a href="#tav-top-h" data-jump>Toppings to buy ↓</a></p>`;
+  out.querySelector("[data-jump]").onclick = e => { e.preventDefault(); document.getElementById("tav-top-h").scrollIntoView({behavior:"smooth"}); };
+  const t = TAVERN.top14, lo = fmtCups(t.sauceLo * pie14), hi = fmtCups(t.sauceHi * pie14);
+  const batches = Math.ceil(t.sauceHi * pie14 / 4 - .01), mozz = tav.mozz * pie14;
+  const items = [
+    ["Low-moisture mozzarella", `Buy ${Math.ceil(mozz / 16 * 2 - .01) / 2} lb`, `${r1(mozz)} oz, full-fat, shredded`],
+    ["Pecorino Romano or Parmesan", r1(t.hard * pie14) + " oz", "Finely grated"],
+    ["Pizza sauce", (lo === hi ? hi : `${lo} to ${hi}`) + (hi === "1" || /^[¼½¾]$/.test(hi) ? " cup" : " cups"), `${batches} batch${batches > 1 ? "es" : ""} of the sauce in the recipe`],
+    ["Raw Italian sausage", r1(t.sausage * pie14) + " oz", `${Math.round(t.sausage * pie14 / 16 * 100) / 100} lb`],
+    ["Giardiniera", fmtCups(t.giard * pie14) + (t.giard * pie14 > 1.12 ? " cups" : " cup"), "Drained well"]
+  ];
+  top.innerHTML = `<table class="cheese-t"><tbody>${items.map(([n,v,note]) => `<tr><td>${n}<small>${note}</small></td><td>${v}</td></tr>`).join("")}</tbody></table>`;
+}
+
+function renderTavern(){
+  document.title = "Chicago Tavern Dough Calculator · " + SITE;
+  const step = (k, name) => `<div class="step"><button type="button" data-k="${k}" data-d="-1" aria-label="One fewer ${name}">−</button><output id="q-${k}" aria-live="polite">0</output><button type="button" data-k="${k}" data-d="1" aria-label="One more ${name}">+</button></div>`;
+  app.innerHTML = `
+  <article class="wrap recipe">
+    <a class="back" href="#pizzeria">← Moonlight Pizzeria</a>
+    <div class="cat pizza">Pizza tool</div>
+    <h1>Chicago Tavern Dough Calculator</h1>
+    <p class="intro">Pick how many pizzas and what size, and it tells you how much dough to weigh out and what to buy for the top. It uses the dough from my <a href="#chicago-tavern-pizza">tavern pizza page</a>, which is Kenji's recipe, scaled so the crust stays just as thin at every size.</p>
+    <div class="calc">
+      <section class="calc-box" aria-label="Pizzas">
+        <h2>Pizzas</h2>
+        ${ROUNDS.map(([d,note]) => `<div class="pan"><div class="lbl"><b>${d}-inch</b><small>${note}</small></div>${step(d, d + "-inch pizza")}</div>`).join("")}
+        <div class="pan"><div class="lbl"><b>Other size</b><div class="custom"><input id="cd" type="number" inputmode="decimal" min="1" max="30" value="${esc(String(tav.cd))}" aria-label="Pizza diameter in inches"> <small>inches across</small></div></div>${step("custom", "pizza in the other size")}</div>
+        <div class="hyd">
+          <label for="hyd">Hydration <span id="hyd-val">50%</span></label>
+          <input id="hyd" type="range" min="45" max="55" step="1" value="${tav.hyd}">
+          <small>50% is the recipe. Tavern dough is stiff on purpose. Lower is drier and harder to roll; higher is softer and rolls out easier.</small>
+        </div>
+      </section>
+      <section class="calc-box out" id="tav-out" aria-live="polite"></section>
+    </div>
+    <section class="calc-box out cheese-box" aria-labelledby="tav-top-h">
+      <h2 id="tav-top-h">Toppings to buy</h2>
+      <p class="hint" style="margin:-4px 0 12px">For sausage and giardiniera pies. Follows the pizzas you picked above.</p>
+      <b class="ch-lbl">Mozzarella</b><div class="seg" role="group" aria-label="Mozzarella per 14-inch pizza">${TAVERN.mozz.map(([oz,l]) => `<button type="button" data-m="${oz}">${l}</button>`).join("")}</div>
+      <div id="tav-top" aria-live="polite"></div>
+      <p class="hint" style="margin-top:6px">Light, medium and loaded are 8, 10 and 12 oz of mozzarella on a 14-inch pie. The amount to buy is rounded up to the next half pound.</p>
+    </section>
+  </article>`;
+  app.querySelectorAll(".step button").forEach(b => b.onclick = () => { const k = b.dataset.k; tav.qty[k] = Math.max(0, Math.min(20, tav.qty[k] + +b.dataset.d)); drawTavern(); });
+  app.querySelectorAll("[data-m]").forEach(b => b.onclick = () => { tav.mozz = +b.dataset.m; drawTavern(); });
+  document.getElementById("hyd").oninput = e => { tav.hyd = +e.target.value; drawTavern(); };
+  document.getElementById("cd").oninput = e => { tav.cd = e.target.value; drawTavern(); };
+  drawTavern();
+}
+const calcCta = (kind = "classic") => {
+  const [name, text, href] = kind === "tavern"
+    ? ["Tavern dough calculator", "Pick your pizzas and get the exact dough and toppings.", "tavern-dough-calculator"]
+    : ["Detroit dough calculator", "Pick your pans and get the exact dough and cheese.", kind === "gf" ? "dough-calculator-gf" : "dough-calculator"];
+  return `<aside class="calc-cta"><p><b>${name}</b>${text}</p><a class="btn primary" href="#${href}">Open the calculator</a></aside>`;
+};
 
 function route(){
   let h = location.hash.replace("#","");
@@ -3916,6 +4017,7 @@ function route(){
   else if (h === "search" || h.startsWith("search?")) renderSearch(new URLSearchParams(h.slice(7)).get("q") || "");
   else if (h === "about-david") renderAbout();
   else if (h === "dough-calculator" || h === "dough-calculator-gf") { calc.type = h.endsWith("-gf") ? "gf" : "classic"; if (calc.type === "gf" && !calc.qty["10x14"] && !calc.qty["6x6"] && !calc.qty.custom) calc.qty["8x10"] = 2; renderCalc(); }
+  else if (h === "tavern-dough-calculator") renderTavern();
   else if (h === "places" || h === "provisions") renderPlaces();
   else if (h.startsWith("provisions/")) renderPlaces(h.slice(11));
   else if (h === "table") renderTable();
