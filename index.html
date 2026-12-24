@@ -3452,7 +3452,7 @@ const loadApproved = () => approvedReady ||= Promise.all([getPlaces("approved"),
   })
   .catch(e => { approvedReady = null; console.error("Approved places did not load", e); return {places:[], more:{}, lists:[]}; });
 // "World's 50 Best 2026 · #6", or with more years "World's 50 Best · 2027 #4, 2026 #6"
-const tagText = t => t.years.length === 1 ? `${t.name} ${t.years[0][0]}${t.years[0][1] ? ` ·\u00a0#${t.years[0][1]}` : ""}` : `${t.name} · ${t.years.map(([y, n]) => y + (n ? `\u00a0#${n}` : "")).join(", ")}`;
+const tagText = t => t.years.length === 1 ? `${t.name}${/\d$/.test(t.name) ? " ·" : ""} ${t.years[0][0]}${t.years[0][1] ? ` ·\u00a0#${t.years[0][1]}` : ""}` : `${t.name} · ${t.years.map(([y, n]) => y + (n ? `\u00a0#${n}` : "")).join(", ")}`;
 const listTags = p => (p.tags || []).map(t => `<span class="ltag">${esc(tagText(t))}</span>`).join(" ");
 const FOOD_ICONS = {
   fork:"M7 3v7a2 2 0 0 0 4 0V3M9 3v18M17 21V3c-2.5 1.5-3.5 5-3.5 8.5H17",
