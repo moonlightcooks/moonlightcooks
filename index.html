@@ -377,11 +377,13 @@ footer p{margin:0}
 .pmap-key{display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--pop);margin-right:5px;vertical-align:-1px}
 .pmap-key.shut,.pdot.shut i{background:#090D21;box-shadow:inset 0 0 0 2.5px var(--violet)}
 .pmap-key.future,.pdot.future i{background:#090D21;box-shadow:inset 0 0 0 3px var(--pop)}
+.pmap-key.listed,.pdot.listed i{background:var(--sky);box-shadow:none}
 .pmap-hint{position:absolute;inset:0;z-index:1000;display:grid;place-items:center;text-align:center;padding:20px;border-radius:18px;background:rgba(9,13,33,.72);font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s}
 .pmap-hint.on{opacity:1}
 .pdot{display:grid;place-items:center;cursor:pointer}
 .pdot i{width:15px;height:15px;border-radius:50%;background:var(--pop);box-shadow:0 0 0 4px color-mix(in srgb,var(--pop) 25%,transparent),0 0 16px 3px color-mix(in srgb,var(--pop) 50%,transparent)}
 .pdot.many i{width:32px;height:32px;display:grid;place-items:center;font:700 .85rem/1 var(--font-body);color:#141003;background:var(--pop)}
+.pdot.many.listed i{background:var(--sky);color:#0B1028}
 .pdot.lots i{width:40px;height:40px;font-size:.8rem}
 .pdot:hover i{filter:brightness(1.2)}
 .leaflet-container .pdot:focus-visible{outline:3px solid var(--ink);outline-offset:-4px;border-radius:50%}
@@ -417,6 +419,13 @@ footer p{margin:0}
 .stamp svg{width:14px;height:14px;flex:none}
 .stamp.future{background:rgba(9,13,33,.88);color:var(--pop)}
 .dart .stamp{position:relative;margin-top:5px}
+/* Which list a place came from, such as World's 50 Best 2026 · #6 */
+.ltag{position:relative;display:inline-block;width:fit-content;max-width:100%;padding:4px 10px;border:1px solid var(--sky);border-radius:8px;background:rgba(9,13,33,.78);color:var(--sky);font:600 .78rem/1.3 var(--font-body);text-shadow:none}
+.dart .ltag{margin-top:5px}
+.ltags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+.dart.listed{background:var(--card-2)}
+.dart.listed .sky{opacity:.35}
+.pmap .leaflet-popup-content .ltag,.pmap .leaflet-popup-content .dart .ltag{display:inline-block;margin:5px 0 0;color:var(--sky);font-size:.76rem}
 .dart.future{background:none;border:2px dashed var(--pop);padding:50px 12px 10px}
 .dart.future .sky path{fill:none;stroke:#EEF1FF;stroke-width:1.6;opacity:.8}
 .atile{position:relative}
@@ -426,6 +435,7 @@ footer p{margin:0}
 .atile>.stamp{position:absolute;z-index:2;left:18px;top:18px}
 .approved{margin-top:52px}
 .approved>h2{margin:0 0 6px}
+.region{margin:30px 0 8px;font:600 1rem/1.3 var(--font-body);color:var(--sky)}
 .approved>p{margin:0 0 18px;color:var(--muted);max-width:64ch}
 .area{border-top:1px solid var(--line)}
 .area:last-child{border-bottom:1px solid var(--line)}
@@ -445,6 +455,9 @@ footer p{margin:0}
 .place.found{border-color:var(--sky);box-shadow:0 0 0 2px var(--sky)}
 /* Near me: the closest places to wherever you're standing */
 .near{margin:0 0 26px}
+.find{margin:0 0 18px}
+.find .search-box{margin:0}
+.find .near-out:not(:empty){margin-bottom:26px}
 .near-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
 .near .btn{border:0;font-family:var(--font-body);cursor:pointer}
 .near .btn[disabled]{opacity:.7;cursor:default}
@@ -457,6 +470,11 @@ footer p{margin:0}
 .near-list button:hover{color:var(--sky)}
 .near-list b{color:var(--sky);font-size:.95rem;white-space:nowrap;text-align:right}
 .near-list span{color:var(--muted);font-size:.86rem;line-height:1.4}
+.near-list .ltags{grid-column:1/-1;margin:5px 0 2px}
+.near-list .ltag{color:var(--sky);font-size:.76rem}
+.near-list .stamp{padding:3px 9px 3px 6px;color:#141003;font-size:.74rem}
+.near-list .stamp.future{color:var(--pop)}
+.find .near-note{margin-top:12px}
 .near-list a{padding:6px 0;font-size:.9rem;font-weight:500;text-decoration:none;white-space:nowrap}
 .pdot.me{pointer-events:none}
 .pdot.me i{width:18px;height:18px;background:#fff;box-shadow:0 0 0 4px var(--blue),0 0 0 12px rgba(91,140,255,.3)}
@@ -2937,7 +2955,7 @@ const ABOUT = {
 const app = document.getElementById("app");
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
 let filter = "All";
-let placeFilter = "All";
+let placeFilter = "All", placeSource = "All";
 let homeQuery = "";
 const SITE = "Moonlight Cooks";
 
@@ -3210,6 +3228,7 @@ function placeCard(p){
   const rec = p.recipe ? RECIPES.find(r => r.slug === p.recipe) : null;
   return `<div class="place" data-place="${PLACES.indexOf(p)}">
     ${p.photos?.length ? gallery(p.photos, p.name, p.closed ? "" : stamp(p)) : p.closed ? "" : stamp(p)}
+    ${p.tags ? `<div class="ltags">${listTags(p)}</div>` : ""}
     <div class="top"><span class="kind ${p.kind.toLowerCase()}">${esc(p.kind)}${p.closed ? ` <span class="closed">· Closed</span>` : ""}</span><span class="where">${esc(p.where)}</span></div>
     <h3>${esc(p.name)}</h3>
     <p>${esc(p.blurb)}</p>
@@ -3257,10 +3276,33 @@ function renderTable(){
 //           future:true = David hasn't been yet but is sure about it, so it gets an outlined badge and a hollow dot
 //   more:   extra locations for chains that do have a card, by card name
 // A blurb or photo added there shows up in the list and on the map. A photo replaces the drawn tile.
+//
+// map/lists.json has the "best restaurants" lists, so anyone can look up a city David hasn't been to:
+//   lists:  {name, url, ranked, years:{"2026":["The Chairman, Hong Kong", ...]}} with places as "name, where", best first if ranked
+//   places: the ones without a card or an approved.json entry, in the same shape as above
+// A new year goes in as another entry in `years`, and a new list as another entry in `lists`. The tags build themselves,
+// on every kind of card. A place that is only in lists.json gets the list tag and no David approved badge.
 let approvedReady = null;
-const loadApproved = () => approvedReady ||= fetch("map/approved.json").then(r => { if (!r.ok) throw new Error("approved " + r.status); return r.json(); })
-  .then(d => { d.places.forEach(p => p.approved = true); return d; })
-  .catch(e => { approvedReady = null; console.error("Approved places did not load", e); return {places:[], more:{}}; });
+const getPlaces = file => fetch(`map/${file}.json`).then(r => { if (!r.ok) throw new Error(file + " " + r.status); return r.json(); });
+const loadApproved = () => approvedReady ||= Promise.all([getPlaces("approved"), getPlaces("lists").catch(e => { console.error("Lists did not load", e); return {lists:[], places:[]}; })])
+  .then(([d, l]) => {
+    const key = p => `${p.name}, ${p.where}`;
+    const known = new Map([...PLACES, ...d.places].map(p => [key(p), p]));
+    for (const p of l.places) if (!known.has(key(p))) { p.listed = !p.future; known.set(key(p), p); d.places.push(p); }
+    d.places.forEach(p => p.approved = true);
+    PLACES.forEach(p => delete p.tags);
+    for (const list of l.lists) for (const [year, names] of Object.entries(list.years).sort((a, b) => b[0] - a[0])) names.forEach((n, i) => {
+      const p = known.get(n);
+      if (!p) return console.warn(`${list.name} ${year}: no place called "${n}"`);
+      const tag = (p.tags ||= []).find(t => t.name === list.name) || p.tags[p.tags.push({name:list.name, years:[]}) - 1];
+      tag.years.push([year, list.ranked ? i + 1 : 0]);
+    });
+    return {...d, lists:l.lists};
+  })
+  .catch(e => { approvedReady = null; console.error("Approved places did not load", e); return {places:[], more:{}, lists:[]}; });
+// "World's 50 Best 2026 · #6", or with more years "World's 50 Best · 2027 #4, 2026 #6"
+const tagText = t => t.years.length === 1 ? `${t.name} ${t.years[0][0]}${t.years[0][1] ? ` ·\u00a0#${t.years[0][1]}` : ""}` : `${t.name} · ${t.years.map(([y, n]) => y + (n ? ` #${n}` : "")).join(", ")}`;
+const listTags = p => (p.tags || []).map(t => `<span class="ltag">${esc(tagText(t))}</span>`).join(" ");
 const FOOD_ICONS = {
   fork:"M7 3v7a2 2 0 0 0 4 0V3M9 3v18M17 21V3c-2.5 1.5-3.5 5-3.5 8.5H17",
   pizza:"M3.5 7.5C8.5 4 15.5 4 20.5 7.5L12 21zM5 9.8c4.5-2.8 9.5-2.8 14 0M10 12.5h.01M14 12h.01M12 16h.01",
@@ -3283,19 +3325,20 @@ const FOOD_ICONS = {
   basket:"M3 9.5h18l-2 10H5zM8 9.5 11 4M16 9.5 13 4M9 13v3M12 13v3M15 13v3"
 };
 const approvedTile = p => p.photos?.length ? `<img src="${esc(p.photos[0])}" alt="" loading="lazy">` : "";
-const stamp = p => `<span class="stamp${p.future ? " future" : ""}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${p.future ? "M12 6v6l4 2.5M12 2.5a9.5 9.5 0 1 0 0 19 9.5 9.5 0 0 0 0-19z" : "M4 12.5l5.5 5.5L20 6.5"}"/></svg>${p.future ? "Future David approved" : "David approved"}</span>`;
-const approvedArt = (p, tag = "b") => `<div class="dart${p.future ? " future" : ""}">
+const stamp = p => p.listed ? "" : `<span class="stamp${p.future ? " future" : ""}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${p.future ? "M12 6v6l4 2.5M12 2.5a9.5 9.5 0 1 0 0 19 9.5 9.5 0 0 0 0-19z" : "M4 12.5l5.5 5.5L20 6.5"}"/></svg>${p.future ? "Future David approved" : "David approved"}</span>`;
+const approvedArt = (p, tag = "b") => `<div class="dart${p.future ? " future" : p.listed ? " listed" : ""}">
   <svg class="sky" viewBox="0 0 210 124" preserveAspectRatio="xMaxYMin meet" aria-hidden="true"><path d="M185 14a21 21 0 1 0 12 34 18 18 0 0 1-12-34z" fill="#EEF1FF" opacity=".92"/><g fill="#D6CCFF"><circle cx="78" cy="22" r="1.3"/><circle cx="104" cy="44" r="1"/><circle cx="128" cy="18" r="1.6"/><circle cx="146" cy="66" r="1.1"/><circle cx="196" cy="84" r="1.4"/><circle cx="92" cy="70" r=".9"/></g></svg>
   <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${FOOD_ICONS[p.icon] || FOOD_ICONS.fork}"/></svg>
-  <${tag}>${esc(p.name)}</${tag}>${stamp(p)}</div>`;
+  <${tag}>${esc(p.name)}</${tag}>${stamp(p)}${listTags(p)}</div>`;
 const mapsLink = (p, where) => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(p.name + " " + where);
+const LISTED_LINE = "I haven't been. It's here because it made the list.";
 const FUTURE_LINE = "Haven't been yet, but I'm sure it's incredible.";
 const approvedCard = p => `<div class="atile${p.blurb || p.future ? " said" : ""}" id="ap-${placeSlug(p)}">
-  ${approvedTile(p)}${p.photos?.length ? `${stamp(p)}<b>${esc(p.name)}</b>` : approvedArt(p)}
+  ${approvedTile(p)}${p.photos?.length ? `${stamp(p)}<b>${esc(p.name)}</b>${p.tags ? `<div class="ltags">${listTags(p)}</div>` : ""}` : approvedArt(p)}
   <p class="where">${esc(p.kind)} · ${esc(p.where)}</p>
   ${p.future ? `<p>${FUTURE_LINE}</p>` : ""}
   ${p.blurb ? `<p>${esc(p.blurb)}</p>` : ""}
-  <a href="${mapsLink(p, p.at.length > 1 ? "" : p.where)}" target="_blank" rel="noopener" aria-label="${esc(p.name)} on Google Maps">Map ↗</a>
+  <a href="${mapsLink(p, p.at.length > 1 ? "" : p.tags && p.at[0][2] || p.where)}" target="_blank" rel="noopener" aria-label="${esc(p.name)} on Google Maps">Map ↗</a>
   ${p.recipe ? `<a href="#${p.recipe}">${esc(RECIPES.find(r => r.slug === p.recipe)?.title || "The recipe")} →</a>` : ""}
   ${seeLink(p)}
 </div>`;
@@ -3303,42 +3346,55 @@ const approvedCard = p => `<div class="atile${p.blurb || p.future ? " said" : ""
 // Every place has its own link to share, such as #provisions/chili
 const placeSlug = p => p.name.normalize("NFD").replace(/[\u0300-\u036f'’]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const PLURAL = {Bakery:"Bakeries", "Butcher shop":"Butcher shops"};
+// Areas outside the U.S., for the headings in the list. Any area not named here goes under United States.
+const REGIONS = {
+  Europe:["Austria","Barcelona","Belgium","Canary Islands","Denmark","France","Germany","Italy","London","Monaco","Paris","Portugal","Slovenia","Spain","Sweden","Switzerland"],
+  Asia:["China","Hong Kong","India","Japan","Macau","Singapore","South Korea","Thailand"],
+  "Mexico and South America":["Argentina","Brazil","Chile","Colombia","Ecuador","Mexico","Peru"],
+  "Middle East, Africa and Australia":["Australia","Egypt","South Africa","Turkey","United Arab Emirates"]
+};
+const regionOf = area => Object.keys(REGIONS).find(r => REGIONS[r].includes(area)) || "United States";
 function renderPlaces(slug){
-  if (slug) placeFilter = "All";
+  if (slug) placeFilter = placeSource = "All";
   document.title = "Moonlight Provisions · " + SITE;
-  const shown = p => placeFilter === "All" || p.kind === placeFilter;
+  const fromSource = p => placeSource === "All" || (placeSource === "approved" ? !p.future && !p.listed : placeSource === "future" ? p.future : p.tags?.some(t => t.name === placeSource));
+  const shown = p => (placeFilter === "All" || p.kind === placeFilter) && fromSource(p);
   app.innerHTML = `
   <section class="wrap hero">
     <h1>Moonlight Provisions</h1>
     <p class="sub">Other people's light.</p>
-    <p>The bakeries and restaurants I can't stop talking about, the places I'd send a friend to, from the Bay Area where I lived for 20 years to Southern California where I live now.</p>
+    <p>The bakeries and restaurants I can't stop talking about, the places I'd send a friend to, from the Bay Area where I lived for 20 years to Southern California where I live now. Going somewhere I haven't been? I've added the best restaurant lists too, tagged so you know where each one came from.</p>
   </section>
   <section class="wrap sec-body">
+    <div class="find" id="find"></div>
     <div class="near" id="near"></div>
     <div class="pmap" id="pmap"></div>
+    <div class="filters" id="place-sources" role="group" aria-label="Whose picks" hidden></div>
     <div class="filters" id="place-kinds" role="group" aria-label="Filter places"></div>
     <div class="places" id="place-list"></div>
     <div class="approved" id="approved" hidden></div>
   </section>`;
   const list = document.getElementById("place-list"), chips = document.getElementById("place-kinds"), more = document.getElementById("approved");
-  let map = null, approved = [], query = "";
+  const sources = document.getElementById("place-sources");
+  let map = null, approved = [];
   const drawChips = () => {
     const kinds = ["All", ...new Set([...PLACES, ...approved].map(p => p.kind))];
     chips.innerHTML = kinds.map(k => `<button class="chip" type="button" aria-pressed="${k === placeFilter}" data-kind="${esc(k)}">${esc(k === "All" ? k : PLURAL[k] || k + "s")}</button>`).join("");
   };
-  // Grouped by area and closed to start, so the page stays short. A search or a filter opens the groups.
+  // Grouped by area and closed to start, so the page stays short. A kind filter opens the groups.
   const drawApproved = () => {
     const box = more.querySelector(".areas");
     if (!box) return;
-    const fold = t => t.normalize("NFD").replace(/[\u0300-\u036f'’]/g, "").toLowerCase();
-    const words = fold(query).split(/\s+/).filter(Boolean);
-    const hits = approved.filter(p => shown(p) && words.every(w => fold([p.name, p.kind, p.where, p.area, p.blurb || "", ...p.at.map(a => a[2] || "")].join(" ")).includes(w)));
-    const open = words.length || placeFilter !== "All";
-    box.innerHTML = [...new Set(hits.map(p => p.area))].map(a => { const g = hits.filter(p => p.area === a); return `<details class="area"${open ? " open" : ""}><summary>${esc(a)}<span>${g.length}</span></summary><div class="atiles">${g.map(approvedCard).join("")}</div></details>`; }).join("")
-      || `<p class="search-empty">${words.length ? "Nothing here matches that. Try another word." : "None of these yet."}</p>`;
+    const hits = approved.filter(shown), areas = [...new Set(hits.map(p => p.area))], open = placeFilter !== "All";
+    box.innerHTML = ["United States", ...Object.keys(REGIONS)].map(r => {
+      const here = areas.filter(a => regionOf(a) === r);
+      if (r !== "United States") here.sort();
+      return here.length ? `<h3 class="region">${r}</h3>` + here.map(a => { const g = hits.filter(p => p.area === a); return `<details class="area"${open ? " open" : ""}><summary>${esc(a)}<span>${g.length}</span></summary><div class="atiles">${g.map(approvedCard).join("")}</div></details>`; }).join("") : "";
+    }).join("") || `<p class="search-empty">None of these yet.</p>`;
   };
-  const show = kind => {
-    placeFilter = kind;
+  const show = (kind, source = placeSource) => {
+    placeFilter = kind; placeSource = source;
+    sources.querySelectorAll(".chip").forEach(b => b.setAttribute("aria-pressed", b.dataset.source === source));
     chips.querySelectorAll(".chip").forEach(b => b.setAttribute("aria-pressed", b.dataset.kind === kind));
     list.innerHTML = PLACES.filter(shown).map(placeCard).join("");
     wireGalleries(list);
@@ -3347,16 +3403,17 @@ function renderPlaces(slug){
     near.draw();
   };
   chips.addEventListener("click", e => { const b = e.target.closest(".chip"); if (b) show(b.dataset.kind); });
+  sources.addEventListener("click", e => { const b = e.target.closest(".chip"); if (b) show(placeFilter, b.dataset.source); });
   const goTo = (p, smooth) => {
-    if (!shown(p)) show("All");
-    let card = p.approved ? document.getElementById("ap-" + placeSlug(p)) : list.querySelector(`[data-place="${PLACES.indexOf(p)}"]`);
-    if (!card) { query = more.querySelector("input").value = ""; drawApproved(); card = document.getElementById("ap-" + placeSlug(p)); }
+    if (!shown(p)) show("All", "All");
+    const card = p.approved ? document.getElementById("ap-" + placeSlug(p)) : list.querySelector(`[data-place="${PLACES.indexOf(p)}"]`);
     const group = card.closest("details");
     if (group) group.open = true;
     card.scrollIntoView({behavior: !smooth || matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block:"start"});
     card.classList.add("found");
     setTimeout(() => card.classList.remove("found"), 2600);
   };
+  const find = findPlace(document.getElementById("find"), p => goTo(p, true), () => { if (placeFilter !== "All" || placeSource !== "All") show("All", "All"); return map; });
   const near = nearMe(document.getElementById("near"), shown, p => goTo(p, true), () => map);
   drawChips();
   show(placeFilter);
@@ -3367,22 +3424,75 @@ function renderPlaces(slug){
     approved = extra.places;
     if (approved.length) {
       more.hidden = false;
-      more.innerHTML = `<h2>David approved</h2>
-        <p>${approved.length} more places I love and would send you to. My notes and photos are coming as I get to them.</p>
-        <div class="search-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input type="search" aria-label="Search the approved places" placeholder="Search by name or town" autocomplete="off"></div>
+      const mine = approved.filter(p => !p.listed).length, theirs = approved.length - mine;
+      more.innerHTML = `<h2>More places by city</h2>
+        <p>${mine} more places I love or can't wait to try${theirs ? `, plus ${theirs} from the best restaurant lists. If a place only has a list tag, I haven't been. The list is why it's here.` : "."} My notes and photos are coming as I get to them.</p>
         <div class="areas"></div>`;
-      more.querySelector("input").addEventListener("input", e => { query = e.target.value; drawApproved(); });
+      if (extra.lists.length) {
+        sources.hidden = false;
+        sources.innerHTML = [["All", "Everything"], ["approved", "David approved"], ["future", "Future David approved"], ...extra.lists.map(l => [l.name, l.name])]
+          .map(([id, text]) => `<button class="chip" type="button" aria-pressed="${id === placeSource}" data-source="${esc(id)}">${esc(text)}</button>`).join("");
+        if (placeSource !== "All" || PLACES.some(p => p.tags)) show(placeFilter);
+      }
       drawChips();
       drawApproved();
       if (slug && !target && (target = approved.find(p => placeSlug(p) === slug))) goTo(target, false);
     }
+    find.ready(extra);
+    if (slug && !target) find.search(slug.replace(/-/g, " ")); // a city works as a link too, such as #provisions/hong-kong
     return placeMap(document.getElementById("pmap"), shown, p => goTo(p, true), extra);
-  }).then(m => { map = m || null; near.toMap(); if (target && window.scrollY > 0) goTo(target, false); })
+  }).then(m => { map = m || null; near.toMap(); find.toMap(); if (target && window.scrollY > 0) goTo(target, false); })
     .catch(e => { console.error("Map did not load", e); document.getElementById("pmap")?.remove(); });
 }
 
 // Every spot with a dot. A chain has one for each location.
-const placeSpots = extra => [...PLACES, ...extra.places].flatMap(p => (p.noMap ? [] : [...(p.at || []), ...(p.approved ? [] : extra.more[p.name] || [])]).map(([lat, lng, label]) => ({p, lat, lng, where:label || p.where})));
+const placeSpots = (extra, places = [...PLACES, ...extra.places]) => places.flatMap(p => (p.noMap ? [] : [...(p.at || []), ...(p.approved ? [] : extra.more[p.name] || [])]).map(([lat, lng, label]) => ({p, lat, lng, where:label || p.where})));
+
+// ---- Find a city or a place --------------------------------------------------
+const NICKNAMES = {nyc:"new york", sf:"san francisco", la:"los angeles", dc:"washington", uk:"london", uae:"united arab emirates", cdmx:"mexico city", korea:"south korea"};
+function findPlace(el, openCard, getMap){
+  const STEP = 8;
+  let extra = null, hits = [], count = STEP, timer;
+  el.innerHTML = `
+    <div class="search-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input type="search" aria-label="Find a city or a restaurant" placeholder="Where are you? Try Hong Kong" autocomplete="off"></div>
+    <div class="near-out" role="status"></div>`;
+  const input = el.querySelector("input"), out = el.querySelector(".near-out");
+  const fold = t => " " + t.normalize("NFD").replace(/[\u0300-\u036f'’]/g, "").replace(/ø/gi, "o").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+  const draw = () => {
+    const typed = input.value.trim(), q = fold(typed).trim();
+    const words = q ? (NICKNAMES[q] || q).split(" ") : [];
+    const has = text => words.every(w => fold(text).includes(" " + w));
+    hits = [];
+    if (words.length && extra) for (const p of [...PLACES, ...extra.places]) {
+      const about = [p.name, p.kind, p.where, p.area || "", ...(p.tags || []).map(tagText)].join(" ");
+      const spots = placeSpots({places:[], more:extra.more}, [p]), there = spots.filter(s => has(about + " " + s.where));
+      if (!has(about) && !there.length && !has(about + " " + (p.blurb || ""))) continue;
+      // Places in the town come first, then names, then a mention in David's notes. Big chains go last in town.
+      const inTown = has([p.where, p.area || ""].join(" ")) || spots.some(s => has(s.where));
+      hits.push({p, spots:there.length ? there : spots, order:(p.closed ? 4 : 0) + (inTown ? 0 : has(about) ? 1 : 2) + (spots.length > 9 ? .3 : p.listed ? .2 : p.future ? .1 : 0)});
+    }
+    hits.sort((a, b) => a.order - b.order);
+    if (hits[0]?.order < 2) hits = hits.filter(h => h.order % 4 < 2); // only use the notes when nothing else matches
+    if (!words.length || !extra) { out.innerHTML = ""; return; }
+    out.innerHTML = !hits.length ? `<p class="near-note">Nothing for “${esc(typed)}” yet. Try a bigger city or the country.</p>` : `
+      <p class="near-note">${hits.length} ${hits.length === 1 ? "place" : "places"} for “${esc(typed)}”</p>
+      <ol class="near-list">${hits.slice(0, count).map(({p, spots}, i) => { const where = spots.length === 1 ? spots[0].where : spots.length < placeSpots(extra, [p]).length ? `${spots.length} locations here` : p.where; return `<li><button type="button" data-i="${i}">${esc(p.name)}</button><b></b><span>${esc(p.kind)}${p.closed ? " · Closed" : ""} · ${esc(where)}</span>${p.closed || p.noMap ? "<i></i>" : `<a href="${mapsLink(p, spots.length === 1 ? where : spots.length < 9 ? p.where : typed)}" target="_blank" rel="noopener" aria-label="${esc(p.name)} on Google Maps">Map ↗</a>`}${p.closed ? "" : `<div class="ltags">${stamp(p)}${listTags(p)}</div>`}</li>`; }).join("")}</ol>
+      ${hits.length > count ? `<button class="btn ghost" type="button" data-more>Show more</button>` : ""}`;
+    out.querySelectorAll("[data-i]").forEach(b => b.onclick = () => openCard(hits[b.dataset.i].p));
+    const more = out.querySelector("[data-more]");
+    if (more) more.onclick = () => { const from = count; count += STEP; draw(); out.querySelector(`[data-i="${from}"]`)?.focus(); };
+  };
+  // The map follows to the places in town
+  const toMap = () => {
+    if (!input.value.trim() || !hits.length) return;
+    const top = hits.filter(h => Math.floor(h.order) === Math.floor(hits[0].order)).flatMap(h => h.spots);
+    const map = getMap();
+    if (map && top.length) map.fit(top);
+  };
+  const search = text => { input.value = text; count = STEP; draw(); };
+  input.addEventListener("input", () => { count = STEP; draw(); clearTimeout(timer); timer = setTimeout(() => { if (el.isConnected) toMap(); }, 500); });
+  return {search, toMap, ready: d => { extra = d; draw(); }};
+}
 
 // ---- Near me ----------------------------------------------------------------
 // The visitor's location stays in their browser: it is only used here to sort the list, and is never saved or sent.
@@ -3395,7 +3505,7 @@ function nearMe(el, shown, openCard, getMap){
   const STEP = 6, FAR = 50;
   let here = null, extra = null, count = STEP, found = [];
   el.innerHTML = `
-    <div class="near-bar"><button class="btn primary" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Near me</span></button><p role="status">See the David approved spots closest to you.</p></div>
+    <div class="near-bar"><button class="btn primary" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Near me</span></button><p role="status">See the spots closest to you.</p></div>
     <div class="near-out"></div>`;
   const btn = el.querySelector("button"), label = btn.querySelector("span"), status = el.querySelector("[role=status]"), out = el.querySelector(".near-out");
   // A chain counts once, at its closest location
@@ -3411,9 +3521,9 @@ function nearMe(el, shown, openCard, getMap){
     const close = found.filter(s => s.mi <= FAR), list = (close.length ? close : found.slice(0, 3)).slice(0, count);
     out.innerHTML = !found.length ? `<p class="near-note">None of these have a spot on the map yet. Try another filter below.</p>` : `
       <h2 tabindex="-1">${close.length ? "Closest to you" : "Nothing close by yet"}</h2>
-      ${close.length ? "" : `<p class="near-note">I don't have a pick within ${FAR} miles of you. These are the nearest.</p>`}
+      ${close.length ? "" : `<p class="near-note">Nothing here is within ${FAR} miles of you. These are the nearest.</p>`}
       ${here.rough ? `<p class="near-note">Your device only gave a rough location, so the distances may be off.</p>` : ""}
-      <ol class="near-list">${list.map((s, i) => `<li><button type="button" data-i="${i}">${esc(s.p.name)}</button><b>${milesText(s.mi)}</b><span>${esc(s.p.kind)} · ${esc(s.where)}</span><a href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(s.p.name + " " + s.where)}" target="_blank" rel="noopener" aria-label="Directions to ${esc(s.p.name)}">Directions ↗</a></li>`).join("")}</ol>
+      <ol class="near-list">${list.map((s, i) => `<li><button type="button" data-i="${i}">${esc(s.p.name)}</button><b>${milesText(s.mi)}</b><span>${esc(s.p.kind)} · ${esc(s.where)}</span><a href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(s.p.name + " " + s.where)}" target="_blank" rel="noopener" aria-label="Directions to ${esc(s.p.name)}">Directions ↗</a><div class="ltags">${stamp(s.p)}${listTags(s.p)}</div></li>`).join("")}</ol>
       ${close.length > count ? `<button class="btn ghost" type="button" data-more>Show more</button>` : ""}`;
     out.querySelectorAll("[data-i]").forEach(b => b.onclick = () => openCard(list[b.dataset.i].p));
     const more = out.querySelector("[data-more]");
@@ -3423,7 +3533,7 @@ function nearMe(el, shown, openCard, getMap){
   const fail = text => { status.textContent = text; };
   const ready = () => { btn.disabled = false; label.textContent = here ? "Update my location" : "Near me"; };
   btn.onclick = () => {
-    if (!navigator.geolocation) return fail("This browser can't share a location. You can still search by town below.");
+    if (!navigator.geolocation) return fail("This browser can't share a location. You can still search by town above.");
     btn.disabled = true; label.textContent = "Finding you…"; status.textContent = "";
     navigator.geolocation.getCurrentPosition(async pos => {
       extra = await loadApproved();
@@ -3436,8 +3546,8 @@ function nearMe(el, shown, openCard, getMap){
     }, e => {
       if (!el.isConnected) return;
       ready();
-      fail(e.code === 1 ? "Location is turned off for this site. Allow it in your browser or phone settings, then try again. You can also search by town below."
-        : "I couldn't find your location. Try again in a moment, or search by town below.");
+      fail(e.code === 1 ? "Location is turned off for this site. Allow it in your browser or phone settings, then try again. You can also search by town above."
+        : "I couldn't find your location. Try again in a moment, or search by town above.");
     }, {enableHighAccuracy:true, timeout:12000, maximumAge:60000});
   };
   return {draw, toMap};
@@ -3466,7 +3576,7 @@ async function placeMap(el, shown, openCard, extra){
   el.innerHTML = `
     <div class="pmap-jump" role="group" aria-label="Move the map">${MAP_VIEWS.map(([n], i) => `<button class="chip" type="button" data-view="${i}">${n}</button>`).join("")}</div>
     <div class="pmap-box"><div class="pmap-view" role="region" aria-label="Map of the places on this page"></div><div class="pmap-hint" aria-hidden="true">Use two fingers to move the map</div></div>
-    <p class="pmap-note"><span class="pmap-key"></span>Open &nbsp; <span class="pmap-key shut"></span>Closed, still missed${[...PLACES, ...extra.places].some(p => p.future) ? ` &nbsp; <span class="pmap-key future"></span>Future David approved` : ""}${everywhere.length ? `<br>No dot, because it's a chain with spots all over: ${everywhere.map(p => esc(p.name)).join(", ")}.` : ""}</p>`;
+    <p class="pmap-note"><span class="pmap-key"></span>Open &nbsp; <span class="pmap-key shut"></span>Closed, still missed${[...PLACES, ...extra.places].some(p => p.future) ? ` &nbsp; <span class="pmap-key future"></span>Future David approved` : ""}${extra.places.some(p => p.listed) ? ` &nbsp; <span class="pmap-key listed"></span>From a best restaurants list` : ""}${everywhere.length ? `<br>No dot, because it's a chain with spots all over: ${everywhere.map(p => esc(p.name)).join(", ")}.` : ""}</p>`;
   const touch = matchMedia("(pointer: coarse)").matches;
   const map = L.map(el.querySelector(".pmap-view"), {zoomSnap:.25, minZoom:.5, maxZoom:16, dragging:!touch, scrollWheelZoom:false, maxBounds:[[-75,-250],[84,210]], maxBoundsViscosity:.8});
   map.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>').addAttribution('© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, <a href="https://overturemaps.org">Overture</a>');
@@ -3514,7 +3624,7 @@ async function placeMap(el, shown, openCard, extra){
   const icon = (cls, size, html = "") => L.divIcon({className:"pdot " + cls, iconSize:[size,size], html:`<i>${html}</i>`});
   const popup = s => {
     const d = document.createElement("div"), art = s.p.approved && !s.p.photos?.length;
-    d.innerHTML = `${art ? approvedArt(s.p) : `${s.p.photos?.length ? `<img src="${esc(s.p.photos[0])}" alt="">` : ""}<b>${esc(s.p.name)}</b>`}<span>${esc(s.p.kind)}${s.p.closed ? " · Closed" : ""} · ${esc(s.where)}</span>${s.p.future ? `<p>${FUTURE_LINE}</p>` : ""}${s.p.approved && s.p.blurb ? `<p>${esc(s.p.blurb)}</p>` : ""}<a href="#provisions" data-card>${s.p.approved ? "Find it in the list ↓" : "What I think of it ↓"}</a>${s.p.approved ? ` &nbsp; <a href="${mapsLink(s.p, s.where)}" target="_blank" rel="noopener">Map ↗</a>` : ""}`;
+    d.innerHTML = `${art ? approvedArt(s.p) : `${s.p.photos?.length ? `<img src="${esc(s.p.photos[0])}" alt="">` : ""}<b>${esc(s.p.name)}</b>`}<span>${esc(s.p.kind)}${s.p.closed ? " · Closed" : ""} · ${esc(s.where)}</span>${s.p.future ? `<p>${FUTURE_LINE}</p>` : s.p.listed ? `<p>${LISTED_LINE}</p>` : ""}${art ? "" : listTags(s.p)}${s.p.approved && s.p.blurb ? `<p>${esc(s.p.blurb)}</p>` : ""}<a href="#provisions" data-card>${s.p.approved ? "Find it in the list ↓" : "What I think of it ↓"}</a>${s.p.approved ? ` &nbsp; <a href="${mapsLink(s.p, s.where)}" target="_blank" rel="noopener">Map ↗</a>` : ""}`;
     d.querySelector("[data-card]").onclick = e => { e.preventDefault(); map.closePopup(); openCard(s.p); };
     return d;
   };
@@ -3544,11 +3654,11 @@ async function placeMap(el, shown, openCard, extra){
   const mark = q => {
     if (q.list.length === 1) {
       const s = q.list[0];
-      return L.marker(s.at, {icon:icon(s.p.closed ? "shut" : s.p.future ? "future" : "", 40), title:s.p.name, alt:`${s.p.name}, ${s.where}`}).bindPopup(() => popup(s), {minWidth:210, maxWidth:210, autoPanPadding:[16,16]});
+      return L.marker(s.at, {icon:icon(s.p.closed ? "shut" : s.p.future ? "future" : s.p.listed ? "listed" : "", 40), title:s.p.name, alt:`${s.p.name}, ${s.where}`}).bindPopup(() => popup(s), {minWidth:210, maxWidth:210, autoPanPadding:[16,16]});
     }
     const b = L.latLngBounds(q.list.map(s => s.at)), names = [...new Set(q.list.map(s => s.p.name))];
     const name = `${q.list.length} places: ${names.slice(0, 6).join(", ")}${names.length > 6 ? " and more" : ""}`;
-    const m = L.marker(b.getCenter(), {icon:icon("many" + (q.list.length > 99 ? " lots" : ""), 44, q.list.length), title:name, alt:name, zIndexOffset:500});
+    const m = L.marker(b.getCenter(), {icon:icon("many" + (q.list.length > 99 ? " lots" : "") + (q.list.every(s => s.p.listed) ? " listed" : ""), 44, q.list.length), title:name, alt:name, zIndexOffset:500});
     if (map.getZoom() >= 16) return m.bindPopup(() => listPopup(q), {minWidth:210, maxWidth:210, autoPanPadding:[16,16]});
     return m.on("click", () => map.flyToBounds(b, {padding:[60,60], maxZoom:16, duration:.7}));
   };
@@ -3599,7 +3709,8 @@ async function placeMap(el, shown, openCard, extra){
     me = L.marker(at, {icon:icon("me", 40), interactive:false, keyboard:false, zIndexOffset:1000}).addTo(map);
     map.flyToBounds(L.latLngBounds([at, ...closest]), {padding:[50,50], maxZoom:15, duration:.8});
   };
-  return {draw: () => { map.closePopup(); drawDots(); drawLabels(); }, here, map};
+  const fit = list => { map.closePopup(); map.flyToBounds(L.latLngBounds(list.map(s => [s.lat, s.lng])), {padding:[50,50], maxZoom:14, duration:.8}); };
+  return {draw: () => { map.closePopup(); drawDots(); drawLabels(); }, here, fit, map};
 }
 
 function renderHome(){

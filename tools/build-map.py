@@ -6,7 +6,7 @@ Run it only when a new place is in a city that has no roads drawn yet:
     pip install pyarrow fsspec aiohttp requests shapely
     python3 tools/build-map.py
 
-It reads every `at:` in index.html, then pulls coastlines and main roads around those
+It reads every `at:` in index.html and map/lists.json, then pulls coastlines and main roads around those
 points from Overture Maps (OpenStreetMap data, ODbL) and the rest of the world from
 Natural Earth (public domain).
 """
@@ -85,6 +85,7 @@ def lines(gs, tol, k):
 def main():
     src = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
     pts = [p for a in re.findall(r"^  at:(\[\[.*\]\]),$", src, re.M) for p in json.loads(a)]
+    pts += [a for p in json.load(open(os.path.join(ROOT, "map", "lists.json"), encoding="utf-8"))["places"] for a in p["at"]]
     near, far = (unary_union([grow(p, d) for p in pts]) for d in (NEAR, FAR))
     # Metro boxes: join overlapping ones into rectangles
     boxes = list(getattr(far, "geoms", [far]))
