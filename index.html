@@ -3618,7 +3618,9 @@ function findPlace(el, openCard, getMap){
     hits = [];
     if (words.length && extra) for (const p of [...PLACES, ...extra.places]) {
       const about = [p.name, p.kind, p.where, p.area || "", ...(p.tags || []).map(tagText)].join(" ");
-      const spots = placeSpots({places:[], more:extra.more}, [p]), there = spots.filter(s => has(about + " " + s.where));
+      const spots = placeSpots({places:[], more:extra.more}, [p]), local = spots.filter(s => has(s.where));
+      // A place in several cities shows only its spots in the one asked for
+      const there = local.length ? local : spots.filter(s => has(about + " " + s.where));
       if (!has(about) && !there.length && !has(about + " " + (p.blurb || ""))) continue;
       // Places in the town come first, then names, then a mention in David's notes. Big chains go last in town.
       const inTown = has([p.where, p.area || ""].join(" ")) || spots.some(s => has(s.where));
@@ -3640,7 +3642,11 @@ function findPlace(el, openCard, getMap){
     if (!input.value.trim() || !hits.length) return;
     const top = hits.filter(h => Math.floor(h.order) === Math.floor(hits[0].order)).flatMap(h => h.spots);
     const map = getMap();
-    if (map && top.length) map.fit(top);
+    if (!map || !top.length) return;
+    // A place with spots in other cities shouldn't zoom the map out: when most spots are in one area, show that area
+    const middle = k => top.map(s => s[k]).sort((a, b) => a - b)[top.length >> 1], lat = middle("lat"), lng = middle("lng");
+    const close = top.filter(s => Math.abs(s.lat - lat) < 1 && Math.abs(s.lng - lng) < 1.2);
+    map.fit(close.length > top.length / 2 ? close : top);
   };
   const search = text => { input.value = text; count = STEP; draw(); };
   input.addEventListener("input", () => { count = STEP; draw(); clearTimeout(timer); timer = setTimeout(() => { if (el.isConnected) toMap(); }, 500); });
