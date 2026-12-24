@@ -401,13 +401,14 @@ footer p{margin:0}
 .pmap .leaflet-popup-content b{display:block;font:600 1.1rem/1.2 var(--font-display)}
 .pmap .leaflet-popup-content span{display:block;color:var(--muted);font-size:.84rem;margin:3px 0 4px}
 .pmap .leaflet-popup-content .dart{margin-bottom:8px}
+.pmap .dart svg{z-index:auto} /* Leaflet lifts every svg on the map, which put the artwork over the X */
 .pmap .leaflet-popup-content .dart b,.pmap .leaflet-popup-content .dart span:not(.stamp){margin:0;color:var(--ink)}
 .pmap .leaflet-popup-content .dart .stamp{display:inline-flex;margin:5px 0 0;color:#141003;font-size:.74rem}
 .pmap .leaflet-popup-content .dart .stamp.future{color:var(--pop)}
 .pmap .leaflet-popup-content p{margin:4px 0}
 .pmap .leaflet-popup-content ul{margin:6px 0 0;padding:0;list-style:none;max-height:180px;overflow:auto}
 .pmap .leaflet-popup-content a{display:inline-block;padding:6px 0;color:var(--sky);font-weight:600}
-.pmap .leaflet-container a.leaflet-popup-close-button{width:32px;height:32px;line-height:32px;border-radius:50%;background:rgba(11,16,40,.75);color:var(--ink);top:6px;right:6px}
+.pmap .leaflet-container a.leaflet-popup-close-button{z-index:2;width:32px;height:32px;line-height:32px;border-radius:50%;background:rgba(11,16,40,.75);color:var(--ink);top:6px;right:6px}
 .place{scroll-margin-top:90px}
 /* "David approved" places: a drawn tile stands in until there's a photo */
 .dart{position:relative;display:grid;align-content:end;gap:2px;min-height:124px;padding:52px 14px 12px;border-radius:12px;overflow:hidden;background:linear-gradient(155deg,#10173A 0%,#27357C 62%,#6B57B8 100%);color:var(--ink)}
@@ -2366,7 +2367,7 @@ const PLACES = [
   at:[[36.12654,-115.20987]],
   blurb:"My favorite Japanese restaurant I've ever been to in my life. Edomae sushi, one piece at a time, across the counter. It's very expensive and it's amazing. Call them for a reservation. I can't recommend it enough.",
   order:"",
-  site:"",
+  site:"https://kabutolv.com",
   photos:["img/places/kabuto-01.jpg"]
 },
 {
@@ -2376,7 +2377,7 @@ const PLACES = [
   at:[[37.79308,-122.39219]],
   blurb:"Highly approved. Iconic, with a Michelin star, and one of the better restaurants I've ever been to. The potato is incredible: they told me one person on staff comes in just to make it. It was the best potato dish I'd ever had in my life, until we made our thousand-layer potatoes. I can't recommend it enough. The lobster roll and the frog legs are absolutely incredible, too. Save room for the ice cream at the end of the meal. It's so good that Bronwyn and I each got our own.",
   order:"The Angler potato, then the ice cream",
-  site:"https://anglersf.com",
+  site:"https://www.anglerrestaurants.com",
   recipe:"thousand-layer-potatoes",
   photos:["img/places/angler-01.jpg","img/places/angler-04.jpg","img/places/angler-02.jpg","img/places/angler-03.jpg","img/places/angler-05.jpg","img/places/angler-06.jpg","img/places/angler-07.jpg"]
 },
@@ -2404,7 +2405,7 @@ const PLACES = [
 {
   name:"Swan Oyster Depot", kind:"Restaurant", where:"Polk Street, San Francisco",
   address:"1517 Polk St, San Francisco",
-  price:2,
+  price:4,
   at:[[37.79088,-122.42093]],
   blurb:"An iconic San Francisco raw seafood bar, and it's ridiculously good. I absolutely love it and can't say enough good things about it. The line is long, and it's worth it.",
   order:"",
@@ -2424,11 +2425,11 @@ const PLACES = [
 {
   name:"Seoul Garden", kind:"Restaurant", where:"Japantown, San Francisco",
   address:"1655 Post St, San Francisco",
-  price:3,
+  price:2,
   at:[[37.78537,-122.42912]],
   blurb:"The first Korean barbecue I ever had, back around 2001 when we'd just moved to San Francisco. My friend Joeri, who knew Korea, kept bringing me here, and it's where I drank my first Hite. I've had better Korean barbecue since, in Seoul and at Cote in New York, the best I've ever had. But this place has a special spot in my heart.",
   order:"",
-  site:"http://www.seoulgardenbbq.com",
+  site:"http://www.seoulgardensf.com",
   photos:["img/places/seoul-garden-01.jpg"],
   see:"Cote"
 },
@@ -2465,7 +2466,7 @@ const PLACES = [
   at:[[1.28331,103.85857,"Marina Bay Sands, Singapore"]],
   blurb:"I approve of all Din Tai Fungs too. It's amazing, especially when there's no line. This is the one at Marina Bay Sands in Singapore, in November 2019. No line at all, so I went right in and ate. Most of them get way too packed, and it's usually expensive, but you know you're going to have a good meal. Some of the places doing their own version are just as good or even better, and easier to enjoy.",
   order:"",
-  site:"http://dintaifungusa.com",
+  site:"https://dtf.com/en-us/locations",
   photos:["img/places/din-tai-fung-01.jpg"]
 },
 {
@@ -2522,7 +2523,7 @@ const PLACES = [
   at:[[37.76974,-122.4035]],
   blurb:"On my wish list. This is the butcher shop next door to Niku Steakhouse, and the Wagyu looks incredible. I've never bought anything from them, because I only found out about them after I moved away from San Francisco, and as far as I know they don't ship. If you live nearby, go look at that case.",
   order:"",
-  site:"https://niku-butcher-shop.squarespace.com",
+  site:"https://www.nikubutchershop.com",
   photos:["img/places/niku-butcher-01.jpg","img/places/niku-butcher-03.jpg","img/places/niku-butcher-04.jpg","img/places/niku-butcher-05.jpg","img/places/niku-butcher-02.jpg"]
 },
 {
@@ -2545,7 +2546,7 @@ const PLACES = [
 {
   name:"Vaca", kind:"Restaurant", where:"Costa Mesa",
   address:"695 Town Center Dr, Costa Mesa",
-  price:3,
+  price:4,
   at:[[33.69225,-117.88428]],
   blurb:"A Spanish restaurant right near the mall. It's delicious, and highly recommended. We just fill up on the tapas and love all of them. The patatas bravas are pretty spicy, and the sauce is awesome. It used to be open for lunch, but now it's usually only dinner. I wish they'd bring regular lunch back.",
   order:"",
@@ -2565,6 +2566,7 @@ const PLACES = [
 {
   name:"Chili", kind:"Restaurant", where:"E 37th St, New York",
   address:"13 E 37th St, New York",
+  price:2,
   at:[[40.75004,-73.98214]],
   blurb:"Not Chili's, the chain. This is Chili, a Chinese restaurant in New York City, and it's so good. I've been there a bunch of times and taken a lot of colleagues. That's me with my colleague Mark. The soup dumplings are amazing, and the beef roll is one of my favorite Asian dishes ever. I order more than one every time I go. A+ Chinese restaurant.",
   order:"The beef roll and the soup dumplings",
@@ -2574,7 +2576,7 @@ const PLACES = [
 {
   name:"Balthazar", kind:"Restaurant", where:"SoHo, New York",
   address:"80 Spring St, New York",
-  price:3,
+  price:4,
   at:[[40.72262,-73.99826]],
   blurb:"Iconic, and through the roof on vibe. The steak tartare is incredible. I've had a bunch of the rest of the menu, and it's just okay. But going to the bar for a couple of drinks and a steak tartare is a magical start to your night. For that, it's a 10 out of 10. That's me with my colleague Bree, on an incredible night there.",
   order:"A drink and the steak tartare at the bar",
@@ -2614,7 +2616,7 @@ const PLACES = [
 {
   name:"Una Pizza Napoletana", kind:"Pizzeria", where:"Orchard Street, New York City",
   address:"175 Orchard St, New York",
-  price:2,
+  price:3,
   at:[[40.72173,-73.98859]],
   blurb:"My favorite pizza place in New York, for sure. So good, absolutely delicious. It's one of my favorite pizza restaurants of all time, maybe the favorite, next to Capo's in North Beach. It's straight-up Neapolitan, and the desserts are insane, just as amazing as the pizza. I went to test it out first, and then we held an event there. It's only open Thursday through Saturday and reservations go really fast, so be ready when they open two weeks ahead.",
   order:"",
@@ -2624,7 +2626,7 @@ const PLACES = [
 {
   name:"Gramercy Tavern", kind:"Restaurant", where:"East 20th Street, New York City",
   address:"42 E 20th St, New York",
-  price:3,
+  price:4,
   at:[[40.73843,-73.98848]],
   blurb:"Iconic, and so good. A+. It's really two places: the tavern in the bar area up front, and the Michelin-starred dining room in the back. I've eaten in both and love both. The food is American, and they've been at it for a really long time. It's definitely pricey, so think of it as a celebration restaurant. The photo is the private room in the back, which you can rent. I've done events there.",
   order:"",
@@ -2634,7 +2636,7 @@ const PLACES = [
 {
   name:"Shukette", kind:"Restaurant", where:"Chelsea, New York City",
   address:"230 9th Ave, New York",
-  price:2,
+  price:3,
   at:[[40.74724,-74.00060]],
   blurb:"I loved it. Maybe not quite as good as the hype, but delicious. We sat at the bar and got to watch them cook, so the whole experience was super cool. It's super popular, really expensive and packed, so reservations are a must.",
   order:"Seats at the bar",
@@ -2654,7 +2656,7 @@ const PLACES = [
 {
   name:"Cote", kind:"Restaurant", where:"Flatiron, New York City",
   address:"16 W 22nd St, New York",
-  price:3,
+  price:4,
   at:[[40.7413,-73.99126]],
   blurb:"Absolutely delicious, and the best Korean barbecue I've ever had. It's billed as America's only Michelin-starred Korean steakhouse. They all recommended the sirloin, and it was incredibly good. I added a Wagyu course, too. The kimchi and all the banchan were absolutely insane, and the bean paste was the best I've ever had. It was addicting, so I kept getting more of it. I've done events there, too, and I could talk about Cote for hours. Can't wait to go back.",
   order:"The sirloin, and extra bean paste",
@@ -2668,7 +2670,7 @@ const PLACES = [
   at:[[33.42906,-117.6153]],
   blurb:"A burrito place in San Clemente that's absolutely delicious. The shrimp burrito is by far the best. It's so good that next time I'm just getting the shrimp, two or three of them. The birria was pretty good, too.",
   order:"The shrimp burrito",
-  site:"https://oldtownsanclemente.com/losdejuarezburritos",
+  site:"https://losdejuarez.com",
   photos:["img/places/los-de-juarez-01.jpg"]
 },
 {
@@ -2684,6 +2686,7 @@ const PLACES = [
 },
 {
   name:"Sei Pizza Bar", kind:"Pizzeria", where:"Pico Boulevard, Los Angeles",
+  address:"8781 W Pico Blvd, Los Angeles",
   price:2,
   at:[[34.05490,-118.38352]],
   blurb:"Awesome, delicious and super creative. It's on par with Una Pizza Napoletana, and I can't say enough good things about it. It's Japanese-style Neapolitan pizza, and it's hard to get into, but they do takeout. I got mine to go and ate it in the car right away, which is how to do it: eat it quickly. This is the original Pizzeria Sei, under its new name. They have a second spot in Palms.",
@@ -2730,7 +2733,7 @@ const PLACES = [
   at:[[32.69989,-117.14487]],
   blurb:"So good, so delicious. They're awesome. Really old school and homey, and iconic. It's not the best Mexican food I've ever had, but it is good. The lines are very, very long, and it was cash only when I went. They've been at it in Barrio Logan since 1933. My photo is from before they moved to their new spot on National Avenue in 2026.",
   order:"",
-  site:"",
+  site:"http://lascuatromilpas.online",
   photos:["img/places/las-cuatro-milpas-01.jpg"]
 },
 {
@@ -2767,7 +2770,7 @@ const PLACES = [
 {
   name:"Limón", kind:"Restaurant", where:"Downtown Mountain View",
   address:"800 California St, Mountain View",
-  price:2,
+  price:3,
   at:[[37.39161,-122.08069]],
   blurb:"Awesome, super good Peruvian food from a mini chain in the Bay Area, and all of them are fantastic. The lomo saltado is delicious, the roast chicken is incredible, and I'd eat their yellow ají sauce on anything. I've gone with groups and just with Bronwyn for a date, and it's good takeout too. My photo is from a dinner with my colleagues, and really that one was just about enjoying life with them.",
   order:"The ají sauce",
@@ -2804,7 +2807,7 @@ const PLACES = [
 {
   name:"Bar Bodega Can Ros", kind:"Restaurant", where:"Roger de Flor, Barcelona",
   address:"Carrer de Roger de Flor 303, Barcelona",
-  price:2,
+  price:1,
   at:[[41.40507,2.16409]],
   blurb:"I've been here a bunch of times. I fly in on a Sunday, get into town in the morning, and just want to walk around Barcelona and find some tapas somewhere. You walk in here and it's only locals, everybody's speaking Spanish, and there are no tourists anywhere except for me. They bring out little plates, and it's just an awesome little place. Highly recommended. Makes me miss Barcelona.",
   order:"",
@@ -2913,7 +2916,7 @@ const PLACES = [
   at:[[33.46574,-117.69176]],
   blurb:"A super underrated, incredible pizza place. A lot of people around here view Truly Pizza as the best in the area. I'm telling you, aPizza Doho is not that far behind. So good.",
   order:"",
-  site:"https://toast.app/r/apizzadoho/order",
+  site:"https://apizzadoho.com",
   photos:["img/places/apizza-doho-01.jpg"]
 },
 {
@@ -3000,7 +3003,7 @@ const PLACES = [
   at:[[33.45952,-117.65277]],
   blurb:"Really popular with kids. They absolutely love it. I don't think the donuts are amazing, but they're good.",
   order:"",
-  site:"http://rosecafesanclemente.com",
+  site:"",
   photos:["img/places/rose-donuts-01.jpg"]
 },
 {
@@ -3043,7 +3046,7 @@ const PLACES = [
 {
   name:"State Bird Provisions", kind:"Restaurant", where:"Fillmore, San Francisco",
   address:"1529 Fillmore St, San Francisco",
-  price:3,
+  price:4,
   at:[[37.78365,-122.43298]],
   blurb:"My favorite restaurant in the world. If I could eat anywhere for my birthday, it would be here. Girl & the Goat is right up there with it. Exactly my kind of restaurant: rustic, bold and full of great vibes, with none of the stuffiness. Hard to book, worth it. Their cookbook is on my shelf.",
   order:"",
@@ -3053,7 +3056,7 @@ const PLACES = [
 {
   name:"Bestia", kind:"Restaurant", where:"Arts District, Los Angeles",
   address:"2121 E 7th Pl, Los Angeles",
-  price:3,
+  price:4,
   at:[[34.03367,-118.22921]],
   blurb:"A really, really awesome upscale Italian restaurant, and hard to get into. Everything is really good. It's open late and gets busier as the night goes on. It's another favorite whose cookbook I own and cook from. Big flavors, loud room, a great night out.",
   order:"",
@@ -3426,6 +3429,7 @@ function renderTable(){
 //
 // map/lists.json has the "best restaurants" lists, so anyone can look up a city David hasn't been to:
 //   lists:  {name, url, ranked, years:{"2026":["The Chairman, Hong Kong", ...]}} with places as "name, where", best first if ranked
+//           for a list with ties or gaps, write the rank too: [4, "Confine, Milan"]
 //   places: the ones without a card or an approved.json entry, in the same shape as above
 // A new year goes in as another entry in `years`, and a new list as another entry in `lists`. The tags build themselves,
 // on every kind of card. A place that is only in lists.json gets the list tag and no David approved badge.
@@ -3438,17 +3442,17 @@ const loadApproved = () => approvedReady ||= Promise.all([getPlaces("approved"),
     for (const p of l.places) if (!known.has(key(p))) { p.listed = !p.future; known.set(key(p), p); d.places.push(p); }
     d.places.forEach(p => p.approved = true);
     PLACES.forEach(p => delete p.tags);
-    for (const list of l.lists) for (const [year, names] of Object.entries(list.years).sort((a, b) => b[0] - a[0])) names.forEach((n, i) => {
-      const p = known.get(n);
+    for (const list of l.lists) for (const [year, names] of Object.entries(list.years).sort((a, b) => b[0] - a[0])) names.forEach((entry, i) => {
+      const [rank, n] = Array.isArray(entry) ? entry : [i + 1, entry], p = known.get(n);
       if (!p) return console.warn(`${list.name} ${year}: no place called "${n}"`);
       const tag = (p.tags ||= []).find(t => t.name === list.name) || p.tags[p.tags.push({name:list.name, years:[]}) - 1];
-      tag.years.push([year, list.ranked ? i + 1 : 0]);
+      tag.years.push([year, list.ranked ? rank : 0]);
     });
     return {...d, lists:l.lists};
   })
   .catch(e => { approvedReady = null; console.error("Approved places did not load", e); return {places:[], more:{}, lists:[]}; });
 // "World's 50 Best 2026 · #6", or with more years "World's 50 Best · 2027 #4, 2026 #6"
-const tagText = t => t.years.length === 1 ? `${t.name} ${t.years[0][0]}${t.years[0][1] ? ` ·\u00a0#${t.years[0][1]}` : ""}` : `${t.name} · ${t.years.map(([y, n]) => y + (n ? ` #${n}` : "")).join(", ")}`;
+const tagText = t => t.years.length === 1 ? `${t.name} ${t.years[0][0]}${t.years[0][1] ? ` ·\u00a0#${t.years[0][1]}` : ""}` : `${t.name} · ${t.years.map(([y, n]) => y + (n ? `\u00a0#${n}` : "")).join(", ")}`;
 const listTags = p => (p.tags || []).map(t => `<span class="ltag">${esc(tagText(t))}</span>`).join(" ");
 const FOOD_ICONS = {
   fork:"M7 3v7a2 2 0 0 0 4 0V3M9 3v18M17 21V3c-2.5 1.5-3.5 5-3.5 8.5H17",
@@ -3495,10 +3499,11 @@ const placeSlug = p => p.name.normalize("NFD").replace(/[\u0300-\u036f'’]/g, "
 const PLURAL = {Bakery:"Bakeries", "Butcher shop":"Butcher shops"};
 // Areas outside the U.S., for the headings in the list. Any area not named here goes under United States.
 const REGIONS = {
-  Europe:["Austria","Barcelona","Belgium","Canary Islands","Denmark","France","Germany","Italy","London","Monaco","Paris","Portugal","Slovenia","Spain","Sweden","Switzerland"],
-  Asia:["China","Hong Kong","India","Japan","Macau","Singapore","South Korea","Thailand"],
-  "Mexico and South America":["Argentina","Brazil","Chile","Colombia","Ecuador","Mexico","Peru"],
-  "Middle East, Africa and Australia":["Australia","Egypt","South Africa","Turkey","United Arab Emirates"]
+  Europe:["Austria","Barcelona","Belgium","Canary Islands","Croatia","Denmark","England","France","Germany","Ireland","Italy","London","Monaco","Netherlands","North Macedonia","Paris","Poland","Portugal","Slovakia","Slovenia","Spain","Sweden","Switzerland"],
+  Asia:["China","Hong Kong","India","Japan","Macau","Philippines","Singapore","South Korea","Thailand","Vietnam"],
+  Canada:["Canada"],
+  "Mexico, Central and South America":["Argentina","Bolivia","Brazil","Chile","Colombia","Costa Rica","Ecuador","El Salvador","Mexico","Peru","Uruguay","Venezuela"],
+  "Middle East, Africa and Oceania":["Australia","Egypt","Morocco","New Zealand","Senegal","South Africa","Turkey","United Arab Emirates"]
 };
 const regionOf = area => Object.keys(REGIONS).find(r => REGIONS[r].includes(area)) || "United States";
 function renderPlaces(slug){
@@ -3510,7 +3515,7 @@ function renderPlaces(slug){
   <section class="wrap hero">
     <h1>Moonlight Provisions</h1>
     <p class="sub">Other people's light.</p>
-    <p>The bakeries and restaurants I can't stop talking about, the places I'd send a friend to, from the Bay Area where I lived for 20 years to Southern California where I live now. Going somewhere I haven't been? I've added the best restaurant lists too, tagged so you know where each one came from.</p>
+    <p>The bakeries and restaurants I can't stop talking about, the places I'd send a friend to, from the Bay Area where I lived for 20 years to Southern California where I live now. Going somewhere I haven't been? I've added the best restaurant lists too, tagged so you know where each one came from. I'm a big fan of Eater's, and I trust them completely.</p>
   </section>
   <section class="wrap sec-body">
     <div class="find" id="find"></div>
