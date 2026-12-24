@@ -26,6 +26,7 @@
   --blue:#5B8CFF;
   --violet:#A98BFF;      /* soft purple */
   --lav:#D6CCFF;
+  --gold:#F0B03F;        /* James Beard winners */
   --pop:#FFE11A;         /* David approved badges and dots only */
   --crust:#F2B66D;       /* pizza tag only */
   --font-display:"Fraunces", Georgia, "Times New Roman", serif;
@@ -423,6 +424,8 @@ footer p{margin:0}
 /* Which list a place came from, such as World's 50 Best 2026 · #6 */
 .ltag{position:relative;display:inline-block;width:fit-content;max-width:100%;padding:4px 10px;border:1px solid var(--sky);border-radius:8px;background:rgba(9,13,33,.78);color:var(--sky);font:600 .78rem/1.3 var(--font-body);text-shadow:none}
 .dart .ltag{margin-top:5px}
+.ltag small{display:block;font-weight:500;font-size:.72rem;opacity:.9}
+.ltag.won,.near-list .ltag.won,.pmap .leaflet-popup-content .ltag.won,.pmap .leaflet-popup-content .dart .ltag.won{border-color:var(--gold);background:var(--gold);color:#1B1203}
 .ltags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
 .dart.listed{background:var(--card-2)}
 .dart.listed .sky{opacity:.35}
@@ -3443,17 +3446,21 @@ const loadApproved = () => approvedReady ||= Promise.all([getPlaces("approved"),
     d.places.forEach(p => p.approved = true);
     PLACES.forEach(p => delete p.tags);
     for (const list of l.lists) for (const [year, names] of Object.entries(list.years).sort((a, b) => b[0] - a[0])) names.forEach((entry, i) => {
-      const [rank, n] = Array.isArray(entry) ? entry : [i + 1, entry], p = known.get(n);
+      const [rank, n] = Array.isArray(entry) ? entry : [i + 1, typeof entry === "string" ? entry : entry.at], p = known.get(n);
       if (!p) return console.warn(`${list.name} ${year}: no place called "${n}"`);
       const tag = (p.tags ||= []).find(t => t.name === list.name) || p.tags[p.tags.push({name:list.name, years:[]}) - 1];
       tag.years.push([year, list.ranked ? rank : 0]);
+      if (entry.award) (tag.awards ||= []).push({...entry, year});
     });
     return {...d, lists:l.lists};
   })
   .catch(e => { approvedReady = null; console.error("Approved places did not load", e); return {places:[], more:{}, lists:[]}; });
 // "World's 50 Best 2026 · #6", or with more years "World's 50 Best · 2027 #4, 2026 #6"
-const tagText = t => t.years.length === 1 ? `${t.name}${/\d$/.test(t.name) ? " ·" : ""} ${t.years[0][0]}${t.years[0][1] ? ` ·\u00a0#${t.years[0][1]}` : ""}` : `${t.name} · ${t.years.map(([y, n]) => y + (n ? `\u00a0#${n}` : "")).join(", ")}`;
-const listTags = p => (p.tags || []).map(t => `<span class="ltag">${esc(tagText(t))}</span>`).join(" ");
+// An award says if the place won: "James Beard Winner 2026" and, under it, "Best Chef: Texas · Evelyn Garcia and Henry Lu"
+const awardText = (t, a) => [`${t.name} ${a.won ? "Winner" : "Nominee"} ${a.year}`, a.award + (a.who ? " · " + a.who : "")];
+const tagText = t => t.awards ? t.awards.map(a => awardText(t, a).join(" · ")).join(" ") : t.years.length === 1 ? `${t.name}${/\d$/.test(t.name) ? " ·" : ""} ${t.years[0][0]}${t.years[0][1] ? ` ·\u00a0#${t.years[0][1]}` : ""}` : `${t.name} · ${t.years.map(([y, n]) => y + (n ? `\u00a0#${n}` : "")).join(", ")}`;
+const hasWon = p => p.tags?.some(t => t.awards?.some(a => a.won));
+const listTags = p => (p.tags || []).flatMap(t => t.awards ? t.awards.map(a => { const [top, line] = awardText(t, a); return `<span class="ltag award${a.won ? " won" : ""}">${esc(top)}<small>${esc(line)}</small></span>`; }) : `<span class="ltag">${esc(tagText(t))}</span>`).join(" ");
 const FOOD_ICONS = {
   fork:"M7 3v7a2 2 0 0 0 4 0V3M9 3v18M17 21V3c-2.5 1.5-3.5 5-3.5 8.5H17",
   pizza:"M3.5 7.5C8.5 4 15.5 4 20.5 7.5L12 21zM5 9.8c4.5-2.8 9.5-2.8 14 0M10 12.5h.01M14 12h.01M12 16h.01",
@@ -3509,7 +3516,7 @@ const regionOf = area => Object.keys(REGIONS).find(r => REGIONS[r].includes(area
 function renderPlaces(slug){
   if (slug) placeFilter = placeSource = "All";
   document.title = "Moonlight Provisions · " + SITE;
-  const fromSource = p => placeSource === "All" || (placeSource === "approved" ? !p.future && !p.listed : placeSource === "future" ? p.future : p.tags?.some(t => t.name === placeSource));
+  const fromSource = p => placeSource === "All" || (placeSource === "approved" ? !p.future && !p.listed : placeSource === "future" ? p.future : placeSource === "winners" ? hasWon(p) : p.tags?.some(t => t.name === placeSource));
   const shown = p => (placeFilter === "All" || p.kind === placeFilter) && fromSource(p);
   app.innerHTML = `
   <section class="wrap hero">
@@ -3583,7 +3590,7 @@ function renderPlaces(slug){
         <div class="areas"></div>`;
       if (extra.lists.length) {
         sources.hidden = false;
-        sources.innerHTML = [["All", "Everything"], ["approved", "David approved"], ["future", "Future David approved"], ...extra.lists.map(l => [l.name, l.name])]
+        sources.innerHTML = [["All", "Everything"], ["approved", "David approved"], ["future", "Future David approved"], ...extra.lists.flatMap(l => l.name === "James Beard" ? [["winners", "James Beard winners"], [l.name, "James Beard, all"]] : [[l.name, l.name]])]
           .map(([id, text]) => `<button class="chip" type="button" aria-pressed="${id === placeSource}" data-source="${esc(id)}">${esc(text)}</button>`).join("");
         if (placeSource !== "All" || PLACES.some(p => p.tags)) show(placeFilter);
       }
