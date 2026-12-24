@@ -401,13 +401,14 @@ footer p{margin:0}
 .pmap .leaflet-popup-content b{display:block;font:600 1.1rem/1.2 var(--font-display)}
 .pmap .leaflet-popup-content span{display:block;color:var(--muted);font-size:.84rem;margin:3px 0 4px}
 .pmap .leaflet-popup-content .dart{margin-bottom:8px}
+.pmap .dart svg{z-index:auto} /* Leaflet lifts every svg on the map, which put the artwork over the X */
 .pmap .leaflet-popup-content .dart b,.pmap .leaflet-popup-content .dart span:not(.stamp){margin:0;color:var(--ink)}
 .pmap .leaflet-popup-content .dart .stamp{display:inline-flex;margin:5px 0 0;color:#141003;font-size:.74rem}
 .pmap .leaflet-popup-content .dart .stamp.future{color:var(--pop)}
 .pmap .leaflet-popup-content p{margin:4px 0}
 .pmap .leaflet-popup-content ul{margin:6px 0 0;padding:0;list-style:none;max-height:180px;overflow:auto}
 .pmap .leaflet-popup-content a{display:inline-block;padding:6px 0;color:var(--sky);font-weight:600}
-.pmap .leaflet-container a.leaflet-popup-close-button{width:32px;height:32px;line-height:32px;border-radius:50%;background:rgba(11,16,40,.75);color:var(--ink);top:6px;right:6px}
+.pmap .leaflet-container a.leaflet-popup-close-button{z-index:2;width:32px;height:32px;line-height:32px;border-radius:50%;background:rgba(11,16,40,.75);color:var(--ink);top:6px;right:6px}
 .place{scroll-margin-top:90px}
 /* "David approved" places: a drawn tile stands in until there's a photo */
 .dart{position:relative;display:grid;align-content:end;gap:2px;min-height:124px;padding:52px 14px 12px;border-radius:12px;overflow:hidden;background:linear-gradient(155deg,#10173A 0%,#27357C 62%,#6B57B8 100%);color:var(--ink)}
