@@ -405,6 +405,7 @@ footer p{margin:0}
 .pmap-view{height:min(62vh,520px);border-radius:18px;border:1px solid var(--line);background:#090D21;overflow:hidden;font-family:var(--font-body)}
 .pmap-jump{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
 .pmap-note{margin:10px 2px 0;color:var(--muted);font-size:.88rem;line-height:1.5}
+.pmap-note .key{display:inline-block;margin-right:12px}
 .pmap-key{display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--pop);margin-right:5px;vertical-align:-1px}
 .pmap-key.future,.pdot.future i{background:#090D21;box-shadow:inset 0 0 0 3px var(--pop)}
 .pmap-key.listed,.pdot.listed i{background:var(--sky);box-shadow:none}
@@ -470,16 +471,7 @@ footer p{margin:0}
 .approved>h2{margin:0 0 6px}
 .region{margin:30px 0 8px;font:600 1rem/1.3 var(--font-body);color:var(--sky)}
 .approved>p{margin:0 0 18px;color:var(--muted);max-width:64ch}
-.area{border-top:1px solid var(--line)}
-.area:last-child{border-bottom:1px solid var(--line)}
-.area summary{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:56px;cursor:pointer;font:600 1.12rem/1.3 var(--font-display);list-style:none}
-.area summary::-webkit-details-marker{display:none}
-.area summary span{color:var(--muted);font:500 .9rem/1 var(--font-body)}
-.area summary span::after{content:"+";display:inline-block;width:1.4em;text-align:right;color:var(--sky);font-size:1.15rem}
-.area[open] summary span::after{content:"–"}
-.atiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:14px;padding:4px 0 24px}
 .atile{display:flex;flex-direction:column;gap:6px;padding:10px 10px 12px;border:1px solid var(--line);border-radius:18px;background:var(--card);scroll-margin-top:90px}
-.atile.found{border-color:var(--sky);box-shadow:0 0 0 2px var(--sky)}
 .atile img{width:100%;height:124px;object-fit:cover;border-radius:12px}
 .atile p{margin:0 4px;font-size:.92rem;line-height:1.45}
 .atile .where{color:var(--muted);font-size:.85rem}
@@ -497,9 +489,8 @@ footer p{margin:0}
 .price-key span{white-space:nowrap;margin-left:10px}
 .price-key{margin:0 0 16px;color:var(--muted);font-size:.88rem}
 .price-key b{color:var(--ink)}
-.place.found{border-color:var(--sky);box-shadow:0 0 0 2px var(--sky)}
 /* A tapped place opens over the page, so nobody loses their spot in the results. From the bottom on a phone. */
-.peek{width:min(480px,calc(100vw - 32px));max-height:min(86vh,820px);padding:0;border:1px solid rgba(169,139,255,.45);border-radius:22px;background:var(--card);color:var(--ink);overflow:auto;overscroll-behavior:contain;box-shadow:0 24px 80px rgba(3,5,16,.7)}
+.peek{width:min(560px,calc(100vw - 32px));max-height:min(86vh,820px);padding:0;border:1px solid rgba(169,139,255,.45);border-radius:22px;background:var(--card);color:var(--ink);overflow:auto;overscroll-behavior:contain;box-shadow:0 24px 80px rgba(3,5,16,.7)}
 .peek::backdrop{background:rgba(5,8,24,.72)}
 .peek .shut{position:sticky;top:10px;z-index:3;float:right;display:grid;place-items:center;width:44px;height:44px;margin:10px 10px -54px 0;border:1px solid var(--line);border-radius:50%;background:rgba(11,16,40,.88);color:var(--ink);cursor:pointer}
 .peek .shut:hover{border-color:var(--sky)}
@@ -518,17 +509,30 @@ footer p{margin:0}
 html:has(.peek[open]){overflow:hidden;scrollbar-gutter:stable}
 @media (max-width:600px){.peek{width:100%;max-width:none;max-height:86vh;margin:auto 0 0;border-width:1px 0 0;border-radius:22px 22px 0 0;padding-bottom:env(safe-area-inset-bottom)}}
 /* Near me: the closest places to wherever you're standing */
-.near{margin:0 0 26px}
-.find{margin:0 0 18px}
-@media (max-width:760px){.find{scroll-margin-top:44px}}
+#provisions .hero{padding-top:34px;padding-bottom:16px}
+#provisions .hero h1{max-width:none;font-size:clamp(1.9rem,5vw,3rem)}
+#provisions .hero .sub{margin-top:6px;font-size:1.1rem}
+#provisions .sec-body{padding-top:0}
+.find-bar{display:flex;align-items:center;gap:10px;margin:0 0 16px}
+.find{flex:1;max-width:560px}
 .find .search-box{margin:0}
-.find .near-out:not(:empty){margin-bottom:26px}
-.near-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
-.near .btn{border:0;font-family:var(--font-body);cursor:pointer}
-.near .btn[disabled]{opacity:.7;cursor:default}
-.near .btn.ghost{border:1px solid rgba(238,241,255,.35);min-height:44px;margin-top:14px}
-.near-bar p,.near-note{margin:0;color:var(--muted);font-size:.92rem;line-height:1.5}
-.near-out h2{margin:22px 0 4px;font-size:1.4rem}
+.find-bar .btn{flex:none;padding:0 18px;font-family:var(--font-body);cursor:pointer}
+.find-bar .btn[disabled]{opacity:.7;cursor:default}
+#near-note{margin:0 0 14px}
+.near-out .btn{font-family:var(--font-body);cursor:pointer}
+.near-out .btn.primary{border:0}
+.near-out [data-more]{margin-top:14px}
+.the-end{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:28px;padding-top:24px;border-top:1px solid var(--line)}
+.the-end p{flex-basis:100%;margin:0;font:600 1.2rem/1.3 var(--font-display)}
+.looking #everything,.looking .pmap-jump,.looking .no-dot{display:none}
+.about-provisions{max-width:64ch;margin:0 0 26px;color:var(--muted)}
+.cities{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:8px}
+.cities button{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:46px;padding:6px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:500 .95rem/1.25 var(--font-body);text-align:left;cursor:pointer}
+.cities button:hover{border-color:var(--sky)}
+.cities span{color:var(--muted);font-size:.85rem}
+@media (max-width:560px){.cities{grid-template-columns:1fr 1fr}.cities button{padding:6px 11px;font-size:.88rem}}
+@media (max-width:760px){.looking .pmap-view{height:44vh}.the-end .btn{flex:1 1 auto}}
+.near-note{margin:0;color:var(--muted);font-size:.92rem;line-height:1.5}
 .near-list{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:10px}
 .near-list li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;align-items:center;padding:10px 14px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
 .near-list button{padding:4px 0;border:0;background:none;color:var(--ink);font:600 1.08rem/1.25 var(--font-display);text-align:left;cursor:pointer;overflow-wrap:anywhere}
@@ -541,8 +545,6 @@ html:has(.peek[open]){overflow:hidden;scrollbar-gutter:stable}
 .near-list .stamp.future{color:var(--pop)}
 .find .near-note{margin-top:12px}
 .near-list a{padding:6px 0;font-size:.9rem;font-weight:500;text-decoration:none;white-space:nowrap}
-.pdot.me{pointer-events:none}
-.pdot.me i{width:18px;height:18px;background:#fff;box-shadow:0 0 0 4px var(--blue),0 0 0 12px rgba(91,140,255,.3)}
 @media (max-width:760px){.pmap-view{height:380px}.place,.atile{scroll-margin-top:120px}}
 @media (max-width:480px){.atiles{grid-template-columns:1fr 1fr;grid-auto-flow:dense;gap:10px}.atile.said{grid-column:1/-1}.atile{padding:7px 7px 10px}.dart{padding:52px 10px 10px}.dart b{font-size:1rem}.atile:not(.said) .stamp{gap:4px;padding:4px 8px 4px 6px;font-size:.7rem;white-space:nowrap}.atile:not(.said) .stamp svg{width:12px;height:12px}}
 /* Top eats (#top-eats) */
@@ -2467,12 +2469,13 @@ const RECIPES = [
 // Each place's dot on the Provisions map is `at:[[lat, lng]]`. Use the public shop address, never a home.
 // Several spots? `at:[[lat, lng, "San Mateo"], [lat, lng, "Burlingame"]]`. A chain with no particular spot: leave `at` out.
 // `see:"Cote"` links a card to another place's card, in PLACES or in map/approved.json.
+// `area` is the group it goes under in the list by city, spelled like the ones in map/approved.json.
 // `address` is the street address, `price` is 1 to 4 (see PRICES), and `site` is their own website.
 // No public address at all, like a home baker: `noMap:true`, which also hides the card's map link.
 // `closed:true` takes a place off the site: no card, no dot, not in any count. Its notes and photos stay here, so deleting that brings it back.
 const ALL_PLACES = [
 {
-  name:"Neighbor Bakehouse", kind:"Bakery", where:"Dogpatch, San Francisco",
+  name:"Neighbor Bakehouse", kind:"Bakery", where:"Dogpatch, San Francisco", area:"San Francisco",
   address:"2343 3rd St, San Francisco",
   price:1,
   at:[[37.75965,-122.38828]],
@@ -2482,7 +2485,7 @@ const ALL_PLACES = [
   photos:["img/places/neighbor-bakehouse-06.jpg","img/places/neighbor-bakehouse-07.jpg","img/places/neighbor-bakehouse-08.jpg","img/places/neighbor-bakehouse-01.jpg","img/places/neighbor-bakehouse-02.jpg","img/places/neighbor-bakehouse-03.jpg","img/places/neighbor-bakehouse-04.jpg","img/places/neighbor-bakehouse-05.jpg"]
 },
 {
-  name:"Deli Board", kind:"Sandwich shop", where:"SoMa, San Francisco",
+  name:"Deli Board", kind:"Sandwich shop", where:"SoMa, San Francisco", area:"San Francisco",
   address:"1058 Folsom St, San Francisco",
   price:2,
   at:[[37.77757,-122.40704]],
@@ -2492,7 +2495,7 @@ const ALL_PLACES = [
   photos:["img/places/deli-board-02.jpg","img/places/deli-board-01.jpg"]
 },
 {
-  name:"Katz's Delicatessen", kind:"Sandwich shop", where:"Lower East Side, New York",
+  name:"Katz's Delicatessen", kind:"Sandwich shop", where:"Lower East Side, New York", area:"New York City",
   address:"205 E Houston St, New York",
   price:2,
   at:[[40.72227,-73.98741]],
@@ -2502,7 +2505,7 @@ const ALL_PLACES = [
   photos:["img/places/katz-01.jpg","img/places/katz-02.jpg","img/places/katz-03.jpg"]
 },
 {
-  name:"Turkey and the Wolf", kind:"Sandwich shop", where:"New Orleans, Las Vegas and Nashville",
+  name:"Turkey and the Wolf", kind:"Sandwich shop", where:"New Orleans, Las Vegas and Nashville", area:"New Orleans",
   price:1,
   at:[[29.92724,-90.07443]],
   blurb:"A+. So good. I loved Turkey and the Wolf, and it's one of my top three sandwiches in America, along with Katz's in New York and Deli Board in San Francisco. This one is the fried bologna, piled with chips on thick toasted bread. I've also had their collard green melt. Oh my God, ridiculous, absolutely ridiculous. The original is on Jackson Avenue in New Orleans, and there's one in Las Vegas now too, in the Via Via Food Hall at the Venetian.",
@@ -2511,7 +2514,7 @@ const ALL_PLACES = [
   photos:["img/places/turkey-wolf-01.jpg","img/places/turkey-wolf-02.jpg","img/places/turkey-wolf-03.jpg"]
 },
 {
-  name:"Hard Eight BBQ", kind:"Barbecue joint", where:"Dallas, Texas",
+  name:"Hard Eight BBQ", kind:"Barbecue joint", where:"Dallas, Texas", area:"Dallas area",
   price:2,
   at:[[32.95443,-97.0099]],
   blurb:"Texas barbecue where you pick your meat straight off a huge open pit. When I went around 2016 it was incredible. These days it's good, solid food, but it has fallen off a bit, and friends of mine say the same. They also catered an event I was part of in Dallas and did a great job. The spicy pork sausage was the best I'd ever had, and it was still good when I went back recently. I still like every location.",
@@ -2520,7 +2523,7 @@ const ALL_PLACES = [
   photos:["img/places/hard-eight-01.jpg","img/places/hard-eight-02.jpg"]
 },
 {
-  name:"Kabuto", kind:"Restaurant", where:"Chinatown, Las Vegas",
+  name:"Kabuto", kind:"Restaurant", where:"Chinatown, Las Vegas", area:"Las Vegas",
   address:"5040 W Spring Mountain Rd, Las Vegas",
   price:4,
   at:[[36.12654,-115.20987]],
@@ -2530,7 +2533,7 @@ const ALL_PLACES = [
   photos:["img/places/kabuto-01.jpg"]
 },
 {
-  name:"Angler", kind:"Restaurant", where:"The Embarcadero, San Francisco",
+  name:"Angler", kind:"Restaurant", where:"The Embarcadero, San Francisco", area:"San Francisco",
   address:"132 The Embarcadero, San Francisco",
   price:4,
   at:[[37.79308,-122.39219]],
@@ -2541,7 +2544,7 @@ const ALL_PLACES = [
   photos:["img/places/angler-01.jpg","img/places/angler-04.jpg","img/places/angler-02.jpg","img/places/angler-03.jpg","img/places/angler-05.jpg","img/places/angler-06.jpg","img/places/angler-07.jpg"]
 },
 {
-  name:"Vesta", kind:"Pizzeria", where:"Redwood City",
+  name:"Vesta", kind:"Pizzeria", where:"Redwood City", area:"Peninsula & South Bay",
   address:"2022 Broadway, Redwood City",
   price:2,
   at:[[37.48672,-122.22674]],
@@ -2551,7 +2554,7 @@ const ALL_PLACES = [
   photos:["img/places/vesta-02.jpg","img/places/vesta-03.jpg","img/places/vesta-01.jpg"]
 },
 {
-  name:"Cheese Board Pizza", kind:"Pizzeria", where:"Shattuck Ave, Berkeley",
+  name:"Cheese Board Pizza", kind:"Pizzeria", where:"Shattuck Ave, Berkeley", area:"East Bay",
   address:"1512 Shattuck Ave., Berkeley",
   price:1,
   at:[[37.87987,-122.26949]],
@@ -2562,7 +2565,7 @@ const ALL_PLACES = [
   see:"Dimond Slice Pizza"
 },
 {
-  name:"Swan Oyster Depot", kind:"Restaurant", where:"Polk Street, San Francisco",
+  name:"Swan Oyster Depot", kind:"Restaurant", where:"Polk Street, San Francisco", area:"San Francisco",
   address:"1517 Polk St, San Francisco",
   price:4,
   at:[[37.79088,-122.42093]],
@@ -2572,7 +2575,7 @@ const ALL_PLACES = [
   photos:["img/places/swan-oyster-depot-01.jpg"]
 },
 {
-  name:"Garaje", kind:"Restaurant", where:"SoMa, San Francisco",
+  name:"Garaje", kind:"Restaurant", where:"SoMa, San Francisco", area:"San Francisco",
   address:"475 3rd St, San Francisco",
   price:2,
   at:[[37.78174,-122.39613]],
@@ -2582,7 +2585,7 @@ const ALL_PLACES = [
   photos:["img/places/garaje-01.jpg"]
 },
 {
-  name:"Seoul Garden", kind:"Restaurant", where:"Japantown, San Francisco",
+  name:"Seoul Garden", kind:"Restaurant", where:"Japantown, San Francisco", area:"San Francisco",
   address:"1655 Post St, San Francisco",
   price:2,
   at:[[37.78537,-122.42912]],
@@ -2593,7 +2596,7 @@ const ALL_PLACES = [
   see:"Cote"
 },
 {
-  name:"Bonchon", kind:"Restaurant", where:"Locations across the U.S.",
+  name:"Bonchon", kind:"Restaurant", where:"Locations across the U.S.", area:"All over",
   price:2,
   blurb:"Korean fried chicken: shatteringly crisp, glazed in soy garlic or spicy. It's a chain, and I love it anyway. So good. The drumsticks come with pickled radish on the side, and that's me out front, pointing at the sign.",
   order:"",
@@ -2601,7 +2604,7 @@ const ALL_PLACES = [
   photos:["img/places/bonchon-02.jpg","img/places/bonchon-01.jpg"]
 },
 {
-  name:"Café du Monde", kind:"Restaurant", where:"New Orleans",
+  name:"Café du Monde", kind:"Restaurant", where:"New Orleans", area:"New Orleans",
   address:"800 Decatur St, New Orleans",
   price:1,
   at:[[29.95784,-90.06152]],
@@ -2611,7 +2614,7 @@ const ALL_PLACES = [
   photos:["img/places/cafe-du-monde-01.jpg"]
 },
 {
-  name:"Shake Shack", kind:"Restaurant", where:"Locations all over",
+  name:"Shake Shack", kind:"Restaurant", where:"Locations all over", area:"All over",
   price:1,
   at:[[51.51047,-0.13163,"Coventry Street, London"],[40.68316,-74.18764,"Newark airport"]],
   blurb:"I'm a huge Shake Shack fan, and I approve of all Shake Shacks. Really good smash burgers, and my go-to is always the Smoke Shack. In New Orleans I'd skip it, because there are so many great restaurants, and in New York it's for late at night. What I don't love is a long line, like the one out front in London in September 2019. I may start taking a picture of every Shake Shack I go to. So far: London and Newark airport.",
@@ -2620,7 +2623,7 @@ const ALL_PLACES = [
   photos:["img/places/shake-shack-01.jpg","img/places/shake-shack-02.jpg"]
 },
 {
-  name:"Din Tai Fung", kind:"Restaurant", where:"Locations all over",
+  name:"Din Tai Fung", kind:"Restaurant", where:"Locations all over", area:"All over",
   price:2,
   at:[[1.28331,103.85857,"Marina Bay Sands, Singapore"]],
   blurb:"I approve of all Din Tai Fungs too. It's amazing, especially when there's no line. The first photo is the one at Marina Bay Sands in Singapore, in November 2019. No line at all, so I went right in and ate. The second is me and my colleague Noah at the one in Bellevue, Washington. Most of them get way too packed, and it's usually expensive, but you know you're going to have a good meal. Some of the places doing their own version are just as good or even better, and easier to enjoy.",
@@ -2629,7 +2632,7 @@ const ALL_PLACES = [
   photos:["img/places/din-tai-fung-01.jpg","img/places/din-tai-fung-02.jpg"]
 },
 {
-  name:"Hattie B's Hot Chicken", kind:"Restaurant", where:"Locations all over",
+  name:"Hattie B's Hot Chicken", kind:"Restaurant", where:"Locations all over", area:"Nashville",
   price:1,
   at:[[36.15141,-86.79668,"Nashville"],[36.10954,-115.1742,"The Cosmopolitan, Las Vegas"]],
   blurb:"So good, delicious. I'm a huge Hattie B's fan, and I approve of all of them. I've been to one in Nashville, where it all started, and to the one at the Cosmopolitan in Las Vegas.",
@@ -2638,7 +2641,7 @@ const ALL_PLACES = [
   photos:["img/places/hattie-bs-01.jpg"]
 },
 {
-  name:"Heritage Barbecue", kind:"Barbecue joint", where:"San Juan Capistrano",
+  name:"Heritage Barbecue", kind:"Barbecue joint", where:"San Juan Capistrano", area:"Orange County",
   price:2, address:"31721 Camino Capistrano, San Juan Capistrano",
   at:[[33.50199,-117.66322,"31721 Camino Capistrano, San Juan Capistrano"]],
   blurb:"So, so, so good. I love everything about it, and it's been on the Eater 38 for a long time. The lines are very long, unfortunately. My wife and I will head to downtown San Juan Capistrano planning to eat somewhere else, like Mayfield, and if Heritage has no line, we pivot. An overcast day or the middle of a weekday is usually your best shot. Super stamp of approval.",
@@ -2648,7 +2651,7 @@ const ALL_PLACES = [
   see:"Mayfield"
 },
 {
-  name:"la Barbecue", kind:"Barbecue joint", where:"East Cesar Chavez, Austin",
+  name:"la Barbecue", kind:"Barbecue joint", where:"East Cesar Chavez, Austin", area:"Austin",
   address:"2401 E Cesar Chavez St, Austin",
   price:2,
   at:[[30.25456,-97.71758]],
@@ -2658,7 +2661,7 @@ const ALL_PLACES = [
   photos:["img/places/la-barbecue-01.jpg"]
 },
 {
-  name:"Killen's Barbecue", kind:"Barbecue joint", where:"Pearland, Texas",
+  name:"Killen's Barbecue", kind:"Barbecue joint", where:"Pearland, Texas", area:"Houston area",
   price:2,
   at:[[29.56405,-95.28217]],
   blurb:"My highest recommendation. It's just outside Houston, and it's incredible, so good. I've been to Ronnie Killen's barbecue place and his taco place, Killen's TMX, which has since closed. Both were really, really, really good. I can't recommend Killen's enough.",
@@ -2667,7 +2670,7 @@ const ALL_PLACES = [
   photos:["img/places/killens-01.jpg"]
 },
 {
-  name:"Ninfa's on Navigation", kind:"Restaurant", where:"Navigation Blvd, Houston",
+  name:"Ninfa's on Navigation", kind:"Restaurant", where:"Navigation Blvd, Houston", area:"Houston area",
   address:"2704 Navigation Blvd, Houston",
   price:2,
   at:[[29.75701,-95.34253]],
@@ -2677,7 +2680,7 @@ const ALL_PLACES = [
   photos:["img/places/ninfas-01.jpg"]
 },
 {
-  name:"Schaub's Meat, Fish & Poultry", kind:"Butcher shop", where:"Stanford Shopping Center, Palo Alto",
+  name:"Schaub's Meat, Fish & Poultry", kind:"Butcher shop", where:"Stanford Shopping Center, Palo Alto", area:"Peninsula & South Bay",
   address:"395 Stanford Shopping Center, Palo Alto",
   at:[[37.44244,-122.17303]],
   blurb:"The home of Fred's Steak, a marinated tri-tip that comes jet black, like magic. You don't even need to barbecue it. Just bake it and it's super good. I almost always got the wagyu when they had it. I've tried to make imposter Fred's Steaks and they've never worked out. In Southern California, the Cardiff Crack tri-tip at Seaside Market in Cardiff is very, very similar.",
@@ -2686,7 +2689,7 @@ const ALL_PLACES = [
   photos:["img/places/schaubs-01.jpg"]
 },
 {
-  name:"The Butcher Shop by Niku Steakhouse", kind:"Butcher shop", where:"Division St, San Francisco",
+  name:"The Butcher Shop by Niku Steakhouse", kind:"Butcher shop", where:"Division St, San Francisco", area:"San Francisco",
   address:"61 Division St, San Francisco",
   future:true, // on the wish list, not tried yet
   at:[[37.76974,-122.4035]],
@@ -2696,7 +2699,7 @@ const ALL_PLACES = [
   photos:["img/places/niku-butcher-01.jpg","img/places/niku-butcher-03.jpg","img/places/niku-butcher-04.jpg","img/places/niku-butcher-05.jpg","img/places/niku-butcher-02.jpg"]
 },
 {
-  name:"Ligma Provisions", kind:"Butcher shop", where:"Online, ships nationwide",
+  name:"Ligma Provisions", kind:"Butcher shop", where:"Online, ships nationwide", area:"All over",
   noMap:true, // online shop with no storefront: no map link or dot
   blurb:"Some incredible steaks. They had a Black Friday sale and I kind of went crazy. This is the haul, still frozen: ten New York strips, including A5 from Matsusaka, Hida and Kagoshima in Japan, plus Gold label Australian Wagyu. You'll be seeing these cooked pretty soon.",
   order:"",
@@ -2704,7 +2707,7 @@ const ALL_PLACES = [
   photos:["img/places/ligma-01.jpg","img/places/ligma-02.jpg"]
 },
 {
-  name:"Pappasito's Cantina", kind:"Restaurant", where:"Houston and around Texas",
+  name:"Pappasito's Cantina", kind:"Restaurant", where:"Houston and around Texas", area:"Houston area",
   price:2,
   at:[[29.75206,-95.36121,"Downtown Houston, one of many"]],
   blurb:"A Texas chain of Mexican food, and it's awesome. I first had it in Houston. The fajitas are awesome, and all the Pappasito's are great. Definitely on my recommended list. My photo, unfortunately, is from an airport.",
@@ -2713,7 +2716,7 @@ const ALL_PLACES = [
   photos:["img/places/pappasitos-01.jpg"]
 },
 {
-  name:"Vaca", kind:"Restaurant", where:"Costa Mesa",
+  name:"Vaca", kind:"Restaurant", where:"Costa Mesa", area:"Orange County",
   address:"695 Town Center Dr, Costa Mesa",
   price:4,
   at:[[33.69225,-117.88428]],
@@ -2723,7 +2726,7 @@ const ALL_PLACES = [
   photos:["img/places/vaca-01.jpg"]
 },
 {
-  name:"Per Se", kind:"Restaurant", where:"Columbus Circle, New York",
+  name:"Per Se", kind:"Restaurant", where:"Columbus Circle, New York", area:"New York City",
   address:"10 Columbus Cir, New York",
   price:4,
   at:[[40.76819,-73.98276]],
@@ -2733,7 +2736,7 @@ const ALL_PLACES = [
   photos:["img/places/per-se-01.jpg","img/places/per-se-02.jpg","img/places/per-se-08.jpg","img/places/per-se-03.jpg","img/places/per-se-04.jpg","img/places/per-se-05.jpg","img/places/per-se-06.jpg","img/places/per-se-07.jpg"]
 },
 {
-  name:"Chili", kind:"Restaurant", where:"E 37th St, New York",
+  name:"Chili", kind:"Restaurant", where:"E 37th St, New York", area:"New York City",
   address:"13 E 37th St, New York",
   price:2,
   at:[[40.75004,-73.98214]],
@@ -2743,7 +2746,7 @@ const ALL_PLACES = [
   photos:["img/places/chili-nyc-02.jpg","img/places/chili-nyc-01.jpg"]
 },
 {
-  name:"Balthazar", kind:"Restaurant", where:"SoHo, New York",
+  name:"Balthazar", kind:"Restaurant", where:"SoHo, New York", area:"New York City",
   address:"80 Spring St, New York",
   price:4,
   at:[[40.72262,-73.99826]],
@@ -2753,7 +2756,7 @@ const ALL_PLACES = [
   photos:["img/places/balthazar-01.jpg","img/places/balthazar-02.jpg","img/places/balthazar-03.jpg","img/places/balthazar-04.jpg"]
 },
 {
-  name:"Buttermilk Kitchen", kind:"Restaurant", where:"Roswell Road, Atlanta",
+  name:"Buttermilk Kitchen", kind:"Restaurant", where:"Roswell Road, Atlanta", area:"Atlanta",
   address:"4225 Roswell Rd NE, Atlanta",
   price:2,
   at:[[33.86989,-84.38074]],
@@ -2763,7 +2766,7 @@ const ALL_PLACES = [
   photos:["img/places/buttermilk-kitchen-01.jpg"]
 },
 {
-  name:"Superica", kind:"Restaurant", where:"Ashford Lane, Dunwoody (Atlanta)",
+  name:"Superica", kind:"Restaurant", where:"Ashford Lane, Dunwoody (Atlanta)", area:"Atlanta",
   address:"1220 Ashford Xing, Dunwoody",
   price:2,
   at:[[33.92958,-84.34461]],
@@ -2773,7 +2776,7 @@ const ALL_PLACES = [
   photos:["img/places/superica-01.jpg"]
 },
 {
-  name:"Brodard Express", kind:"Restaurant", where:"John Wayne Airport, Santa Ana",
+  name:"Brodard Express", kind:"Restaurant", where:"John Wayne Airport, Santa Ana", area:"Orange County",
   address:"John Wayne Airport, Santa Ana",
   price:1,
   at:[[33.67683,-117.86327]],
@@ -2783,7 +2786,7 @@ const ALL_PLACES = [
   photos:["img/places/brodard-01.jpg"]
 },
 {
-  name:"Una Pizza Napoletana", kind:"Pizzeria", where:"Orchard Street, New York City",
+  name:"Una Pizza Napoletana", kind:"Pizzeria", where:"Orchard Street, New York City", area:"New York City",
   address:"175 Orchard St, New York",
   price:3,
   at:[[40.72173,-73.98859]],
@@ -2793,7 +2796,7 @@ const ALL_PLACES = [
   photos:["img/places/una-01.jpg","img/places/una-02.jpg","img/places/una-03.jpg","img/places/una-04.jpg","img/places/una-05.jpg"]
 },
 {
-  name:"Gramercy Tavern", kind:"Restaurant", where:"East 20th Street, New York City",
+  name:"Gramercy Tavern", kind:"Restaurant", where:"East 20th Street, New York City", area:"New York City",
   address:"42 E 20th St, New York",
   price:4,
   at:[[40.73843,-73.98848]],
@@ -2803,7 +2806,7 @@ const ALL_PLACES = [
   photos:["img/places/gramercy-tavern-01.jpg"]
 },
 {
-  name:"Shukette", kind:"Restaurant", where:"Chelsea, New York City",
+  name:"Shukette", kind:"Restaurant", where:"Chelsea, New York City", area:"New York City",
   address:"230 9th Ave, New York",
   price:3,
   at:[[40.74724,-74.00060]],
@@ -2813,7 +2816,7 @@ const ALL_PLACES = [
   photos:["img/places/shukette-01.jpg"]
 },
 {
-  name:"Bar do Momo", kind:"Restaurant", where:"Tijuca, Rio de Janeiro",
+  name:"Bar do Momo", kind:"Restaurant", where:"Tijuca, Rio de Janeiro", area:"Brazil",
   address:"Rua General Espírito Santo Cardoso, 50A, Rio de Janeiro",
   price:1,
   at:[[-22.92985,-43.24312]],
@@ -2822,7 +2825,7 @@ const ALL_PLACES = [
   photos:["img/friends/matt-daniel.jpg"]
 },
 {
-  name:"Restaurant Gertrudhof", kind:"Restaurant", where:"Gertrudstrasse, Zürich",
+  name:"Restaurant Gertrudhof", kind:"Restaurant", where:"Gertrudstrasse, Zürich", area:"Switzerland",
   address:"Gertrudstrasse 26, Zürich",
   at:[[47.37389,8.51582]],
   blurb:"This place is incredible. It's a little neighborhood spot that makes the most incredible cordon bleu I've ever had, and I've been a few times. On one trip I went at the beginning and loved it so much that I went back for my birthday. You can get your cordon bleu with fries, salad or hash browns, and they're all good, but the hash browns make it a gluttonous, delicious meal. Make a reservation. You used to have to go in person and talk your way onto the list, but now you can do it on their website.",
@@ -2832,7 +2835,7 @@ const ALL_PLACES = [
   recipe:"gertrudhof-cordon-bleu"
 },
 {
-  name:"Cote", kind:"Restaurant", where:"Flatiron, New York City",
+  name:"Cote", kind:"Restaurant", where:"Flatiron, New York City", area:"New York City",
   address:"16 W 22nd St, New York",
   price:4,
   at:[[40.7413,-73.99126]],
@@ -2842,7 +2845,7 @@ const ALL_PLACES = [
   photos:["img/places/cote-01.jpg","img/places/cote-02.jpg"]
 },
 {
-  name:"Los de Juarez Burritos", kind:"Restaurant", where:"Avenida Palizada, San Clemente",
+  name:"Los de Juarez Burritos", kind:"Restaurant", where:"Avenida Palizada, San Clemente", area:"Orange County",
   address:"111 W Avenida Palizada, San Clemente",
   price:1,
   at:[[33.42906,-117.6153]],
@@ -2852,7 +2855,7 @@ const ALL_PLACES = [
   photos:["img/places/los-de-juarez-01.jpg"]
 },
 {
-  name:"Relic Bakery & Kitchen", kind:"Bakery", where:"East Village, San Diego",
+  name:"Relic Bakery & Kitchen", kind:"Bakery", where:"East Village, San Diego", area:"San Diego area",
   address:"845 15th St, San Diego",
   price:1,
   at:[[32.71399,-117.15015]],
@@ -2863,7 +2866,7 @@ const ALL_PLACES = [
   see:"Izola"
 },
 {
-  name:"Sei Pizza Bar", kind:"Pizzeria", where:"Pico Boulevard, Los Angeles",
+  name:"Sei Pizza Bar", kind:"Pizzeria", where:"Pico Boulevard, Los Angeles", area:"Los Angeles area",
   address:"8781 W Pico Blvd, Los Angeles",
   price:2,
   at:[[34.05490,-118.38352]],
@@ -2874,7 +2877,7 @@ const ALL_PLACES = [
   see:"Una Pizza Napoletana"
 },
 {
-  name:"Girl & the Goat", kind:"Restaurant", where:"Los Angeles and Chicago",
+  name:"Girl & the Goat", kind:"Restaurant", where:"Los Angeles and Chicago", area:"Los Angeles area",
   price:3,
   at:[[34.04024,-118.23311,"Los Angeles"],[41.88415,-87.64796,"Chicago"]],
   blurb:"This and State Bird Provisions are probably my top two restaurants in the United States. I can't say enough good things about it. Stephanie Izard is the chef, and she's just incredible. I love the vibe the moment you walk in: great music, great energy. I've been to the one in Chicago many times. It's really popular, right on Randolph Street across from Au Cheval. The photos are from my first time at the Los Angeles one, which is huge and beautiful, and was quiet late on a weeknight. The pork shank with the strawberry salad and little tortillas was unbelievably good. A+ meal.",
@@ -2884,7 +2887,7 @@ const ALL_PLACES = [
   photos:["img/places/girl-goat-01.jpg","img/places/girl-goat-02.jpg"]
 },
 {
-  name:"Ironside Fish & Oyster", kind:"Restaurant", where:"Little Italy, San Diego",
+  name:"Ironside Fish & Oyster", kind:"Restaurant", where:"Little Italy, San Diego", area:"San Diego area",
   address:"1654 India St, San Diego",
   price:2,
   at:[[32.72267,-117.16847]],
@@ -2895,7 +2898,7 @@ const ALL_PLACES = [
   photos:["img/places/ironside-01.jpg"]
 },
 {
-  name:"Tacos El Gordo", kind:"Restaurant", where:"F Street, Gaslamp, San Diego",
+  name:"Tacos El Gordo", kind:"Restaurant", where:"F Street, Gaslamp, San Diego", area:"San Diego area",
   address:"511 F St, San Diego",
   price:1,
   at:[[32.71354,-117.15991]],
@@ -2905,7 +2908,7 @@ const ALL_PLACES = [
   photos:["img/places/tacos-el-gordo-02.jpg","img/places/tacos-el-gordo-03.jpg","img/places/tacos-el-gordo-04.jpg","img/places/tacos-el-gordo-01.jpg"]
 },
 {
-  name:"Las Cuatro Milpas", kind:"Restaurant", where:"Barrio Logan, San Diego",
+  name:"Las Cuatro Milpas", kind:"Restaurant", where:"Barrio Logan, San Diego", area:"San Diego area",
   address:"1985 National Ave, San Diego",
   price:1,
   at:[[32.69989,-117.14487]],
@@ -2915,7 +2918,7 @@ const ALL_PLACES = [
   photos:["img/places/las-cuatro-milpas-01.jpg"]
 },
 {
-  name:"Izola", kind:"Bakery", where:"East Village, downtown San Diego",
+  name:"Izola", kind:"Bakery", where:"East Village, downtown San Diego", area:"San Diego area",
   address:"1429 Island Ave, San Diego",
   price:1,
   at:[[32.71029,-117.15171]],
@@ -2926,7 +2929,7 @@ const ALL_PLACES = [
   see:"Relic Bakery & Kitchen"
 },
 {
-  name:"Tony's Pizza Napoletana", kind:"Pizzeria", where:"North Beach, San Francisco",
+  name:"Tony's Pizza Napoletana", kind:"Pizzeria", where:"North Beach, San Francisco", area:"San Francisco",
   address:"1570 Stockton St, San Francisco",
   price:2,
   at:[[37.80041,-122.40909]],
@@ -2936,7 +2939,7 @@ const ALL_PLACES = [
   photos:[]
 },
 {
-  name:"Capo's", kind:"Pizzeria", where:"North Beach, San Francisco",
+  name:"Capo's", kind:"Pizzeria", where:"North Beach, San Francisco", area:"San Francisco",
   address:"641 Vallejo St, San Francisco",
   price:2,
   at:[[37.79857,-122.40843]],
@@ -2946,7 +2949,7 @@ const ALL_PLACES = [
   photos:["img/places/capos-01.jpg","img/places/capos-02.jpg","img/places/capos-03.jpg"]
 },
 {
-  name:"Limón", kind:"Restaurant", where:"Downtown Mountain View",
+  name:"Limón", kind:"Restaurant", where:"Downtown Mountain View", area:"Peninsula & South Bay",
   address:"800 California St, Mountain View",
   price:3,
   at:[[37.39161,-122.08069]],
@@ -2956,7 +2959,7 @@ const ALL_PLACES = [
   photos:["img/places/limon-01.jpg"]
 },
 {
-  name:"Mont Bar", kind:"Restaurant", where:"Carrer de la Diputació, Barcelona",
+  name:"Mont Bar", kind:"Restaurant", where:"Carrer de la Diputació, Barcelona", area:"Barcelona",
   address:"Carrer de la Diputació, 220, Barcelona",
   price:4,
   at:[[41.38624,2.16168]],
@@ -2974,7 +2977,7 @@ const ALL_PLACES = [
   photos:["img/places/oria-01.jpg"]
 },
 {
-  name:"Munich Airport", kind:"Restaurant", where:"Munich, Germany",
+  name:"Munich Airport", kind:"Restaurant", where:"Munich, Germany", area:"Germany",
   address:"Munich Airport",
   at:[[48.3538,11.7861]],
   blurb:"I had a connection here, and at like 6 in the morning I was having a pretzel and a beer at the airport.",
@@ -2983,7 +2986,7 @@ const ALL_PLACES = [
   photos:["img/places/munich-airport-01.jpg"]
 },
 {
-  name:"Bar Bodega Can Ros", kind:"Restaurant", where:"Roger de Flor, Barcelona",
+  name:"Bar Bodega Can Ros", kind:"Restaurant", where:"Roger de Flor, Barcelona", area:"Barcelona",
   address:"Carrer de Roger de Flor 303, Barcelona",
   price:1,
   at:[[41.40507,2.16409]],
@@ -2993,7 +2996,7 @@ const ALL_PLACES = [
   photos:["img/places/can-ros-01.jpg","img/places/can-ros-02.jpg","img/places/can-ros-03.jpg","img/places/can-ros-04.jpg"]
 },
 {
-  name:"Enrique Tomás", kind:"Butcher shop", where:"Barcelona airport",
+  name:"Enrique Tomás", kind:"Butcher shop", where:"Barcelona airport", area:"Barcelona",
   address:"Barcelona Airport, Terminal 1",
   at:[[41.28954,2.07603]],
   blurb:"I love Spanish ham. Absolutely love it, everywhere I can get it. This is the ham shop at the Barcelona airport, with whole legs on the wall and even a vending machine full of jamón. So good. The last photo is me in front of another wall of it. I love it.",
@@ -3002,7 +3005,7 @@ const ALL_PLACES = [
   photos:["img/places/enrique-tomas-01.jpg","img/places/enrique-tomas-05.jpg","img/places/enrique-tomas-04.jpg","img/places/enrique-tomas-02.jpg","img/places/enrique-tomas-06.jpg","img/places/enrique-tomas-03.jpg","img/places/enrique-tomas-07.jpg"]
 },
 {
-  name:"Le Relais de l'Entrecôte", kind:"Restaurant", where:"Paris, several locations",
+  name:"Le Relais de l'Entrecôte", kind:"Restaurant", where:"Paris, several locations", area:"Paris",
   price:2,
   at:[[48.85463,2.33281,"Paris, one of several"]],
   blurb:"Absolutely incredible, and highly recommended. They serve steak with a green sauce that is just awesome. I've tried to recreate it, and it's never as good as theirs. The fries are all you can eat. The steak used to be too, but now you kind of have to beg for more, or pay for it. When you sit down, all they ask is what you want to drink, because everybody gets the same thing. They don't take reservations and it gets really busy, so you just have to wait in line, but it's worth the wait.",
@@ -3012,7 +3015,7 @@ const ALL_PLACES = [
   photos:["img/places/relais-entrecote-01.jpg"]
 },
 {
-  name:"Dash Japanese Tapas & Sushi", kind:"Restaurant", where:"Downtown San Mateo",
+  name:"Dash Japanese Tapas & Sushi", kind:"Restaurant", where:"Downtown San Mateo", area:"Peninsula & South Bay",
   address:"204A 2nd Ave, San Mateo",
   price:2,
   at:[[37.56591,-122.32366]],
@@ -3022,7 +3025,7 @@ const ALL_PLACES = [
   photos:["img/places/dash-01.jpg"]
 },
 {
-  name:"Takahashi Market", kind:"Restaurant", where:"Downtown San Mateo",
+  name:"Takahashi Market", kind:"Restaurant", where:"Downtown San Mateo", area:"Peninsula & South Bay",
   address:"221 S Claremont St, San Mateo",
   price:1,
   at:[[37.56702,-122.32079]],
@@ -3032,7 +3035,7 @@ const ALL_PLACES = [
   photos:["img/places/takahashi-04.jpg","img/places/takahashi-01.jpg","img/places/takahashi-02.jpg","img/places/takahashi-03.jpg"]
 },
 {
-  name:"Ricardo's Place", kind:"Restaurant", where:"San Juan Capistrano",
+  name:"Ricardo's Place", kind:"Restaurant", where:"San Juan Capistrano", area:"Orange County",
   address:"32082 Camino Capistrano, San Juan Capistrano",
   price:2,
   at:[[33.49666,-117.66223]],
@@ -3042,7 +3045,7 @@ const ALL_PLACES = [
   photos:["img/places/ricardos-01.jpg","img/places/ricardos-02.jpg"]
 },
 {
-  name:"Mariscos Jalisco", kind:"Restaurant", where:"Downtown Los Angeles",
+  name:"Mariscos Jalisco", kind:"Restaurant", where:"Downtown Los Angeles", area:"Los Angeles area",
   address:"899 E 10th St #801, Los Angeles",
   price:1,
   at:[[34.03402,-118.24941]],
@@ -3052,7 +3055,7 @@ const ALL_PLACES = [
   photos:["img/places/mariscos-jalisco-01.jpg","img/places/mariscos-jalisco-02.jpg"]
 },
 {
-  name:"Schwartz's Deli", kind:"Sandwich shop", where:"Boulevard Saint-Laurent, Montreal",
+  name:"Schwartz's Deli", kind:"Sandwich shop", where:"Boulevard Saint-Laurent, Montreal", area:"Canada",
   address:"3895 Boul. Saint-Laurent, Montréal",
   price:2,
   at:[[45.5163,-73.57769]],
@@ -3062,7 +3065,7 @@ const ALL_PLACES = [
   photos:["img/places/schwartzs-01.jpg","img/places/schwartzs-02.jpg","img/places/schwartzs-03.jpg"]
 },
 {
-  name:"Jim's South St.", kind:"Sandwich shop", where:"South Street, Philadelphia",
+  name:"Jim's South St.", kind:"Sandwich shop", where:"South Street, Philadelphia", area:"Philadelphia",
   address:"400 South St, Philadelphia",
   price:1,
   at:[[39.9416,-75.14931]],
@@ -3088,7 +3091,7 @@ const ALL_PLACES = [
   photos:["img/places/wursthall-01.jpg","img/places/wursthall-02.jpg","img/places/wursthall-03.jpg","img/places/wursthall-04.jpg"]
 },
 {
-  name:"aPizza Doho", kind:"Pizzeria", where:"Dana Point",
+  name:"aPizza Doho", kind:"Pizzeria", where:"Dana Point", area:"Orange County",
   address:"34255 CA-1, Dana Point",
   price:2,
   at:[[33.46574,-117.69176]],
@@ -3129,7 +3132,7 @@ const ALL_PLACES = [
   photos:["img/places/animal-01.jpg"]
 },
 {
-  name:"Via 313", kind:"Pizzeria", where:"Austin, Texas",
+  name:"Via 313", kind:"Pizzeria", where:"Austin, Texas", area:"Austin",
   price:2,
   at:[[30.25786,-97.73875]],
   blurb:"Where my Detroit-style obsession started, in December 2016. I spotted their trailer walking to a team dinner, came back after and bought a pie anyway, ate it in my hotel room, ate the rest cold for breakfast, then went back for a fresh one at lunch. That's when I thought: they're not doing magic in that truck. What are they doing? I've been chasing that pie ever since. I'll admit I make it better now, but I'm only making a few at a time and they're making tons, so all my respect. Via 313 is the reason I make it at all, and I approve every location. The 313 is Detroit's area code.",
@@ -3139,7 +3142,7 @@ const ALL_PLACES = [
   photos:["img/places/via-313-01.jpg","img/places/via-313-02.jpg","img/places/via-313-03.jpg","img/places/via-313-04.jpg","img/places/via-313-05.jpg"]
 },
 {
-  name:"Veracruz All Natural", kind:"Restaurant", where:"Austin area, Texas",
+  name:"Veracruz All Natural", kind:"Restaurant", where:"Austin area, Texas", area:"Austin",
   price:1,
   at:[[30.25759,-97.72577]],
   blurb:"Some incredible breakfast tacos. I found them on the same Austin trip that got me hooked on Via 313, back when they were just this one little truck. I've only been to the truck, but they have a few spots around Austin now. Highly recommended if you're anywhere nearby.",
@@ -3148,7 +3151,7 @@ const ALL_PLACES = [
   photos:["img/places/veracruz-01.jpg","img/places/veracruz-02.jpg"]
 },
 {
-  name:"b. patisserie", kind:"Bakery", where:"San Francisco and Honolulu",
+  name:"b. patisserie", kind:"Bakery", where:"San Francisco and Honolulu", area:"San Francisco",
   price:1,
   at:[[37.7879,-122.44086,"San Francisco"],[21.27887,-157.82562,"Waikiki, Honolulu"]],
   blurb:"Incredible, and I approve of all of them. I know them from San Francisco, but these photos are from their spot in Honolulu, inside Kona Coffee Purveyors in Waikiki. Everybody's pick is the kouign-amann, and it's absolutely delicious, but they have so many other good items. It's just a fabulous bakery.",
@@ -3157,7 +3160,7 @@ const ALL_PLACES = [
   photos:["img/places/b-patisserie-01.jpg","img/places/b-patisserie-02.jpg","img/places/b-patisserie-03.jpg","img/places/b-patisserie-04.jpg"]
 },
 {
-  name:"Backhaus", kind:"Bakery", where:"San Mateo and Burlingame",
+  name:"Backhaus", kind:"Bakery", where:"San Mateo and Burlingame", area:"Peninsula & South Bay",
   price:1,
   at:[[37.56343,-122.32519,"San Mateo"],[37.57929,-122.34502,"Burlingame"]],
   blurb:"A good, solid bakery. Not amazing, but good. I remember when they were at the farmers market, before they opened their own shop in downtown San Mateo. To help raise money for it, they sold spots in baking classes on Kickstarter, and in September 2019 I went to two of them: croissants, then bread. The croissant class was awesome, and it was really fun to see how they get made from the inside.",
@@ -3166,7 +3169,7 @@ const ALL_PLACES = [
   photos:["img/places/backhaus-01.jpg","img/places/backhaus-02.jpg","img/places/backhaus-03.jpg","img/places/backhaus-04.jpg","img/places/backhaus-05.jpg","img/places/backhaus-06.jpg","img/places/backhaus-07.jpg","img/places/backhaus-08.jpg","img/places/backhaus-09.jpg"]
 },
 {
-  name:"JD Flannel Donuts", kind:"Bakery", where:"San Juan Capistrano and Salt Lake City",
+  name:"JD Flannel Donuts", kind:"Bakery", where:"San Juan Capistrano and Salt Lake City", area:"Orange County",
   price:1,
   at:[[33.49703,-117.66013,"San Juan Capistrano"],[40.73853,-111.82675,"1400 S Foothill Dr, Salt Lake City"]],
   blurb:"Some of the best donuts I've ever had in my life. The best donut moment I ever had was here: a fresh chocolate old-fashioned, eaten in my car in the parking lot right after I picked it up. It was the regular one, not the gluten-free, and I think they only make it for a month, once or twice a year. It's expensive and the lines are long, but it's an A+ place. There's one in Salt Lake City now too, and that city is lucky to have it.",
@@ -3175,7 +3178,7 @@ const ALL_PLACES = [
   photos:["img/places/jd-flannel-01.jpg","img/places/jd-flannel-02.jpg","img/places/jd-flannel-03.jpg"]
 },
 {
-  name:"Rose Donuts & Cafe", kind:"Bakery", where:"San Clemente",
+  name:"Rose Donuts & Cafe", kind:"Bakery", where:"San Clemente", area:"Orange County",
   address:"624 Camino De Los Mares, San Clemente",
   price:1,
   at:[[33.45952,-117.65277]],
@@ -3185,7 +3188,7 @@ const ALL_PLACES = [
   photos:["img/places/rose-donuts-01.jpg"]
 },
 {
-  name:"Morika's Southern Delights", kind:"Bakery", where:"Orange County",
+  name:"Morika's Southern Delights", kind:"Bakery", where:"Orange County", area:"Orange County",
   noMap:true, // home baker with no storefront: no map link or dot
   blurb:"A home baker here in Orange County who makes really, really delicious pies. I got ours for New Year's. There's no shop to walk into, so you order ahead.",
   order:"Pie",
@@ -3193,7 +3196,7 @@ const ALL_PLACES = [
   photos:["img/places/morikas-01.jpg"]
 },
 {
-  name:"St-Viateur Bagel", kind:"Bakery", where:"Mile End, Montreal",
+  name:"St-Viateur Bagel", kind:"Bakery", where:"Mile End, Montreal", area:"Canada",
   address:"263 Rue St-Viateur O, Montréal",
   price:1,
   at:[[45.52266,-73.60192]],
@@ -3203,7 +3206,7 @@ const ALL_PLACES = [
   photos:["img/places/st-viateur-01.jpg","img/places/st-viateur-02.jpg","img/places/st-viateur-03.jpg","img/places/st-viateur-04.jpg","img/places/st-viateur-05.jpg"]
 },
 {
-  name:"Liberty Bagels", kind:"Bakery", where:"All over New York City",
+  name:"Liberty Bagels", kind:"Bakery", where:"All over New York City", area:"New York City",
   price:1,
   at:[[40.75254,-73.99251,"Midtown, New York"]],
   blurb:"It's a chain, and they make delicious bagels. The signatures are the Liberty Bagel and the Rainbow Bagel, both swirled with lots of colors. But gimmicky colors aside, these are really solid bagels, a little bigger than at most bagel shops. It's on my hit list anytime I'm near one. I've even brought a few home from New York.",
@@ -3212,7 +3215,7 @@ const ALL_PLACES = [
   photos:["img/places/liberty-bagels-14.jpg","img/places/liberty-bagels-12.jpg","img/places/liberty-bagels-13.jpg","img/places/liberty-bagels-07.jpg","img/places/liberty-bagels-11.jpg","img/places/liberty-bagels-09.jpg","img/places/liberty-bagels-10.jpg","img/places/liberty-bagels-08.jpg","img/places/liberty-bagels-02.jpg","img/places/liberty-bagels-03.jpg"]
 },
 {
-  name:"6100 Bread", kind:"Bakery", where:"Santa Ana",
+  name:"6100 Bread", kind:"Bakery", where:"Santa Ana", area:"Orange County",
   address:"728 Poinsettia St N, Santa Ana",
   price:1,
   at:[[33.75275,-117.8598]],
@@ -3222,7 +3225,7 @@ const ALL_PLACES = [
   photos:["img/places/6100-bread-01.jpg","img/places/6100-bread-02.jpg","img/places/6100-bread-03.jpg","img/places/6100-bread-04.jpg"]
 },
 {
-  name:"State Bird Provisions", kind:"Restaurant", where:"Fillmore, San Francisco",
+  name:"State Bird Provisions", kind:"Restaurant", where:"Fillmore, San Francisco", area:"San Francisco",
   address:"1529 Fillmore St, San Francisco",
   price:4,
   at:[[37.78365,-122.43298]],
@@ -3232,7 +3235,7 @@ const ALL_PLACES = [
   site:"http://statebirdsf.com"
 },
 {
-  name:"Bestia", kind:"Restaurant", where:"Arts District, Los Angeles",
+  name:"Bestia", kind:"Restaurant", where:"Arts District, Los Angeles", area:"Los Angeles area",
   address:"2121 E 7th Pl, Los Angeles",
   price:4,
   at:[[34.03367,-118.22921]],
@@ -3241,7 +3244,7 @@ const ALL_PLACES = [
   site:"http://www.bestiala.com"
 },
 {
-  name:"Mazra", kind:"Restaurant", where:"San Bruno",
+  name:"Mazra", kind:"Restaurant", where:"San Bruno", area:"Peninsula & South Bay",
   address:"504 San Bruno Ave W, San Bruno",
   price:2,
   at:[[37.62952,-122.41554]],
@@ -3701,122 +3704,159 @@ const REGIONS = {
   "Middle East, Africa and Oceania":["Australia","Egypt","Morocco","New Zealand","Senegal","South Africa","Turkey","United Arab Emirates"]
 };
 const regionOf = area => Object.keys(REGIONS).find(r => REGIONS[r].includes(area)) || "United States";
+// Two pages in one. With nothing searched it's the whole collection: the map, then every place by city.
+// A search shows only that: its name, its map, its list, and an end. The rest isn't even built until someone asks for it.
 function renderPlaces(slug){
   if (slug) placeFilter = placeSource = "All";
   document.title = "Moonlight Provisions · " + SITE;
   const fromSource = p => placeSource === "All" || (placeSource === "approved" ? !p.future && !p.listed : placeSource === "future" ? p.future : placeSource === "winners" ? hasWon(p) : p.tags?.some(t => t.name === placeSource));
   const shown = p => (placeFilter === "All" || p.kind === placeFilter) && fromSource(p);
+  const isTown = slug && townTyped && placeSlug({name:townTyped}) === slug; // typed in the box on the home page
+  const typed = isTown ? townTyped : slug?.replace(/-/g, " ").replace(/^[a-z]{2,3}$|\b[a-z]/g, t => t.toUpperCase());
+  townTyped = "";
   app.innerHTML = `
+  <div id="provisions">
   <section class="wrap hero">
-    <h1>Moonlight Provisions</h1>
-    <p class="sub">Other people's light.</p>
-    <p>The bakeries and restaurants I can't stop talking about, the places I'd send a friend to, from the Bay Area where I lived for 20 years to Southern California where I live now. Going somewhere I haven't been? I've added the best restaurant lists too, tagged so you know where each one came from. I'm a big fan of Eater's, and I trust them completely.</p>
+    <h1 id="place-title"></h1>
+    <p class="sub" id="place-sub" role="status"></p>
   </section>
   <section class="wrap sec-body">
-    <aside class="calc-cta"><p><b>David's top eats</b>The best restaurants and bakeries I've ever been to, and the ones I dream about.</p><a class="btn primary" href="#top-eats">See my lists</a></aside>
-    <div class="find" id="find"></div>
-    <div class="near" id="near"></div>
+    <div class="find-bar"><div class="find" id="find"></div><button class="btn ghost" id="near" type="button"></button></div>
+    <p class="near-note" id="near-note" role="status" hidden></p>
     <div class="pmap" id="pmap"></div>
-    <div class="filters" id="place-sources" role="group" aria-label="Whose picks" hidden></div>
-    <div class="filters" id="place-kinds" role="group" aria-label="Filter places"></div>
-    <p class="price-key">A meal for one, in US dollars: ${PRICES.map(([d, t]) => `<span><b>${d}</b> ${t}</span>`).join(" ")}<br>Google has each place's hours, menu and reviews.</p>
-    <div class="places" id="place-list"></div>
-    <div class="approved" id="approved" hidden></div>
+    <div class="near-out" id="found"></div>
+    <div id="everything"></div>
     <dialog class="peek" id="peek"></dialog>
-  </section>`;
-  const list = document.getElementById("place-list"), chips = document.getElementById("place-kinds"), more = document.getElementById("approved");
-  const sources = document.getElementById("place-sources");
-  let map = null, approved = [];
-  const drawChips = () => {
-    const kinds = ["All", ...new Set([...PLACES, ...approved].map(p => p.kind))];
-    chips.innerHTML = kinds.map(k => `<button class="chip" type="button" aria-pressed="${k === placeFilter}" data-kind="${esc(k)}">${esc(k === "All" ? k : PLURAL[k] || k + "s")}</button>`).join("");
+  </section>
+  </div>`;
+  const page = document.getElementById("provisions"), title = document.getElementById("place-title"), sub = document.getElementById("place-sub"), out = document.getElementById("found"), all = document.getElementById("everything");
+  let map = null, extra = null, hits = null, count = 9;
+
+  // ---- What the page is showing: a search's hits, or everything
+  const look = (name, note = "", list = null, path = "") => { // path: null goes back to plain #provisions, "" leaves the address alone
+    hits = list; count = 9;
+    page.classList.toggle("looking", !!list);
+    title.textContent = list ? name : "Moonlight Provisions";
+    sub.textContent = note || "Other people's light.";
+    drawHits();
+    drawEverything();
+    if (path !== "" && location.hash !== "#provisions" + (path || "")) history.replaceState(null, "", "#provisions" + (path || "")); // so the link can be shared
+    showOnMap();
   };
-  // Grouped by area and closed to start, so the page stays short. A kind filter opens the groups.
-  const drawApproved = () => {
-    const box = more.querySelector(".areas");
-    if (!box) return;
-    const hits = approved.filter(shown), areas = [...new Set(hits.map(p => p.area))], open = placeFilter !== "All";
-    box.innerHTML = ["United States", ...Object.keys(REGIONS)].map(r => {
-      const here = areas.filter(a => regionOf(a) === r);
-      if (r !== "United States") here.sort();
-      return here.length ? `<h3 class="region">${r}</h3>` + here.map(a => { const g = hits.filter(p => p.area === a); return `<details class="area"${open ? " open" : ""}><summary>${esc(a)}<span>${g.length}</span></summary><div class="atiles">${g.map(approvedCard).join("")}</div></details>`; }).join("") : "";
-    }).join("") || `<p class="search-empty">None of these yet.</p>`;
+  const drawHits = () => {
+    if (!hits) { out.innerHTML = ""; return; }
+    const left = hits.length - count;
+    out.innerHTML = `
+      <ol class="near-list">${hits.slice(0, count).map(({p, spots, mi}, i) => `<li><button type="button" data-i="${i}">${esc(p.name)}</button><b>${mi === undefined ? p.price ? "$".repeat(p.price) : "" : milesText(mi)}</b><span>${esc(p.kind)} · ${esc(spots.length > 1 ? spots.length + " locations" : spots[0]?.where || p.where)}</span><div class="ltags">${stamp(p)}${listTags(p)}</div></li>`).join("")}</ol>
+      ${left > 0 ? `<button class="btn ghost" type="button" data-more>Show ${Math.min(left, 12)} more of ${hits.length}</button>` : ""}
+      <div class="the-end"><p>${left > 0 ? "Want somewhere else?" : `That's all for ${esc(title.textContent.replace(/^Closest/, "the closest"))}. Want somewhere else?`}</p><button class="btn primary" type="button" data-again>Search another city</button><button class="btn ghost" type="button" data-all>See every place</button></div>`;
+    out.querySelectorAll("[data-i]").forEach(b => b.onclick = () => open(hits[b.dataset.i].p, hits[b.dataset.i].spots));
+    const more = out.querySelector("[data-more]");
+    if (more) more.onclick = () => { const from = count; count += 12; drawHits(); out.querySelector(`[data-i="${from}"]`)?.focus({preventScroll:true}); };
+    out.querySelector("[data-again]").onclick = () => { window.scrollTo(0, 0); find.again(); };
+    out.querySelector("[data-all]").onclick = () => { location.hash === "#provisions" ? route() : location.hash = "#provisions"; };
   };
-  const show = (kind, source = placeSource) => {
-    placeFilter = kind; placeSource = source;
-    sources.querySelectorAll(".chip").forEach(b => b.setAttribute("aria-pressed", b.dataset.source === source));
-    chips.querySelectorAll(".chip").forEach(b => b.setAttribute("aria-pressed", b.dataset.kind === kind));
-    list.innerHTML = PLACES.filter(shown).map(placeCard).join("");
-    wireGalleries(list);
-    drawApproved();
-    if (map) map.draw();
-    near.draw();
+  // The map goes to the places in town. A place with spots in other cities shouldn't zoom it out: when most are in one area, show that area.
+  const showOnMap = () => {
+    if (!map) return;
+    map.draw();
+    if (!hits?.length) return;
+    if (hits[0].mi !== undefined) return map.fit(hits.slice(0, 8).filter((h, i) => !i || h.mi <= Math.max(5, hits[0].mi * 2)).flatMap(h => h.spots));
+    const top = hits.filter(h => Math.floor(h.order) === Math.floor(hits[0].order)).flatMap(h => h.spots);
+    if (!top.length) return;
+    const middle = k => top.map(s => s[k]).sort((a, b) => a - b)[top.length >> 1], lat = middle("lat"), lng = middle("lng");
+    const close = top.filter(s => Math.abs(s.lat - lat) < 1 && Math.abs(s.lng - lng) < 1.2);
+    map.fit(close.length > top.length / 2 ? close : top);
   };
-  chips.addEventListener("click", e => { const b = e.target.closest(".chip"); if (b) show(b.dataset.kind); });
-  sources.addEventListener("click", e => { const b = e.target.closest(".chip"); if (b) show(placeFilter, b.dataset.source); });
-  const goTo = p => {
-    if (!shown(p)) show("All", "All");
-    const card = p.approved ? document.getElementById("ap-" + placeSlug(p)) : list.querySelector(`[data-place="${PLACES.indexOf(p)}"]`);
-    const group = card.closest("details");
-    if (group) group.open = true;
-    card.scrollIntoView({block:"start"});
-    card.classList.add("found");
-    setTimeout(() => card.classList.remove("found"), 2600);
-  };
-  // The search, Near me and the map open the card right there. Only a link to a place goes down to it in the list.
+
+  // ---- A place's card opens over the page, so nobody loses their spot
   const peek = document.getElementById("peek");
   const open = (p, spots = []) => {
-    const card = p.approved ? approvedCard(p) : placeCard(p), many = p.approved ? p.at.length > 1 : placeSpots({places:[], more:extraSpots}, [p]).length > 1;
-    peek.innerHTML = `<button class="shut" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>${card.replace(/ (id|data-place)="[^"]*"/, "")}
+    const card = p.approved ? approvedCard(p) : placeCard(p), many = placeSpots({places:[], more:extra?.more || {}}, [p]).length > 1;
+    peek.innerHTML = `<button class="shut" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>${card}
       ${many && spots.length && spots.length < 13 ? `<ul class="peek-spots">${spots.map(s => `<li><a href="${esc(mapsLink(p, s.where))}" target="_blank" rel="noopener">${esc(s.where)} ↗</a></li>`).join("")}</ul>` : ""}`;
     peek.setAttribute("aria-label", p.name);
     wireGalleries(peek);
     if (!peek.open) peek.showModal();
     peek.scrollTop = 0;
   };
-  peek.addEventListener("click", e => {
+  // "See Cote →" on a card opens that card in the same way
+  app.querySelector("#provisions").addEventListener("click", e => {
     if (e.target === peek || e.target.closest(".shut")) return peek.close();
-    const link = e.target.closest('a[href^="#provisions/"]'), other = link && [...PLACES, ...approved].find(p => placeHref(p.name) === link.getAttribute("href"));
-    if (other) { e.preventDefault(); open(other); } // "See Cote →" stays in the box too
+    const link = e.target.closest('a[href^="#provisions/"]'), other = link && [...PLACES, ...(extra?.places || [])].find(p => placeHref(p.name) === link.getAttribute("href"));
+    if (other) { e.preventDefault(); open(other); }
   });
-  let extraSpots = {};
-  const find = findPlace(document.getElementById("find"), open, () => { if (placeFilter !== "All" || placeSource !== "All") show("All", "All"); return map; }, (spot, label) => near.at(spot, label));
-  const near = nearMe(document.getElementById("near"), shown, open, () => map, () => find.search(""));
-  drawChips();
-  show(placeFilter);
-  const isTown = slug && townTyped && placeSlug({name:townTyped}) === slug; // typed in the box on the home page
-  const typed = isTown ? townTyped : slug?.replace(/-/g, " ").replace(/^[a-z]{2,3}$|\b[a-z]/g, t => t.toUpperCase());
-  townTyped = "";
-  let target = slug && !isTown ? PLACES.find(p => placeSlug(p) === slug) : null;
-  if (target) requestAnimationFrame(() => goTo(target)); // after route() scrolls to the top
-  loadApproved().then(extra => {
-    if (!list.isConnected) return;
-    approved = extra.places;
-    extraSpots = extra.more;
-    if (approved.length) {
-      more.hidden = false;
-      const mine = approved.filter(p => !p.listed).length, theirs = approved.length - mine;
-      more.innerHTML = `<h2>More places by city</h2>
-        <p>${mine} more places I love or can't wait to try${theirs ? `, plus ${theirs} from the best restaurant lists. If a place only has a list tag, I haven't been. The list is why it's here.` : "."} My notes and photos are coming as I get to them.</p>
-        <div class="areas"></div>`;
-      if (extra.lists.length) {
-        sources.hidden = false;
-        sources.innerHTML = [["All", "Everything"], ["approved", "David approved"], ["future", "Future David approved"], ...extra.lists.flatMap(l => l.name === "James Beard" ? [["winners", "James Beard winners"], [l.name, "James Beard, all"]] : [[l.name, l.name]])]
-          .map(([id, text]) => `<button class="chip" type="button" aria-pressed="${id === placeSource}" data-source="${esc(id)}">${esc(text)}</button>`).join("");
-        if (placeSource !== "All" || PLACES.some(p => p.tags)) show(placeFilter);
-      }
-      drawChips();
-      drawApproved();
-      if (slug && !isTown && !target && (target = approved.find(p => placeSlug(p) === slug))) goTo(target);
-    }
-    find.ready(extra);
-    if (slug && !target){
-      if (slug === NEAR_LINK) near.start(); else find.search(typed); // a city works as a link too, such as #provisions/hong-kong
-      document.getElementById("find").scrollIntoView();
-    }
-    return placeMap(document.getElementById("pmap"), shown, open, extra);
-  }).then(m => { map = m || null; near.toMap(); find.toMap(); if (target && window.scrollY > 0) goTo(target); })
-    .catch(e => { console.error("Map did not load", e); document.getElementById("pmap")?.remove(); });
+
+  // ---- Everything: filters, then the cities. Tapping a city shows it like a search does.
+  const areaName = a => a === "All over" ? "Chains all over" : a;
+  const rank = p => p.listed ? .2 : p.future ? .1 : 0;
+  const showArea = area => {
+    const places = [...PLACES, ...extra.places].filter(p => p.area === area && shown(p)), spotsOf = p => placeSpots(extra, [p]);
+    const home = places.map(spotsOf).filter(s => s.length === 1).flat(), middle = k => home.map(s => s[k]).sort((a, b) => a - b)[home.length >> 1];
+    const center = home.length ? {lat:middle("lat"), lng:middle("lng")} : null;
+    // A chain shows its spots around here, not the ones in other cities
+    const list = places.map(p => { const spots = spotsOf(p), here = center ? spots.filter(s => milesApart(center, s) < 100) : []; return {p, spots:here.length ? here : spots, order:rank(p)}; }).sort((a, b) => a.order - b.order);
+    history.pushState(null, "", "#provisions/" + placeSlug({name:area})); // Back returns to the whole list
+    find.clear();
+    look(areaName(area), countText(places), list);
+    window.scrollTo(0, 0);
+  };
+  const drawEverything = () => {
+    if (hits || !extra || all.childElementCount) return;
+    const places = [...PLACES, ...extra.places], mine = places.filter(p => !p.listed).length;
+    all.innerHTML = `
+      <p class="about-provisions">The bakeries and restaurants I can't stop talking about, the places I'd send a friend to, from the Bay Area where I lived for 20 years to Southern California where I live now. Going somewhere I haven't been? I've added the best restaurant lists too, tagged so you know where each one came from. I'm a big fan of Eater's, and I trust them completely.</p>
+      <aside class="calc-cta"><p><b>David's top eats</b>The best restaurants and bakeries I've ever been to, and the ones I dream about.</p><a class="btn primary" href="#top-eats">See my lists</a></aside>
+      <div class="approved" id="approved"><h2>Every place, by city</h2>
+        <p>${mine} places I love or can't wait to try, plus ${places.length - mine} from the best restaurant lists. Tap a city to see it.</p>
+        <div class="filters" id="place-sources" role="group" aria-label="Whose picks"></div>
+        <div class="filters" id="place-kinds" role="group" aria-label="Filter places"></div>
+        <p class="price-key">A meal for one, in US dollars: ${PRICES.map(([d, t]) => `<span><b>${d}</b> ${t}</span>`).join(" ")}<br>Google has each place's hours, menu and reviews.</p>
+        <div class="areas"></div></div>`;
+    const sources = all.querySelector("#place-sources"), chips = all.querySelector("#place-kinds"), box = all.querySelector(".areas");
+    const chip = (on, data, text) => `<button class="chip" type="button" aria-pressed="${on}" ${data}>${esc(text)}</button>`;
+    const kinds = ["All", ...new Set(places.map(p => p.kind))];
+    const lists = [["All", "Everything"], ["approved", "David approved"], ["future", "Future David approved"], ...extra.lists.flatMap(l => l.name === "James Beard" ? [["winners", "James Beard winners"], [l.name, "James Beard, all"]] : [[l.name, l.name]])];
+    const draw = () => {
+      sources.innerHTML = lists.map(([id, text]) => chip(id === placeSource, `data-source="${esc(id)}"`, text)).join("");
+      chips.innerHTML = kinds.map(k => chip(k === placeFilter, `data-kind="${esc(k)}"`, k === "All" ? k : PLURAL[k] || k + "s")).join("");
+      const some = places.filter(shown), areas = [...new Set(some.map(p => p.area))].sort((a, b) => (a === "All over") - (b === "All over") || a.localeCompare(b));
+      box.innerHTML = ["United States", ...Object.keys(REGIONS)].map(r => {
+        const here = areas.filter(a => regionOf(a) === r);
+        return here.length ? `<h3 class="region">${r}</h3><div class="cities">${here.map(a => `<button type="button" data-area="${esc(a)}">${esc(areaName(a))}<span>${some.filter(p => p.area === a).length}</span></button>`).join("")}</div>` : "";
+      }).join("") || `<p class="search-empty">None of these yet.</p>`;
+      map?.draw();
+    };
+    all.querySelector(".approved").addEventListener("click", e => {
+      const city = e.target.closest("[data-area]"), b = e.target.closest(".chip");
+      if (city) return showArea(city.dataset.area);
+      if (!b) return;
+      const again = b.dataset.kind ? `[data-kind="${b.dataset.kind}"]` : `[data-source="${b.dataset.source}"]`;
+      if (b.dataset.kind) placeFilter = b.dataset.kind; else placeSource = b.dataset.source;
+      draw();
+      all.querySelector(again).focus({preventScroll:true});
+    });
+    draw();
+  };
+
+  const near = nearMe(document.getElementById("near"), document.getElementById("near-note"), look, () => find.clear());
+  const find = findPlace(document.getElementById("find"), look, near.at);
+  const place = slug && !isTown ? p => placeSlug(p) === slug : null;
+  let target = place && PLACES.find(place);
+  if (slug && !target) { title.textContent = slug === NEAR_LINK ? "Finding places…" : typed; page.classList.add("looking"); }
+  else look();
+  if (target) open(target);
+  loadApproved().then(async d => {
+    if (!page.isConnected) return;
+    extra = d;
+    if (place && !target && (target = d.places.find(place))) open(target);
+    find.ready(d);
+    if (target || !slug) look();
+    else if (slug === NEAR_LINK) near.start();
+    else find.search(typed); // a city works as a link too, such as #provisions/hong-kong
+    map = await placeMap(document.getElementById("pmap"), p => !!hits || shown(p), open, d);
+    if (map) showOnMap();
+  }).catch(e => { console.error("Map did not load", e); document.getElementById("pmap")?.remove(); });
 }
 
 // Every spot with a dot. A chain has one for each location.
@@ -3870,29 +3910,31 @@ function regionAt(spot, geo){
 }
 
 // ---- Find a city or a place --------------------------------------------------
-function findPlace(el, openCard, getMap, nearTo){
-  const STEP = 8, AROUND = 60;
-  let extra = null, geo = null, hits = [], count = STEP, timer, turn = 0;
+const countText = places => {
+  const n = places.length, mine = places.filter(p => !p.listed && !p.future).length, all = n === 1 ? "1 place" : n + " places";
+  return mine === n ? `${all}, ${n === 1 ? "" : "all "}David approved` : mine ? `${all}, ${mine} David approved` : `${all} I haven't tried yet, but ${n === 1 ? "it comes" : "they come"} well recommended`;
+};
+function findPlace(el, look, nearTo){
+  const AROUND = 60;
+  let extra = null, geo = null, hits = [], timer, turn = 0;
   el.innerHTML = `
-    <div class="search-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input type="search" aria-label="Find a city, ZIP code, country or restaurant" placeholder="City, ZIP code, country or restaurant" autocomplete="off"></div>
-    <div class="near-out" role="status"></div>`;
-  const input = el.querySelector("input"), out = el.querySelector(".near-out");
+    <div class="search-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input type="search" aria-label="Find a city, ZIP code, country or restaurant" placeholder="City, ZIP code or restaurant" autocomplete="off" enterkeyhint="search"></div>`;
+  const input = el.querySelector("input");
   // A street called Irvine Ave isn't in Irvine
   const townOf = where => /^\d/.test(where) && where.includes(",") ? where.slice(where.indexOf(",") + 1) : where;
   const draw = async () => {
     const mine = ++turn, typed = input.value.trim(), folded = foldTown(typed).trim();
     hits = [];
     nearTo(null);
-    out.innerHTML = "";
-    if (!folded || !extra) return;
+    if (!extra) return;
+    if (!folded) return look("", "", null, null);
     const zip = /^(\d{5})(?: \d{4})?$/.exec(folded)?.[1];
     if (zip) {
       const zips = await loadZips();
       if (mine !== turn || !el.isConnected) return;
       const row = zips?.[zip.slice(0, 3)]?.split(";").find(z => z.startsWith(zip.slice(3) + ","))?.split(",");
       if (row) return nearTo({lat:+row[1], lng:+row[2]}, zip);
-      out.innerHTML = `<p class="near-note">${zips ? `I don't know the ZIP code ${zip}. Only U.S. ones work here, so try the city.` : "ZIP codes didn't load. Try the city."}</p>`;
-      return;
+      return look("", zips ? `I don't know the ZIP code ${zip}. Only U.S. ones work here, so try the city.` : "ZIP codes didn't load. Try the city.");
     }
     if (!geo) {
       const loaded = await loadCities();
@@ -3927,36 +3969,16 @@ function findPlace(el, openCard, getMap, nearTo){
     const inTown = hits.some(h => h.order < 1), named = hits.some(h => has(h.p.name));
     if (at && !inTown && (at.region || at.city.big || !named)) {
       const center = at.city || geo.list.find(c => inRegion(c.at, at.region));
-      hits = [];
-      out.innerHTML = `<p class="near-note">Nothing in ${esc(typed)} yet, so here's what's closest.</p>`;
-      return nearTo(center, typed);
+      return nearTo(center, typed, `Nothing in ${typed} yet, so here's what's closest.`);
     }
-    show();
+    if (!hits.length) return look("", `Nothing for “${typed}” yet. Check the spelling, or try a bigger city or the country.`);
+    // Only a real city, state or country gets its own link. "tacos" doesn't.
+    look(typed, countText(hits.map(h => h.p)), hits, at ? "/" + placeSlug({name:typed}) : "");
   };
-  const show = () => {
-    const typed = input.value.trim(), mine = hits.filter(h => !h.p.listed && !h.p.future).length;
-    out.innerHTML = !hits.length ? `<p class="near-note">Nothing for “${esc(typed)}” yet. Check the spelling, or try a bigger city or the country.</p>` : `
-      <p class="near-note">${hits.length} ${hits.length === 1 ? "place" : "places"} for “${esc(typed)}”${mine ? `, ${mine === hits.length ? "all" : mine} David approved` : hits.length === 1 ? ". I haven't been yet, but it comes well recommended" : ". I haven't been to any of these yet, but they come well recommended"}.</p>
-      <ol class="near-list">${hits.slice(0, count).map(({p, spots}, i) => { const where = spots.length === 1 ? spots[0].where : spots.length < placeSpots(extra, [p]).length ? `${spots.length} locations here` : p.where; return `<li><button type="button" data-i="${i}">${esc(p.name)}</button><b></b><span>${esc(p.kind)} · ${esc(where)}</span>${p.noMap ? "<i></i>" : `<a href="${mapsLink(p, spots.length === 1 ? where : spots.length < 9 ? p.where : typed)}" target="_blank" rel="noopener" aria-label="${esc(p.name)} on Google Maps">Map ↗</a>`}<div class="ltags">${stamp(p)}${listTags(p)}</div></li>`; }).join("")}</ol>
-      ${hits.length > count ? `<button class="btn ghost" type="button" data-more>Show more</button>` : ""}`;
-    out.querySelectorAll("[data-i]").forEach(b => b.onclick = () => openCard(hits[b.dataset.i].p, hits[b.dataset.i].spots));
-    const more = out.querySelector("[data-more]");
-    if (more) more.onclick = () => { const from = count; count += STEP; show(); out.querySelector(`[data-i="${from}"]`)?.focus(); };
-  };
-  // The map follows to the places in town
-  const toMap = () => {
-    if (!input.value.trim() || !hits.length) return;
-    const top = hits.filter(h => Math.floor(h.order) === Math.floor(hits[0].order)).flatMap(h => h.spots);
-    const map = getMap();
-    if (!map || !top.length) return;
-    // A place with spots in other cities shouldn't zoom the map out: when most spots are in one area, show that area
-    const middle = k => top.map(s => s[k]).sort((a, b) => a - b)[top.length >> 1], lat = middle("lat"), lng = middle("lng");
-    const close = top.filter(s => Math.abs(s.lat - lat) < 1 && Math.abs(s.lng - lng) < 1.2);
-    map.fit(close.length > top.length / 2 ? close : top);
-  };
-  const search = text => { clearTimeout(timer); input.value = text; count = STEP; draw().then(() => { if (el.isConnected) toMap(); }); };
-  input.addEventListener("input", () => { count = STEP; clearTimeout(timer); timer = setTimeout(() => search(input.value), 200); });
-  return {search, toMap, ready: d => { extra = d; if (input.value) search(input.value); }};
+  const search = text => { clearTimeout(timer); input.value = text; draw(); };
+  input.addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(() => { if (el.isConnected) draw(); }, 350); });
+  input.addEventListener("keydown", e => { if (e.key === "Enter") { clearTimeout(timer); draw(); input.blur(); } });
+  return {search, ready: d => { extra = d; if (input.value) draw(); }, clear: () => { turn++; clearTimeout(timer); input.value = ""; }, again: () => { input.value = ""; input.focus({preventScroll:true}); }};
 }
 
 // ---- Near me ----------------------------------------------------------------
@@ -3966,75 +3988,52 @@ const milesApart = (a, b) => {
   return 7917.5 * Math.asin(Math.min(1, Math.sqrt(h)));
 };
 const milesText = m => m < .1 ? `${Math.max(50, Math.round(m * 5280 / 50) * 50)} ft` : `${m < 10 ? m.toFixed(1) : Math.round(m).toLocaleString("en-US")} mi`;
-function nearMe(el, shown, openCard, getMap, onLocate){
-  const STEP = 6, FAR = 50;
-  let here = null, extra = null, count = STEP, found = [];
-  el.innerHTML = `
-    <div class="near-bar"><button class="btn primary" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Near me</span></button><p role="status">See the spots closest to you.</p></div>
-    <div class="near-out"></div>`;
-  const btn = el.querySelector("button"), label = btn.querySelector("span"), status = el.querySelector("[role=status]"), out = el.querySelector(".near-out");
-  // A chain counts once, at its closest location
-  const draw = () => {
-    if (!here) return;
+function nearMe(btn, status, look, onLocate){
+  const FAR = 50;
+  let here = null, turn = 0;
+  btn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Near me</span>`;
+  const label = btn.querySelector("span"), say = text => { status.textContent = text; status.hidden = !text; };
+  // The closest places to a spot. A chain counts once, at its closest location. No spot puts the notes away.
+  const at = async (spot, name, note) => {
+    const mine = ++turn;
+    say("");
+    here = spot && {...spot, label:name};
+    if (!spot) return;
+    const extra = await loadApproved();
+    if (mine !== turn || !btn.isConnected) return;
     const best = new Map();
     for (const s of placeSpots(extra)) {
-      if (!shown(s.p)) continue;
-      const mi = milesApart(here, s);
-      if (!best.has(s.p) || mi < best.get(s.p).mi) best.set(s.p, {...s, mi});
+      const mi = milesApart(spot, s);
+      if (!best.has(s.p) || mi < best.get(s.p).mi) best.set(s.p, {p:s.p, spots:[s], mi});
     }
-    found = [...best.values()].sort((a, b) => a.mi - b.mi);
-    const close = found.filter(s => s.mi <= FAR), list = (close.length ? close : found.slice(0, 3)).slice(0, count);
-    out.innerHTML = !found.length ? `<p class="near-note">None of these have a spot on the map yet. Try another filter below.</p>` : `
-      <h2 tabindex="-1">${here.label ? `Closest to ${esc(here.label)}` : close.length ? "Closest to you" : "Nothing close by yet"}</h2>
-      ${close.length ? "" : `<p class="near-note">Nothing here is within ${FAR} miles of ${here.label ? esc(here.label) : "you"}. These are the nearest.</p>`}
-      ${here.rough ? `<p class="near-note">Your device only gave a rough location, so the distances may be off.</p>` : ""}
-      <ol class="near-list">${list.map((s, i) => `<li><button type="button" data-i="${i}">${esc(s.p.name)}</button><b>${milesText(s.mi)}</b><span>${esc(s.p.kind)} · ${esc(s.where)}</span><a href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(s.p.name + " " + s.where)}" target="_blank" rel="noopener" aria-label="Directions to ${esc(s.p.name)}">Directions ↗</a><div class="ltags">${stamp(s.p)}${listTags(s.p)}</div></li>`).join("")}</ol>
-      ${close.length > count ? `<button class="btn ghost" type="button" data-more>Show more</button>` : ""}`;
-    out.querySelectorAll("[data-i]").forEach(b => b.onclick = () => openCard(list[b.dataset.i].p, [list[b.dataset.i]]));
-    const more = out.querySelector("[data-more]");
-    if (more) more.onclick = () => { const from = count; count += STEP; draw(); out.querySelector(`[data-i="${from}"]`)?.focus(); };
+    const found = [...best.values()].sort((a, b) => a.mi - b.mi), close = found.filter(h => h.mi <= FAR), where = name || "you";
+    look(`Closest to ${where}`, note || (close.length ? `${close.length === 1 ? "1 place" : close.length + " places"} within ${FAR} miles, closest first` : `Nothing within ${FAR} miles of ${where} yet. These are the nearest.`),
+      close.length ? close : found.slice(0, 3), name ? "/" + (name === HOME_BASE_NAME ? NEAR_LINK : placeSlug({name})) : "");
   };
-  const toMap = () => { if (here?.label && found.length) getMap()?.fit(found.slice(0, 6).filter((s, i) => !i || s.mi <= Math.max(5, found[0].mi * 2))); else if (here && getMap()) getMap().here(here, found.slice(0, 4).filter((s, i) => !i || s.mi <= Math.max(1, found[0].mi * 4))); };
-  const fail = text => { status.textContent = text; };
-  const ready = () => { btn.disabled = false; label.textContent = here && !here.label ? "Update my location" : "Near me"; };
   const located = async pos => {
-    extra = await loadApproved();
-    if (!el.isConnected) return;
+    if (!btn.isConnected) return;
     onLocate();
-    here = {lat:pos.coords.latitude, lng:pos.coords.longitude, rough:pos.coords.accuracy > 2000};
-    count = STEP;
-    draw(); ready(); toMap();
-    status.textContent = "This site never saves or sends your location.";
-    out.querySelector("h2")?.focus({preventScroll:true});
-  };
-  // The closest places to a city or ZIP code instead of the visitor. No spot puts the list away.
-  const at = async (spot, name) => {
-    if (!spot) { if (here?.label) { here = null; found = []; out.innerHTML = ""; } return; }
-    const mine = here = {lat:spot.lat, lng:spot.lng, label:name};
-    extra = await loadApproved();
-    if (here !== mine || !el.isConnected) return;
-    count = STEP;
-    draw(); toMap();
+    await at({lat:pos.coords.latitude, lng:pos.coords.longitude});
+    say((pos.coords.accuracy > 2000 ? "Your device only gave a rough location, so the distances may be off. " : "") + "This site never saves or sends your location.");
   };
   // From the box on the home page with nothing typed: start at Capistrano Beach, and switch if the visitor shares a location
-  const start = () => {
-    at(HOME_BASE, HOME_BASE_NAME);
-    status.textContent = `Starting around ${HOME_BASE_NAME}. Share your location to see what's near you.`;
-    navigator.geolocation?.getCurrentPosition(pos => { if (here?.label === HOME_BASE_NAME) located(pos); }, () => {
-      if (el.isConnected && here?.label === HOME_BASE_NAME) status.textContent = "Somewhere else? Type a city, ZIP code or country above.";
-    }, {enableHighAccuracy:true, timeout:12000, maximumAge:60000});
+  const start = async () => {
+    await at(HOME_BASE, HOME_BASE_NAME);
+    const waiting = () => btn.isConnected && here?.label === HOME_BASE_NAME;
+    navigator.geolocation?.getCurrentPosition(pos => { if (waiting()) located(pos); }, () => { if (waiting()) say("Somewhere else? Type a city, ZIP code or country above."); }, {enableHighAccuracy:true, timeout:12000, maximumAge:60000});
   };
   btn.onclick = () => {
-    if (!navigator.geolocation) return fail("This browser can't share a location. You can still search by town above.");
-    btn.disabled = true; label.textContent = "Finding you…"; status.textContent = "";
-    navigator.geolocation.getCurrentPosition(located, e => {
-      if (!el.isConnected) return;
+    if (!navigator.geolocation) return say("This browser can't share a location. You can still search by town above.");
+    const ready = () => { btn.disabled = false; label.textContent = "Near me"; };
+    btn.disabled = true; label.textContent = "Finding you…"; say("");
+    navigator.geolocation.getCurrentPosition(pos => { ready(); located(pos); }, e => {
+      if (!btn.isConnected) return;
       ready();
-      fail(e.code === 1 ? "Location is turned off for this site. Allow it in your browser or phone settings, then try again. You can also search by town above."
+      say(e.code === 1 ? "Location is turned off for this site. Allow it in your browser or phone settings, then try again. You can also search by town above."
         : "I couldn't find your location. Try again in a moment, or search by town above.");
     }, {enableHighAccuracy:true, timeout:12000, maximumAge:60000});
   };
-  return {draw, toMap, at, start};
+  return {at, start};
 }
 
 // ---- Provisions map ---------------------------------------------------------
@@ -4060,7 +4059,7 @@ async function placeMap(el, shown, openCard, extra){
   el.innerHTML = `
     <div class="pmap-jump" role="group" aria-label="Move the map">${MAP_VIEWS.map(([n], i) => `<button class="chip" type="button" data-view="${i}">${n}</button>`).join("")}</div>
     <div class="pmap-box"><div class="pmap-view" role="region" aria-label="Map of the places on this page"></div><div class="pmap-hint" aria-hidden="true">Use two fingers to move the map</div></div>
-    <p class="pmap-note"><span class="pmap-key"></span>David approved${[...PLACES, ...extra.places].some(p => p.future) ? ` &nbsp; <span class="pmap-key future"></span>Future David approved` : ""}${extra.places.some(p => p.listed) ? ` &nbsp; <span class="pmap-key listed"></span>From a best restaurants list` : ""}${everywhere.length ? `<br>No dot, because it's a chain with spots all over: ${everywhere.map(p => esc(p.name)).join(", ")}.` : ""}</p>`;
+    <p class="pmap-note"><span class="key"><span class="pmap-key"></span>David approved</span>${[...PLACES, ...extra.places].some(p => p.future) ? ` <span class="key"><span class="pmap-key future"></span>Future David approved</span>` : ""}${extra.places.some(p => p.listed) ? ` <span class="key"><span class="pmap-key listed"></span>From a best restaurants list</span>` : ""}${everywhere.length ? `<span class="no-dot"><br>No dot, because it's a chain with spots all over: ${everywhere.map(p => esc(p.name)).join(", ")}.</span>` : ""}</p>`;
   const touch = matchMedia("(pointer: coarse)").matches;
   const map = L.map(el.querySelector(".pmap-view"), {zoomSnap:.25, minZoom:.5, maxZoom:16, dragging:!touch, scrollWheelZoom:false, maxBounds:[[-75,-250],[84,210]], maxBoundsViscosity:.8});
   map.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>').addAttribution('© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, <a href="https://overturemaps.org">Overture</a>, <a href="https://www.geonames.org">GeoNames</a>');
@@ -4106,12 +4105,6 @@ async function placeMap(el, shown, openCard, extra){
   const spots = placeSpots(extra).map(s => ({...s, at:L.latLng(s.lat, s.lng)}));
   const dots = L.layerGroup().addTo(map), labels = L.layerGroup().addTo(map);
   const icon = (cls, size, html = "") => L.divIcon({className:"pdot " + cls, iconSize:[size,size], html:`<i>${html}</i>`});
-  const popup = s => {
-    const d = document.createElement("div"), art = s.p.approved && !s.p.photos?.length;
-    d.innerHTML = `${art ? approvedArt(s.p) : `${s.p.photos?.length ? `<img src="${esc(s.p.photos[0])}" alt="">` : ""}<b>${esc(s.p.name)}</b>`}<span>${esc(s.p.kind)} · ${esc(s.where)}</span>${s.p.future ? `<p>${FUTURE_LINE}</p>` : s.p.listed ? `<p>${LISTED_LINE}</p>` : ""}${art ? "" : listTags(s.p)}${s.p.approved && s.p.blurb ? `<p>${esc(s.p.blurb)}</p>` : ""}<a href="#provisions" data-card>${s.p.approved ? "See more" : "What I think of it"}</a>${s.p.approved ? ` &nbsp; <a href="${mapsLink(s.p, s.where)}" target="_blank" rel="noopener">Map ↗</a>` : ""}`;
-    d.querySelector("[data-card]").onclick = e => { e.preventDefault(); openCard(s.p, [s]); };
-    return d;
-  };
   // Places at one address never come apart, so a number at full zoom opens a list instead
   const listPopup = q => {
     const d = document.createElement("div");
@@ -4138,7 +4131,7 @@ async function placeMap(el, shown, openCard, extra){
   const mark = q => {
     if (q.list.length === 1) {
       const s = q.list[0];
-      return L.marker(s.at, {icon:icon(s.p.future ? "future" : s.p.listed ? "listed" : "", 40), title:s.p.name, alt:`${s.p.name}, ${s.where}`}).bindPopup(() => popup(s), {minWidth:210, maxWidth:210, autoPanPadding:[16,16]});
+      return L.marker(s.at, {icon:icon(s.p.future ? "future" : s.p.listed ? "listed" : "", 40), title:s.p.name, alt:`${s.p.name}, ${s.where}`}).on("click", () => openCard(s.p, [s]));
     }
     const b = L.latLngBounds(q.list.map(s => s.at)), names = [...new Set(q.list.map(s => s.p.name))];
     const name = `${q.list.length} places: ${names.slice(0, 6).join(", ")}${names.length > 6 ? " and more" : ""}`;
@@ -4186,15 +4179,8 @@ async function placeMap(el, shown, openCard, extra){
   map.on("moveend", settle);
   el.querySelectorAll("[data-view]").forEach(b => b.onclick = () => { map.closePopup(); map.flyToBounds(MAP_VIEWS[b.dataset.view][1], {duration:.8}); });
   window.addEventListener("hashchange", () => map.remove(), {once:true});
-  let me = null;
-  const here = (at, closest) => {
-    map.closePopup();
-    me?.remove();
-    me = L.marker(at, {icon:icon("me", 40), interactive:false, keyboard:false, zIndexOffset:1000}).addTo(map);
-    map.flyToBounds(L.latLngBounds([at, ...closest]), {padding:[50,50], maxZoom:15, duration:.8});
-  };
   const fit = list => { map.closePopup(); map.flyToBounds(L.latLngBounds(list.map(s => [s.lat, s.lng])), {padding:[50,50], maxZoom:14, duration:.8}); };
-  return {draw: () => { map.closePopup(); drawDots(); drawLabels(); }, here, fit, map};
+  return {draw: () => { map.closePopup(); drawDots(); drawLabels(); }, fit, map};
 }
 
 function renderHome(){
