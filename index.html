@@ -2534,6 +2534,7 @@ const ALL_PLACES = [
 },
 {
   name:"Angler", kind:"Restaurant", where:"The Embarcadero, San Francisco", area:"San Francisco",
+  book:"https://www.opentable.com/restaurant/profile/1017313",
   address:"132 The Embarcadero, San Francisco",
   price:4,
   at:[[37.79308,-122.39219]],
@@ -2545,6 +2546,7 @@ const ALL_PLACES = [
 },
 {
   name:"Vesta", kind:"Pizzeria", where:"Redwood City", area:"Peninsula & South Bay",
+  book:"https://www.opentable.com/restaurant/profile/264391",
   address:"2022 Broadway, Redwood City",
   price:2,
   at:[[37.48672,-122.22674]],
@@ -2652,6 +2654,7 @@ const ALL_PLACES = [
 },
 {
   name:"la Barbecue", kind:"Barbecue joint", where:"East Cesar Chavez, Austin", area:"Austin",
+  book:"https://www.opentable.com/restaurant/profile/1479430",
   address:"2401 E Cesar Chavez St, Austin",
   price:2,
   at:[[30.25456,-97.71758]],
@@ -2671,6 +2674,7 @@ const ALL_PLACES = [
 },
 {
   name:"Ninfa's on Navigation", kind:"Restaurant", where:"Navigation Blvd, Houston", area:"Houston area",
+  book:"https://www.opentable.com/restaurant/profile/36604",
   address:"2704 Navigation Blvd, Houston",
   price:2,
   at:[[29.75701,-95.34253]],
@@ -2717,6 +2721,7 @@ const ALL_PLACES = [
 },
 {
   name:"Vaca", kind:"Restaurant", where:"Costa Mesa", area:"Orange County",
+  book:"https://www.opentable.com/restaurant/profile/211378",
   address:"695 Town Center Dr, Costa Mesa",
   price:4,
   at:[[33.69225,-117.88428]],
@@ -2727,6 +2732,7 @@ const ALL_PLACES = [
 },
 {
   name:"Per Se", kind:"Restaurant", where:"Columbus Circle, New York", area:"New York City",
+  book:"https://www.exploretock.com/perse/",
   address:"10 Columbus Cir, New York",
   price:4,
   at:[[40.76819,-73.98276]],
@@ -2737,6 +2743,7 @@ const ALL_PLACES = [
 },
 {
   name:"Chili", kind:"Restaurant", where:"E 37th St, New York", area:"New York City",
+  book:["https://resy.com/cities/new-york-ny/venues/chili", "https://www.opentable.com/restaurant/profile/1410934"],
   address:"13 E 37th St, New York",
   price:2,
   at:[[40.75004,-73.98214]],
@@ -2747,6 +2754,7 @@ const ALL_PLACES = [
 },
 {
   name:"Balthazar", kind:"Restaurant", where:"SoHo, New York", area:"New York City",
+  book:"https://resy.com/cities/new-york-ny/venues/balthazar-nyc",
   address:"80 Spring St, New York",
   price:4,
   at:[[40.72262,-73.99826]],
@@ -2757,6 +2765,7 @@ const ALL_PLACES = [
 },
 {
   name:"Buttermilk Kitchen", kind:"Restaurant", where:"Roswell Road, Atlanta", area:"Atlanta",
+  book:"https://www.exploretock.com/buttermilk-kitchen-atlanta/",
   address:"4225 Roswell Rd NE, Atlanta",
   price:2,
   at:[[33.86989,-84.38074]],
@@ -2767,6 +2776,7 @@ const ALL_PLACES = [
 },
 {
   name:"Superica", kind:"Restaurant", where:"Ashford Lane, Dunwoody (Atlanta)", area:"Atlanta",
+  book:"https://www.opentable.com/restaurant/profile/1386775",
   address:"1220 Ashford Xing, Dunwoody",
   price:2,
   at:[[33.92958,-84.34461]],
@@ -2787,6 +2797,7 @@ const ALL_PLACES = [
 },
 {
   name:"Una Pizza Napoletana", kind:"Pizzeria", where:"Orchard Street, New York City", area:"New York City",
+  book:"https://www.opentable.com/restaurant/profile/1283803",
   address:"175 Orchard St, New York",
   price:3,
   at:[[40.72173,-73.98859]],
@@ -2797,6 +2808,7 @@ const ALL_PLACES = [
 },
 {
   name:"Gramercy Tavern", kind:"Restaurant", where:"East 20th Street, New York City", area:"New York City",
+  book:"https://www.opentable.com/restaurant/profile/942",
   address:"42 E 20th St, New York",
   price:4,
   at:[[40.73843,-73.98848]],
@@ -2807,6 +2819,7 @@ const ALL_PLACES = [
 },
 {
   name:"Shukette", kind:"Restaurant", where:"Chelsea, New York City", area:"New York City",
+  book:"https://resy.com/cities/new-york-ny/venues/shukette",
   address:"230 9th Ave, New York",
   price:3,
   at:[[40.74724,-74.00060]],
@@ -2836,6 +2849,7 @@ const ALL_PLACES = [
 },
 {
   name:"Cote", kind:"Restaurant", where:"Flatiron, New York City", area:"New York City",
+  book:"https://resy.com/cities/new-york-ny/venues/cote-nyc",
   address:"16 W 22nd St, New York",
   price:4,
   at:[[40.7413,-73.99126]],
@@ -2888,6 +2902,7 @@ const ALL_PLACES = [
 },
 {
   name:"Ironside Fish & Oyster", kind:"Restaurant", where:"Little Italy, San Diego", area:"San Diego area",
+  book:"https://www.opentable.com/restaurant/profile/137146",
   address:"1654 India St, San Diego",
   price:2,
   at:[[32.72267,-117.16847]],
@@ -3236,6 +3251,7 @@ const ALL_PLACES = [
 },
 {
   name:"Bestia", kind:"Restaurant", where:"Arts District, Los Angeles", area:"Los Angeles area",
+  book:"https://www.opentable.com/r/bestia-los-angeles",
   address:"2121 E 7th Pl, Los Angeles",
   price:4,
   at:[[34.03367,-118.22921]],
@@ -3618,7 +3634,7 @@ function renderTable(){
 
 // ---- "David approved" places ------------------------------------------------
 // map/approved.json has the favorites that don't have a full card in PLACES yet:
-//   places: {name, kind, icon, where, area, at:[[lat,lng,label]], blurb?, photos?, see?, recipe?, future?, site?, price?, address?}
+//   places: {name, kind, icon, where, area, at:[[lat,lng,label]], blurb?, photos?, see?, recipe?, future?, site?, price?, address?, book?}
 //           address is only needed when the label in `at` isn't a street address
 //           future:true = David hasn't been yet but is sure about it, so it gets an outlined badge and a hollow dot
 //   more:   extra locations for chains that do have a card, by card name
