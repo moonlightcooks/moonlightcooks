@@ -231,6 +231,7 @@ nav.top a.pz{color:var(--ink);background:linear-gradient(135deg,rgba(91,140,255,
 .gear p{margin:0 0 12px;color:var(--muted);font-size:.96rem}
 .gear .btn{min-height:44px;padding:0 18px;font-size:.95rem}
 .gear.tall{align-items:start}
+.gear.plain{grid-template-columns:minmax(0,1fr);padding:18px 20px}
 .gear h4{margin:0 0 6px;font-size:1rem}
 .gear ul{margin:0 0 14px;padding-left:18px;color:var(--muted);font-size:.96rem}
 .gear li{margin-bottom:8px}
@@ -935,7 +936,7 @@ const RECIPES = [
 {
   slug:"chicago-tavern-pizza",
   title:"Chicago Tavern-Style Pizza with Sausage and Giardiniera",
-  cat:"Pizza", band:"pizza",
+  cat:"Pizza", band:"pizza", gear:"flour",
   photo:"img/pizza/tavern-06.jpg", gallery:["img/pizza/tavern-18.jpg","img/pizza/tavern-14.jpg","img/pizza/potato-05.jpg","img/pizza/tavern-01.jpg","img/pizza/tavern-15.jpg","img/pizza/tavern-02.jpg","img/pizza/tavern-03.jpg","img/pizza/tavern-04.jpg","img/pizza/tavern-05.jpg","img/pizza/tavern-16.jpg","img/pizza/tavern-17.jpg","img/pizza/tavern-19.jpg","img/pizza/tavern-07.jpg","img/pizza/tavern-08.jpg","img/pizza/tavern-09.jpg","img/pizza/tavern-10.jpg","img/pizza/tavern-11.jpg","img/pizza/tavern-12.jpg","img/pizza/tavern-13.jpg"],
   blurb:"Cracker-thin crust, sauce and cheese all the way to the edge, raw sausage pinched on top, party-cut into little squares. Kenji's recipe; my party pie.",
   intro:"This is the pizza I make when people come over. The crust is cracker-thin, the sauce and cheese go all the way to the edge, and it gets cut into little squares so everybody keeps reaching for one more. The work is easy but spread out: a cold ferment and an overnight cure are what make the crust crisp.",
@@ -1320,14 +1321,14 @@ const RECIPES = [
 {
   slug:"detroit-classic-pizza",
   title:"Detroit-Style Pizza (My Base Recipe)",
-  cat:"Pizza", band:"pizza", gear:["lloyd","ezzo","mozzarella"],
+  cat:"Pizza", band:"pizza", gear:["flour","lloyd","ezzo","mozzarella"],
   photo:"img/pizza/detroit-11.jpg", gallery:["img/pizza/detroit-28.jpg","img/pizza/detroit-30.jpg","img/pizza/detroit-05.jpg","img/pizza/detroit-27.jpg","img/pizza/detroit-29.jpg","img/pizza/detroit-04.jpg","img/pizza/detroit-08.jpg","img/pizza/detroit-03.jpg","img/pizza/detroit-12.jpg","img/pizza/detroit-13.jpg","img/pizza/detroit-14.jpg","img/pizza/detroit-15.jpg","img/pizza/detroit-16.jpg","img/pizza/detroit-17.jpg","img/pizza/detroit-20.jpg","img/pizza/detroit-19.jpg","img/pizza/detroit-18.jpg","img/pizza/detroit-21.jpg","img/pizza/detroit-22.jpg","img/pizza/detroit-23.jpg","img/pizza/detroit-24.jpg","img/pizza/detroit-25.jpg","img/pizza/detroit-26.jpg"],
   blurb:"My perfected Detroit dough: 74% hydration, an optional 48-hour cold ferment, cheese edge to edge, and sauce on the side. Basically fried focaccia with cheese on top.",
   intro:"Detroit-style is famous for edge-to-edge cheese and sauce that goes on after the bake. It's essentially fried focaccia with cheese on top, and it's incredible. This is my base recipe, the result of years of reading recipes and practice, and the best pizza I've ever eaten. You can make it in a home oven; no pizza oven required. Make a big batch, because it freezes well.",
   facts:[["Makes","One 10×14 pan (other sizes below)"],["Hydration","74%"],["Ferment","Same day, or 48 hr cold"],["Bake","13–16 min at 500–550°F"]],
   notes:["Plain cheese pies can start to burn after 10 or 11 minutes, but I want the bottom crispy, so I cover them with foil for the last 3 to 5 minutes."],
   ingredients:[
-    {group:"Dough (one 10×14 pan)",items:["368 g high-gluten flour (All Trumps, 14.2% protein, is my favorite; King Arthur bread flour is easier to find)","272 g water (tap water is fine)","4.9 g instant yeast (I like SAF Red)","10.5 g salt (table salt is fine)"]},
+    {group:"Dough (one 10×14 pan)",items:["368 g high-gluten flour (my pick is Tony Gemignani's from Central Milling; All Trumps works great too, and King Arthur bread flour is easier to find)","272 g water (tap water is fine)","4.9 g instant yeast (I like SAF Red)","10.5 g salt (table salt is fine)"]},
     {group:"Dough for other pans",items:["One 8×10: 210 g flour, 155 g water, 2.8 g instant yeast, 6 g salt","Four 8×10 (my usual party bake): 840 g flour, 620 g water, 11.2 g instant yeast, 24 g salt"]},
     {group:"Pan",items:["Butter, for greasing","Avocado oil: about 0.6 tbsp per 8×10, 1.2 tbsp per 10×14"]},
     {group:"Cheese (60/40 mozzarella and Jack)",items:["8×10: 4.5 oz low-moisture whole-milk mozzarella plus 3 oz Monterey Jack, shredded (7.5 oz total)","10×14: 7.9 oz mozzarella plus 5.25 oz Monterey Jack (about 13 oz total)","Mix it up if you like: all mozzarella is fine, or go about 50% mozzarella, 30% Jack and 20% provolone. Just land around 7 to 7.5 oz per 8×10."]},
@@ -3292,7 +3293,7 @@ const INSTAGRAM = { url:"https://www.instagram.com/moonlight_pizzeria/", handle:
 const FRIENDS = [
   {name:"Costa", photo:"img/friends/costa.jpg", text:"One of my best friends in the world, giving a slice his official thumbs up."},
   {name:"Doug", photo:"img/friends/doug.jpg", more:["img/friends/doug-lloyd.jpg","img/friends/doug-2.jpg","img/friends/doug-3.jpg","img/friends/doug-4.jpg"], text:"Doug and me at Pizza Expo in 2023. He was the pizzaiolo at Wayfarer Bakery in San Diego and is one of the best pizza makers I know."},
-  {name:"Pizza Expo", photo:"img/friends/expo-ezzo.jpg", more:["img/friends/expo-flour.jpg","img/friends/expo-italy.jpg"], text:"An awesome time in 2023, with a lot of my favorites in one place: Ezzo pepperoni, Lloyd Pans, and General Mills, who make the All Trumps flour I love. I'd love to go again."},
+  {name:"Pizza Expo", photo:"img/friends/expo-ezzo.jpg", more:["img/friends/expo-flour.jpg","img/friends/expo-italy.jpg"], text:"An awesome time in 2023, with a lot of my favorites in one place: Ezzo pepperoni, Lloyd Pans, and General Mills, who make All Trumps, a great pizza flour. I'd love to go again."},
   {name:"Bree", photo:"img/friends/bree.jpg", text:"No pizza this time. My colleague Bree and me at Balthazar in New York, on an incredible night."},
   {name:"Noah", photo:"img/friends/noah.jpg", text:"My colleague Noah and me at Din Tai Fung in Bellevue, Washington."},
   {name:"Daniel and Matt", photo:"img/friends/matt-daniel.jpg", text:"My colleagues Daniel (left, in the sunglasses) and Matt (right) with me at Bar do Momo in Rio de Janeiro, having lunch before going to a soccer game."},
@@ -3303,6 +3304,7 @@ const FRIENDS = [
 
 // Gear I recommend. Swap url for an affiliate link later if I set one up.
 const GEAR = {
+  flour: {title:"The flour I use: Tony Gemignani's", text:["Tony's flour from Central Milling is incredible. I like my Detroit and my Chicago tavern better with it than with All Trumps, which I used before. It's not bromated, and you can buy it in a 5 lb bag.","All Trumps still works amazing, so if you have it, use it. It's just hard to find in anything smaller than 25 or 50 lb, and the unbromated version is hard to find too."], url:"https://centralmilling.com/product/tony-gemignani-pizza-flour-california-artisan-type-00/", cta:"See it at Central Milling"},
   lloyd: {title:"The pans I use: Lloyd Pans", text:"Lloyd pans make the best Detroit crust and last forever. They go on sale around the holidays, so sign up for their newsletter and wait.", url:"https://www.lloydpans.com/", cta:"Shop Lloyd Pans", photo:"img/friends/doug-lloyd.jpg", caption:"Doug and me at the Lloyd Pans booth, Pizza Expo 2023."},
   ezzo: {title:"The pepperoni I use: Ezzo", text:["Ezzo is the only pepperoni I get. It's so good, and so superior to everything else, that I make sure I always have some. I pay about $20 a pound, and I do it gladly."],
     buy:[
@@ -4363,7 +4365,7 @@ function renderRecipe(r){
     ${r.photo && r.photo.src ? `<figure class="photo"><img src="${esc(r.photo.src)}" alt="${esc(r.photo.alt)}" loading="lazy"><figcaption>${esc(r.photo.caption)}</figcaption></figure>` : ""}
     ${r.credit ? `<aside class="credit-box"><h3>${esc(r.credit.title)}</h3><p>${esc(r.credit.text)}</p><div class="btns">${r.credit.links.map(([t,u]) => u[0] === "#" ? `<a href="${esc(u)}">${esc(t)}</a>` : `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)} ↗</a>`).join("")}</div></aside>` : ""}
     ${r.notes && r.notes.length ? `<aside class="note"><h3>Notes from the last time I made it</h3><ul>${r.notes.map(n => `<li>${esc(n)}</li>`).join("")}</ul></aside>` : ""}
-    ${[].concat(r.gear||[]).map(k => GEAR[k]).filter(Boolean).map(g => `<aside class="gear${g.buy ? " tall" : ""}"><img src="${esc(g.photo)}" alt="${esc(g.caption)}" loading="lazy"><div><h3>${esc(g.title)}</h3>${[].concat(g.text).map(t => `<p>${esc(t)}</p>`).join("")}${g.buy ? `<h4>Where to get it</h4><ul>${g.buy.map(([t,d]) => `<li><b>${esc(t)}${/[?!.]$/.test(t) ? "" : "."}</b> ${esc(d)}</li>`).join("")}</ul>` : ""}${g.links ? `<div class="links">${g.links.map(([t,u],i) => `<a class="btn ${i ? "ghost" : "primary"}" href="${esc(u)}" target="_blank" rel="noopener">${esc(t)} ↗</a>`).join("")}</div>` : ""}${g.url ? `<a class="btn primary" href="${esc(g.url)}" target="_blank" rel="noopener">${esc(g.cta)} ↗</a>` : ""}<small>${esc(g.caption)}</small></div></aside>`).join("")}
+    ${[].concat(r.gear||[]).map(k => GEAR[k]).filter(Boolean).map(g => `<aside class="gear${g.buy ? " tall" : ""}${g.photo ? "" : " plain"}">${g.photo ? `<img src="${esc(g.photo)}" alt="${esc(g.caption)}" loading="lazy">` : ""}<div><h3>${esc(g.title)}</h3>${[].concat(g.text).map(t => `<p>${esc(t)}</p>`).join("")}${g.buy ? `<h4>Where to get it</h4><ul>${g.buy.map(([t,d]) => `<li><b>${esc(t)}${/[?!.]$/.test(t) ? "" : "."}</b> ${esc(d)}</li>`).join("")}</ul>` : ""}${g.links ? `<div class="links">${g.links.map(([t,u],i) => `<a class="btn ${i ? "ghost" : "primary"}" href="${esc(u)}" target="_blank" rel="noopener">${esc(t)} ↗</a>`).join("")}</div>` : ""}${g.url ? `<a class="btn primary" href="${esc(g.url)}" target="_blank" rel="noopener">${esc(g.cta)} ↗</a>` : ""}${g.caption ? `<small>${esc(g.caption)}</small>` : ""}</div></aside>`).join("")}
     ${r.soon ? `<aside class="note"><h3>Recipe coming soon</h3><p>${r.soonText ? esc(r.soonText) : `I'm still writing this one up. Start with <a href="#detroit-classic-pizza">my base Detroit recipe</a> in the meantime.`}</p></aside>` : ""}
     ${/detroit/.test(r.slug) ? calcCta(r.slug.startsWith("gluten-free") ? "gf" : "classic") : /tavern/.test(r.slug) ? calcCta("tavern") : ""}
     <div class="cols${r.soon ? " solo" : ""}">
