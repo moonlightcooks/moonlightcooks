@@ -538,6 +538,8 @@ a.tl-card:hover h3,.tl-rank a:hover,.tl-card h3 a:hover{color:var(--sky)}
 @media (max-width:820px){.tl-rank{columns:1}}
 @media (max-width:480px){.tl-rank li{grid-template-columns:48px minmax(0,1fr);min-height:80px}.tl-rank .num{font-size:2.3rem}.tl-rank b{font-size:1.25rem}}
 @media (prefers-reduced-motion:reduce){.tl-pic img{transition:none}a.tl-card:hover .tl-pic img{transform:none}}
+.note.dough-note{margin:14px 0 0}
+.note.dough-note p{margin:0;font-size:.95rem}
 </style>
 </head>
 <body>
@@ -4225,7 +4227,7 @@ function calcResults(){
     const a = panAmounts(calc.type, p.key, p.area, calc.hyd);
     for (const k in a) tot[k] = (tot[k]||0) + a[k] * p.n;
     pans.push(p);
-    balls.push(`${p.n} × ${p.name}: about ${Math.round(Object.values(a).reduce((x,y)=>x+y,0))} g of dough${p.n > 1 ? " each" : ""}`);
+    balls.push(`${p.n} × ${p.name}: up to ${Math.round(Object.values(a).reduce((x,y)=>x+y,0))} g of dough${p.n > 1 ? " each" : ""}`);
   }
   return {tot, balls, pans};
 }
@@ -4247,7 +4249,7 @@ function drawCalc(){
     <table>${rows.map(([n,g,d]) => `<tr><td>${n}</td><td>${fmtG(g,d)}</td></tr>`).join("")}
     <tr class="total"><td>Total dough</td><td>${fmtG(total)}</td></tr></table>
     <h3>Dividing it</h3><ul>${balls.map(b => `<li>${esc(b)}</li>`).join("")}</ul>
-    <p class="hint" style="margin-top:6px">A few grams stay stuck to the bowl, so weigh the whole batch and split it evenly.</p>
+    <aside class="note dough-note"><h3>Don't sweat it if you come in under</h3><p>These weights are the most you could possibly get. This dough is super sticky, and some always stays on the bowl, the hook and your hands. Coming in up to about 5% under, around 20 g on an 8×10, is totally normal. My 8×10s usually end up around 345 to 350 g, and I've made great pies at 340. Weigh the whole batch and split it evenly between your pans.</p></aside>
     <p class="hint" style="margin-top:10px"><a href="#cheese-h">Cheese to buy ↓</a></p>`;
 }
 
