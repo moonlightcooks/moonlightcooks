@@ -85,6 +85,30 @@ nav.top a.pz{color:var(--ink);background:linear-gradient(135deg,rgba(91,140,255,
 .btn.ghost:hover{border-color:var(--sky)}
 .btn svg{width:18px;height:18px}
 
+/* Restaurant finder: beside the headline on a wide screen, under it on a phone */
+.finder{margin-top:36px;max-width:520px;padding:22px;border:1px solid rgba(169,139,255,.45);border-radius:22px;background:rgba(16,23,58,.94);box-shadow:0 18px 50px rgba(5,8,24,.55)}
+.finder .stamp{position:static;margin:0 0 14px}
+.finder h2{font-size:1.7rem}
+.finder h2 span{white-space:nowrap}
+.finder label{display:block;margin:12px 0 8px;font-weight:600}
+.finder-go{display:flex;align-items:center;border:1px solid rgba(169,178,216,.5);border-radius:999px;background:var(--bg);padding:4px}
+.finder-go:focus-within{border-color:var(--sky);box-shadow:0 0 0 3px rgba(140,203,255,.3)}
+.finder-go input{flex:1;font:inherit;font-size:1rem;color:var(--ink);background:none;border:0;min-height:44px;padding:0 8px 0 16px}
+.finder-go input:focus{outline:none}
+.finder-go input::placeholder{color:var(--muted);opacity:1}
+.finder-go button{flex:none;display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:50%;background:var(--sky);color:var(--bg);cursor:pointer}
+.finder-go button:hover{background:#B5DDFF}
+.finder-go svg{width:20px;height:20px}
+.finder .hint{margin:10px 0 0;color:var(--muted);font-size:.9rem;line-height:1.5}
+.finder .all{display:inline-block;margin-top:10px;font-size:.95rem;font-weight:600;text-decoration:none}
+@media (min-width:1000px){
+  .hero-pz .wrap.with-finder{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:32px;align-items:center}
+  .finder{margin:0}
+  .with-finder .ctas{gap:10px}
+  .with-finder .ctas .btn{padding:0 20px}
+}
+@media (max-width:600px){.hero-pz .wrap.with-finder{padding-top:64px}}
+
 /* Section bands */
 .band-sec{padding:56px 0}
 .band-sec.alt{background:var(--bg-2)}
@@ -472,6 +496,7 @@ footer p{margin:0}
 /* Near me: the closest places to wherever you're standing */
 .near{margin:0 0 26px}
 .find{margin:0 0 18px}
+@media (max-width:760px){.find{scroll-margin-top:44px}}
 .find .search-box{margin:0}
 .find .near-out:not(:empty){margin-bottom:26px}
 .near-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
@@ -3564,7 +3589,7 @@ function renderTable(){
 // A new year goes in as another entry in `years`, and a new list as another entry in `lists`. The tags build themselves,
 // on every kind of card. A place that is only in lists.json gets the list tag and no David approved badge.
 let approvedReady = null;
-const getPlaces = file => fetch(`map/${file}.json`).then(r => { if (!r.ok) throw new Error(file + " " + r.status); return r.json(); });
+const getPlaces = file => getJson(file);
 const loadApproved = () => approvedReady ||= Promise.all([getPlaces("approved"), getPlaces("lists").catch(e => { console.error("Lists did not load", e); return {lists:[], places:[]}; })])
   .then(([d, l]) => {
     const key = p => `${p.name}, ${p.where}`;
@@ -3701,11 +3726,14 @@ function renderPlaces(slug){
     card.classList.add("found");
     setTimeout(() => card.classList.remove("found"), 2600);
   };
-  const find = findPlace(document.getElementById("find"), p => goTo(p, true), () => { if (placeFilter !== "All" || placeSource !== "All") show("All", "All"); return map; });
-  const near = nearMe(document.getElementById("near"), shown, p => goTo(p, true), () => map);
+  const find = findPlace(document.getElementById("find"), p => goTo(p, true), () => { if (placeFilter !== "All" || placeSource !== "All") show("All", "All"); return map; }, (spot, label) => near.at(spot, label));
+  const near = nearMe(document.getElementById("near"), shown, p => goTo(p, true), () => map, () => find.search(""));
   drawChips();
   show(placeFilter);
-  let target = slug ? PLACES.find(p => placeSlug(p) === slug) : null;
+  const isTown = slug && townTyped && placeSlug({name:townTyped}) === slug; // typed in the box on the home page
+  const typed = isTown ? townTyped : slug?.replace(/-/g, " ").replace(/^[a-z]{2,3}$|\b[a-z]/g, t => t.toUpperCase());
+  townTyped = "";
+  let target = slug && !isTown ? PLACES.find(p => placeSlug(p) === slug) : null;
   if (target) requestAnimationFrame(() => goTo(target, false)); // after route() scrolls to the top
   loadApproved().then(extra => {
     if (!list.isConnected) return;
@@ -3724,10 +3752,13 @@ function renderPlaces(slug){
       }
       drawChips();
       drawApproved();
-      if (slug && !target && (target = approved.find(p => placeSlug(p) === slug))) goTo(target, false);
+      if (slug && !isTown && !target && (target = approved.find(p => placeSlug(p) === slug))) goTo(target, false);
     }
     find.ready(extra);
-    if (slug && !target) find.search(slug.replace(/-/g, " ")); // a city works as a link too, such as #provisions/hong-kong
+    if (slug && !target){
+      if (slug === NEAR_LINK) near.start(); else find.search(typed); // a city works as a link too, such as #provisions/hong-kong
+      document.getElementById("find").scrollIntoView();
+    }
     return placeMap(document.getElementById("pmap"), shown, p => goTo(p, true), extra);
   }).then(m => { map = m || null; near.toMap(); find.toMap(); if (target && window.scrollY > 0) goTo(target, false); })
     .catch(e => { console.error("Map did not load", e); document.getElementById("pmap")?.remove(); });
@@ -3736,41 +3767,126 @@ function renderPlaces(slug){
 // Every spot with a dot. A chain has one for each location.
 const placeSpots = (extra, places = [...PLACES, ...extra.places]) => places.flatMap(p => (p.noMap ? [] : [...(p.at || []), ...(p.approved ? [] : extra.more[p.name] || [])]).map(([lat, lng, label]) => ({p, lat, lng, where:label || p.where})));
 
+// ---- Turn a typed city, ZIP code, state or country into a place on the map -----
+// map/cities.json and map/zips.json come from tools/build-cities.js. They load only when someone searches, and nothing typed leaves the browser.
+const NEAR_LINK = "near-me", HOME_BASE = {lat:33.46, lng:-117.67}, HOME_BASE_NAME = "Capistrano Beach";
+let townTyped = "";
+const NICKNAMES = {nyc:"new york", sf:"san francisco", la:"los angeles", dc:"washington", "washington dc":"washington", "washington d c":"washington", philly:"philadelphia", vegas:"las vegas", nola:"new orleans", rio:"rio de janeiro", cdmx:"mexico city"};
+// Areas the city list doesn't have, or that are better as "the closest places to here"
+const SPOTS = {"capistrano beach":HOME_BASE, "capo beach":HOME_BASE, "bay area":{lat:37.6, lng:-122.2}, "sf bay area":{lat:37.6, lng:-122.2}, "san francisco bay area":{lat:37.6, lng:-122.2}, "silicon valley":{lat:37.37, lng:-122.04}};
+const STATES = {al:"alabama",ak:"alaska",az:"arizona",ar:"arkansas",ca:"california",co:"colorado",ct:"connecticut",de:"delaware",dc:"district of columbia",fl:"florida",ga:"georgia",hi:"hawaii",id:"idaho",il:"illinois",in:"indiana",ia:"iowa",ks:"kansas",ky:"kentucky",la:"louisiana",me:"maine",md:"maryland",ma:"massachusetts",mi:"michigan",mn:"minnesota",ms:"mississippi",mo:"missouri",mt:"montana",ne:"nebraska",nv:"nevada",nh:"new hampshire",nj:"new jersey",nm:"new mexico",ny:"new york",nc:"north carolina",nd:"north dakota",oh:"ohio",ok:"oklahoma",or:"oregon",pa:"pennsylvania",ri:"rhode island",sc:"south carolina",sd:"south dakota",tn:"tennessee",tx:"texas",ut:"utah",vt:"vermont",va:"virginia",wa:"washington",wv:"west virginia",wi:"wisconsin",wy:"wyoming"};
+const COUNTRY_NAMES = {usa:"US", us:"US", "u s a":"US", "u s":"US", america:"US", "united states of america":"US", "the united states":"US", uk:"GB", "u k":"GB", england:"GB", scotland:"GB", "great britain":"GB", britain:"GB", uae:"AE", korea:"KR", holland:"NL", "the netherlands":"NL", turkey:"TR", "czech republic":"CZ", "hong kong":"HK", macau:"MO"};
+const foldTown = t => " " + t.normalize("NFD").replace(/[\u0300-\u036f'’]/g, "").replace(/ø/gi, "o").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+const getJson = file => fetch(`map/${file}.json`).then(r => { if (!r.ok) throw new Error(file + " " + r.status); return r.json(); });
+let citiesReady = null, zipsReady = null;
+const loadCities = () => citiesReady ||= getJson("cities").then(({big, cities}) => {
+  const byName = new Map(), regions = new Map();
+  const list = cities.map(([name, lat, lng, at], i) => ({name, lat, lng, at, big:i < big}));
+  for (const c of list) { const k = foldTown(c.name).trim(); byName.has(k) ? byName.get(k).push(c) : byName.set(k, [c]); }
+  for (const [code, name] of Object.entries(STATES)) regions.set(name, "US-" + code.toUpperCase());
+  const names = new Intl.DisplayNames(["en"], {type:"region"});
+  for (const cc of new Set(list.map(c => c.at.slice(0, 2)))) { const k = foldTown(names.of(cc)).trim(); if (!regions.has(k)) regions.set(k, cc); } // "Georgia" means the state
+  for (const [name, cc] of Object.entries(COUNTRY_NAMES)) regions.set(name, cc);
+  return {list, byName, regions};
+}).catch(e => { citiesReady = null; console.error("City list did not load", e); return {list:[], byName:new Map(), regions:new Map()}; });
+const loadZips = () => zipsReady ||= getJson("zips").catch(e => { zipsReady = null; console.error("ZIP codes did not load", e); return null; });
+const inRegion = (at, region) => at === region || at.startsWith(region + "-");
+// {region:"FR"} for a country or a state, {city, words} for a city, or null
+function readPlace(q, geo){
+  const cityNamed = (name, region) => geo.byName.get({washington:"washington d c", "new york":"new york city"}[name] || name)?.find(c => !region || inRegion(c.at, region));
+  if (geo.regions.has(q) && !["new york", "washington"].includes(q)) return {region:geo.regions.get(q)};
+  const whole = cityNamed(q);
+  if (whole) return {city:whole, words:q};
+  const parts = q.split(" ");
+  for (let i = 1; i < parts.length; i++) { // "austin tx", "portland maine", "paris france"
+    const end = parts.slice(i).join(" "), region = geo.regions.get(end) || (STATES[end] && "US-" + end.toUpperCase());
+    const start = parts.slice(0, i).join(" "), words = NICKNAMES[start] || start, city = region && cityNamed(words, region);
+    if (city) return {city, words, exact:true};
+  }
+  return null;
+}
+// The country or state of a spot is the one its nearest city is in
+function regionAt(spot, geo){
+  if (spot.region) return spot.region;
+  const k = Math.cos(spot.lat * Math.PI / 180) ** 2;
+  let best = Infinity, at = "";
+  for (const c of geo.list) { const y = c.lat - spot.lat; if (y > 3 || y < -3) continue; const x = c.lng - spot.lng, d = y * y + x * x * k; if (d < best) { best = d; at = c.at; } }
+  return at;
+}
+
 // ---- Find a city or a place --------------------------------------------------
-const NICKNAMES = {nyc:"new york", sf:"san francisco", la:"los angeles", dc:"washington", uk:"london", uae:"united arab emirates", cdmx:"mexico city", korea:"south korea"};
-function findPlace(el, openCard, getMap){
-  const STEP = 8;
-  let extra = null, hits = [], count = STEP, timer;
+function findPlace(el, openCard, getMap, nearTo){
+  const STEP = 8, AROUND = 60;
+  let extra = null, geo = null, hits = [], count = STEP, timer, turn = 0;
   el.innerHTML = `
-    <div class="search-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input type="search" aria-label="Find a city or a restaurant" placeholder="Where are you? Try Hong Kong" autocomplete="off"></div>
+    <div class="search-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input type="search" aria-label="Find a city, ZIP code, country or restaurant" placeholder="City, ZIP code, country or restaurant" autocomplete="off"></div>
     <div class="near-out" role="status"></div>`;
   const input = el.querySelector("input"), out = el.querySelector(".near-out");
-  const fold = t => " " + t.normalize("NFD").replace(/[\u0300-\u036f'’]/g, "").replace(/ø/gi, "o").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
-  const draw = () => {
-    const typed = input.value.trim(), q = fold(typed).trim();
-    const words = q ? (NICKNAMES[q] || q).split(" ") : [];
-    const has = text => words.every(w => fold(text).includes(" " + w));
+  // A street called Irvine Ave isn't in Irvine
+  const townOf = where => /^\d/.test(where) && where.includes(",") ? where.slice(where.indexOf(",") + 1) : where;
+  const draw = async () => {
+    const mine = ++turn, typed = input.value.trim(), folded = foldTown(typed).trim();
     hits = [];
-    if (words.length && extra) for (const p of [...PLACES, ...extra.places]) {
+    nearTo(null);
+    out.innerHTML = "";
+    if (!folded || !extra) return;
+    const zip = /^(\d{5})(?: \d{4})?$/.exec(folded)?.[1];
+    if (zip) {
+      const zips = await loadZips();
+      if (mine !== turn || !el.isConnected) return;
+      const row = zips?.[zip.slice(0, 3)]?.split(";").find(z => z.startsWith(zip.slice(3) + ","))?.split(",");
+      if (row) return nearTo({lat:+row[1], lng:+row[2]}, zip);
+      out.innerHTML = `<p class="near-note">${zips ? `I don't know the ZIP code ${zip}. Only U.S. ones work here, so try the city.` : "ZIP codes didn't load. Try the city."}</p>`;
+      return;
+    }
+    if (!geo) {
+      const loaded = await loadCities();
+      if (mine !== turn || !el.isConnected) return;
+      geo = loaded;
+    }
+    if (SPOTS[folded]) return nearTo(SPOTS[folded], typed);
+    const q = NICKNAMES[folded] || folded, at = readPlace(q, geo), words = (at?.words || q).split(" ");
+    const has = text => words.every(w => foldTown(text).includes(" " + w));
+    for (const p of [...PLACES, ...extra.places]) {
+      const spots = placeSpots({places:[], more:extra.more}, [p]), late = (p.closed ? 4 : 0) + (spots.length > 9 ? .3 : p.listed ? .2 : p.future ? .1 : 0);
+      if (at?.region) {
+        const there = spots.filter(s => inRegion(regionAt(s, geo), at.region));
+        if (there.length) hits.push({p, spots:there, order:late});
+        continue;
+      }
       const about = [p.name, p.kind, p.where, p.area || "", ...(p.tags || []).map(tagText)].join(" ");
-      const spots = placeSpots({places:[], more:extra.more}, [p]), local = spots.filter(s => has(s.where));
+      const by = at?.exact ? s => milesApart(at.city, s) < AROUND : () => true;
+      const local = spots.filter(s => has(townOf(s.where)) && by(s));
+      const inTown = local.length || (has([p.where, p.area || ""].join(" ")) && (!at?.exact || spots.some(by)));
+      if (at?.exact && !inTown) continue;
       // A place in several cities shows only its spots in the one asked for
-      const there = local.length ? local : spots.filter(s => has(about + " " + s.where));
+      const there = local.length ? local : spots.filter(s => has(about + " " + s.where) && by(s));
       if (!has(about) && !there.length && !has(about + " " + (p.blurb || ""))) continue;
-      // Places in the town come first, then names, then a mention in David's notes. Big chains go last in town.
-      const inTown = has([p.where, p.area || ""].join(" ")) || spots.some(s => has(s.where));
-      hits.push({p, spots:there.length ? there : spots, order:(p.closed ? 4 : 0) + (inTown ? 0 : has(about) ? 1 : 2) + (spots.length > 9 ? .3 : p.listed ? .2 : p.future ? .1 : 0)});
+      // Places in the town come first, then names, then a mention in David's notes. Big chains go last in town, after them another town with the same name.
+      const far = inTown && at?.city && there.length && there.every(s => milesApart(at.city, s) > AROUND);
+      hits.push({p, spots:there.length ? there : spots, order:late + (inTown ? far ? .5 : 0 : has(about) ? 1 : 2)});
     }
     hits.sort((a, b) => a.order - b.order);
-    if (hits[0]?.order < 2) hits = hits.filter(h => h.order % 4 < 2); // only use the notes when nothing else matches
-    if (!words.length || !extra) { out.innerHTML = ""; return; }
-    out.innerHTML = !hits.length ? `<p class="near-note">Nothing for “${esc(typed)}” yet. Try a bigger city or the country.</p>` : `
-      <p class="near-note">${hits.length} ${hits.length === 1 ? "place" : "places"} for “${esc(typed)}”</p>
+    if (hits.some(h => h.order % 4 < 2)) hits = hits.filter(h => h.order % 4 < 2); // only use the notes when nothing else matches
+    // Nothing in a city we know: show the closest places instead. A small town's name can also be a restaurant's, so that match stays.
+    const inTown = hits.some(h => h.order < 1), named = hits.some(h => has(h.p.name));
+    if (at && !inTown && (at.region || at.city.big || !named)) {
+      const center = at.city || geo.list.find(c => inRegion(c.at, at.region));
+      hits = [];
+      out.innerHTML = `<p class="near-note">Nothing in ${esc(typed)} yet, so here's what's closest.</p>`;
+      return nearTo(center, typed);
+    }
+    show();
+  };
+  const show = () => {
+    const typed = input.value.trim(), open = hits.filter(h => !h.p.closed), mine = open.filter(h => !h.p.listed && !h.p.future).length;
+    out.innerHTML = !hits.length ? `<p class="near-note">Nothing for “${esc(typed)}” yet. Check the spelling, or try a bigger city or the country.</p>` : `
+      <p class="near-note">${hits.length} ${hits.length === 1 ? "place" : "places"} for “${esc(typed)}”${mine ? `, ${mine === hits.length ? "all" : mine} David approved` : open.length ? hits.length === 1 ? ". I haven't been yet, but it comes well recommended" : ". I haven't been to any of these yet, but they come well recommended" : ""}.</p>
       <ol class="near-list">${hits.slice(0, count).map(({p, spots}, i) => { const where = spots.length === 1 ? spots[0].where : spots.length < placeSpots(extra, [p]).length ? `${spots.length} locations here` : p.where; return `<li><button type="button" data-i="${i}">${esc(p.name)}</button><b></b><span>${esc(p.kind)}${p.closed ? " · Closed" : ""} · ${esc(where)}</span>${p.closed || p.noMap ? "<i></i>" : `<a href="${mapsLink(p, spots.length === 1 ? where : spots.length < 9 ? p.where : typed)}" target="_blank" rel="noopener" aria-label="${esc(p.name)} on Google Maps">Map ↗</a>`}${p.closed ? "" : `<div class="ltags">${stamp(p)}${listTags(p)}</div>`}</li>`; }).join("")}</ol>
       ${hits.length > count ? `<button class="btn ghost" type="button" data-more>Show more</button>` : ""}`;
     out.querySelectorAll("[data-i]").forEach(b => b.onclick = () => openCard(hits[b.dataset.i].p));
     const more = out.querySelector("[data-more]");
-    if (more) more.onclick = () => { const from = count; count += STEP; draw(); out.querySelector(`[data-i="${from}"]`)?.focus(); };
+    if (more) more.onclick = () => { const from = count; count += STEP; show(); out.querySelector(`[data-i="${from}"]`)?.focus(); };
   };
   // The map follows to the places in town
   const toMap = () => {
@@ -3783,9 +3899,9 @@ function findPlace(el, openCard, getMap){
     const close = top.filter(s => Math.abs(s.lat - lat) < 1 && Math.abs(s.lng - lng) < 1.2);
     map.fit(close.length > top.length / 2 ? close : top);
   };
-  const search = text => { input.value = text; count = STEP; draw(); };
-  input.addEventListener("input", () => { count = STEP; draw(); clearTimeout(timer); timer = setTimeout(() => { if (el.isConnected) toMap(); }, 500); });
-  return {search, toMap, ready: d => { extra = d; draw(); }};
+  const search = text => { clearTimeout(timer); input.value = text; count = STEP; draw().then(() => { if (el.isConnected) toMap(); }); };
+  input.addEventListener("input", () => { count = STEP; clearTimeout(timer); timer = setTimeout(() => search(input.value), 200); });
+  return {search, toMap, ready: d => { extra = d; if (input.value) search(input.value); }};
 }
 
 // ---- Near me ----------------------------------------------------------------
@@ -3795,7 +3911,7 @@ const milesApart = (a, b) => {
   return 7917.5 * Math.asin(Math.min(1, Math.sqrt(h)));
 };
 const milesText = m => m < .1 ? `${Math.max(50, Math.round(m * 5280 / 50) * 50)} ft` : `${m < 10 ? m.toFixed(1) : Math.round(m).toLocaleString("en-US")} mi`;
-function nearMe(el, shown, openCard, getMap){
+function nearMe(el, shown, openCard, getMap, onLocate){
   const STEP = 6, FAR = 50;
   let here = null, extra = null, count = STEP, found = [];
   el.innerHTML = `
@@ -3814,8 +3930,8 @@ function nearMe(el, shown, openCard, getMap){
     found = [...best.values()].sort((a, b) => a.mi - b.mi);
     const close = found.filter(s => s.mi <= FAR), list = (close.length ? close : found.slice(0, 3)).slice(0, count);
     out.innerHTML = !found.length ? `<p class="near-note">None of these have a spot on the map yet. Try another filter below.</p>` : `
-      <h2 tabindex="-1">${close.length ? "Closest to you" : "Nothing close by yet"}</h2>
-      ${close.length ? "" : `<p class="near-note">Nothing here is within ${FAR} miles of you. These are the nearest.</p>`}
+      <h2 tabindex="-1">${here.label ? `Closest to ${esc(here.label)}` : close.length ? "Closest to you" : "Nothing close by yet"}</h2>
+      ${close.length ? "" : `<p class="near-note">Nothing here is within ${FAR} miles of ${here.label ? esc(here.label) : "you"}. These are the nearest.</p>`}
       ${here.rough ? `<p class="near-note">Your device only gave a rough location, so the distances may be off.</p>` : ""}
       <ol class="near-list">${list.map((s, i) => `<li><button type="button" data-i="${i}">${esc(s.p.name)}</button><b>${milesText(s.mi)}</b><span>${esc(s.p.kind)} · ${esc(s.where)}</span><a href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(s.p.name + " " + s.where)}" target="_blank" rel="noopener" aria-label="Directions to ${esc(s.p.name)}">Directions ↗</a><div class="ltags">${stamp(s.p)}${listTags(s.p)}</div></li>`).join("")}</ol>
       ${close.length > count ? `<button class="btn ghost" type="button" data-more>Show more</button>` : ""}`;
@@ -3823,28 +3939,47 @@ function nearMe(el, shown, openCard, getMap){
     const more = out.querySelector("[data-more]");
     if (more) more.onclick = () => { const from = count; count += STEP; draw(); out.querySelector(`[data-i="${from}"]`)?.focus(); };
   };
-  const toMap = () => { if (here && getMap()) getMap().here(here, found.slice(0, 4).filter((s, i) => !i || s.mi <= Math.max(1, found[0].mi * 4))); };
+  const toMap = () => { if (here?.label && found.length) getMap()?.fit(found.slice(0, 6).filter((s, i) => !i || s.mi <= Math.max(5, found[0].mi * 2))); else if (here && getMap()) getMap().here(here, found.slice(0, 4).filter((s, i) => !i || s.mi <= Math.max(1, found[0].mi * 4))); };
   const fail = text => { status.textContent = text; };
-  const ready = () => { btn.disabled = false; label.textContent = here ? "Update my location" : "Near me"; };
+  const ready = () => { btn.disabled = false; label.textContent = here && !here.label ? "Update my location" : "Near me"; };
+  const located = async pos => {
+    extra = await loadApproved();
+    if (!el.isConnected) return;
+    onLocate();
+    here = {lat:pos.coords.latitude, lng:pos.coords.longitude, rough:pos.coords.accuracy > 2000};
+    count = STEP;
+    draw(); ready(); toMap();
+    status.textContent = "This site never saves or sends your location.";
+    out.querySelector("h2")?.focus({preventScroll:true});
+  };
+  // The closest places to a city or ZIP code instead of the visitor. No spot puts the list away.
+  const at = async (spot, name) => {
+    if (!spot) { if (here?.label) { here = null; found = []; out.innerHTML = ""; } return; }
+    const mine = here = {lat:spot.lat, lng:spot.lng, label:name};
+    extra = await loadApproved();
+    if (here !== mine || !el.isConnected) return;
+    count = STEP;
+    draw(); toMap();
+  };
+  // From the box on the home page with nothing typed: start at Capistrano Beach, and switch if the visitor shares a location
+  const start = () => {
+    at(HOME_BASE, HOME_BASE_NAME);
+    status.textContent = `Starting around ${HOME_BASE_NAME}. Share your location to see what's near you.`;
+    navigator.geolocation?.getCurrentPosition(pos => { if (here?.label === HOME_BASE_NAME) located(pos); }, () => {
+      if (el.isConnected && here?.label === HOME_BASE_NAME) status.textContent = "Somewhere else? Type a city, ZIP code or country above.";
+    }, {enableHighAccuracy:true, timeout:12000, maximumAge:60000});
+  };
   btn.onclick = () => {
     if (!navigator.geolocation) return fail("This browser can't share a location. You can still search by town above.");
     btn.disabled = true; label.textContent = "Finding you…"; status.textContent = "";
-    navigator.geolocation.getCurrentPosition(async pos => {
-      extra = await loadApproved();
-      if (!el.isConnected) return;
-      here = {lat:pos.coords.latitude, lng:pos.coords.longitude, rough:pos.coords.accuracy > 2000};
-      count = STEP;
-      draw(); ready(); toMap();
-      status.textContent = "This site never saves or sends your location.";
-      out.querySelector("h2")?.focus({preventScroll:true});
-    }, e => {
+    navigator.geolocation.getCurrentPosition(located, e => {
       if (!el.isConnected) return;
       ready();
       fail(e.code === 1 ? "Location is turned off for this site. Allow it in your browser or phone settings, then try again. You can also search by town above."
         : "I couldn't find your location. Try again in a moment, or search by town above.");
     }, {enableHighAccuracy:true, timeout:12000, maximumAge:60000});
   };
-  return {draw, toMap};
+  return {draw, toMap, at, start};
 }
 
 // ---- Provisions map ---------------------------------------------------------
@@ -3873,7 +4008,7 @@ async function placeMap(el, shown, openCard, extra){
     <p class="pmap-note"><span class="pmap-key"></span>Open &nbsp; <span class="pmap-key shut"></span>Closed, still missed${[...PLACES, ...extra.places].some(p => p.future) ? ` &nbsp; <span class="pmap-key future"></span>Future David approved` : ""}${extra.places.some(p => p.listed) ? ` &nbsp; <span class="pmap-key listed"></span>From a best restaurants list` : ""}${everywhere.length ? `<br>No dot, because it's a chain with spots all over: ${everywhere.map(p => esc(p.name)).join(", ")}.` : ""}</p>`;
   const touch = matchMedia("(pointer: coarse)").matches;
   const map = L.map(el.querySelector(".pmap-view"), {zoomSnap:.25, minZoom:.5, maxZoom:16, dragging:!touch, scrollWheelZoom:false, maxBounds:[[-75,-250],[84,210]], maxBoundsViscosity:.8});
-  map.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>').addAttribution('© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, <a href="https://overturemaps.org">Overture</a>');
+  map.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>').addAttribution('© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, <a href="https://overturemaps.org">Overture</a>, <a href="https://www.geonames.org">GeoNames</a>');
   // On phones one finger scrolls the page and two move the map. On a computer the wheel zooms only after a click.
   const box = map.getContainer(), hint = el.querySelector(".pmap-hint");
   let hintTimer;
@@ -4018,7 +4153,7 @@ function renderHome(){
   app.innerHTML = `
   <section class="hero-pz">
     ${montage()}
-    <div class="wrap">
+    <div class="wrap with-finder"><div>
       <p class="kicker"><span class="moon" aria-hidden="true"></span>Moonlight Cooks · Capo Beach</p>
       <h1>You're here for the pizza. <span>Stay for everything else.</span></h1>
       <p class="lead">Detroit-style with crispy cheese edges, cracker-thin tavern pies for a crowd, and the rest of what I cook at home, every recipe tweaked after dinner.</p>
@@ -4026,7 +4161,15 @@ function renderHome(){
         <a class="btn primary" href="#pizzeria">Go to the Pizzeria</a>
         <a class="btn ghost" href="#all-recipes" data-jump>Browse all recipes</a>
         ${igButton("ghost")}
-      </div>
+      </div></div>
+      <form class="finder" id="finder">
+        ${stamp({})}
+        <h2>Looking for a <span>David-approved</span> restaurant?</h2>
+        <label for="finder-q">What city are you in?</label>
+        <div class="finder-go"><input id="finder-q" type="text" placeholder="City, ZIP code or country" autocomplete="off" enterkeyhint="go"><button type="submit" aria-label="Find restaurants"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+        <p class="hint">Or leave it blank and tap the arrow to see what's near you.</p>
+        <a class="all" href="#provisions">Browse every place →</a>
+      </form>
     </div>
   </section>
   ${(f => f ? `<section class="band-sec alt">
@@ -4093,6 +4236,14 @@ function renderHome(){
       <a class="btn ghost" href="#about-david">Read the story</a>
     </div>
   </section>`;
+  const finder = document.getElementById("finder"), town = finder.querySelector("input");
+  town.addEventListener("focus", () => { loadApproved(); loadCities(); }, {once:true}); // so the answer is ready when they get there
+  finder.addEventListener("submit", e => {
+    e.preventDefault();
+    const slug = placeSlug({name:town.value});
+    townTyped = town.value.trim();
+    location.hash = "#provisions/" + (slug || (townTyped ? "" : NEAR_LINK));
+  });
   const drawAll = () => {
     const s = SECTIONS.find(x => x.name.replace("Moonlight ","") === filter);
     let list = s ? s.recipes.map(slug => RECIPES.find(r => r.slug === slug)).filter(Boolean) : RECIPES;
