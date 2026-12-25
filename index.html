@@ -3541,10 +3541,13 @@ const seeLink = p => p.see ? `<a href="#provisions/${placeSlug({name:p.see})}">S
 const PRICES = [["$", "under $20"], ["$$", "$20 to $50"], ["$$$", "$50 to $100"], ["$$$$", "over $100"]];
 const priceTag = p => p.price ? `<span class="price" role="img" aria-label="${PRICES[p.price - 1][1]} a person" title="${PRICES[p.price - 1][1]} a person">${PRICES[p.price - 1][0]}</span>` : "";
 // Google has the hours, menu and reviews, so none of that is typed in here. A chain searches by name alone, which finds the closest one.
+// `book` is where to reserve: one link, or a list when a place is on two services. Leave it out if they don't take reservations.
+const BOOKERS = [["Resy", /\/\/(www\.)?resy\.com/], ["OpenTable", /\/\/(www\.)?opentable\./], ["Tock", /\/\/(www\.)?exploretock\.com/]];
 function lookUp(p, chain){
   const spot = chain ? "" : p.address || (p.approved && p.at[0][2]) || p.where;
   const link = (href, text) => `<a${text === "Google" ? ' class="g"' : ""} href="${esc(href)}" target="_blank" rel="noopener" aria-label="${esc(p.name)}: ${text}">${text} ↗</a>`;
-  return (p.noMap ? "" : link(mapsLink(p, spot), "Google")) + (p.site ? link(p.site, "Website") : "");
+  return (p.noMap ? "" : link(mapsLink(p, spot), "Google")) + (p.site ? link(p.site, "Website") : "")
+    + (p.closed ? "" : [].concat(p.book || []).map(u => link(u, BOOKERS.find(([, test]) => test.test(u))?.[0] || "Reserve")).join(""));
 }
 
 function placeCard(p){
