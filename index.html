@@ -230,6 +230,12 @@ nav.top a.pz{color:var(--ink);background:linear-gradient(135deg,rgba(91,140,255,
 .gear h3{font-size:1.15rem;margin-bottom:4px}
 .gear p{margin:0 0 12px;color:var(--muted);font-size:.96rem}
 .gear .btn{min-height:44px;padding:0 18px;font-size:.95rem}
+.gear.tall{align-items:start}
+.gear h4{margin:0 0 6px;font-size:1rem}
+.gear ul{margin:0 0 14px;padding-left:18px;color:var(--muted);font-size:.96rem}
+.gear li{margin-bottom:8px}
+.gear li b{color:var(--ink)}
+.gear .links{display:flex;flex-wrap:wrap;gap:8px}
 .gear small{display:block;margin-top:10px;color:var(--muted);font-size:.8rem}
 @media (max-width:560px){.gear{grid-template-columns:minmax(0,1fr)}}
 .cols{display:grid;grid-template-columns:minmax(260px,360px) minmax(0,1fr);gap:40px;align-items:start}
@@ -3298,7 +3304,14 @@ const FRIENDS = [
 // Gear I recommend. Swap url for an affiliate link later if I set one up.
 const GEAR = {
   lloyd: {title:"The pans I use: Lloyd Pans", text:"Lloyd pans make the best Detroit crust and last forever. They go on sale around the holidays, so sign up for their newsletter and wait.", url:"https://www.lloydpans.com/", cta:"Shop Lloyd Pans", photo:"img/friends/doug-lloyd.jpg", caption:"Doug and me at the Lloyd Pans booth, Pizza Expo 2023."},
-  ezzo: {title:"The pepperoni I use: Ezzo", text:"I truly believe Ezzo is the best pepperoni there is, and I make sure I always have some. Do anything you can to get it. It isn't cheap, and ordering it online costs a lot more. If a pizzeria near you uses it, ask if they'll sell you a 5 lb bag. That's how I get mine for about half the online price.", url:"https://ezzo.co/", cta:"Meet Ezzo", photo:"img/pizza/ezzo-01.jpg", caption:"A 5 lb bag of Ezzo GiAntonio, sliced 38 mm. A beautiful sight."},
+  ezzo: {title:"The pepperoni I use: Ezzo", text:["Ezzo is the only pepperoni I get. It's so good, and so superior to everything else, that I make sure I always have some. I pay about $20 a pound, and I do it gladly."],
+    buy:[
+      ["Ask a pizzeria", "This is how I get mine. If a pizzeria near you uses Ezzo, ask if they'll sell you a 5 lb bag. Search Yelp for Ezzo to find one."],
+      ["Try a really good grocery store", "A few carry it. In Los Angeles, Surfas carries 8 oz packs, but they're often sold out, so call first. In Columbus, Ohio, where Ezzo is made, Weiland's Market lists it at the deli."],
+      ["Order it online", "Pennsylvania Macaroni Company (Penn Mac) in Pittsburgh sells it for about $11 a pound in a 5 lb bag, but the shipping is outrageous. As of December 2026, sending that bag to California costs over $90, which makes it about $30 a pound. A 1 lb bag costs just as much to ship."],
+      ["Drive to Pittsburgh", "If you live near there, you're in luck. Penn Mac's store is in the Strip District, so you can skip the shipping. Call first to make sure they have it."]
+    ],
+    links:[["Meet Ezzo","https://ezzo.co/"],["Penn Mac","https://www.pennmac.com/products/ezzo-38-mm-sliced-gi-antonio-pepperoni"],["Surfas","https://www.surfasonline.com/products/ezzo-pepperoni-8oz"],["Weiland's Market","https://www.weilandsmarket.com/departments/deli/"]], photo:"img/pizza/ezzo-01.jpg", caption:"A 5 lb bag of Ezzo GiAntonio, sliced 38 mm. A beautiful sight."},
   mozzarella: {title:"The mozzarella I use: Galbani", text:"I once got a deal on Grande mozzarella and bought a bunch. It's amazing, but I don't think it's worth it, because it's a lot of work to get. Galbani is super good, cheap, and easy to find at a regular store.", photo:"img/pizza/grande-mozzarella.jpg", caption:"The Grande I got a deal on. Great cheese, just hard to get."}
 };
 
@@ -4349,7 +4362,7 @@ function renderRecipe(r){
     ${r.photo && r.photo.src ? `<figure class="photo"><img src="${esc(r.photo.src)}" alt="${esc(r.photo.alt)}" loading="lazy"><figcaption>${esc(r.photo.caption)}</figcaption></figure>` : ""}
     ${r.credit ? `<aside class="credit-box"><h3>${esc(r.credit.title)}</h3><p>${esc(r.credit.text)}</p><div class="btns">${r.credit.links.map(([t,u]) => u[0] === "#" ? `<a href="${esc(u)}">${esc(t)}</a>` : `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)} ↗</a>`).join("")}</div></aside>` : ""}
     ${r.notes && r.notes.length ? `<aside class="note"><h3>Notes from the last time I made it</h3><ul>${r.notes.map(n => `<li>${esc(n)}</li>`).join("")}</ul></aside>` : ""}
-    ${[].concat(r.gear||[]).map(k => GEAR[k]).filter(Boolean).map(g => `<aside class="gear"><img src="${esc(g.photo)}" alt="${esc(g.caption)}" loading="lazy"><div><h3>${esc(g.title)}</h3><p>${esc(g.text)}</p>${g.url ? `<a class="btn primary" href="${esc(g.url)}" target="_blank" rel="noopener">${esc(g.cta)} ↗</a>` : ""}<small>${esc(g.caption)}</small></div></aside>`).join("")}
+    ${[].concat(r.gear||[]).map(k => GEAR[k]).filter(Boolean).map(g => `<aside class="gear${g.buy ? " tall" : ""}"><img src="${esc(g.photo)}" alt="${esc(g.caption)}" loading="lazy"><div><h3>${esc(g.title)}</h3>${[].concat(g.text).map(t => `<p>${esc(t)}</p>`).join("")}${g.buy ? `<h4>Where to get it</h4><ul>${g.buy.map(([t,d]) => `<li><b>${esc(t)}.</b> ${esc(d)}</li>`).join("")}</ul>` : ""}${g.links ? `<div class="links">${g.links.map(([t,u],i) => `<a class="btn ${i ? "ghost" : "primary"}" href="${esc(u)}" target="_blank" rel="noopener">${esc(t)} ↗</a>`).join("")}</div>` : ""}${g.url ? `<a class="btn primary" href="${esc(g.url)}" target="_blank" rel="noopener">${esc(g.cta)} ↗</a>` : ""}<small>${esc(g.caption)}</small></div></aside>`).join("")}
     ${r.soon ? `<aside class="note"><h3>Recipe coming soon</h3><p>${r.soonText ? esc(r.soonText) : `I'm still writing this one up. Start with <a href="#detroit-classic-pizza">my base Detroit recipe</a> in the meantime.`}</p></aside>` : ""}
     ${/detroit/.test(r.slug) ? calcCta(r.slug.startsWith("gluten-free") ? "gf" : "classic") : /tavern/.test(r.slug) ? calcCta("tavern") : ""}
     <div class="cols${r.soon ? " solo" : ""}">
