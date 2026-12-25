@@ -3317,7 +3317,6 @@
 {"name":"Slater's 50/50","kind":"Restaurant","icon":"burger","where":"Summerlin, Las Vegas","area":"Las Vegas","at":[[36.1956,-115.25732,"7511 W Lake Mead Blvd, Las Vegas"]],"site":"https://slaters5050lasvegas.com","price":2},
 {"name":"Saizon","kind":"Restaurant","icon":"fork","where":"North Fresno","area":"Fresno & the Sierra","at":[[36.86732,-119.73041,"2894 E Shepherd Ave, Fresno"]],"site":"https://saizon.com","price":3},
 {"name":"Cha Cha Cha Cuban Cafe","kind":"Restaurant","icon":"sandwich","where":"Kenilworth","area":"New Jersey","at":[[40.66921,-74.28155,"292 S Michigan Ave, Kenilworth"]],"price":1},
-{"name":"Daeho Kalbijjim & Beef Soup","kind":"Restaurant","icon":"bowl","where":"San Mateo","area":"Peninsula & South Bay","at":[[37.56604,-122.32383,"213 2nd Ave, San Mateo"]],"site":"https://daeho-kalbijjim.com","price":2},
 {"name":"The Original Roy Hutchins Barbeque","kind":"Barbecue joint","icon":"flame","where":"Trophy Club","area":"Dallas area","at":[[32.98634,-97.17014,"3000 TX-114, Trophy Club"]],"site":"https://royhutchinsbbq.com","price":2},
 {"name":"Top Sushi & Oyster 2","kind":"Restaurant","icon":"sushi","where":"South Las Vegas","area":"Las Vegas","at":[[36.01164,-115.17204,"9830 S Las Vegas Blvd, Las Vegas"]],"price":2},
 {"name":"Yellowbelly","kind":"Restaurant","icon":"fish","where":"Central West End, St. Louis","area":"St. Louis","at":[[38.64355,-90.26154,"4659 Lindell Blvd, St. Louis"]],"site":"https://yellowbellystl.squarespace.com","price":3},
