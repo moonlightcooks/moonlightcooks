@@ -4,13 +4,15 @@ You do NOT need this to add a dot: a card's `at:[[lat,lng]]` in index.html is en
 Run it only when a new place is in a city that has no roads drawn yet:
 
     pip install pyarrow fsspec aiohttp requests shapely
-    python3 tools/build-map.py
+    python3 tools/build-map.py          # everything again
+    python3 tools/build-map.py --add    # only cities that aren't drawn yet, much smaller change
 
-It reads every `at:` in index.html and map/lists.json, then pulls coastlines and main roads around those
+It reads every `at:` in index.html and map/lists.json, plus the cities in map/michelin.json with at
+least five places (smaller towns get a plain background), then pulls coastlines and main roads around those
 points from Overture Maps (OpenStreetMap data, ODbL) and the rest of the world from
 Natural Earth (public domain).
 """
-import json, math, multiprocessing as mp, os, re, xml.etree.ElementTree as ET
+import collections, json, math, multiprocessing as mp, os, re, sys, xml.etree.ElementTree as ET
 import pyarrow as pa, pyarrow.parquet as pq, requests, shapely
 from fsspec.implementations.http import HTTPFileSystem
 from shapely.geometry import LineString, box, shape
@@ -82,10 +84,23 @@ def lines(gs, tol, k):
     g = linemerge(g) if g.geom_type == "MultiLineString" else g
     return [enc(l.simplify(tol).coords, k) for l in getattr(g, "geoms", [g]) if isinstance(l, LineString) and l.length > tol * 2]
 
+def michelin():
+    m = json.load(open(os.path.join(ROOT, "map", "michelin.json"), encoding="utf-8"))
+    many = collections.Counter(p[1] for p in m["places"])
+    return [[p[2], p[3]] for p in m["places"] if many[p[1]] >= 5]
+
 def main():
+    add = "--add" in sys.argv
     src = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
     pts = [p for a in re.findall(r"^  at:(\[\[.*\]\]),$", src, re.M) for p in json.loads(a)]
     pts += [a for p in json.load(open(os.path.join(ROOT, "map", "lists.json"), encoding="utf-8"))["places"] for a in p["at"]]
+    pts += michelin()
+    if add:
+        old = json.load(open(os.path.join(ROOT, "map", "world.json"), encoding="utf-8"))
+        pts = [p for p in pts if not any(b[0] <= p[1] <= b[2] and b[1] <= p[0] <= b[3] for b in old["metros"])]
+        # Leave out a stray address far from the rest of its city
+        pts = [p for p in pts if sum(abs(p[0] - q[0]) < .15 and abs(p[1] - q[1]) < .2 for q in pts) > 3]
+        if not pts: return print("Every city is drawn already")
     near, far = (unary_union([grow(p, d) for p in pts]) for d in (NEAR, FAR))
     # Metro boxes: join overlapping ones into rectangles
     boxes = list(getattr(far, "geoms", [far]))
@@ -112,6 +127,17 @@ def main():
         metros.append({"box": [round(v, 4) for v in b.bounds], "water": polys(unary_union(clip(water)), .0003, K, 8e-6),
                        "big": lines(clip(big), .0004, K), "main": lines(clip(main_), .00015, K)})
     ne = lambda n: [(f["properties"], shape(f["geometry"])) for f in requests.get(NE + n + ".geojson", timeout=120).json()["features"]]
+    out = os.path.join(ROOT, "map")
+    def save(name, d):
+        with open(os.path.join(out, name), "w", encoding="utf-8") as f: json.dump(d, f, ensure_ascii=False, separators=(",", ":"))
+    if add:
+        for i, m in enumerate(metros, len(old["metros"])): save(f"metro-{i}.json", m)
+        old["metros"] += [m["box"] for m in metros]
+        for n, y, x, pop in got["town"]:
+            if not any(abs(t[1] - y) + abs(t[2] - x) < .08 and t[0] == n for t in old["towns"]):
+                old["towns"].append([n, round(y, 3), round(x, 3), 9 if pop > 250000 else 10 if pop > 80000 else 11])
+        save("world.json", old)
+        return print(rel, "added", len(metros), "metros", {k: len(v) for k, v in got.items()})
     world = {"land": polys(unary_union([g for _, g in ne("ne_50m_land")]), .02, k0, .002),
              "lakes": polys(unary_union([g for p, g in ne("ne_50m_lakes") if p["scalerank"] < 3]), .02, k0),
              "borders": lines([g for _, g in ne("ne_50m_admin_0_boundary_lines_land")], .03, k0),
@@ -124,12 +150,9 @@ def main():
         if not any(abs(t[1] - y) + abs(t[2] - x) < .08 and t[0] == n for t in towns.values()):
             towns.setdefault(n, [n, round(y, 3), round(x, 3), 9 if pop > 250000 else 10 if pop > 80000 else 11])
     # world.json loads with the page; each metro-N.json loads when someone zooms in there
-    out = os.path.join(ROOT, "map")
     os.makedirs(out, exist_ok=True)
     for f in os.listdir(out):
         if re.fullmatch(r"(metro-\d+|world)\.json", f): os.remove(os.path.join(out, f))
-    def save(name, d):
-        with open(os.path.join(out, name), "w", encoding="utf-8") as f: json.dump(d, f, ensure_ascii=False, separators=(",", ":"))
     for i, m in enumerate(metros): save(f"metro-{i}.json", m)
     save("world.json", {**world, "metros": [m["box"] for m in metros], "towns": list(towns.values())})
     print(rel, len(boxes), "metros", {k: len(v) for k, v in got.items()})
