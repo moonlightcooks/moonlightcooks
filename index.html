@@ -3697,6 +3697,9 @@ function renderTable(){
 // map/lists.json has the "best restaurants" lists, so anyone can look up a city David hasn't been to:
 //   lists:  {name, url, ranked, years:{"2026":["The Chairman, Hong Kong", ...]}} with places as "name, where", best first if ranked
 //           for a list with ties or gaps, write the rank too: [4, "Confine, Milan"]
+//           a list that gives scores has points:true, with the score in place of the rank: [99.5, "Le Bernardin, New York"]
+//           a chef's award names the chef: {"at":"Le Pré Catelan, Paris", "who":"Frédéric Anton"}
+//           the names can also be Michelin places from map/michelin.json, as "name, town"
 //   places: the ones without a card or an approved.json entry, in the same shape as above
 // A new year goes in as another entry in `years`, and a new list as another entry in `lists`. The tags build themselves,
 // on every kind of card. A place that is only in lists.json gets the list tag and no David approved badge.
@@ -3706,15 +3709,19 @@ function renderTable(){
 //   also:   ["name, where", award, branch?] for places that are on the site already. Awards are 3, 2 or 1 stars, and 0 for Bib Gourmand
 // Street addresses are in map/michelin/<area number>.json, in the same order, and load when someone opens a card.
 const michelinTag = (award, branch) => ({name:award ? "Michelin stars" : "Bib Gourmand", years:[], stars:award, text:(award ? `${award} Michelin star${award > 1 ? "s" : ""}` : "Michelin Bib Gourmand") + (branch ? " · " + branch : "")});
-function addMichelin(m, known, places){
-  const count = m.areas.map(() => 0);
+function tagMichelin(m, known){
   for (const [n, award, branch] of m.also) {
     const p = known.get(n);
     if (p) (p.tags ||= []).push(michelinTag(award, branch)); else if (!ALL_PLACES.some(c => `${c.name}, ${c.where}` === n)) console.warn(`Michelin: no place called "${n}"`);
   }
+}
+function addMichelin(m, known, places){
+  const count = m.areas.map(() => 0);
   for (const [name, town, lat, lng, award] of m.places) {
     const [where, area, region] = m.towns[town];
-    places.push({name, kind:"Restaurant", icon:"fork", where, area:m.areas[area], region, at:[[lat, lng, where]], listed:true, approved:true, michelin:[area, count[area]++], tags:[michelinTag(award)]});
+    const p = {name, kind:"Restaurant", icon:"fork", where, area:m.areas[area], region, at:[[lat, lng, where]], listed:true, approved:true, michelin:[area, count[area]++], tags:[michelinTag(award)]};
+    places.push(p);
+    if (!known.has(`${name}, ${where}`)) known.set(`${name}, ${where}`, p); // so a list in lists.json can tag it
   }
 }
 const michelinAddress = async p => { if (p.michelin && !p.address) p.address = (await getMap("michelin/" + p.michelin[0]))[p.michelin[1]]; };
@@ -3727,21 +3734,23 @@ const loadApproved = () => approvedReady ||= Promise.all([getPlaces("approved"),
     for (const p of l.places) if (!known.has(key(p))) { p.listed = !p.future; known.set(key(p), p); d.places.push(p); }
     d.places.forEach(p => p.approved = true);
     PLACES.forEach(p => delete p.tags);
+    if (m) addMichelin(m, known, d.places);
     for (const list of l.lists) for (const [year, names] of Object.entries(list.years).sort((a, b) => b[0] - a[0])) names.forEach((entry, i) => {
       const [rank, n] = Array.isArray(entry) ? entry : [i + 1, typeof entry === "string" ? entry : entry.at], p = known.get(n);
       if (!p) return ALL_PLACES.some(c => key(c) === n) || console.warn(`${list.name} ${year}: no place called "${n}"`);
-      const tag = (p.tags ||= []).find(t => t.name === list.name) || p.tags[p.tags.push({name:list.name, years:[]}) - 1];
-      tag.years.push([year, list.ranked ? rank : 0]);
-      if (entry.award) (tag.awards ||= []).push({...entry, year});
+      const tag = (p.tags ||= []).find(t => t.name === list.name) || p.tags[p.tags.push({name:list.name, years:[], points:list.points}) - 1];
+      tag.years.push([year, list.ranked || list.points ? rank : 0]);
+      if (entry.award || entry.who) (tag.awards ||= []).push({...entry, year});
     });
-    if (m) addMichelin(m, known, d.places);
+    if (m) tagMichelin(m, known);
     return {...d, lists:l.lists, michelin:!!m};
   })
   .catch(e => { approvedReady = null; console.error("Approved places did not load", e); return {places:[], more:{}, lists:[]}; });
 // "World's 50 Best 2026 · #6", or with more years "World's 50 Best · 2027 #4, 2026 #6"
 // An award says if the place won: "James Beard Winner 2026" and, under it, "Best Chef: Texas · Evelyn Garcia and Henry Lu"
-const awardText = (t, a) => [`${t.name} ${a.won ? "Winner" : "Nominee"} ${a.year}`, a.award + (a.who ? " · " + a.who : "")];
-const tagText = t => t.text ? t.text : t.awards ? t.awards.map(a => awardText(t, a).join(" · ")).join(" ") : t.years.length === 1 ? `${t.name}${/\d$/.test(t.name) ? " ·" : ""} ${t.years[0][0]}${t.years[0][1] ? ` ·\u00a0#${t.years[0][1]}` : ""}` : `${t.name} · ${t.years.map(([y, n]) => y + (n ? `\u00a0#${n}` : "")).join(", ")}`;
+// Without a category, it's the list and the year, then the chef: "Gault&Millau Chef of the Year 2026" and "César Troisgros"
+const awardText = (t, a) => !a.award ? [`${t.name} ${a.year}`, a.who] : [`${t.name} ${a.won ? "Winner" : "Nominee"} ${a.year}`, a.award + (a.who ? " · " + a.who : "")];
+const tagText = t => t.text ? t.text : t.awards ? t.awards.map(a => awardText(t, a).join(" · ")).join(" ") : t.years.length === 1 ? `${t.name}${/\d$/.test(t.name) ? " ·" : ""} ${t.years[0][0]}${t.years[0][1] ? ` ·\u00a0${t.points ? "" : "#"}${t.years[0][1]}${t.points ? " points" : ""}` : ""}` : `${t.name} · ${t.years.map(([y, n]) => y + (n ? `\u00a0${t.points ? "" : "#"}${n}` : "")).join(", ")}`;
 const listTags = p => (p.tags || []).flatMap(t => t.awards ? t.awards.map(a => { const [top, line] = awardText(t, a); return `<span class="ltag award${a.won ? " won" : ""}">${esc(top)}<small>${esc(line)}</small></span>`; }) : `<span class="ltag${t.stars ? " stars" : ""}">${t.stars ? `<i aria-hidden="true">${"★".repeat(t.stars)}</i> ` : ""}${esc(tagText(t))}</span>`).join(" ");
 const FOOD_ICONS = {
   fork:"M7 3v7a2 2 0 0 0 4 0V3M9 3v18M17 21V3c-2.5 1.5-3.5 5-3.5 8.5H17",
@@ -3798,13 +3807,13 @@ const REGIONS = {
 const listRank = p => p.michelin ? .24 - p.tags[0].stars / 100 : p.listed ? .2 : p.future ? .1 : 0;
 // ---- The filter on Provisions: whose picks a place is on, and what kind of place it is
 const STAR_NAMES = {3:"Three", 2:"Two", 1:"One"};
-const picksOf = p => new Set([...(p.listed ? [] : [p.future ? "future" : "approved"]), ...(p.tags || []).flatMap(t => t.stars ? "stars " + t.stars : t.awards ? t.awards.map(a => t.name + (a.won ? " winners" : " nominees")) : t.name)]);
+const picksOf = p => new Set([...(p.listed ? [] : [p.future ? "future" : "approved"]), ...(p.tags || []).flatMap(t => t.stars ? "stars " + t.stars : t.awards?.[0].award ? t.awards.map(a => t.name + (a.won ? " winners" : " nominees")) : t.name)]);
 // One row for each source: [name, [[id, name], ...]]. Lists that share a first name, such as Eater, sit together. A new list in map/lists.json turns up by itself.
 function pickRows(lists){
   const rows = [["David approved", [["approved", "David approved"]]], ["Future David approved", [["future", "Future David approved"]]],
     ["Michelin stars", [3, 2, 1].map(n => ["stars " + n, `${STAR_NAMES[n]} Michelin star${n > 1 ? "s" : ""}`])], ["Bib Gourmand", [["Bib Gourmand", "Michelin Bib Gourmand"]]]];
   for (const l of lists) {
-    const family = ["Eater", "James Beard", "50 Top Pizza", "Yelp", "Infatuation"].find(f => l.name.startsWith(f)) || l.name;
+    const family = ["Eater", "James Beard", "50 Top Pizza", "Yelp", "Infatuation", "Gault&Millau", "Forbes Travel Guide"].find(f => l.name.startsWith(f)) || l.name;
     const awards = Object.values(l.years).flat().some(e => e.award);
     const row = rows.find(([name]) => name === family) || rows[rows.push([family, []]) - 1];
     row[1].push(...(awards ? ["winners", "nominees"].map(w => [`${l.name} ${w}`, `${l.name} ${w}`]) : [[l.name, l.name]]));
