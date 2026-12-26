@@ -411,6 +411,8 @@ footer p{margin:0}
 .pmap-key.listed,.pdot.listed i{background:var(--sky);box-shadow:none}
 .pmap-hint{position:absolute;inset:0;z-index:1000;display:grid;place-items:center;text-align:center;padding:20px;border-radius:18px;background:rgba(9,13,33,.72);font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s}
 .pmap-hint.on{opacity:1}
+.here-pin svg{width:100%;height:100%;fill:var(--ink);stroke:#090D21;stroke-width:1.5;filter:drop-shadow(0 2px 4px #0009)}
+.here-pin circle{fill:#090D21;stroke:none}
 .pdot{display:grid;place-items:center;cursor:pointer}
 .pdot i{width:15px;height:15px;border-radius:50%;background:var(--pop);box-shadow:0 0 0 4px color-mix(in srgb,var(--pop) 25%,transparent),0 0 16px 3px color-mix(in srgb,var(--pop) 50%,transparent)}
 .pdot.many i{width:32px;height:32px;display:grid;place-items:center;font:700 .85rem/1 var(--font-body);color:#141003;background:var(--pop)}
@@ -523,7 +525,12 @@ html:has(.peek[open],.sift[open]){overflow:hidden;scrollbar-gutter:stable}
 .find-bar .btn[disabled]{opacity:.7;cursor:default}
 #near-note{margin:0 0 14px}
 /* The filter: a funnel button, what's ticked, and the list to tick from */
-.sift-bar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.bars{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.sift-bar{display:flex;flex-wrap:wrap;gap:8px}
+.within{display:inline-flex;align-items:center;gap:6px;min-height:44px}
+.within[hidden]{display:none}
+.within select{font:inherit;color:var(--sky);background:transparent;border:0;min-height:42px;cursor:pointer}
+.within option{color:#111;background:#fff}
 .sift-bar .chip{display:inline-flex;align-items:center;gap:8px;min-height:44px}
 .sift-bar .chip svg{width:18px;height:18px;flex:none}
 .sift-bar .chip.on{border-color:var(--sky);color:var(--sky)}
@@ -3897,7 +3904,7 @@ function renderPlaces(slug){
   </section>
   <section class="wrap sec-body">
     <div class="find-bar"><div class="find" id="find"></div><button class="btn ghost" id="near" type="button"></button></div>
-    <div class="sift-bar" id="sift-bar" role="group" aria-label="Filter places"></div>
+    <div class="bars"><label class="chip within" id="within" hidden><span>Within</span><select>${[1, 5, 10, 25, 50].map(m => `<option value="${m}">${m} mile${m > 1 ? "s" : ""}</option>`).join("")}</select></label><div class="sift-bar" id="sift-bar" role="group" aria-label="Filter places"></div></div>
     <p class="near-note" id="near-note" role="status" hidden></p>
     <div class="pmap" id="pmap"></div>
     <div class="near-out" id="found"></div>
@@ -3955,9 +3962,10 @@ function renderPlaces(slug){
     if (!map) return;
     map.map.invalidateSize(); // it may have been hidden
     map.draw();
+    map.pin(hits?.from);
     const some = hits && kept(), list = some?.length ? some : hits;
     if (!list?.length) return;
-    if (list[0].mi !== undefined) return map.fit(list.slice(0, 8).filter((h, i) => !i || h.mi <= Math.max(5, list[0].mi * 2)).flatMap(h => h.spots));
+    if (list[0].mi !== undefined) return map.fit(list.slice(0, 8).filter((h, i) => !i || h.mi <= Math.max(5, list[0].mi * 2)).flatMap(h => h.spots).concat(hits.from || []));
     const top = list.filter(h => Math.floor(h.order) === Math.floor(list[0].order)).flatMap(h => h.spots);
     if (!top.length) return;
     const middle = k => top.map(s => s[k]).sort((a, b) => a - b)[top.length >> 1], lat = middle("lat"), lng = middle("lng");
@@ -4029,7 +4037,7 @@ function renderPlaces(slug){
 
   const sift = siftPlaces(document.getElementById("sift-bar"), document.getElementById("sift"), () => hits ? inTown().map(h => h.p) : [...PLACES, ...extra.places], shown, () => { count = 9; drawHits(); drawCities?.(); hits ? showOnMap() : map?.draw(); });
   const near = nearMe(document.getElementById("near"), document.getElementById("near-note"), look, () => find.clear());
-  const find = findPlace(document.getElementById("find"), look, near.at);
+  const find = findPlace(document.getElementById("find"), look, near.at, near.say);
   const place = slug && !isTown ? p => placeSlug(p) === slug : null;
   let target = place && PLACES.find(place);
   if (slug && !target) { title.textContent = slug === NEAR_LINK ? "Finding places…" : typed; page.classList.add("looking"); }
@@ -4080,7 +4088,7 @@ const loadCities = () => citiesReady ||= getJson("cities").then(({big, cities}) 
 const zipSpot = (zips, zip) => { const row = zips?.[zip.slice(0, 3)]?.split(";").find(z => z.startsWith(zip.slice(3) + ","))?.split(","); return row && {lat:+row[1], lng:+row[2]}; };
 // "1060 W Addison St, Chicago", "10 rue de Rivoli Paris", "Unter den Linden 77, Berlin", "Austin 78704"
 const isAddress = t => /[a-z]/i.test(t) && (/^\s*\d+[a-z]?(-\d+)?\s+\S/i.test(t) || (/\d/.test(t) && /,/.test(t)) || /\s\d{5}(-\d{4})?\s*$/.test(t));
-// An exact address would need an outside lookup service, so an address becomes its city: "Chicago, IL". Or its ZIP code, or "" if it has neither.
+// When an exact address isn't found, it becomes its city: "Chicago, IL". Or its ZIP code, or "" if it has neither.
 function addressTown(typed, geo){
   const text = typed.replace(/[\s,]+(usa|u\.s\.a?\.?|united states)\.?\s*$/i, ""), zip = /\s(\d{5})(?:-\d{4})?\s*$/.exec(text)?.[1] || "";
   const words = foldTown(zip ? text.replace(/[\s,]+[\d-]+\s*$/, "") : text).trim().split(" ");
@@ -4094,6 +4102,21 @@ function addressTown(typed, geo){
     return city.at.startsWith("US-") ? `${name}, ${city.at.slice(3)}` : name;
   }
   return zip;
+}
+// Finds an exact address or a hotel through Geoapify (OpenStreetMap data). The key is public, like any key in a web page: it only works from this site, on the free plan.
+const LOOKUP_KEY = "9e824d8a63db47f08b98933c1014a303";
+const isLatin = t => !/[^\u0000-\u024f\u1e00-\u1eff\u2000-\u206f]/.test(t);
+async function lookUpSpot(typed){
+  // Japanese block numbers are rarely in the data, and with them it guesses another country
+  const latin = isLatin(typed), text = latin ? typed : typed.replace(/[\d０-９][\d０-９\-−ー丁目番地号\s]*/g, " ").trim() || typed;
+  const res = await fetch("https://api.geoapify.com/v1/geocode/search?" + new URLSearchParams({text, limit:1, lang:"en", format:"json", apiKey:LOOKUP_KEY}), {signal:AbortSignal.timeout(12000)});
+  if (!res.ok) throw new Error("Address lookup answered " + res.status);
+  const hit = (await res.json()).results?.[0];
+  if (!hit || ["state", "country", "county", "postcode"].includes(hit.result_type)) return null;
+  const area = ["city", "suburb", "district"].includes(hit.result_type), name = hit.name || (area && (hit.suburb || hit.city)) || hit.address_line1, spot = {lat:hit.lat, lng:hit.lon, name};
+  // Only a neighborhood or city they typed counts as close enough
+  if (area) return !latin || foldTown(typed).includes(foldTown(name).trimEnd()) ? {...spot, area:true} : null;
+  return hit.rank?.confidence >= .5 || !latin ? {...spot, full:hit.formatted} : null;
 }
 const loadZips = () => zipsReady ||= getJson("zips").catch(e => { zipsReady = null; console.error("ZIP codes did not load", e); return null; });
 const inRegion = (at, region) => at === region || at.startsWith(region + "-");
@@ -4125,22 +4148,34 @@ const countText = places => {
   const n = places.length, mine = places.filter(p => !p.listed && !p.future).length, all = n === 1 ? "1 place" : n + " places";
   return mine === n ? `${all}, ${n === 1 ? "" : "all "}David approved` : mine ? `${all}, ${mine} David approved` : `${all} I haven't tried yet, but ${n === 1 ? "it comes" : "they come"} well recommended`;
 };
-function findPlace(el, look, nearTo){
+function findPlace(el, look, nearTo, tell){
   const AROUND = 60;
   let extra = null, geo = null, hits = [], timer, turn = 0;
   el.innerHTML = `
-    <div class="search-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input type="search" aria-label="Find a city, address, ZIP code, country or restaurant" placeholder="City, ZIP code or restaurant" autocomplete="off" enterkeyhint="search"></div>`;
+    <div class="search-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input type="search" aria-label="Find a city, address, ZIP code, country or restaurant" placeholder="City, address or restaurant" autocomplete="off" enterkeyhint="search"></div>`;
   const input = el.querySelector("input");
   // A street called Irvine Ave isn't in Irvine
   const townOf = where => /^\d/.test(where) && where.includes(",") ? where.slice(where.indexOf(",") + 1) : where;
-  const draw = async () => {
+  // Only a finished search is looked up, never each letter typed
+  const exact = async (typed, mine, sent, town = "") => {
+    if (!LOOKUP_KEY || !sent) return false;
+    look("Finding it…", "This can take a few seconds.", [], "");
+    const spot = await lookUpSpot(typed).catch(e => console.error("Address lookup failed", e));
+    if (mine !== turn || !el.isConnected) return true;
+    if (!spot || (spot.area && foldTown(town).includes(foldTown(spot.name).trimEnd()))) return false; // the town's own list is better than what's around its middle
+    nearTo(spot, spot.name, "", "");
+    tell((spot.area ? `${isLatin(typed) || /\d/.test(typed) ? "I couldn't find that exact spot, so here's" : "Here's"} what's around ${spot.name}.` : `Found ${spot.full}. Not the right one? Add the city.`) + " To find it, this page sent what you typed to Geoapify, a map service.");
+    return true;
+  };
+  const draw = async (sent = false) => {
     const mine = ++turn;
     let typed = input.value.trim(), folded = foldTown(typed).trim(), note = "";
     hits = [];
     nearTo(null);
     if (!extra) return;
     if (!typed) return look("", "", null, null);
-    if (!folded) return look("Nothing found", "This only reads English letters for now. Try it that way, such as Tokyo.", []);
+    if ((!folded || !isLatin(typed)) && await exact(typed, mine, sent)) return;
+    if (!folded || !isLatin(typed)) return look("Nothing found", "I couldn't find that. Try it in English letters, such as Tokyo.", []);
     if (!geo) {
       const loaded = await loadCities();
       if (mine !== turn || !el.isConnected) return;
@@ -4149,9 +4184,10 @@ function findPlace(el, look, nearTo){
     // "6100 Bread" is a restaurant, not an address
     if (isAddress(typed) && (typed.includes(",") || ![...PLACES, ...extra.places].some(p => foldTown(p.name).startsWith(" " + folded)))) {
       const town = addressTown(typed, geo);
-      if (!town) return look("Which city is that in?", "I can't look up an exact address, but add the city or ZIP code and I'll show you what's there.", []);
+      if (await exact(typed, mine, sent, town)) return;
+      if (!town) return look("Which city is that in?", "I couldn't find that exact address, but add the city or ZIP code and I'll show you what's there.", []);
       typed = town; folded = foldTown(town).trim();
-      note = `I can't look up an exact address, so here's ${/^\d/.test(town) ? "what's closest to " : ""}${town}.`;
+      note = `I couldn't find that exact address, so here's ${/^\d/.test(town) ? "what's closest to " : ""}${town}.`;
     }
     const zip = /^(\d{5})(?: \d{4})?$/.exec(folded)?.[1];
     if (zip) {
@@ -4191,16 +4227,17 @@ function findPlace(el, look, nearTo){
     const inTown = hits.some(h => h.order < 1), named = hits.some(h => has(h.p.name));
     if (at && !inTown && (at.region || at.city.big || !named)) {
       const center = at.city || geo.list.find(c => inRegion(c.at, at.region));
-      return nearTo(center, typed, `${note ? "I can't look up an exact address. " : ""}Nothing in ${typed} yet, so here's what's closest.`);
+      return nearTo(center, typed, `${note ? "I couldn't find that exact address. " : ""}Nothing in ${typed} yet, so here's what's closest.`);
     }
+    if (!hits.length && await exact(typed, mine, sent)) return;
     if (!hits.length) return look("Nothing found", `I don't have anything for “${typed}”. Check the spelling, or try a bigger city or the country.`, []);
     // Only a real city, state or country gets its own link. "tacos" doesn't.
     look(typed, (note ? note + " " : "") + countText(hits.map(h => h.p)), hits, at ? "/" + placeSlug({name:typed}) : "");
   };
-  const search = text => { clearTimeout(timer); input.value = text; draw(); };
+  const search = text => { clearTimeout(timer); input.value = text; draw(true); };
   input.addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(() => { if (el.isConnected) draw(); }, 350); });
-  input.addEventListener("keydown", e => { if (e.key === "Enter") { clearTimeout(timer); draw(); input.blur(); } });
-  return {search, ready: d => { extra = d; if (input.value) draw(); }, clear: () => { turn++; clearTimeout(timer); input.value = ""; }, again: () => { input.value = ""; input.focus({preventScroll:true}); }};
+  input.addEventListener("keydown", e => { if (e.key === "Enter") { clearTimeout(timer); draw(true); input.blur(); } });
+  return {search, ready: d => { extra = d; if (input.value) draw(true); }, clear: () => { turn++; clearTimeout(timer); input.value = ""; }, again: () => { input.value = ""; input.focus({preventScroll:true}); }};
 }
 
 // ---- Near me ----------------------------------------------------------------
@@ -4211,16 +4248,20 @@ const milesApart = (a, b) => {
 };
 const milesText = m => m < .1 ? `${Math.max(50, Math.round(m * 5280 / 50) * 50)} ft` : `${m < 10 ? m.toFixed(1) : Math.round(m).toLocaleString("en-US")} mi`;
 function nearMe(btn, status, look, onLocate){
-  const FAR = 50;
-  let here = null, turn = 0;
+  let far = 50, chosen = 0, last = null, here = null, turn = 0;
+  const within = document.getElementById("within"), pick = within.querySelector("select");
+  pick.onchange = () => { chosen = +pick.value; if (last) at(...last); };
   btn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Near me</span>`;
   const label = btn.querySelector("span"), say = text => { status.textContent = text; status.hidden = !text; };
   // The closest places to a spot. A chain counts once, at its closest location. No spot puts the notes away.
-  const at = async (spot, name, note) => {
+  const at = async (spot, name, note, path) => {
     const mine = ++turn;
     say("");
     here = spot && {...spot, label:name};
+    last = spot && [spot, name, note, path];
+    within.hidden = !spot;
     if (!spot) return;
+    pick.value = far = chosen || (spot.full || spot.area ? 5 : 50); // an address or hotel starts close by
     const extra = await loadApproved();
     if (mine !== turn || !btn.isConnected) return;
     const best = new Map();
@@ -4228,9 +4269,9 @@ function nearMe(btn, status, look, onLocate){
       const mi = milesApart(spot, s);
       if (!best.has(s.p) || mi < best.get(s.p).mi) best.set(s.p, {p:s.p, spots:[s], mi});
     }
-    const found = [...best.values()].sort((a, b) => a.mi - b.mi), close = found.filter(h => h.mi <= FAR), where = name || "you";
-    look(`Closest to ${where}`, note || (close.length ? `${close.length === 1 ? "1 place" : close.length + " places"} within ${FAR} miles, closest first` : `Nothing within ${FAR} miles of ${where} yet. These are the nearest.`),
-      close.length ? close : found.slice(0, 3), name ? "/" + (name === HOME_BASE_NAME ? NEAR_LINK : placeSlug({name})) : "");
+    const found = [...best.values()].sort((a, b) => a.mi - b.mi), close = found.filter(h => h.mi <= far), where = name || "you";
+    look(`Closest to ${where}`, note || (close.length ? `${close.length === 1 ? "1 place" : close.length + " places"} within ${far} mile${far > 1 ? "s" : ""}, closest first` : `Nothing within ${far} mile${far > 1 ? "s" : ""} of ${where} yet. These are the nearest.`),
+      Object.assign(close.length ? close : found.slice(0, 3), {from:spot.full && spot}), path ?? (name ? "/" + (name === HOME_BASE_NAME ? NEAR_LINK : placeSlug({name})) : ""));
   };
   const located = async pos => {
     if (!btn.isConnected) return;
@@ -4255,7 +4296,7 @@ function nearMe(btn, status, look, onLocate){
         : "I couldn't find your location. Try again in a moment, or search by town above.");
     }, {enableHighAccuracy:true, timeout:12000, maximumAge:60000});
   };
-  return {at, start};
+  return {at, start, say};
 }
 
 // ---- Provisions map ---------------------------------------------------------
@@ -4402,7 +4443,15 @@ async function placeMap(el, shown, openCard, extra){
   el.querySelectorAll("[data-view]").forEach(b => b.onclick = () => { map.closePopup(); map.flyToBounds(MAP_VIEWS[b.dataset.view][1], {duration:.8}); });
   window.addEventListener("hashchange", () => map.remove(), {once:true});
   const fit = list => { map.closePopup(); map.flyToBounds(L.latLngBounds(list.map(s => [s.lat, s.lng])), {padding:[50,50], maxZoom:14, duration:.8}); };
-  return {draw: () => { map.closePopup(); drawDots(); drawLabels(); }, fit, map};
+  // The address or hotel someone searched for
+  let pinned = null;
+  const pin = spot => {
+    pinned?.remove();
+    pinned = spot && L.marker([spot.lat, spot.lng], {interactive:false, keyboard:false, zIndexOffset:900, alt:spot.name, icon:L.divIcon({className:"here-pin", iconSize:[34,42], iconAnchor:[17,40],
+      html:`<svg viewBox="0 0 24 30" aria-hidden="true"><path d="M12 1.5c-5.5 0-9.5 4.2-9.5 9.5C2.5 18 12 28.5 12 28.5S21.5 18 21.5 11c0-5.3-4-9.5-9.5-9.5z"/><circle cx="12" cy="11" r="3.6"/></svg>`})}).addTo(map);
+  };
+  if (LOOKUP_KEY) map.attributionControl.addAttribution('Powered by <a href="https://www.geoapify.com/">Geoapify</a>');
+  return {draw: () => { map.closePopup(); drawDots(); drawLabels(); }, fit, pin, map};
 }
 
 function renderHome(){
@@ -4429,7 +4478,7 @@ function renderHome(){
         ${stamp({})}
         <h2>Looking for a <span>David-approved</span> restaurant?</h2>
         <label for="finder-q">What city are you in?</label>
-        <div class="finder-go"><input id="finder-q" type="text" placeholder="City, ZIP code or country" autocomplete="off" enterkeyhint="go"><button type="submit" aria-label="Find restaurants"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+        <div class="finder-go"><input id="finder-q" type="text" placeholder="City, address or hotel" autocomplete="off" enterkeyhint="go"><button type="submit" aria-label="Find restaurants"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
         <p class="hint">Or leave it blank and tap the arrow to see what's near you.</p>
         <a class="all" href="#provisions">Browse every place →</a>
       </form>
@@ -4505,7 +4554,7 @@ function renderHome(){
     e.preventDefault();
     townTyped = town.value.trim();
     const slug = placeSlug({name:townTyped});
-    location.hash = "#provisions/" + (!townTyped ? NEAR_LINK : !slug || isAddress(townTyped) ? ADDRESS_LINK : slug);
+    location.hash = "#provisions/" + (!townTyped ? NEAR_LINK : !slug || !isLatin(townTyped) || isAddress(townTyped) ? ADDRESS_LINK : slug);
   });
   const drawAll = () => {
     const s = SECTIONS.find(x => x.name.replace("Moonlight ","") === filter);
