@@ -3939,7 +3939,8 @@ function renderPlaces(slug){
       out.querySelector("[data-all]").onclick = () => { location.hash === "#provisions" ? route() : location.hash = "#provisions"; };
     };
     if (!hits.length) {
-      out.innerHTML = `<div class="the-end"><button class="btn primary" type="button" data-again>Search again</button><button class="btn ghost" type="button" data-all>See every place</button></div>`;
+      out.innerHTML = `${hits.choices ? `<ol class="near-list">${hits.choices.map((c, i) => `<li><button type="button" data-choice="${i}">${esc(c.name)}</button><b></b><span>${esc(c.full.startsWith(c.name + ", ") ? c.full.slice(c.name.length + 2) : c.full)}</span></li>`).join("")}</ol>` : ""}<div class="the-end"><button class="btn primary" type="button" data-again>Search again</button><button class="btn ghost" type="button" data-all>See every place</button></div>`;
+      out.querySelectorAll("[data-choice]").forEach(b => b.onclick = () => { const {choices, choose} = hits; window.scrollTo(0, 0); choose(choices[b.dataset.choice]); });
       return again();
     }
     if (!list.length) {
@@ -4069,7 +4070,7 @@ const NEAR_LINK = "near-me", ADDRESS_LINK = "address", HOME_BASE = {lat:33.46, l
 let townTyped = "";
 const NICKNAMES = {nyc:"new york", sf:"san francisco", la:"los angeles", dc:"washington", "washington dc":"washington", "washington d c":"washington", philly:"philadelphia", vegas:"las vegas", nola:"new orleans", rio:"rio de janeiro", cdmx:"mexico city"};
 // Areas the city list doesn't have, or that are better as "the closest places to here"
-const SPOTS = {"capistrano beach":HOME_BASE, "capo beach":HOME_BASE, "bay area":{lat:37.6, lng:-122.2}, "sf bay area":{lat:37.6, lng:-122.2}, "san francisco bay area":{lat:37.6, lng:-122.2}, "silicon valley":{lat:37.37, lng:-122.04}};
+const CARMEL = {lat:36.5552, lng:-121.9233}, SPOTS = {carmel:CARMEL, "carmel by the sea":CARMEL, "carmel ca":CARMEL, "carmel california":CARMEL, "carmel highlands":{lat:36.503, lng:-121.938}, "big sur":{lat:36.2704, lng:-121.8081}, "capistrano beach":HOME_BASE, "capo beach":HOME_BASE, "bay area":{lat:37.6, lng:-122.2}, "sf bay area":{lat:37.6, lng:-122.2}, "san francisco bay area":{lat:37.6, lng:-122.2}, "silicon valley":{lat:37.37, lng:-122.04}};
 const STATES = {al:"alabama",ak:"alaska",az:"arizona",ar:"arkansas",ca:"california",co:"colorado",ct:"connecticut",de:"delaware",dc:"district of columbia",fl:"florida",ga:"georgia",hi:"hawaii",id:"idaho",il:"illinois",in:"indiana",ia:"iowa",ks:"kansas",ky:"kentucky",la:"louisiana",me:"maine",md:"maryland",ma:"massachusetts",mi:"michigan",mn:"minnesota",ms:"mississippi",mo:"missouri",mt:"montana",ne:"nebraska",nv:"nevada",nh:"new hampshire",nj:"new jersey",nm:"new mexico",ny:"new york",nc:"north carolina",nd:"north dakota",oh:"ohio",ok:"oklahoma",or:"oregon",pa:"pennsylvania",ri:"rhode island",sc:"south carolina",sd:"south dakota",tn:"tennessee",tx:"texas",ut:"utah",vt:"vermont",va:"virginia",wa:"washington",wv:"west virginia",wi:"wisconsin",wy:"wyoming"};
 const COUNTRY_NAMES = {usa:"US", us:"US", "u s a":"US", "u s":"US", america:"US", "united states of america":"US", "the united states":"US", uk:"GB", "u k":"GB", england:"GB", "great britain":"GB", britain:"GB", uae:"AE", korea:"KR", holland:"NL", "the netherlands":"NL", turkey:"TR", "czech republic":"CZ", "hong kong":"HK", macau:"MO"};
 const foldTown = t => " " + t.normalize("NFD").replace(/[\u0300-\u036f'’]/g, "").replace(/ø/gi, "o").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
@@ -4106,6 +4107,82 @@ function addressTown(typed, geo){
 // Finds an exact address or a hotel through Geoapify (OpenStreetMap data). The key is public, like any key in a web page: it only works from this site, on the free plan.
 const LOOKUP_KEY = "9e824d8a63db47f08b98933c1014a303";
 const isLatin = t => !/[^\u0000-\u024f\u1e00-\u1eff\u2000-\u206f]/.test(t);
+async function askGeoapify(kind, text, more = {}){
+  const res = await fetch(`https://api.geoapify.com/v1/geocode/${kind}?` + new URLSearchParams({text, limit:6, lang:"en", format:"json", apiKey:LOOKUP_KEY, ...more}), {signal:AbortSignal.timeout(12000)});
+  if (!res.ok) throw new Error("Address lookup answered " + res.status);
+  return (await res.json()).results || [];
+}
+// Finds a hotel or other place by name. Its answers are rough, so this asks a few ways and keeps the ones that have the words typed.
+// Returns {spot}, {choices} when several fit, or {town} when only the town is known.
+const FILLER = new Set(["in", "near", "at", "by", "on", "of", "the", "and", "a", "an", "close", "to", "around", "next", "hotel", "hotels"]);
+const oneOff = (a, b) => { // "hyat" for "hyatt"
+  if (a === b) return true;
+  if (Math.min(a.length, b.length) < 4 || Math.abs(a.length - b.length) > 1) return false;
+  let i = 0; while (i < a.length && a[i] === b[i]) i++;
+  return a.slice(i + 1) === b.slice(i + 1) || a.slice(i) === b.slice(i + 1) || a.slice(i + 1) === b.slice(i) || (a[i] === b[i + 1] && a[i + 1] === b[i] && a.slice(i + 2) === b.slice(i + 2));
+};
+const wordsOf = t => foldTown(t).trim().split(" ").map(w => w === "saint" ? "st" : w).filter(w => w && !FILLER.has(w));
+// So famous that the name alone means one hotel
+const FAMOUS = {"the plaza":"the plaza hotel new york", "plaza hotel":"the plaza hotel new york", "bellagio":"bellagio hotel las vegas", "the bellagio":"bellagio hotel las vegas", "the savoy":"the savoy london", "savoy hotel":"the savoy london"};
+async function lookUpHotel(typed, geo){
+  const saidWhere = / (?:in|near|by|around) (?!the sea)(.+)$/.exec(foldTown(typed))?.[1].trim();
+  typed = FAMOUS[foldTown(typed).trim()] || typed;
+  const last = foldTown(typed).trim().split(" ").length - 1;
+  const all = foldTown(typed).trim().split(" ").map((w, i) => ["nyc", "sf", "dc", "philly", "vegas", "nola", "cdmx"].includes(w) || (w === "la" && i && i === last) ? NICKNAMES[w] : w).join(" ").split(" ").filter(w => !["in", "near", "at", "by", "around"].includes(w));
+  const text = all.join(" "), want = wordsOf(text);
+  if (!want.length) return {};
+  // "the savoy london": look for "the savoy" around London
+  let town = null, name = "";
+  for (let i = 1; i < all.length && !town; i++) {
+    const end = all.slice(i).join(" "), at = SPOTS[end] ? {city:{...SPOTS[end], big:true, spot:end}} : readPlace(end, geo), city = at?.city || (at?.region && ["HK", "SG", "MO"].includes(at.region) && geo.list.find(c => inRegion(c.at, at.region)));
+    if (city && (city.big || at.exact || at.region || end.includes(" ") || end === saidWhere)) { town = {...city, typed:end}; name = all.slice(0, i).join(" "); }
+  }
+  const near = town && {filter:`circle:${town.lng},${town.lat},40000`};
+  const found = [], townWords = town ? wordsOf(town.typed) : [], nameWords = want.filter(w => !townWords.includes(w));
+  const judge = () => {
+    const good = [];
+    for (const h of found) {
+      if (!h.name || ["city", "state", "country", "county", "postcode", "street"].includes(h.result_type) || /^(public_transport|service|parking|building\.parking)/.test(h.category || "") || /taxi|parking|\bspa\b|residences/i.test(h.name)) continue;
+      if (town && milesApart(town, {lat:h.lat, lng:h.lon}) > 40) continue;
+      const label = wordsOf(h.name), said = [...label, ...wordsOf(h.formatted)], has = (w, more = []) => label.some(l => oneOff(w, l)) || said.includes(w) || more.includes(w), nearby = townWords;
+      const inName = nameWords.filter(w => label.some(l => oneOff(w, l))).length;
+      if (!inName) continue;
+      const hit = want.filter(w => has(w, nearby)).length / want.length;
+      const literal = want.every(w => has(w));
+      const hotel = /^accommodation/.test(h.category || "") || /hotel|\binn\b|resort|hyatt|hilton|marriott/i.test(h.name);
+      good.push({lat:h.lat, lng:h.lon, name:h.name.length > 40 && h.name.indexOf(",") > 8 ? h.name.slice(0, h.name.indexOf(",")) : h.name, full:h.formatted, hit, hotel, literal, inName, extra:label.filter(l => !want.some(w => oneOff(w, l))).length});
+    }
+    good.sort((a, b) => b.hit - a.hit || b.hotel - a.hotel || b.literal - a.literal || b.inName - a.inName || a.extra - b.extra);
+    const apart = [];
+    for (const g of good) if (!apart.some(o => milesApart(o, g) < .4)) apart.push(g);
+    return apart;
+  };
+  const asks = [["search", text], ["autocomplete", text], ...(near ? [["search", name, near], ["autocomplete", name, near], ...(all.includes("hotel") ? [] : [["search", name + " hotel", near]])] : [])];
+  let failed = 0;
+  // No need to wait for the slow answers once a hotel has exactly the words typed
+  await new Promise(done => {
+    let left = asks.length, late = false;
+    const sure = () => { const [top, next] = judge(); return top?.hit === 1 && top.hotel && (late || (town && !top.extra && next?.hit !== 1)); };
+    setTimeout(() => { late = true; if (sure()) done(); }, 3000);
+    for (const a of asks) askGeoapify(...a).then(r => { found.push(...r); if (sure()) done(); }, e => { failed++; console.error("Address lookup failed", e); }).finally(() => { if (!--left) done(); });
+  });
+  if (town && all[0] !== "the" && !judge().some(g => g.hit === 1 && g.hotel)) found.push(...await askGeoapify("search", "the " + text).catch(() => [])); // "peninsula hong kong"
+  const list = judge(), full = list.filter(g => g.hit === 1), hotels = full.filter(g => g.hotel), some = hotels.length ? hotels : full, exactly = some.filter(g => g.literal), best = exactly.length ? exactly : some;
+  const same = best.filter(g => !g.extra);
+  if (best.length && !hotels.length && /\b(hotel|inn|resort)\b/i.test(typed)) return {choices:best.slice(0, 6), unsure:true};
+  if (best.length === 1 || (same.length === 1 && (town || want.length > 2))) return {spot:same[0] || best[0]};
+  if (hotels.length || (best.length && !town)) return {choices:best.slice(0, 6)};
+  const close = list.filter(g => g.hotel && g.hit >= .5 && g.inName >= nameWords.length / 2);
+  if (close.length && !(town && close.every(g => g.inName < nameWords.length))) return {choices:close.slice(0, 6), unsure:true};
+  // A neighborhood or town they typed, such as Ginza
+  const area = found.find(h => ["suburb", "district", "city"].includes(h.result_type) && h.name && (" " + text + " ").includes(foldTown(h.name) + " ") && !(town && foldTown(town.typed) === foldTown(h.name)));
+  if (area) return {spot:{lat:area.lat, lng:area.lon, name:area.name, area:true}};
+  if (!town && saidWhere) {
+    const place = (await askGeoapify("search", saidWhere).catch(() => [])).find(h => ["suburb", "district", "city"].includes(h.result_type) && h.name);
+    if (place) return {spot:{lat:place.lat, lng:place.lon, name:place.name, area:true}};
+  }
+  return {town:town && (town.spot?.replace(/\b(?!by |the )[a-z]/g, c => c.toUpperCase()) || addressTown(town.typed, geo) || town.name), failed:failed === asks.length};
+}
 async function lookUpSpot(typed){
   // Japanese block numbers are rarely in the data, and with them it guesses another country
   const latin = isLatin(typed), text = latin ? typed : typed.replace(/[\d０-９][\d０-９\-−ー丁目番地号\s]*/g, " ").trim() || typed;
@@ -4157,19 +4234,36 @@ function findPlace(el, look, nearTo, tell){
   // A street called Irvine Ave isn't in Irvine
   const townOf = where => /^\d/.test(where) && where.includes(",") ? where.slice(where.indexOf(",") + 1) : where;
   // Only a finished search is looked up, never each letter typed
+  const SENT = " To find it, this page sent what you typed to Geoapify, a map service.";
+  const arrive = (spot, typed) => {
+    nearTo(spot, spot.name, "", "");
+    tell((spot.area ? `${isLatin(typed) || /\d/.test(typed) ? `I couldn't find “${typed}”, so I took you to ${spot.name}.` : `Here's what's around ${spot.name}.`}` : `Found ${spot.full}. Not the right one? Add the city.`) + SENT);
+  };
   const exact = async (typed, mine, sent, town = "") => {
     if (!LOOKUP_KEY || !sent) return false;
     look("Finding it…", "This can take a few seconds.", [], "");
-    const spot = await lookUpSpot(typed).catch(e => console.error("Address lookup failed", e));
+    const street = isAddress(typed) || !isLatin(typed);
+    const spot = street && await lookUpSpot(typed).catch(e => console.error("Address lookup failed", e));
     if (mine !== turn || !el.isConnected) return true;
-    if (!spot || (spot.area && foldTown(town).includes(foldTown(spot.name).trimEnd()))) return false; // the town's own list is better than what's around its middle
-    nearTo(spot, spot.name, "", "");
-    tell((spot.area ? `${isLatin(typed) || /\d/.test(typed) ? "I couldn't find that exact spot, so here's" : "Here's"} what's around ${spot.name}.` : `Found ${spot.full}. Not the right one? Add the city.`) + " To find it, this page sent what you typed to Geoapify, a map service.");
+    if (spot && !(spot.area && foldTown(town).includes(foldTown(spot.name).trimEnd()))) { arrive(spot, typed); return true; } // the town's own list is better than what's around its middle
+    if (street) return false;
+    const hotel = await lookUpHotel(typed, geo);
+    if (mine !== turn || !el.isConnected) return true;
+    if (hotel.spot) arrive(hotel.spot, typed);
+    else if (hotel.choices) {
+      look(hotel.unsure ? "Is it one of these?" : "Which one?", hotel.unsure ? "I couldn't find that exact name, but these are close." : "More than one place fits. Tap yours.", Object.assign([], {choices:hotel.choices, choose:c => arrive(c, typed)}), "");
+      tell(SENT.trim());
+    }
+    else if (hotel.town) { missed = typed; search(hotel.town); }
+    else if (hotel.failed) look("That didn't load", "The address search isn't answering. Try again in a moment, or type just the city.", [], "");
+    else return false;
     return true;
   };
+  let missed = "";
   const draw = async (sent = false) => {
     const mine = ++turn;
-    let typed = input.value.trim(), folded = foldTown(typed).trim(), note = "";
+    let typed = input.value.trim(), folded = foldTown(typed).trim(), note = missed ? `I couldn't find “${missed}”, so I took you to ${typed}.` : "";
+    missed = "";
     hits = [];
     nearTo(null);
     if (!extra) return;
@@ -4223,6 +4317,7 @@ function findPlace(el, look, nearTo, tell){
     }
     hits.sort((a, b) => a.order - b.order);
     if (hits.some(h => h.order < 2)) hits = hits.filter(h => h.order < 2); // only use the notes when nothing else matches
+    if (hits.length && hits.every(h => h.order >= 2) && words.length > 1 && !at && await exact(typed, mine, sent)) return;
     // Nothing in a city we know: show the closest places instead. A small town's name can also be a restaurant's, so that match stays.
     const inTown = hits.some(h => h.order < 1), named = hits.some(h => has(h.p.name));
     if (at && !inTown && (at.region || at.city.big || !named)) {
