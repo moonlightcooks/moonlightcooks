@@ -456,6 +456,8 @@ footer p{margin:0}
 .dart .ltag{margin-top:5px}
 .ltag small{display:block;font-weight:500;font-size:.72rem;opacity:.9}
 .ltag.won,.near-list .ltag.won,.pmap .leaflet-popup-content .ltag.won,.pmap .leaflet-popup-content .dart .ltag.won{border-color:var(--gold);background:var(--gold);color:#1B1203}
+.ltag.stars,.near-list .ltag.stars,.pmap .leaflet-popup-content .ltag.stars,.dart .ltag.stars{border-color:var(--gold);color:var(--gold)}
+.ltag i{font-style:normal}
 .ltags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
 .dart.listed{background:var(--card-2)}
 .dart.listed .sky{opacity:.35}
@@ -3646,10 +3648,28 @@ function renderTable(){
 //   places: the ones without a card or an approved.json entry, in the same shape as above
 // A new year goes in as another entry in `years`, and a new list as another entry in `lists`. The tags build themselves,
 // on every kind of card. A place that is only in lists.json gets the list tag and no David approved badge.
+//
+// map/michelin.json has every Michelin star and Bib Gourmand place in the world (names, towns and awards only):
+//   towns:  [town, area number, country or state], areas: names, places: [name, town number, lat, lng, award], best award first
+//   also:   ["name, where", award, branch?] for places that are on the site already. Awards are 3, 2 or 1 stars, and 0 for Bib Gourmand
+// Street addresses are in map/michelin/<area number>.json, in the same order, and load when someone opens a card.
+const michelinTag = (award, branch) => ({name:award ? "Michelin stars" : "Bib Gourmand", years:[], stars:award, text:(award ? `${award} Michelin star${award > 1 ? "s" : ""}` : "Michelin Bib Gourmand") + (branch ? " · " + branch : "")});
+function addMichelin(m, known, places){
+  const count = m.areas.map(() => 0);
+  for (const [n, award, branch] of m.also) {
+    const p = known.get(n);
+    if (p) (p.tags ||= []).push(michelinTag(award, branch)); else if (!ALL_PLACES.some(c => `${c.name}, ${c.where}` === n)) console.warn(`Michelin: no place called "${n}"`);
+  }
+  for (const [name, town, lat, lng, award] of m.places) {
+    const [where, area, region] = m.towns[town];
+    places.push({name, kind:"Restaurant", icon:"fork", where, area:m.areas[area], region, at:[[lat, lng, where]], listed:true, approved:true, michelin:[area, count[area]++], tags:[michelinTag(award)]});
+  }
+}
+const michelinAddress = async p => { if (p.michelin && !p.address) p.address = (await getMap("michelin/" + p.michelin[0]))[p.michelin[1]]; };
 let approvedReady = null;
 const getPlaces = file => getJson(file);
-const loadApproved = () => approvedReady ||= Promise.all([getPlaces("approved"), getPlaces("lists").catch(e => { console.error("Lists did not load", e); return {lists:[], places:[]}; })])
-  .then(([d, l]) => {
+const loadApproved = () => approvedReady ||= Promise.all([getPlaces("approved"), getPlaces("lists").catch(e => { console.error("Lists did not load", e); return {lists:[], places:[]}; }), getPlaces("michelin").catch(e => { console.error("Michelin places did not load", e); return null; })])
+  .then(([d, l, m]) => {
     const key = p => `${p.name}, ${p.where}`;
     const known = new Map([...PLACES, ...d.places].map(p => [key(p), p]));
     for (const p of l.places) if (!known.has(key(p))) { p.listed = !p.future; known.set(key(p), p); d.places.push(p); }
@@ -3662,15 +3682,16 @@ const loadApproved = () => approvedReady ||= Promise.all([getPlaces("approved"),
       tag.years.push([year, list.ranked ? rank : 0]);
       if (entry.award) (tag.awards ||= []).push({...entry, year});
     });
-    return {...d, lists:l.lists};
+    if (m) addMichelin(m, known, d.places);
+    return {...d, lists:l.lists, michelin:!!m};
   })
   .catch(e => { approvedReady = null; console.error("Approved places did not load", e); return {places:[], more:{}, lists:[]}; });
 // "World's 50 Best 2026 · #6", or with more years "World's 50 Best · 2027 #4, 2026 #6"
 // An award says if the place won: "James Beard Winner 2026" and, under it, "Best Chef: Texas · Evelyn Garcia and Henry Lu"
 const awardText = (t, a) => [`${t.name} ${a.won ? "Winner" : "Nominee"} ${a.year}`, a.award + (a.who ? " · " + a.who : "")];
-const tagText = t => t.awards ? t.awards.map(a => awardText(t, a).join(" · ")).join(" ") : t.years.length === 1 ? `${t.name}${/\d$/.test(t.name) ? " ·" : ""} ${t.years[0][0]}${t.years[0][1] ? ` ·\u00a0#${t.years[0][1]}` : ""}` : `${t.name} · ${t.years.map(([y, n]) => y + (n ? `\u00a0#${n}` : "")).join(", ")}`;
+const tagText = t => t.text ? t.text : t.awards ? t.awards.map(a => awardText(t, a).join(" · ")).join(" ") : t.years.length === 1 ? `${t.name}${/\d$/.test(t.name) ? " ·" : ""} ${t.years[0][0]}${t.years[0][1] ? ` ·\u00a0#${t.years[0][1]}` : ""}` : `${t.name} · ${t.years.map(([y, n]) => y + (n ? `\u00a0#${n}` : "")).join(", ")}`;
 const hasWon = p => p.tags?.some(t => t.awards?.some(a => a.won));
-const listTags = p => (p.tags || []).flatMap(t => t.awards ? t.awards.map(a => { const [top, line] = awardText(t, a); return `<span class="ltag award${a.won ? " won" : ""}">${esc(top)}<small>${esc(line)}</small></span>`; }) : `<span class="ltag">${esc(tagText(t))}</span>`).join(" ");
+const listTags = p => (p.tags || []).flatMap(t => t.awards ? t.awards.map(a => { const [top, line] = awardText(t, a); return `<span class="ltag award${a.won ? " won" : ""}">${esc(top)}<small>${esc(line)}</small></span>`; }) : `<span class="ltag${t.stars ? " stars" : ""}">${t.stars ? `<i aria-hidden="true">${"★".repeat(t.stars)}</i> ` : ""}${esc(tagText(t))}</span>`).join(" ");
 const FOOD_ICONS = {
   fork:"M7 3v7a2 2 0 0 0 4 0V3M9 3v18M17 21V3c-2.5 1.5-3.5 5-3.5 8.5H17",
   pizza:"M3.5 7.5C8.5 4 15.5 4 20.5 7.5L12 21zM5 9.8c4.5-2.8 9.5-2.8 14 0M10 12.5h.01M14 12h.01M12 16h.01",
@@ -3716,19 +3737,21 @@ const placeSlug = p => p.name.normalize("NFD").replace(/[\u0300-\u036f'’]/g, "
 const PLURAL = {Bakery:"Bakeries", "Butcher shop":"Butcher shops"};
 // Areas outside the U.S., for the headings in the list. Any area not named here goes under United States.
 const REGIONS = {
-  Europe:["Austria","Barcelona","Belgium","Canary Islands","Croatia","Denmark","England","France","Germany","Ireland","Italy","London","Monaco","Netherlands","North Macedonia","Paris","Poland","Portugal","Slovakia","Slovenia","Spain","Sweden","Switzerland"],
-  Asia:["China","Hong Kong","India","Japan","Macau","Philippines","Singapore","South Korea","Thailand","Vietnam"],
+  Europe:["Andorra","Austria","Barcelona","Belgium","Canary Islands","Channel Islands","Croatia","Czechia","Denmark","England","Estonia","Finland","France","Germany","Greece","Hungary","Iceland","Ireland","Italy","Latvia","Liechtenstein","Lithuania","London","Luxembourg","Malta","Monaco","Netherlands","North Macedonia","Northern Ireland","Norway","Paris","Poland","Portugal","Scotland","Serbia","Slovakia","Slovenia","Spain","Sweden","Switzerland","Wales"],
+  Asia:["China","Hong Kong","India","Japan","Macau","Malaysia","Philippines","Singapore","South Korea","Taiwan","Thailand","Vietnam"],
   Canada:["Canada"],
   "Mexico, Central and South America":["Argentina","Bolivia","Brazil","Chile","Colombia","Costa Rica","Ecuador","El Salvador","Mexico","Peru","Uruguay","Venezuela"],
-  "Middle East, Africa and Oceania":["Australia","Egypt","Morocco","New Zealand","Senegal","South Africa","Turkey","United Arab Emirates"]
+  "Middle East, Africa and Oceania":["Australia","Egypt","Morocco","New Zealand","Qatar","Saudi Arabia","Senegal","South Africa","Turkey","United Arab Emirates"]
 };
+// David's own places first, then Future ones, then the lists, with the most Michelin stars on top
+const listRank = p => p.michelin ? .24 - p.tags[0].stars / 100 : p.listed ? .2 : p.future ? .1 : 0;
 const regionOf = area => Object.keys(REGIONS).find(r => REGIONS[r].includes(area)) || "United States";
 // Two pages in one. With nothing searched it's the whole collection: the map, then every place by city.
 // A search shows only that: its name, its map, its list, and an end. The rest isn't even built until someone asks for it.
 function renderPlaces(slug){
   if (slug) placeFilter = placeSource = "All";
   document.title = "Moonlight Provisions · " + SITE;
-  const fromSource = p => placeSource === "All" || (placeSource === "approved" ? !p.future && !p.listed : placeSource === "future" ? p.future : placeSource === "winners" ? hasWon(p) : p.tags?.some(t => t.name === placeSource));
+  const fromSource = p => placeSource === "All" || (placeSource === "approved" ? !p.future && !p.listed : placeSource === "future" ? p.future : placeSource === "winners" ? hasWon(p) : placeSource === "three" ? p.tags?.some(t => t.stars === 3) : p.tags?.some(t => t.name === placeSource));
   const shown = p => (placeFilter === "All" || p.kind === placeFilter) && fromSource(p);
   const isTown = slug && townTyped && placeSlug({name:townTyped}) === slug; // typed in the box on the home page
   const typed = isTown ? townTyped : slug?.replace(/-/g, " ").replace(/^[a-z]{2,3}$|\b[a-z]/g, t => t.toUpperCase());
@@ -3796,8 +3819,10 @@ function renderPlaces(slug){
       ${many && spots.length && spots.length < 13 ? `<ul class="peek-spots">${spots.map(s => `<li><a href="${esc(mapsLink(p, s.where))}" target="_blank" rel="noopener">${esc(s.where)} ↗</a></li>`).join("")}</ul>` : ""}`;
     peek.setAttribute("aria-label", p.name);
     wireGalleries(peek);
+    peek.place = p;
     if (!peek.open) peek.showModal();
     peek.scrollTop = 0;
+    if (p.michelin && !p.address) michelinAddress(p).then(() => { if (peek.open && peek.place === p && p.address) open(p, spots); }).catch(e => console.error("Address did not load", e));
   };
   // "See Cote →" on a card opens that card in the same way
   app.querySelector("#provisions").addEventListener("click", e => {
@@ -3808,7 +3833,7 @@ function renderPlaces(slug){
 
   // ---- Everything: filters, then the cities. Tapping a city shows it like a search does.
   const areaName = a => a === "All over" ? "Chains all over" : a;
-  const rank = p => p.listed ? .2 : p.future ? .1 : 0;
+  const rank = listRank;
   const showArea = area => {
     const places = [...PLACES, ...extra.places].filter(p => p.area === area && shown(p)), spotsOf = p => placeSpots(extra, [p]);
     const home = places.map(spotsOf).filter(s => s.length === 1).flat(), middle = k => home.map(s => s[k]).sort((a, b) => a - b)[home.length >> 1];
@@ -3824,10 +3849,10 @@ function renderPlaces(slug){
     if (hits || !extra || all.childElementCount) return;
     const places = [...PLACES, ...extra.places], mine = places.filter(p => !p.listed).length;
     all.innerHTML = `
-      <p class="about-provisions">The bakeries and restaurants I can't stop talking about, the places I'd send a friend to, from the Bay Area where I lived for 20 years to Southern California where I live now. Going somewhere I haven't been? I've added the best restaurant lists too, tagged so you know where each one came from. I'm a big fan of Eater's, and I trust them completely.</p>
+      <p class="about-provisions">The bakeries and restaurants I can't stop talking about, the places I'd send a friend to, from the Bay Area where I lived for 20 years to Southern California where I live now. Going somewhere I haven't been? I've added the best restaurant lists and every Michelin star and Bib Gourmand too, tagged so you know where each one came from. I'm a big fan of Eater's, and I trust them completely.</p>
       <aside class="calc-cta"><p><b>David's top eats</b>The best restaurants and bakeries I've ever been to, and the ones I dream about.</p><a class="btn primary" href="#top-eats">See my lists</a></aside>
       <div class="approved" id="approved"><h2>Every place, by city</h2>
-        <p>${mine} places I love or can't wait to try, plus ${places.length - mine} from the best restaurant lists. Tap a city to see it.</p>
+        <p>${mine} places I love or can't wait to try, plus ${(places.length - mine).toLocaleString("en-US")} from the best restaurant lists and the Michelin Guide. Tap a city to see it.</p>
         <div class="filters" id="place-sources" role="group" aria-label="Whose picks"></div>
         <div class="filters" id="place-kinds" role="group" aria-label="Filter places"></div>
         <p class="price-key">A meal for one, in US dollars: ${PRICES.map(([d, t]) => `<span><b>${d}</b> ${t}</span>`).join(" ")}<br>Google has each place's hours, menu and reviews.</p>
@@ -3835,7 +3860,7 @@ function renderPlaces(slug){
     const sources = all.querySelector("#place-sources"), chips = all.querySelector("#place-kinds"), box = all.querySelector(".areas");
     const chip = (on, data, text) => `<button class="chip" type="button" aria-pressed="${on}" ${data}>${esc(text)}</button>`;
     const kinds = ["All", ...new Set(places.map(p => p.kind))];
-    const lists = [["All", "Everything"], ["approved", "David approved"], ["future", "Future David approved"], ...extra.lists.flatMap(l => l.name === "James Beard" ? [["winners", "James Beard winners"], [l.name, "James Beard, all"]] : [[l.name, l.name]])];
+    const lists = [["All", "Everything"], ["approved", "David approved"], ["future", "Future David approved"], ...extra.lists.flatMap(l => l.name === "James Beard" ? [["winners", "James Beard winners"], [l.name, "James Beard, all"]] : [[l.name, l.name]]), ...(extra.michelin ? [["three", "Three Michelin stars"], ["Michelin stars", "Michelin stars, all"], ["Bib Gourmand", "Michelin Bib Gourmand"]] : [])];
     const draw = () => {
       sources.innerHTML = lists.map(([id, text]) => chip(id === placeSource, `data-source="${esc(id)}"`, text)).join("");
       chips.innerHTML = kinds.map(k => chip(k === placeFilter, `data-kind="${esc(k)}"`, k === "All" ? k : PLURAL[k] || k + "s")).join("");
@@ -3868,7 +3893,10 @@ function renderPlaces(slug){
   loadApproved().then(async d => {
     if (!page.isConnected) return;
     extra = d;
-    if (place && !target && (target = d.places.find(place))) open(target);
+    // A Michelin place opens from its own link only when the link isn't a city, such as #provisions/lyon
+    const town = async () => !!readPlace(foldTown(slug).trim(), await loadCities());
+    if (place && !target && (target = d.places.find(p => !p.michelin && place(p)) || (d.places.some(place) && !d.places.some(p => p.area && placeSlug({name:p.area}) === slug) && !await town() ? d.places.find(place) : null)) && page.isConnected) open(target);
+    if (!page.isConnected) return;
     find.ready(d);
     if (target || !slug) look();
     else if (slug === NEAR_LINK) near.start();
@@ -3879,7 +3907,7 @@ function renderPlaces(slug){
 }
 
 // Every spot with a dot. A chain has one for each location.
-const placeSpots = (extra, places = [...PLACES, ...extra.places]) => places.flatMap(p => (p.noMap ? [] : [...(p.at || []), ...(p.approved ? [] : extra.more[p.name] || [])]).map(([lat, lng, label]) => ({p, lat, lng, where:label || p.where})));
+const placeSpots = (extra, places = [...PLACES, ...extra.places]) => places.flatMap(p => (p.noMap ? [] : [...(p.at || []), ...(p.approved ? [] : extra.more[p.name] || [])]).map(([lat, lng, label]) => ({p, lat, lng, where:label || p.where, region:p.region})));
 
 // ---- Turn a typed city, ZIP code, state or country into a place on the map -----
 // map/cities.json and map/zips.json come from tools/build-cities.js. They load only when someone searches, and nothing typed leaves the browser.
@@ -3889,7 +3917,7 @@ const NICKNAMES = {nyc:"new york", sf:"san francisco", la:"los angeles", dc:"was
 // Areas the city list doesn't have, or that are better as "the closest places to here"
 const SPOTS = {"capistrano beach":HOME_BASE, "capo beach":HOME_BASE, "bay area":{lat:37.6, lng:-122.2}, "sf bay area":{lat:37.6, lng:-122.2}, "san francisco bay area":{lat:37.6, lng:-122.2}, "silicon valley":{lat:37.37, lng:-122.04}};
 const STATES = {al:"alabama",ak:"alaska",az:"arizona",ar:"arkansas",ca:"california",co:"colorado",ct:"connecticut",de:"delaware",dc:"district of columbia",fl:"florida",ga:"georgia",hi:"hawaii",id:"idaho",il:"illinois",in:"indiana",ia:"iowa",ks:"kansas",ky:"kentucky",la:"louisiana",me:"maine",md:"maryland",ma:"massachusetts",mi:"michigan",mn:"minnesota",ms:"mississippi",mo:"missouri",mt:"montana",ne:"nebraska",nv:"nevada",nh:"new hampshire",nj:"new jersey",nm:"new mexico",ny:"new york",nc:"north carolina",nd:"north dakota",oh:"ohio",ok:"oklahoma",or:"oregon",pa:"pennsylvania",ri:"rhode island",sc:"south carolina",sd:"south dakota",tn:"tennessee",tx:"texas",ut:"utah",vt:"vermont",va:"virginia",wa:"washington",wv:"west virginia",wi:"wisconsin",wy:"wyoming"};
-const COUNTRY_NAMES = {usa:"US", us:"US", "u s a":"US", "u s":"US", america:"US", "united states of america":"US", "the united states":"US", uk:"GB", "u k":"GB", england:"GB", scotland:"GB", "great britain":"GB", britain:"GB", uae:"AE", korea:"KR", holland:"NL", "the netherlands":"NL", turkey:"TR", "czech republic":"CZ", "hong kong":"HK", macau:"MO"};
+const COUNTRY_NAMES = {usa:"US", us:"US", "u s a":"US", "u s":"US", america:"US", "united states of america":"US", "the united states":"US", uk:"GB", "u k":"GB", england:"GB", "great britain":"GB", britain:"GB", uae:"AE", korea:"KR", holland:"NL", "the netherlands":"NL", turkey:"TR", "czech republic":"CZ", "hong kong":"HK", macau:"MO"};
 const foldTown = t => " " + t.normalize("NFD").replace(/[\u0300-\u036f'’]/g, "").replace(/ø/gi, "o").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 const getJson = file => fetch(`map/${file}.json`).then(r => { if (!r.ok) throw new Error(file + " " + r.status); return r.json(); });
 let citiesReady = null, zipsReady = null;
@@ -3964,8 +3992,9 @@ function findPlace(el, look, nearTo){
     const q = NICKNAMES[folded] || folded, at = readPlace(q, geo), words = (at?.words || q).split(" ");
     const has = text => words.every(w => foldTown(text).includes(" " + w));
     for (const p of [...PLACES, ...extra.places]) {
-      const spots = placeSpots({places:[], more:extra.more}, [p]), late = spots.length > 9 ? .3 : p.listed ? .2 : p.future ? .1 : 0;
+      const spots = placeSpots({places:[], more:extra.more}, [p]), late = spots.length > 9 ? .3 : listRank(p);
       if (at?.region) {
+        if (q === "england" && ["Scotland", "Wales", "Northern Ireland", "Channel Islands"].includes(p.area)) continue;
         const there = spots.filter(s => inRegion(regionAt(s, geo), at.region));
         if (there.length) hits.push({p, spots:there, order:late});
         continue;
@@ -3978,6 +4007,7 @@ function findPlace(el, look, nearTo){
       // A place in several cities shows only its spots in the one asked for
       const there = local.length ? local : spots.filter(s => has(about + " " + s.where) && by(s));
       if (!has(about) && !there.length && !has(about + " " + (p.blurb || ""))) continue;
+      if (p.michelin && at?.city && !inTown && !(foldTown(p.name) + " ").includes(" " + words.join(" ") + " ")) continue; // "rome" isn't after every Romeo
       // Places in the town come first, then names, then a mention in David's notes. Big chains go last in town, after them another town with the same name.
       const far = inTown && at?.city && there.length && there.every(s => milesApart(at.city, s) > AROUND);
       hits.push({p, spots:there.length ? there : spots, order:late + (inTown ? far ? .5 : 0 : has(about) ? 1 : 2)});
@@ -4078,7 +4108,7 @@ async function placeMap(el, shown, openCard, extra){
   el.innerHTML = `
     <div class="pmap-jump" role="group" aria-label="Move the map">${MAP_VIEWS.map(([n], i) => `<button class="chip" type="button" data-view="${i}">${n}</button>`).join("")}</div>
     <div class="pmap-box"><div class="pmap-view" role="region" aria-label="Map of the places on this page"></div><div class="pmap-hint" aria-hidden="true">Use two fingers to move the map</div></div>
-    <p class="pmap-note"><span class="key"><span class="pmap-key"></span>David approved</span>${[...PLACES, ...extra.places].some(p => p.future) ? ` <span class="key"><span class="pmap-key future"></span>Future David approved</span>` : ""}${extra.places.some(p => p.listed) ? ` <span class="key"><span class="pmap-key listed"></span>From a best restaurants list</span>` : ""}${everywhere.length ? `<span class="no-dot"><br>No dot, because it's a chain with spots all over: ${everywhere.map(p => esc(p.name)).join(", ")}.</span>` : ""}</p>`;
+    <p class="pmap-note"><span class="key"><span class="pmap-key"></span>David approved</span>${[...PLACES, ...extra.places].some(p => p.future) ? ` <span class="key"><span class="pmap-key future"></span>Future David approved</span>` : ""}${extra.places.some(p => p.listed) ? ` <span class="key"><span class="pmap-key listed"></span>From a best restaurants list or the Michelin Guide</span>` : ""}${everywhere.length ? `<span class="no-dot"><br>No dot, because it's a chain with spots all over: ${everywhere.map(p => esc(p.name)).join(", ")}.</span>` : ""}</p>`;
   const touch = matchMedia("(pointer: coarse)").matches;
   const map = L.map(el.querySelector(".pmap-view"), {zoomSnap:.25, minZoom:.5, maxZoom:16, dragging:!touch, scrollWheelZoom:false, maxBounds:[[-75,-250],[84,210]], maxBoundsViscosity:.8});
   map.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>').addAttribution('© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, <a href="https://overturemaps.org">Overture</a>, <a href="https://www.geonames.org">GeoNames</a>');
