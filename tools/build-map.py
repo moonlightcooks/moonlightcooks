@@ -8,14 +8,15 @@ Run it only when a new place is in a city that has no roads drawn yet:
     python3 tools/build-map.py --add    # only cities that aren't drawn yet, much smaller change
 
 It reads every `at:` in index.html and map/lists.json, plus the cities in map/michelin.json with at
-least five places (smaller towns get a plain background), then pulls coastlines and main roads around those
+least five places (smaller towns get a plain background). It also reads every place that the plain
+background's rough coast would leave in the water, even a lone one, then pulls coastlines and main roads around those
 points from Overture Maps (OpenStreetMap data, ODbL) and the rest of the world from
 Natural Earth (public domain).
 """
 import collections, json, math, multiprocessing as mp, os, re, sys, xml.etree.ElementTree as ET
 import pyarrow as pa, pyarrow.parquet as pq, requests, shapely
 from fsspec.implementations.http import HTTPFileSystem
-from shapely.geometry import LineString, box, shape
+from shapely.geometry import LineString, Point, Polygon, box, shape
 from shapely.ops import linemerge, unary_union
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -89,17 +90,42 @@ def michelin():
     many = collections.Counter(p[1] for p in m["places"])
     return [[p[2], p[3]] for p in m["places"] if many[p[1]] >= 5]
 
+def every_dot():
+    """Every place in the data files, as [lat, lng]."""
+    read_json = lambda n: json.load(open(os.path.join(ROOT, "map", n), encoding="utf-8"))
+    def walk(o):
+        if isinstance(o, dict): return [p for v in o.values() for p in walk(v)]
+        if not isinstance(o, list): return []
+        if len(o) > 1 and all(isinstance(v, (int, float)) for v in o[:2]): return [o[:2]]
+        return [p for v in o for p in walk(v)]
+    return walk(read_json("approved.json")) + walk(read_json("lists.json")["places"]) + [[p[2], p[3]] for p in read_json("michelin.json")["places"]]
+
+def in_water(pts):
+    """The ones that world.json, the background everywhere else, draws in the sea or a lake."""
+    world = json.load(open(os.path.join(ROOT, "map", "world.json"), encoding="utf-8"))
+    def ring(a):
+        o, x, y = [], 0, 0
+        for i in range(0, len(a), 2):
+            x += a[i]; y += a[i + 1]; o.append((x / 200, y / 200))
+        return o
+    whole = lambda g: unary_union([Polygon(ring(p[0]), [ring(h) for h in p[1:]]).buffer(0) for p in g])
+    dry = whole(world["land"]).difference(whole(world["lakes"]))
+    shapely.prepare(dry)
+    return [p for p in pts if not dry.contains(Point(p[1], p[0]))]
+
 def main():
     add = "--add" in sys.argv
     src = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
     pts = [p for a in re.findall(r"^  at:(\[\[.*\]\]),$", src, re.M) for p in json.loads(a)]
     pts += [a for p in json.load(open(os.path.join(ROOT, "map", "lists.json"), encoding="utf-8"))["places"] for a in p["at"]]
     pts += michelin()
+    wet = in_water(pts + every_dot())
+    if not add: pts += wet
     if add:
         old = json.load(open(os.path.join(ROOT, "map", "world.json"), encoding="utf-8"))
-        pts = [p for p in pts if not any(b[0] <= p[1] <= b[2] and b[1] <= p[0] <= b[3] for b in old["metros"])]
+        pts, wet = ([p for p in ps if not any(b[0] <= p[1] <= b[2] and b[1] <= p[0] <= b[3] for b in old["metros"])] for ps in (pts, wet))
         # Leave out a stray address far from the rest of its city
-        pts = [p for p in pts if sum(abs(p[0] - q[0]) < .15 and abs(p[1] - q[1]) < .2 for q in pts) > 3]
+        pts = [p for p in pts if sum(abs(p[0] - q[0]) < .15 and abs(p[1] - q[1]) < .2 for q in pts) > 3] + wet
         if not pts: return print("Every city is drawn already")
     near, far = (unary_union([grow(p, d) for p in pts]) for d in (NEAR, FAR))
     # Metro boxes: join overlapping ones into rectangles
