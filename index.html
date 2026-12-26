@@ -146,8 +146,8 @@ nav.top a.pz{color:var(--ink);background:linear-gradient(135deg,rgba(91,140,255,
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:16px}
 .card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;text-decoration:none;color:var(--ink);transition:transform .15s ease,border-color .15s ease}
 .card:hover{transform:translateY(-2px);border-color:var(--sky)}
-.card .ph{aspect-ratio:16/10;background:var(--card-2)}
-.card .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.card .ph{position:relative;overflow:hidden;flex:none;aspect-ratio:4/3;background:var(--card-2)}
+.card .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .card .body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
 .cat{font-size:.82rem;font-weight:600;color:var(--sky)}
 .cat.pizza{color:var(--crust)} .cat.mains{color:var(--violet)} .cat.sides{color:var(--sky)} .cat.sauces{color:var(--lav)}
@@ -781,7 +781,7 @@ const RECIPES = [
   slug:"detroit-supreme-pizza",
   title:"Detroit-Style Supreme Pizza",
   cat:"Pizza", band:"pizza", gear:["lloyd","ezzo"],
-  photo:"img/pizza/supreme-02.jpg", gallery:["img/pizza/supreme-04.jpg","img/pizza/supreme-01.jpg","img/pizza/supreme-03.jpg"],
+  crop:{at:"50% 8%", zoom:1.3}, photo:"img/pizza/supreme-02.jpg", gallery:["img/pizza/supreme-04.jpg","img/pizza/supreme-01.jpg","img/pizza/supreme-03.jpg"],
   blurb:"My loaded Detroit-style supreme: Italian sausage, mushrooms, olives and green pepper, over cheese that goes edge to edge.",
   intro:"The supreme is pretty easy. It's my base Detroit pizza with mushrooms, olives, green bell pepper and Italian sausage on top. Sometimes, if I'm feeling really crazy, I add a few slices of Ezzo pepperoni too.",
   facts:[["Base","My Detroit dough"],["Bake","13–16 min at 500–550°F"]],
@@ -807,7 +807,7 @@ const RECIPES = [
   slug:"detroit-brisket-pizza",
   title:"Detroit-Style Brisket Pizza",
   cat:"Pizza", band:"pizza", gear:"lloyd",
-  photo:"img/pizza/brisket-01.jpg", gallery:["img/pizza/brisket-02.jpg","img/pizza/brisket-03.jpg"],
+  crop:{at:"40% 25%", zoom:1.2}, photo:"img/pizza/brisket-01.jpg", gallery:["img/pizza/brisket-02.jpg","img/pizza/brisket-03.jpg"],
   blurb:"Sous vide brisket on a Detroit-style pie, with pickled red onions and barbecue sauce. Cheddar and mozzarella underneath.",
   intro:"I cooked a brisket sous vide and put it on a Detroit-style pizza, with pickled red onions and barbecue sauce over the top. It was pretty good, but it was a lot of work.",
   facts:[["Base","My Detroit dough"],["Cheese","Half cheddar, half mozzarella"],["Bake","13–16 min at 500–550°F"],["Work","A lot"]],
@@ -981,7 +981,7 @@ const RECIPES = [
   slug:"chicago-tavern-pizza",
   title:"Chicago Tavern-Style Pizza with Sausage and Giardiniera",
   cat:"Pizza", band:"pizza", gear:"flour",
-  photo:"img/pizza/tavern-06.jpg", gallery:["img/pizza/tavern-18.jpg","img/pizza/tavern-14.jpg","img/pizza/potato-05.jpg","img/pizza/tavern-01.jpg","img/pizza/tavern-15.jpg","img/pizza/tavern-02.jpg","img/pizza/tavern-03.jpg","img/pizza/tavern-04.jpg","img/pizza/tavern-05.jpg","img/pizza/tavern-16.jpg","img/pizza/tavern-17.jpg","img/pizza/tavern-19.jpg","img/pizza/tavern-07.jpg","img/pizza/tavern-08.jpg","img/pizza/tavern-09.jpg","img/pizza/tavern-10.jpg","img/pizza/tavern-11.jpg","img/pizza/tavern-12.jpg","img/pizza/tavern-13.jpg"],
+  crop:{at:"42% 58%", zoom:1.35}, photo:"img/pizza/tavern-06.jpg", gallery:["img/pizza/tavern-18.jpg","img/pizza/tavern-14.jpg","img/pizza/potato-05.jpg","img/pizza/tavern-01.jpg","img/pizza/tavern-15.jpg","img/pizza/tavern-02.jpg","img/pizza/tavern-03.jpg","img/pizza/tavern-04.jpg","img/pizza/tavern-05.jpg","img/pizza/tavern-16.jpg","img/pizza/tavern-17.jpg","img/pizza/tavern-19.jpg","img/pizza/tavern-07.jpg","img/pizza/tavern-08.jpg","img/pizza/tavern-09.jpg","img/pizza/tavern-10.jpg","img/pizza/tavern-11.jpg","img/pizza/tavern-12.jpg","img/pizza/tavern-13.jpg"],
   blurb:"Cracker-thin crust, sauce and cheese all the way to the edge, raw sausage pinched on top, party-cut into little squares. Kenji's recipe; my party pie.",
   intro:"This is the pizza I make when people come over. The crust is cracker-thin, the sauce and cheese go all the way to the edge, and it gets cut into little squares so everybody keeps reaching for one more. The work is easy but spread out: a cold ferment and an overnight cure are what make the crust crisp.",
   credit:{title:"This is Kenji's recipe.", text:"It comes from J. Kenji López-Alt, who spent five months studying Chicago thin-crust pizza for The New York Times. I didn't invent any of it. These are my notes from making it, so go cook from his original for the full method and the reasons behind every step.", links:[["Kenji's recipe on NYT Cooking","https://cooking.nytimes.com/recipes/1023971-chicago-thin-crust-tavern-style-pizza-with-sausage-and-giardiniera"],["Watch Kenji's video","https://share.google/0k3YvCBVQtiekQMEs"]]},
@@ -1409,7 +1409,7 @@ const RECIPES = [
   slug:"gluten-free-detroit-pizza",
   title:"Gluten-Free Detroit-Style Pizza",
   cat:"Pizza", band:"pizza", gear:"lloyd",
-  photo:"img/pizza/gf-01.jpg", gallery:["img/pizza/gf-02.jpg","img/pizza/gf-03.jpg","img/pizza/gf-04.jpg"],
+  crop:{at:"87% 24%", zoom:1.55}, photo:"img/pizza/gf-01.jpg", gallery:["img/pizza/gf-02.jpg","img/pizza/gf-03.jpg","img/pizza/gf-04.jpg"],
   blurb:"Caputo Fioreglut dough with a little sugar and cider vinegar, an overnight ferment, and a par-bake so the crust cooks through before the cheese goes on.",
   intro:"It took a lot of attempts to get a gluten-free Detroit pie I'm happy with. Gluten-free dough doesn't stretch or rise like wheat dough, so this one gets an overnight cold ferment, a long rest in the pan, and a par-bake before the cheese goes on. My early tries came out too doughy or too crispy. This 2026 version is the keeper.",
   facts:[["Makes","Two 8×10 pans"],["Ferment","Overnight, then 4–12 hr in the pan"],["Bake","8–9 min par-bake, then 10 min at 500°F"]],
@@ -1443,7 +1443,7 @@ const RECIPES = [
   title:"Potato Tavern Pizza with Garlic Cream Sauce",
   cat:"Pizza", band:"pizza",
   ask:"Got a better idea for potato pizza? I'm always experimenting and always looking to learn.",
-  photo:"img/pizza/potato-01.jpg", gallery:["img/pizza/potato-08.jpg","img/pizza/potato-09.jpg","img/pizza/potato-05.jpg","img/pizza/potato-06.jpg","img/pizza/potato-07.jpg","img/pizza/potato-04.jpg"],
+  crop:{at:"40% 42%", zoom:1.28}, photo:"img/pizza/potato-01.jpg", gallery:["img/pizza/potato-08.jpg","img/pizza/potato-09.jpg","img/pizza/potato-05.jpg","img/pizza/potato-06.jpg","img/pizza/potato-07.jpg","img/pizza/potato-04.jpg"],
   blurb:"A cracker-thin tavern crust under garlicky white sauce, fontina and mozzarella, and a heavy layer of paper-thin Yukon Golds.",
   intro:"A white pie on my tavern crust. The cream sauce was the hit the first time. I only used about 4 small Yukon Golds, though, and that wasn't nearly enough, so this version piles them on. It's still a work in progress, so the notes are the important part.",
   credit:{title:"Built on two other recipes.", text:"The potato method is Deb Perelman's from Smitten Kitchen (I skip her onion), and the white sauce is Natasha's Kitchen's, with a lot more garlic. Check their originals for the details.", links:[["Smitten Kitchen potato pizza","https://smittenkitchen.com/2016/04/potato-pizza-even-better/"],["Natasha's Kitchen white pizza sauce","https://natashaskitchen.com/white-pizza-sauce/"]]},
@@ -3539,10 +3539,11 @@ function searchRecipes(q){
 const searchSoon = q => { const ws = words(q); return ws.length ? SECTIONS.flatMap(s => s.soon||[]).filter(x => ws.every(w => fold(x).includes(w))) : []; };
 const searchBox = (id, q, label) => `<div class="search-box" role="search">${SEARCH_ICON}<input id="${id}" type="search" value="${esc(q)}" placeholder="Search recipes, like pizza, lemongrass or sous vide" aria-label="${esc(label)}" autocomplete="off" enterkeyhint="search"></div>`;
 
+// A recipe can set crop:{at:"across% down%", zoom} so its card photo fills with food. The recipe page still shows the whole photo.
 function recipeCard(r){
   return `
         <a class="card" href="#${r.slug}">
-          ${r.photo ? `<div class="ph"><img src="${esc(r.photo.src || r.photo)}" alt="" loading="lazy"></div>` : ""}
+          ${r.photo ? `<div class="ph"><img src="${esc(r.photo.src || r.photo)}" alt=""${r.crop ? ` style="object-position:${r.crop.at};transform-origin:${r.crop.at};transform:scale(${r.crop.zoom})"` : ""} loading="lazy"></div>` : ""}
           <div class="body">
             <span class="cat ${r.band}">${esc(r.cat)}</span>
             <h3>${esc(r.title)}</h3>
