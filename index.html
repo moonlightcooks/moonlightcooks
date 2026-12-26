@@ -4088,7 +4088,7 @@ const loadCities = () => citiesReady ||= getJson("cities").then(({big, cities}) 
 const zipSpot = (zips, zip) => { const row = zips?.[zip.slice(0, 3)]?.split(";").find(z => z.startsWith(zip.slice(3) + ","))?.split(","); return row && {lat:+row[1], lng:+row[2]}; };
 // "1060 W Addison St, Chicago", "10 rue de Rivoli Paris", "Unter den Linden 77, Berlin", "Austin 78704"
 const isAddress = t => /[a-z]/i.test(t) && (/^\s*\d+[a-z]?(-\d+)?\s+\S/i.test(t) || (/\d/.test(t) && /,/.test(t)) || /\s\d{5}(-\d{4})?\s*$/.test(t));
-// An exact address would need an outside lookup service, so an address becomes its city: "Chicago, IL". Or its ZIP code, or "" if it has neither.
+// When an exact address isn't found, it becomes its city: "Chicago, IL". Or its ZIP code, or "" if it has neither.
 function addressTown(typed, geo){
   const text = typed.replace(/[\s,]+(usa|u\.s\.a?\.?|united states)\.?\s*$/i, ""), zip = /\s(\d{5})(?:-\d{4})?\s*$/.exec(text)?.[1] || "";
   const words = foldTown(zip ? text.replace(/[\s,]+[\d-]+\s*$/, "") : text).trim().split(" ");
@@ -4103,13 +4103,20 @@ function addressTown(typed, geo){
   }
   return zip;
 }
-// Finds an exact address or a hotel through Geoapify (OpenStreetMap data). Off until there's a key.
-const LOOKUP_KEY = "";
-async function lookUpSpot(text){
-  const res = await fetch("https://api.geoapify.com/v1/geocode/search?" + new URLSearchParams({text, limit:1, lang:"en", format:"json", apiKey:LOOKUP_KEY}));
+// Finds an exact address or a hotel through Geoapify (OpenStreetMap data). The key is public, like any key in a web page: it only works from this site, on the free plan.
+const LOOKUP_KEY = "9e824d8a63db47f08b98933c1014a303";
+const isLatin = t => !/[^\u0000-\u024f\u1e00-\u1eff\u2000-\u206f]/.test(t);
+async function lookUpSpot(typed){
+  // Japanese block numbers are rarely in the data, and with them it guesses another country
+  const latin = isLatin(typed), text = latin ? typed : typed.replace(/[\d０-９][\d０-９\-−ー丁目番地号\s]*/g, " ").trim() || typed;
+  const res = await fetch("https://api.geoapify.com/v1/geocode/search?" + new URLSearchParams({text, limit:1, lang:"en", format:"json", apiKey:LOOKUP_KEY}), {signal:AbortSignal.timeout(12000)});
   if (!res.ok) throw new Error("Address lookup answered " + res.status);
   const hit = (await res.json()).results?.[0];
-  return hit && !["city", "state", "country", "county", "postcode"].includes(hit.result_type) ? {lat:hit.lat, lng:hit.lon, name:hit.name || hit.address_line1, full:hit.formatted} : null;
+  if (!hit || ["state", "country", "county", "postcode"].includes(hit.result_type)) return null;
+  const area = ["city", "suburb", "district"].includes(hit.result_type), name = hit.name || (area && (hit.suburb || hit.city)) || hit.address_line1, spot = {lat:hit.lat, lng:hit.lon, name};
+  // Only a neighborhood or city they typed counts as close enough
+  if (area) return !latin || foldTown(typed).includes(foldTown(name).trimEnd()) ? {...spot, area:true} : null;
+  return hit.rank?.confidence >= .5 || !latin ? {...spot, full:hit.formatted} : null;
 }
 const loadZips = () => zipsReady ||= getJson("zips").catch(e => { zipsReady = null; console.error("ZIP codes did not load", e); return null; });
 const inRegion = (at, region) => at === region || at.startsWith(region + "-");
@@ -4150,13 +4157,15 @@ function findPlace(el, look, nearTo, tell){
   // A street called Irvine Ave isn't in Irvine
   const townOf = where => /^\d/.test(where) && where.includes(",") ? where.slice(where.indexOf(",") + 1) : where;
   // Only a finished search is looked up, never each letter typed
-  const exact = async (typed, mine, sent) => {
+  const exact = async (typed, mine, sent, town = "") => {
     if (!LOOKUP_KEY || !sent) return false;
-    const spot = await lookUpSpot(typed).catch(e => console.error(e));
+    look("Finding it…", "This can take a few seconds.", [], "");
+    const spot = await lookUpSpot(typed).catch(e => console.error("Address lookup failed", e));
     if (mine !== turn || !el.isConnected) return true;
-    if (spot) nearTo(spot, spot.name, "", "");
-    if (spot) tell(`Found ${spot.full}. Not the right one? Add the city. To find it, this page sent what you typed to Geoapify, a map service.`);
-    return !!spot;
+    if (!spot || (spot.area && foldTown(town).includes(foldTown(spot.name).trimEnd()))) return false; // the town's own list is better than what's around its middle
+    nearTo(spot, spot.name, "", "");
+    tell((spot.area ? `${isLatin(typed) || /\d/.test(typed) ? "I couldn't find that exact spot, so here's" : "Here's"} what's around ${spot.name}.` : `Found ${spot.full}. Not the right one? Add the city.`) + " To find it, this page sent what you typed to Geoapify, a map service.");
+    return true;
   };
   const draw = async (sent = false) => {
     const mine = ++turn;
@@ -4165,8 +4174,8 @@ function findPlace(el, look, nearTo, tell){
     nearTo(null);
     if (!extra) return;
     if (!typed) return look("", "", null, null);
-    if (!folded && await exact(typed, mine, sent)) return;
-    if (!folded) return look("Nothing found", "This only reads English letters for now. Try it that way, such as Tokyo.", []);
+    if ((!folded || !isLatin(typed)) && await exact(typed, mine, sent)) return;
+    if (!folded || !isLatin(typed)) return look("Nothing found", "I couldn't find that. Try it in English letters, such as Tokyo.", []);
     if (!geo) {
       const loaded = await loadCities();
       if (mine !== turn || !el.isConnected) return;
@@ -4174,11 +4183,11 @@ function findPlace(el, look, nearTo, tell){
     }
     // "6100 Bread" is a restaurant, not an address
     if (isAddress(typed) && (typed.includes(",") || ![...PLACES, ...extra.places].some(p => foldTown(p.name).startsWith(" " + folded)))) {
-      if (await exact(typed, mine, sent)) return;
       const town = addressTown(typed, geo);
-      if (!town) return look("Which city is that in?", "I can't look up an exact address, but add the city or ZIP code and I'll show you what's there.", []);
+      if (await exact(typed, mine, sent, town)) return;
+      if (!town) return look("Which city is that in?", "I couldn't find that exact address, but add the city or ZIP code and I'll show you what's there.", []);
       typed = town; folded = foldTown(town).trim();
-      note = `I can't look up an exact address, so here's ${/^\d/.test(town) ? "what's closest to " : ""}${town}.`;
+      note = `I couldn't find that exact address, so here's ${/^\d/.test(town) ? "what's closest to " : ""}${town}.`;
     }
     const zip = /^(\d{5})(?: \d{4})?$/.exec(folded)?.[1];
     if (zip) {
@@ -4218,7 +4227,7 @@ function findPlace(el, look, nearTo, tell){
     const inTown = hits.some(h => h.order < 1), named = hits.some(h => has(h.p.name));
     if (at && !inTown && (at.region || at.city.big || !named)) {
       const center = at.city || geo.list.find(c => inRegion(c.at, at.region));
-      return nearTo(center, typed, `${note ? "I can't look up an exact address. " : ""}Nothing in ${typed} yet, so here's what's closest.`);
+      return nearTo(center, typed, `${note ? "I couldn't find that exact address. " : ""}Nothing in ${typed} yet, so here's what's closest.`);
     }
     if (!hits.length && await exact(typed, mine, sent)) return;
     if (!hits.length) return look("Nothing found", `I don't have anything for “${typed}”. Check the spelling, or try a bigger city or the country.`, []);
@@ -4239,10 +4248,9 @@ const milesApart = (a, b) => {
 };
 const milesText = m => m < .1 ? `${Math.max(50, Math.round(m * 5280 / 50) * 50)} ft` : `${m < 10 ? m.toFixed(1) : Math.round(m).toLocaleString("en-US")} mi`;
 function nearMe(btn, status, look, onLocate){
-  let far = 50, last = null, here = null, turn = 0;
+  let far = 50, chosen = 0, last = null, here = null, turn = 0;
   const within = document.getElementById("within"), pick = within.querySelector("select");
-  pick.value = far;
-  pick.onchange = () => { far = +pick.value; if (last) at(...last); };
+  pick.onchange = () => { chosen = +pick.value; if (last) at(...last); };
   btn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Near me</span>`;
   const label = btn.querySelector("span"), say = text => { status.textContent = text; status.hidden = !text; };
   // The closest places to a spot. A chain counts once, at its closest location. No spot puts the notes away.
@@ -4253,6 +4261,7 @@ function nearMe(btn, status, look, onLocate){
     last = spot && [spot, name, note, path];
     within.hidden = !spot;
     if (!spot) return;
+    pick.value = far = chosen || (spot.full || spot.area ? 5 : 50); // an address or hotel starts close by
     const extra = await loadApproved();
     if (mine !== turn || !btn.isConnected) return;
     const best = new Map();
@@ -4545,7 +4554,7 @@ function renderHome(){
     e.preventDefault();
     townTyped = town.value.trim();
     const slug = placeSlug({name:townTyped});
-    location.hash = "#provisions/" + (!townTyped ? NEAR_LINK : !slug || isAddress(townTyped) ? ADDRESS_LINK : slug);
+    location.hash = "#provisions/" + (!townTyped ? NEAR_LINK : !slug || !isLatin(townTyped) || isAddress(townTyped) ? ADDRESS_LINK : slug);
   });
   const drawAll = () => {
     const s = SECTIONS.find(x => x.name.replace("Moonlight ","") === filter);
