@@ -487,6 +487,7 @@ footer p{margin:0}
 .place .links,.atile .look{align-items:center}
 .place .links .g,.atile .look .g{padding:5px 12px;border:1px solid var(--sky);border-radius:999px}
 .atile .look{gap:0 9px}.atile .look .g{padding:4px 9px}
+.walkin{padding:4px 10px;border-radius:8px;background:var(--card-2);color:var(--ink);font-size:.85rem;font-weight:500;white-space:nowrap}
 .place .links .g:hover,.atile .look .g:hover{background:var(--card-2)}
 .price-key span{white-space:nowrap;margin-left:10px}
 .price-key{margin:0 0 16px;color:var(--muted);font-size:.88rem}
@@ -2518,6 +2519,7 @@ const ALL_PLACES = [
 },
 {
   name:"Deli Board", kind:"Sandwich shop", where:"SoMa, San Francisco", area:"San Francisco",
+  walkIn:true,
   address:"1058 Folsom St, San Francisco",
   price:2,
   at:[[37.77757,-122.40704]],
@@ -2556,6 +2558,7 @@ const ALL_PLACES = [
 },
 {
   name:"Kabuto", kind:"Restaurant", where:"Chinatown, Las Vegas", area:"Las Vegas",
+  book:"https://kabutolv.com/reserve",
   address:"5040 W Spring Mountain Rd, Las Vegas",
   price:4,
   at:[[36.12654,-115.20987]],
@@ -2589,6 +2592,7 @@ const ALL_PLACES = [
 },
 {
   name:"Cheese Board Pizza", kind:"Pizzeria", where:"Shattuck Ave, Berkeley", area:"East Bay",
+  walkIn:true,
   address:"1512 Shattuck Ave., Berkeley",
   price:1,
   at:[[37.87987,-122.26949]],
@@ -2600,6 +2604,7 @@ const ALL_PLACES = [
 },
 {
   name:"Swan Oyster Depot", kind:"Restaurant", where:"Polk Street, San Francisco", area:"San Francisco",
+  walkIn:true,
   address:"1517 Polk St, San Francisco",
   price:4,
   at:[[37.79088,-122.42093]],
@@ -2610,6 +2615,7 @@ const ALL_PLACES = [
 },
 {
   name:"Garaje", kind:"Restaurant", where:"SoMa, San Francisco", area:"San Francisco",
+  walkIn:true,
   address:"475 3rd St, San Francisco",
   price:2,
   at:[[37.78174,-122.39613]],
@@ -2620,6 +2626,7 @@ const ALL_PLACES = [
 },
 {
   name:"Seoul Garden", kind:"Restaurant", where:"Japantown, San Francisco", area:"San Francisco",
+  call:"+14155637664",
   address:"1655 Post St, San Francisco",
   price:2,
   at:[[37.78537,-122.42912]],
@@ -2676,6 +2683,7 @@ const ALL_PLACES = [
 },
 {
   name:"Heritage Barbecue", kind:"Barbecue joint", where:"San Juan Capistrano", area:"Orange County",
+  walkIn:true,
   price:2, address:"31721 Camino Capistrano, San Juan Capistrano",
   at:[[33.50199,-117.66322,"31721 Camino Capistrano, San Juan Capistrano"]],
   blurb:"So, so, so good. I love everything about it, and it's been on the Eater 38 for a long time. The lines are very long, unfortunately. My wife and I will head to downtown San Juan Capistrano planning to eat somewhere else, like Mayfield, and if Heritage has no line, we pivot. An overcast day or the middle of a weekday is usually your best shot. Super stamp of approval.",
@@ -2862,6 +2870,7 @@ const ALL_PLACES = [
 },
 {
   name:"Bar do Momo", kind:"Restaurant", where:"Tijuca, Rio de Janeiro", area:"Brazil",
+  walkIn:true,
   address:"Rua General Espírito Santo Cardoso, 50A, Rio de Janeiro",
   price:1,
   at:[[-22.92985,-43.24312]],
@@ -2871,6 +2880,7 @@ const ALL_PLACES = [
 },
 {
   name:"Restaurant Gertrudhof", kind:"Restaurant", where:"Gertrudstrasse, Zürich", area:"Switzerland",
+  book:"https://www.foratable.com/reserve/restaurant/16a66ca7c044544cda5a310589193288/d066faab1f2232d5e995fbcb3f91e72f",
   address:"Gertrudstrasse 26, Zürich",
   at:[[47.37389,8.51582]],
   blurb:"This place is incredible. It's a little neighborhood spot that makes the most incredible cordon bleu I've ever had, and I've been a few times. On one trip I went at the beginning and loved it so much that I went back for my birthday. You can get your cordon bleu with fries, salad or hash browns, and they're all good, but the hash browns make it a gluttonous, delicious meal. Make a reservation. You used to have to go in person and talk your way onto the list, but now you can do it on their website.",
@@ -2913,6 +2923,7 @@ const ALL_PLACES = [
 },
 {
   name:"Sei Pizza Bar", kind:"Pizzeria", where:"Pico Boulevard, Los Angeles", area:"Los Angeles area",
+  call:"+14243774370",
   address:"8781 W Pico Blvd, Los Angeles",
   price:2,
   at:[[34.05490,-118.38352]],
@@ -2956,6 +2967,7 @@ const ALL_PLACES = [
 },
 {
   name:"Las Cuatro Milpas", kind:"Restaurant", where:"Barrio Logan, San Diego", area:"San Diego area",
+  walkIn:true,
   address:"1985 National Ave, San Diego",
   price:1,
   at:[[32.69989,-117.14487]],
@@ -2987,6 +2999,7 @@ const ALL_PLACES = [
 },
 {
   name:"Capo's", kind:"Pizzeria", where:"North Beach, San Francisco", area:"San Francisco",
+  call:"+14159868998",
   address:"641 Vallejo St, San Francisco",
   price:2,
   at:[[37.79857,-122.40843]],
@@ -3007,6 +3020,7 @@ const ALL_PLACES = [
 },
 {
   name:"Mont Bar", kind:"Restaurant", where:"Carrer de la Diputació, Barcelona", area:"Barcelona",
+  book:"https://montbar.com/book-table",
   address:"Carrer de la Diputació, 220, Barcelona",
   price:4,
   at:[[41.38624,2.16168]],
@@ -3063,6 +3077,7 @@ const ALL_PLACES = [
 },
 {
   name:"Dash Japanese Tapas & Sushi", kind:"Restaurant", where:"Downtown San Mateo", area:"Peninsula & South Bay",
+  call:"+16503401508",
   address:"204A 2nd Ave, San Mateo",
   price:2,
   at:[[37.56591,-122.32366]],
@@ -3083,6 +3098,7 @@ const ALL_PLACES = [
 },
 {
   name:"Ricardo's Place", kind:"Restaurant", where:"San Juan Capistrano", area:"Orange County",
+  call:"+19494934941",
   address:"32082 Camino Capistrano, San Juan Capistrano",
   price:2,
   at:[[33.49666,-117.66223]],
@@ -3113,6 +3129,7 @@ const ALL_PLACES = [
 },
 {
   name:"Jim's South St.", kind:"Sandwich shop", where:"South Street, Philadelphia", area:"Philadelphia",
+  walkIn:true,
   address:"400 South St, Philadelphia",
   price:1,
   at:[[39.9416,-75.14931]],
@@ -3139,6 +3156,7 @@ const ALL_PLACES = [
 },
 {
   name:"aPizza Doho", kind:"Pizzeria", where:"Dana Point", area:"Orange County",
+  call:"+19495703636",
   address:"34255 CA-1, Dana Point",
   price:2,
   at:[[33.46574,-117.69176]],
@@ -3273,6 +3291,7 @@ const ALL_PLACES = [
 },
 {
   name:"State Bird Provisions", kind:"Restaurant", where:"Fillmore, San Francisco", area:"San Francisco",
+  call:"+14157951272",
   address:"1529 Fillmore St, San Francisco",
   price:4,
   at:[[37.78365,-122.43298]],
@@ -3609,13 +3628,16 @@ const seeLink = p => p.see ? `<a href="#provisions/${placeSlug({name:p.see})}">S
 const PRICES = [["$", "under $20"], ["$$", "$20 to $50"], ["$$$", "$50 to $100"], ["$$$$", "over $100"]];
 const priceTag = p => p.price ? `<span class="price" role="img" aria-label="${PRICES[p.price - 1][1]} a person" title="${PRICES[p.price - 1][1]} a person">${PRICES[p.price - 1][0]}</span>` : "";
 // Google has the hours, menu and reviews, so none of that is typed in here. A chain searches by name alone, which finds the closest one.
-// `book` is where to reserve: one link, or a list when a place is on two services. Leave it out if they don't take reservations.
+// `book` is where to reserve: one link, or a list when a place is on two services. A link to the restaurant's own booking page shows as Reserve.
+// `call:"+14155550100"` is for places that only book by phone. `walkIn:true` is for places that say they take no reservations. Not sure? Leave all three out.
 const BOOKERS = [["Resy", /\/\/(www\.)?resy\.com/], ["OpenTable", /\/\/(www\.)?opentable\./], ["Tock", /\/\/(www\.)?exploretock\.com/]];
 function lookUp(p, chain){
   const spot = chain ? "" : p.address || (p.approved && p.at[0][2]) || p.where;
   const link = (href, text) => `<a${text === "Google" ? ' class="g"' : ""} href="${esc(href)}" target="_blank" rel="noopener" aria-label="${esc(p.name)}: ${text}">${text} ↗</a>`;
   return (p.noMap ? "" : link(mapsLink(p, spot), "Google")) + (p.site ? link(p.site, "Website") : "")
-    + (p.closed ? "" : [].concat(p.book || []).map(u => link(u, BOOKERS.find(([, test]) => test.test(u))?.[0] || "Reserve")).join(""));
+    + (p.closed ? "" : [].concat(p.book || []).map(u => link(u, BOOKERS.find(([, test]) => test.test(u))?.[0] || "Reserve")).join("")
+      + (p.call ? `<a href="tel:${esc(p.call)}" aria-label="Call ${esc(p.name)} to book, ${esc(p.call)}" title="${esc(p.call)}">Call to book</a>` : "")
+      + (p.walkIn ? `<span class="walkin">Walk-ins only</span>` : ""));
 }
 
 function placeCard(p){
@@ -3666,7 +3688,7 @@ function renderTable(){
 
 // ---- "David approved" places ------------------------------------------------
 // map/approved.json has the favorites that don't have a full card in PLACES yet:
-//   places: {name, kind, icon, where, area, at:[[lat,lng,label]], blurb?, photos?, see?, recipe?, future?, site?, price?, address?, book?}
+//   places: {name, kind, icon, where, area, at:[[lat,lng,label]], blurb?, photos?, see?, recipe?, future?, site?, price?, address?, book?, call?, walkIn?}
 //           address is only needed when the label in `at` isn't a street address
 //           future:true = David hasn't been yet but is sure about it, so it gets an outlined badge and a hollow dot
 //   more:   extra locations for chains that do have a card, by card name
