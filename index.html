@@ -3985,6 +3985,8 @@ function renderPlaces(slug){
     peek.place = p;
     if (!peek.open) peek.showModal();
     peek.scrollTop = 0;
+    // From a shared link the card can open before the lists arrive, so its tags go in once they do
+    if (!p.approved && !p.tags) loadApproved().then(() => { if (peek.place === p && p.tags && !peek.querySelector(".ltags")) peek.querySelector(".place .top").insertAdjacentHTML("beforebegin", `<div class="ltags">${listTags(p)}</div>`); }).catch(() => {});
     if (p.michelin && !p.address) michelinAddress(p).then(() => { if (peek.open && peek.place === p && p.address) open(p, spots); }).catch(e => console.error("Address did not load", e));
   };
   // "See Cote →" on a card opens that card in the same way
