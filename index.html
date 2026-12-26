@@ -128,6 +128,10 @@ nav.top a.pz{color:var(--ink);background:linear-gradient(135deg,rgba(91,140,255,
 .tile:hover{transform:translateY(-2px);border-color:var(--sky)}
 .tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
 .tile::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(11,16,40,.05),rgba(11,16,40,.88))}
+.tile:has(img)::before{background:linear-gradient(180deg,rgba(11,16,40,0) 15%,rgba(11,16,40,.6) 50%,rgba(11,16,40,.93))}
+.tile:has(img){min-height:230px}
+.tile:has(img) span{color:#E3E8FB}
+.tile:has(img) :is(b,span){text-shadow:0 1px 3px rgba(11,16,40,.85)}
 .tile b{font-family:var(--font-display);font-size:1.4rem;font-weight:600}
 .tile span{font-size:.95rem;color:var(--muted);line-height:1.45}
 .tile.t0{background:linear-gradient(135deg,#2B3A8C,#151D45)}
@@ -136,7 +140,7 @@ nav.top a.pz{color:var(--ink);background:linear-gradient(135deg,rgba(91,140,255,
 .tile.t3{background:linear-gradient(135deg,#3A2F7A,#10173A)}
 .tile.t4{background:linear-gradient(135deg,#25488F,#1B2554)}
 .tile.t5{background:linear-gradient(135deg,#5A4AAE,#1B2554)}
-@media (max-width:600px){.tile{min-height:130px}.band-sec{padding:44px 0}}
+@media (max-width:600px){.tile{min-height:130px}.tile:has(img){min-height:190px}.band-sec{padding:44px 0}}
 .tile .moonmark{position:absolute;right:18px;top:18px;width:34px;height:34px;border-radius:50%;box-shadow:inset -10px -4px 0 0 rgba(214,204,255,.55);transform:rotate(-20deg)}
 
 /* Recipe cards */
@@ -3558,19 +3562,19 @@ const SECTIONS = [
   sub:"Open for parties. Never for profit.",
   intro:"Pizza is the thing I'm known for. Detroit-style with crispy cheese edges (including a gluten-free version), and Chicago tavern-style, cracker-thin and party-cut. These are the pies I make for a crowd.",
   recipes:["detroit-classic-pizza","detroit-supreme-pizza","detroit-brisket-pizza","gluten-free-detroit-pizza","chicago-tavern-pizza","potato-tavern-pizza","deep-dish-pizza","par-baked-sicilian-pizza","cherry-tomato-focaccia"], soon:[]},
-{id:"kitchen", name:"Moonlight Kitchen", tile:"", short:"Roast chicken, shawarma, paella, baked ziti, pancakes and the sides that go with them.",
+{id:"kitchen", tilePhoto:"img/tiles/kitchen.jpg", name:"Moonlight Kitchen", tile:"", short:"Roast chicken, shawarma, paella, baked ziti, pancakes and the sides that go with them.",
   sub:"Weeknights and big Sundays.",
   intro:"The home-cooking staples: dry-brined chicken with cracklings, shawarma off the spit, paella from a family recipe, Kenji's chicken parm, baked ziti for a crowd, overnight pancakes, crispy thousand-layer potatoes, and the sides that go with all of it. For cookies and the blackberry crisp, head to Moonlight Sweets.",
   recipes:["herb-chicken-cracklings","vertical-spit-shawarma","paella-mixta","gertrudhof-cordon-bleu","chicken-parmesan","creamy-tomato-soup","baked-ziti-herb-chicken","thousand-layer-potatoes","hasselback-potato-gratin","brussels-sprouts-bacon-eggs","haricots-verts-garlic-butter","roasted-cauliflower-lemon-parmesan","cherry-feta-salad","overnight-yeasted-pancakes","model-bakery-english-muffins","taylor-ham-egg-cheese-bagel","daves-sesame-hoagie-rolls"], soon:[]},
-{id:"noodle-bar", name:"Moonlight Noodle Bar", tile:"noodle", short:"Vietnamese, Korean, Chinese, Thai and Japanese I'm learning.",
+{id:"noodle-bar", tilePhoto:"img/tiles/noodle-bar.jpg", name:"Moonlight Noodle Bar", tile:"noodle", short:"Vietnamese, Korean, Chinese, Thai and Japanese I'm learning.",
   sub:"Still learning. Getting better.",
   intro:"Asian cooking I've wanted to get good at for years. Some of these are full moons already; some are still waxing.",
   recipes:["lemongrass-pork-chops","korean-bbq-galbi-chicken","korean-bbq-fried-rice","black-cod-miso","turkey-lettuce-wraps","garlicky-green-beans","girl-goat-green-beans","jasmine-rice-garlic-oil"], soon:["Garlic noodles","Chicken karaage","Moo shu noodles"]},
-{id:"meats", name:"Moonlight Meats", tile:"meats", short:"Steak and Wagyu, ribs and pulled pork: hot and fast or low and slow.",
+{id:"meats", tilePhoto:"img/tiles/meats.jpg", name:"Moonlight Meats", tile:"meats", short:"Steak and Wagyu, ribs and pulled pork: hot and fast or low and slow.",
   sub:"Hot and fast, or low and slow.",
   intro:"Steak and Wagyu, grilling and barbecue, all in one place. Some of it is a good dry brine, a ripping-hot pan or grill, and a crust worth the smoke alarm. The rest is smoke, bark and patience. I can't babysit an all-day smoke these days, so sous vide does the long part.",
   recipes:["a5-wagyu-ny-strip","sous-vide-bbq-ribs","sous-vide-wagyu-strip","afterburner-steak","daves-cheesesteak","steak-frites-green-sauce","sous-vide-tri-tip","wagyu-short-rib-lettuce-wraps","sous-vide-brisket","burnt-ends","sous-vide-smoked-pulled-pork","korean-bbq-galbi-chicken","lamb-chops","kettle-rotisserie-gyros"], soon:[]},
-{id:"taqueria", name:"Moonlight Taqueria", tile:"taco", short:"Crispy chicken tacos, breakfast tacos and shrimp, with hard tacos on the way.",
+{id:"taqueria", tilePhoto:"img/tiles/taqueria.jpg", name:"Moonlight Taqueria", tile:"taco", short:"Crispy chicken tacos, breakfast tacos and shrimp, with hard tacos on the way.",
   sub:"Crunch required.",
   intro:"Some of the dishes I'm proudest of live here.",
   recipes:["crispy-chicken-thigh-tacos","bacon-egg-breakfast-tacos","garlic-chili-lime-shrimp","beef-fajitas","enchiladas","mexican-rice"], soon:["Hard tacos","Burritos"]},
@@ -3578,7 +3582,7 @@ const SECTIONS = [
   sub:"Save room.",
   intro:"The dessert table. Right now it's the chocolate chip cookies from our wedding cookbook, banana bread baked in a pizza pan and a blackberry crisp I made from what was in the pantry, with a pecan pie recipe on the way.",
   recipes:["chocolate-chip-cookies","banana-bread","blackberry-oat-crisp","chocolate-chip-scones","pecan-pie"], soon:[]},
-{id:"pantry", name:"Moonlight Pantry", tile:"pantry", short:"Sauces, oils, garlic butter, rubs and oven bacon that make everything better.",
+{id:"pantry", tilePhoto:"img/tiles/pantry.jpg", name:"Moonlight Pantry", tile:"pantry", short:"Sauces, oils, garlic butter, rubs and oven bacon that make everything better.",
   sub:"The stuff that makes everything better.",
   intro:"The sauces, oils, butters and rubs that show up across the site. Some have their own recipe; the rest live inside the recipe they came from.",
   recipes:["toum","roasted-garlic-butter","kewpie-aioli","meathead-bbq-sauce","fermented-garlic","pizza-mushrooms","oven-bacon","frozen-lemon-juice-cubes"], links:[["Garlic oil","jasmine-rice-garlic-oil"],["Nước chấm","lemongrass-pork-chops"],["Fish sauce vinaigrette","girl-goat-green-beans"],["Italian herb rub","herb-chicken-cracklings"],["Tavern pizza sauce","chicago-tavern-pizza"],["Chicago-style sausage","chicago-tavern-pizza"],["French onion dip","thousand-layer-potatoes"],["Detroit pizza sauce","detroit-classic-pizza"],["Garlic cream sauce","potato-tavern-pizza"],["Ponzu","a5-wagyu-ny-strip"],["Sweet miso marinade","black-cod-miso"],["Peanut sauce","turkey-lettuce-wraps"],["Korean BBQ marinade","korean-bbq-galbi-chicken"],["Mexican chicken rub","crispy-chicken-thigh-tacos"],["Quick-pickled red onions","sous-vide-smoked-pulled-pork"],["Rendered Wagyu fat","sous-vide-wagyu-strip"]], soon:[]}
@@ -4557,8 +4561,8 @@ function renderHome(){
   const pizzeria = SECTIONS.find(s => s.id === "pizzeria");
   const pies = pizzeria.recipes.map(slug => RECIPES.find(r => r.slug === slug)).filter(Boolean);
   const rest = SECTIONS.filter(s => s.id !== "pizzeria");
-  const tiles = [...rest.map(s => ({href:"#"+s.id, name:s.name, short:s.short, photo:s.photo})),
-                 {href:"#provisions", name:"Moonlight Provisions", short:"Bakeries and restaurants I love."},
+  const tiles = [...rest.map(s => ({href:"#"+s.id, name:s.name, short:s.short, photo:s.tilePhoto || s.photo})),
+                 {href:"#provisions", name:"Moonlight Provisions", short:"Bakeries and restaurants I love.", photo:"img/tiles/provisions.jpg"},
                  {href:"#table", name:"Moonlight Table", short:"Food photos from big meals, recipe or not.", photo:TABLE[0].entries[0].photos[0]}];
   app.innerHTML = `
   <section class="hero-pz">
