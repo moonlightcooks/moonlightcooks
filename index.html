@@ -3804,7 +3804,7 @@ function pickRows(lists){
   const rows = [["David approved", [["approved", "David approved"]]], ["Future David approved", [["future", "Future David approved"]]],
     ["Michelin stars", [3, 2, 1].map(n => ["stars " + n, `${STAR_NAMES[n]} Michelin star${n > 1 ? "s" : ""}`])], ["Bib Gourmand", [["Bib Gourmand", "Michelin Bib Gourmand"]]]];
   for (const l of lists) {
-    const family = ["Eater", "James Beard", "50 Top Pizza", "Yelp"].find(f => l.name.startsWith(f)) || l.name;
+    const family = ["Eater", "James Beard", "50 Top Pizza", "Yelp", "Infatuation"].find(f => l.name.startsWith(f)) || l.name;
     const awards = Object.values(l.years).flat().some(e => e.award);
     const row = rows.find(([name]) => name === family) || rows[rows.push([family, []]) - 1];
     row[1].push(...(awards ? ["winners", "nominees"].map(w => [`${l.name} ${w}`, `${l.name} ${w}`]) : [[l.name, l.name]]));
