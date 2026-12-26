@@ -523,7 +523,12 @@ html:has(.peek[open],.sift[open]){overflow:hidden;scrollbar-gutter:stable}
 .find-bar .btn[disabled]{opacity:.7;cursor:default}
 #near-note{margin:0 0 14px}
 /* The filter: a funnel button, what's ticked, and the list to tick from */
-.sift-bar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.bars{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.sift-bar{display:flex;flex-wrap:wrap;gap:8px}
+.within{display:inline-flex;align-items:center;gap:6px;min-height:44px}
+.within[hidden]{display:none}
+.within select{font:inherit;color:var(--sky);background:transparent;border:0;min-height:42px;cursor:pointer}
+.within option{color:#111;background:#fff}
 .sift-bar .chip{display:inline-flex;align-items:center;gap:8px;min-height:44px}
 .sift-bar .chip svg{width:18px;height:18px;flex:none}
 .sift-bar .chip.on{border-color:var(--sky);color:var(--sky)}
@@ -3897,7 +3902,7 @@ function renderPlaces(slug){
   </section>
   <section class="wrap sec-body">
     <div class="find-bar"><div class="find" id="find"></div><button class="btn ghost" id="near" type="button"></button></div>
-    <div class="sift-bar" id="sift-bar" role="group" aria-label="Filter places"></div>
+    <div class="bars"><label class="chip within" id="within" hidden><span>Within</span><select>${[1, 5, 10, 25, 50].map(m => `<option value="${m}">${m} mile${m > 1 ? "s" : ""}</option>`).join("")}</select></label><div class="sift-bar" id="sift-bar" role="group" aria-label="Filter places"></div></div>
     <p class="near-note" id="near-note" role="status" hidden></p>
     <div class="pmap" id="pmap"></div>
     <div class="near-out" id="found"></div>
@@ -4095,6 +4100,14 @@ function addressTown(typed, geo){
   }
   return zip;
 }
+// Finds an exact address or a hotel through Geoapify (OpenStreetMap data). Off until there's a key.
+const LOOKUP_KEY = "";
+async function lookUpSpot(text){
+  const res = await fetch("https://api.geoapify.com/v1/geocode/search?" + new URLSearchParams({text, limit:1, lang:"en", format:"json", apiKey:LOOKUP_KEY}));
+  if (!res.ok) throw new Error("Address lookup answered " + res.status);
+  const hit = (await res.json()).results?.[0];
+  return hit && !["city", "state", "country", "county", "postcode"].includes(hit.result_type) ? {lat:hit.lat, lng:hit.lon, name:hit.name || hit.address_line1, full:hit.formatted} : null;
+}
 const loadZips = () => zipsReady ||= getJson("zips").catch(e => { zipsReady = null; console.error("ZIP codes did not load", e); return null; });
 const inRegion = (at, region) => at === region || at.startsWith(region + "-");
 // {region:"FR"} for a country or a state, {city, words} for a city, or null
@@ -4133,7 +4146,15 @@ function findPlace(el, look, nearTo){
   const input = el.querySelector("input");
   // A street called Irvine Ave isn't in Irvine
   const townOf = where => /^\d/.test(where) && where.includes(",") ? where.slice(where.indexOf(",") + 1) : where;
-  const draw = async () => {
+  // Only a finished search is looked up, never each letter typed
+  const exact = async (typed, mine, sent) => {
+    if (!LOOKUP_KEY || !sent) return false;
+    const spot = await lookUpSpot(typed).catch(e => console.error(e));
+    if (mine !== turn || !el.isConnected) return true;
+    if (spot) nearTo(spot, spot.name, "", "");
+    return !!spot;
+  };
+  const draw = async (sent = false) => {
     const mine = ++turn;
     let typed = input.value.trim(), folded = foldTown(typed).trim(), note = "";
     hits = [];
@@ -4148,6 +4169,7 @@ function findPlace(el, look, nearTo){
     }
     // "6100 Bread" is a restaurant, not an address
     if (isAddress(typed) && (typed.includes(",") || ![...PLACES, ...extra.places].some(p => foldTown(p.name).startsWith(" " + folded)))) {
+      if (await exact(typed, mine, sent)) return;
       const town = addressTown(typed, geo);
       if (!town) return look("Which city is that in?", "I can't look up an exact address, but add the city or ZIP code and I'll show you what's there.", []);
       typed = town; folded = foldTown(town).trim();
@@ -4193,14 +4215,15 @@ function findPlace(el, look, nearTo){
       const center = at.city || geo.list.find(c => inRegion(c.at, at.region));
       return nearTo(center, typed, `${note ? "I can't look up an exact address. " : ""}Nothing in ${typed} yet, so here's what's closest.`);
     }
+    if (!hits.length && await exact(typed, mine, sent)) return;
     if (!hits.length) return look("Nothing found", `I don't have anything for “${typed}”. Check the spelling, or try a bigger city or the country.`, []);
     // Only a real city, state or country gets its own link. "tacos" doesn't.
     look(typed, (note ? note + " " : "") + countText(hits.map(h => h.p)), hits, at ? "/" + placeSlug({name:typed}) : "");
   };
-  const search = text => { clearTimeout(timer); input.value = text; draw(); };
+  const search = text => { clearTimeout(timer); input.value = text; draw(true); };
   input.addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(() => { if (el.isConnected) draw(); }, 350); });
-  input.addEventListener("keydown", e => { if (e.key === "Enter") { clearTimeout(timer); draw(); input.blur(); } });
-  return {search, ready: d => { extra = d; if (input.value) draw(); }, clear: () => { turn++; clearTimeout(timer); input.value = ""; }, again: () => { input.value = ""; input.focus({preventScroll:true}); }};
+  input.addEventListener("keydown", e => { if (e.key === "Enter") { clearTimeout(timer); draw(true); input.blur(); } });
+  return {search, ready: d => { extra = d; if (input.value) draw(true); }, clear: () => { turn++; clearTimeout(timer); input.value = ""; }, again: () => { input.value = ""; input.focus({preventScroll:true}); }};
 }
 
 // ---- Near me ----------------------------------------------------------------
@@ -4211,15 +4234,19 @@ const milesApart = (a, b) => {
 };
 const milesText = m => m < .1 ? `${Math.max(50, Math.round(m * 5280 / 50) * 50)} ft` : `${m < 10 ? m.toFixed(1) : Math.round(m).toLocaleString("en-US")} mi`;
 function nearMe(btn, status, look, onLocate){
-  const FAR = 50;
-  let here = null, turn = 0;
+  let far = 50, last = null, here = null, turn = 0;
+  const within = document.getElementById("within"), pick = within.querySelector("select");
+  pick.value = far;
+  pick.onchange = () => { far = +pick.value; if (last) at(...last); };
   btn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Near me</span>`;
   const label = btn.querySelector("span"), say = text => { status.textContent = text; status.hidden = !text; };
   // The closest places to a spot. A chain counts once, at its closest location. No spot puts the notes away.
-  const at = async (spot, name, note) => {
+  const at = async (spot, name, note, path) => {
     const mine = ++turn;
     say("");
     here = spot && {...spot, label:name};
+    last = spot && [spot, name, note, path];
+    within.hidden = !spot;
     if (!spot) return;
     const extra = await loadApproved();
     if (mine !== turn || !btn.isConnected) return;
@@ -4228,9 +4255,9 @@ function nearMe(btn, status, look, onLocate){
       const mi = milesApart(spot, s);
       if (!best.has(s.p) || mi < best.get(s.p).mi) best.set(s.p, {p:s.p, spots:[s], mi});
     }
-    const found = [...best.values()].sort((a, b) => a.mi - b.mi), close = found.filter(h => h.mi <= FAR), where = name || "you";
-    look(`Closest to ${where}`, note || (close.length ? `${close.length === 1 ? "1 place" : close.length + " places"} within ${FAR} miles, closest first` : `Nothing within ${FAR} miles of ${where} yet. These are the nearest.`),
-      close.length ? close : found.slice(0, 3), name ? "/" + (name === HOME_BASE_NAME ? NEAR_LINK : placeSlug({name})) : "");
+    const found = [...best.values()].sort((a, b) => a.mi - b.mi), close = found.filter(h => h.mi <= far), where = name || "you";
+    look(`Closest to ${where}`, note || (close.length ? `${close.length === 1 ? "1 place" : close.length + " places"} within ${far} mile${far > 1 ? "s" : ""}, closest first` : `Nothing within ${far} mile${far > 1 ? "s" : ""} of ${where} yet. These are the nearest.`),
+      close.length ? close : found.slice(0, 3), path ?? (name ? "/" + (name === HOME_BASE_NAME ? NEAR_LINK : placeSlug({name})) : ""));
   };
   const located = async pos => {
     if (!btn.isConnected) return;
