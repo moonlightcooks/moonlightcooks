@@ -411,6 +411,8 @@ footer p{margin:0}
 .pmap-key.listed,.pdot.listed i{background:var(--sky);box-shadow:none}
 .pmap-hint{position:absolute;inset:0;z-index:1000;display:grid;place-items:center;text-align:center;padding:20px;border-radius:18px;background:rgba(9,13,33,.72);font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s}
 .pmap-hint.on{opacity:1}
+.here-pin svg{width:100%;height:100%;fill:var(--ink);stroke:#090D21;stroke-width:1.5;filter:drop-shadow(0 2px 4px #0009)}
+.here-pin circle{fill:#090D21;stroke:none}
 .pdot{display:grid;place-items:center;cursor:pointer}
 .pdot i{width:15px;height:15px;border-radius:50%;background:var(--pop);box-shadow:0 0 0 4px color-mix(in srgb,var(--pop) 25%,transparent),0 0 16px 3px color-mix(in srgb,var(--pop) 50%,transparent)}
 .pdot.many i{width:32px;height:32px;display:grid;place-items:center;font:700 .85rem/1 var(--font-body);color:#141003;background:var(--pop)}
@@ -3960,9 +3962,10 @@ function renderPlaces(slug){
     if (!map) return;
     map.map.invalidateSize(); // it may have been hidden
     map.draw();
+    map.pin(hits?.from);
     const some = hits && kept(), list = some?.length ? some : hits;
     if (!list?.length) return;
-    if (list[0].mi !== undefined) return map.fit(list.slice(0, 8).filter((h, i) => !i || h.mi <= Math.max(5, list[0].mi * 2)).flatMap(h => h.spots));
+    if (list[0].mi !== undefined) return map.fit(list.slice(0, 8).filter((h, i) => !i || h.mi <= Math.max(5, list[0].mi * 2)).flatMap(h => h.spots).concat(hits.from || []));
     const top = list.filter(h => Math.floor(h.order) === Math.floor(list[0].order)).flatMap(h => h.spots);
     if (!top.length) return;
     const middle = k => top.map(s => s[k]).sort((a, b) => a - b)[top.length >> 1], lat = middle("lat"), lng = middle("lng");
@@ -4034,7 +4037,7 @@ function renderPlaces(slug){
 
   const sift = siftPlaces(document.getElementById("sift-bar"), document.getElementById("sift"), () => hits ? inTown().map(h => h.p) : [...PLACES, ...extra.places], shown, () => { count = 9; drawHits(); drawCities?.(); hits ? showOnMap() : map?.draw(); });
   const near = nearMe(document.getElementById("near"), document.getElementById("near-note"), look, () => find.clear());
-  const find = findPlace(document.getElementById("find"), look, near.at);
+  const find = findPlace(document.getElementById("find"), look, near.at, near.say);
   const place = slug && !isTown ? p => placeSlug(p) === slug : null;
   let target = place && PLACES.find(place);
   if (slug && !target) { title.textContent = slug === NEAR_LINK ? "Finding places…" : typed; page.classList.add("looking"); }
@@ -4138,11 +4141,11 @@ const countText = places => {
   const n = places.length, mine = places.filter(p => !p.listed && !p.future).length, all = n === 1 ? "1 place" : n + " places";
   return mine === n ? `${all}, ${n === 1 ? "" : "all "}David approved` : mine ? `${all}, ${mine} David approved` : `${all} I haven't tried yet, but ${n === 1 ? "it comes" : "they come"} well recommended`;
 };
-function findPlace(el, look, nearTo){
+function findPlace(el, look, nearTo, tell){
   const AROUND = 60;
   let extra = null, geo = null, hits = [], timer, turn = 0;
   el.innerHTML = `
-    <div class="search-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input type="search" aria-label="Find a city, address, ZIP code, country or restaurant" placeholder="City, ZIP code or restaurant" autocomplete="off" enterkeyhint="search"></div>`;
+    <div class="search-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input type="search" aria-label="Find a city, address, ZIP code, country or restaurant" placeholder="City, address or restaurant" autocomplete="off" enterkeyhint="search"></div>`;
   const input = el.querySelector("input");
   // A street called Irvine Ave isn't in Irvine
   const townOf = where => /^\d/.test(where) && where.includes(",") ? where.slice(where.indexOf(",") + 1) : where;
@@ -4152,6 +4155,7 @@ function findPlace(el, look, nearTo){
     const spot = await lookUpSpot(typed).catch(e => console.error(e));
     if (mine !== turn || !el.isConnected) return true;
     if (spot) nearTo(spot, spot.name, "", "");
+    if (spot) tell(`Found ${spot.full}. Not the right one? Add the city. To find it, this page sent what you typed to Geoapify, a map service.`);
     return !!spot;
   };
   const draw = async (sent = false) => {
@@ -4161,6 +4165,7 @@ function findPlace(el, look, nearTo){
     nearTo(null);
     if (!extra) return;
     if (!typed) return look("", "", null, null);
+    if (!folded && await exact(typed, mine, sent)) return;
     if (!folded) return look("Nothing found", "This only reads English letters for now. Try it that way, such as Tokyo.", []);
     if (!geo) {
       const loaded = await loadCities();
@@ -4257,7 +4262,7 @@ function nearMe(btn, status, look, onLocate){
     }
     const found = [...best.values()].sort((a, b) => a.mi - b.mi), close = found.filter(h => h.mi <= far), where = name || "you";
     look(`Closest to ${where}`, note || (close.length ? `${close.length === 1 ? "1 place" : close.length + " places"} within ${far} mile${far > 1 ? "s" : ""}, closest first` : `Nothing within ${far} mile${far > 1 ? "s" : ""} of ${where} yet. These are the nearest.`),
-      close.length ? close : found.slice(0, 3), path ?? (name ? "/" + (name === HOME_BASE_NAME ? NEAR_LINK : placeSlug({name})) : ""));
+      Object.assign(close.length ? close : found.slice(0, 3), {from:spot.full && spot}), path ?? (name ? "/" + (name === HOME_BASE_NAME ? NEAR_LINK : placeSlug({name})) : ""));
   };
   const located = async pos => {
     if (!btn.isConnected) return;
@@ -4282,7 +4287,7 @@ function nearMe(btn, status, look, onLocate){
         : "I couldn't find your location. Try again in a moment, or search by town above.");
     }, {enableHighAccuracy:true, timeout:12000, maximumAge:60000});
   };
-  return {at, start};
+  return {at, start, say};
 }
 
 // ---- Provisions map ---------------------------------------------------------
@@ -4429,7 +4434,15 @@ async function placeMap(el, shown, openCard, extra){
   el.querySelectorAll("[data-view]").forEach(b => b.onclick = () => { map.closePopup(); map.flyToBounds(MAP_VIEWS[b.dataset.view][1], {duration:.8}); });
   window.addEventListener("hashchange", () => map.remove(), {once:true});
   const fit = list => { map.closePopup(); map.flyToBounds(L.latLngBounds(list.map(s => [s.lat, s.lng])), {padding:[50,50], maxZoom:14, duration:.8}); };
-  return {draw: () => { map.closePopup(); drawDots(); drawLabels(); }, fit, map};
+  // The address or hotel someone searched for
+  let pinned = null;
+  const pin = spot => {
+    pinned?.remove();
+    pinned = spot && L.marker([spot.lat, spot.lng], {interactive:false, keyboard:false, zIndexOffset:900, alt:spot.name, icon:L.divIcon({className:"here-pin", iconSize:[34,42], iconAnchor:[17,40],
+      html:`<svg viewBox="0 0 24 30" aria-hidden="true"><path d="M12 1.5c-5.5 0-9.5 4.2-9.5 9.5C2.5 18 12 28.5 12 28.5S21.5 18 21.5 11c0-5.3-4-9.5-9.5-9.5z"/><circle cx="12" cy="11" r="3.6"/></svg>`})}).addTo(map);
+  };
+  if (LOOKUP_KEY) map.attributionControl.addAttribution('Powered by <a href="https://www.geoapify.com/">Geoapify</a>');
+  return {draw: () => { map.closePopup(); drawDots(); drawLabels(); }, fit, pin, map};
 }
 
 function renderHome(){
@@ -4456,7 +4469,7 @@ function renderHome(){
         ${stamp({})}
         <h2>Looking for a <span>David-approved</span> restaurant?</h2>
         <label for="finder-q">What city are you in?</label>
-        <div class="finder-go"><input id="finder-q" type="text" placeholder="City, ZIP code or country" autocomplete="off" enterkeyhint="go"><button type="submit" aria-label="Find restaurants"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+        <div class="finder-go"><input id="finder-q" type="text" placeholder="City, address or hotel" autocomplete="off" enterkeyhint="go"><button type="submit" aria-label="Find restaurants"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
         <p class="hint">Or leave it blank and tap the arrow to see what's near you.</p>
         <a class="all" href="#provisions">Browse every place →</a>
       </form>
