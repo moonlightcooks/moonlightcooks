@@ -468,6 +468,9 @@ footer p{margin:0}
 .ltag.won,.near-list .ltag.won,.pmap .leaflet-popup-content .ltag.won,.pmap .leaflet-popup-content .dart .ltag.won{border-color:var(--gold);background:var(--gold);color:#1B1203}
 .ltag.stars,.near-list .ltag.stars,.pmap .leaflet-popup-content .ltag.stars,.dart .ltag.stars{border-color:var(--gold);color:var(--gold)}
 .ltag i{font-style:normal}
+/* An award at another location, such as "Miami Beach location has 1 star" */
+.lnote,.near-list .lnote,.pmap .leaflet-popup-content .lnote{position:relative;align-self:center;color:var(--muted);font:500 .78rem/1.35 var(--font-body);text-shadow:none}
+.dart .lnote{margin-top:4px}
 .ltags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
 .dart.listed{background:var(--card-2)}
 .dart.listed .sky{opacity:.35}
@@ -3777,11 +3780,11 @@ function lookUp(p, chain){
       + (p.walkIn ? `<span class="walkin">Walk-ins only</span>` : ""));
 }
 
-function placeCard(p){
+function placeCard(p, spots){
   const rec = p.recipe ? RECIPES.find(r => r.slug === p.recipe) : null;
   return `<div class="place" data-place="${PLACES.indexOf(p)}">
     ${p.photos?.length ? gallery(p.photos, p.name, stamp(p)) : stamp(p)}
-    ${p.tags ? `<div class="ltags">${listTags(p)}</div>` : ""}
+    ${p.tags ? `<div class="ltags">${listTags(p, spots, true)}</div>` : ""}
     <div class="top"><span class="kind ${p.kind.toLowerCase()}">${esc(p.kind)}</span><span class="where">${esc(p.where)}</span></div>
     <h3>${esc(p.name)}</h3>
     ${!(p.price || p.address) ? "" : `<p class="spot">${[priceTag(p), esc(p.address || "")].filter(Boolean).join(" · ")}</p>`}
@@ -3843,14 +3846,32 @@ function renderTable(){
 //
 // map/michelin.json has every Michelin star and Bib Gourmand place in the world (names, towns and awards only):
 //   towns:  [town, area number, country or state], areas: names, places: [name, town number, lat, lng, award], best award first
-//   also:   ["name, where", award, branch?] for places that are on the site already. Awards are 3, 2 or 1 stars, and 0 for Bib Gourmand
+//   also:   ["name, where", award, location?, dot?] for places that are on the site already. Awards are 3, 2 or 1 stars, and 0 for Bib Gourmand
+//           Michelin rates each location by itself. When a place has more than one, name the location, and give the number of its dot
+//           in `at` (0 is the first), counting on into `more` in map/approved.json. No number means that location has no dot here. Then the others get a note, such as "Miami Beach location has 1 star".
+//           "R" is Michelin Recommended, only for a location of a place that has an award somewhere else
 // Street addresses are in map/michelin/<area number>.json, in the same order, and load when someone opens a card.
-const michelinTag = (award, branch) => ({name:award ? "Michelin stars" : "Bib Gourmand", years:[], stars:award, text:(award ? `${award} Michelin star${award > 1 ? "s" : ""}` : "Michelin Bib Gourmand") + (branch ? " · " + branch : "")});
-function tagMichelin(m, known){
-  for (const [n, award, branch] of m.also) {
+const starText = (n, brand = "") => `${n} ${brand}star${n > 1 ? "s" : ""}`;
+const michelinTag = (award, place, at) => {
+  const name = award === "R" ? "Michelin Recommended" : award ? "Michelin stars" : "Bib Gourmand", stars = award === "R" ? 0 : award;
+  return {name, years:[], michelin:award, stars, place, at, text:stars ? starText(stars, "Michelin ") : award ? name : "Michelin Bib Gourmand"};
+};
+function tagMichelin(m, known, more){
+  for (const [n, award, place, dot] of m.also) {
     const p = known.get(n);
-    if (p) (p.tags ||= []).push(michelinTag(award, branch)); else if (!ALL_PLACES.some(c => `${c.name}, ${c.where}` === n)) console.warn(`Michelin: no place called "${n}"`);
+    if (p) (p.tags ||= []).push(michelinTag(award, place, [...(p.at || []), ...(p.approved ? [] : more[p.name] || [])][dot])); else if (!ALL_PLACES.some(c => `${c.name}, ${c.where}` === n)) console.warn(`Michelin: no place called "${n}"`);
   }
+}
+// Whether a tag belongs to the locations on screen. No spots means all of them.
+const tagIsHere = (t, spots = []) => !t.place || !!t.at && (!spots.length || spots.some(s => s.lat === t.at[0] && s.lng === t.at[1]));
+// The quieter line for Michelin awards at the other locations: "Miami Beach location has 1 star"
+function otherLocations(tags, spots){
+  const away = tags.filter(t => !tagIsHere(t, spots)), brand = tags.some(t => t.michelin !== undefined && tagIsHere(t, spots)) ? "" : "Michelin ";
+  return [...new Set(away.map(t => t.michelin))].map(award => {
+    const at = away.filter(t => t.michelin === award).map(t => t.place), many = at.length > 1;
+    const names = many ? at.slice(0, -1).join(", ") + " and " + at.at(-1) : at[0];
+    return `${names} location${many ? "s" : ""} ${award === "R" ? `${many ? "are" : "is"} ${brand}Recommended` : award ? `${many ? "have" : "has"} ${starText(award, brand)}` : many ? `are ${brand}Bib Gourmands` : `is a ${brand}Bib Gourmand`}`;
+  });
 }
 function addMichelin(m, known, places){
   const count = m.areas.map(() => 0);
@@ -3879,7 +3900,7 @@ const loadApproved = () => approvedReady ||= Promise.all([getPlaces("approved"),
       tag.years.push([year, list.ranked || list.points ? rank : 0]);
       if (entry.award || entry.who) (tag.awards ||= []).push({...entry, year});
     });
-    if (m) tagMichelin(m, known);
+    if (m) tagMichelin(m, known, d.more);
     return {...d, lists:l.lists, michelin:!!m};
   })
   .catch(e => { approvedReady = null; console.error("Approved places did not load", e); return {places:[], more:{}, lists:[]}; });
@@ -3888,7 +3909,9 @@ const loadApproved = () => approvedReady ||= Promise.all([getPlaces("approved"),
 // Without a category, it's the list and the year, then the chef: "Gault&Millau Chef of the Year 2026" and "César Troisgros"
 const awardText = (t, a) => !a.award ? [`${t.name} ${a.year}`, a.who] : [`${t.name} ${a.won ? "Winner" : "Nominee"} ${a.year}`, a.award + (a.who ? " · " + a.who : "")];
 const tagText = t => t.text ? t.text : t.awards ? t.awards.map(a => awardText(t, a).join(" · ")).join(" ") : t.years.length === 1 ? `${t.name}${/\d$/.test(t.name) ? " ·" : ""} ${t.years[0][0]}${t.years[0][1] ? ` ·\u00a0${t.points ? "" : "#"}${t.years[0][1]}${t.points ? " points" : ""}` : ""}` : `${t.name} · ${t.years.map(([y, n]) => y + (n ? `\u00a0${t.points ? "" : "#"}${n}` : "")).join(", ")}`;
-const listTags = p => (p.tags || []).flatMap(t => t.awards ? t.awards.map(a => { const [top, line] = awardText(t, a); return `<span class="ltag award${a.won ? " won" : ""}">${esc(top)}<small>${esc(line)}</small></span>`; }) : `<span class="ltag${t.stars ? " stars" : ""}">${t.stars ? `<i aria-hidden="true">${"★".repeat(t.stars)}</i> ` : ""}${esc(tagText(t))}</span>`).join(" ");
+// `spots` are the locations on screen. With one, its own award needs no name. With more, or on the whole card, it says which: "Miami Beach: 1 Michelin star"
+const listTags = (p, spots = [], named = spots.length !== 1) => (p.tags || []).filter(t => tagIsHere(t, spots)).flatMap(t => t.awards ? t.awards.map(a => { const [top, line] = awardText(t, a); return `<span class="ltag award${a.won ? " won" : ""}">${esc(top)}<small>${esc(line)}</small></span>`; }) : `<span class="ltag${t.stars ? " stars" : ""}">${t.stars ? `<i aria-hidden="true">${"★".repeat(t.stars)}</i> ` : ""}${esc((named && t.place ? t.place + ": " : "") + tagText(t))}</span>`)
+  .concat(otherLocations(p.tags || [], spots).map(t => `<span class="lnote">${esc(t)}</span>`)).join(" ");
 const FOOD_ICONS = {
   fork:"M7 3v7a2 2 0 0 0 4 0V3M9 3v18M17 21V3c-2.5 1.5-3.5 5-3.5 8.5H17",
   pizza:"M3.5 7.5C8.5 4 15.5 4 20.5 7.5L12 21zM5 9.8c4.5-2.8 9.5-2.8 14 0M10 12.5h.01M14 12h.01M12 16h.01",
@@ -3912,15 +3935,15 @@ const FOOD_ICONS = {
 };
 const approvedTile = p => p.photos?.length ? `<img src="${esc(p.photos[0])}" alt="" loading="lazy">` : "";
 const stamp = p => p.listed ? "" : `<span class="stamp${p.future ? " future" : ""}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${p.future ? "M12 6v6l4 2.5M12 2.5a9.5 9.5 0 1 0 0 19 9.5 9.5 0 0 0 0-19z" : "M4 12.5l5.5 5.5L20 6.5"}"/></svg>${p.future ? "Future David approved" : "David approved"}</span>`;
-const approvedArt = (p, tag = "b") => `<div class="dart${p.future ? " future" : p.listed ? " listed" : ""}">
+const approvedArt = (p, spots, tag = "b") => `<div class="dart${p.future ? " future" : p.listed ? " listed" : ""}">
   <svg class="sky" viewBox="0 0 210 124" preserveAspectRatio="xMaxYMin meet" aria-hidden="true"><path d="M185 14a21 21 0 1 0 12 34 18 18 0 0 1-12-34z" fill="#EEF1FF" opacity=".92"/><g fill="#D6CCFF"><circle cx="78" cy="22" r="1.3"/><circle cx="104" cy="44" r="1"/><circle cx="128" cy="18" r="1.6"/><circle cx="146" cy="66" r="1.1"/><circle cx="196" cy="84" r="1.4"/><circle cx="92" cy="70" r=".9"/></g></svg>
   <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${FOOD_ICONS[p.icon] || FOOD_ICONS.fork}"/></svg>
-  <${tag}>${esc(p.name)}</${tag}>${stamp(p)}${listTags(p)}</div>`;
+  <${tag}>${esc(p.name)}</${tag}>${stamp(p)}${listTags(p, spots, true)}</div>`;
 const mapsLink = (p, where) => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent((p.name + " " + where).trim());
 const LISTED_LINE = "I haven't been. It's here because it made the list.";
 const FUTURE_LINE = "Haven't been yet, but I'm sure it's incredible.";
-const approvedCard = p => `<div class="atile${p.blurb || p.future ? " said" : ""}" id="ap-${placeSlug(p)}">
-  ${approvedTile(p)}${p.photos?.length ? `${stamp(p)}<b>${esc(p.name)}</b>${p.tags ? `<div class="ltags">${listTags(p)}</div>` : ""}` : approvedArt(p)}
+const approvedCard = (p, spots) => `<div class="atile${p.blurb || p.future ? " said" : ""}" id="ap-${placeSlug(p)}">
+  ${approvedTile(p)}${p.photos?.length ? `${stamp(p)}<b>${esc(p.name)}</b>${p.tags ? `<div class="ltags">${listTags(p, spots, true)}</div>` : ""}` : approvedArt(p, spots)}
   <p class="where">${esc(p.kind)}${p.price ? " · " + priceTag(p) : ""}<br>${esc(p.address || (p.at.length === 1 && /\d/.test(p.at[0][2]) ? p.at[0][2] : p.where))}</p>
   ${p.future ? `<p>${FUTURE_LINE}</p>` : ""}
   ${p.blurb ? `<p>${esc(p.blurb)}</p>` : ""}
@@ -3944,7 +3967,8 @@ const REGIONS = {
 const listRank = p => p.michelin ? .24 - p.tags[0].stars / 100 : p.listed ? .2 : p.future ? .1 : 0;
 // ---- The filter on Provisions: whose picks a place is on, and what kind of place it is
 const STAR_NAMES = {3:"Three", 2:"Two", 1:"One"};
-const picksOf = p => new Set([...(p.listed ? [] : [p.future ? "future" : "approved"]), ...(p.tags || []).flatMap(t => t.stars ? "stars " + t.stars : t.awards?.[0].award ? t.awards.map(a => t.name + (a.won ? " winners" : " nominees")) : t.name)]);
+// A star counts only where it was given, so Stubborn Seed is a one star place in Miami Beach and not in Las Vegas
+const picksOf = (p, spots) => new Set([...(p.listed ? [] : [p.future ? "future" : "approved"]), ...(p.tags || []).filter(t => tagIsHere(t, spots)).flatMap(t => t.stars ? "stars " + t.stars : t.awards?.[0].award ? t.awards.map(a => t.name + (a.won ? " winners" : " nominees")) : t.name)]);
 // One row for each source: [name, [[id, name], ...]]. Lists that share a first name, such as Eater, sit together. A new list in map/lists.json turns up by itself.
 function pickRows(lists){
   const rows = [["David approved", [["approved", "David approved"]]], ["Future David approved", [["future", "Future David approved"]]],
@@ -3958,7 +3982,7 @@ function pickRows(lists){
   return rows;
 }
 const kindName = (k, n = 2) => n === 1 ? k : PLURAL[k] || k + "s";
-// `pool` gives the places to choose from: the ones in the city on screen, or all of them. Only what's there can be ticked, and `changed` runs after each tick.
+// `pool` gives the places to choose from, each with its locations on screen as {p, spots}: the ones in the city on screen, or all of them. Only what's there can be ticked, and `changed` runs after each tick.
 function siftPlaces(bar, box, pool, shown, changed){
   const X = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
   let rows = null;
@@ -3972,7 +3996,7 @@ function siftPlaces(bar, box, pool, shown, changed){
     bar.querySelectorAll("[data-off]").forEach(b => b.onclick = () => { const [, set, ids] = chips[b.dataset.off]; flip(set, ids, false); update(); bar.querySelector("[data-filter]").focus({preventScroll:true}); });
   };
   const drawBox = () => {
-    const places = pool().map(p => ({p, picks:picksOf(p)}));
+    const places = pool().map(({p, spots}) => ({p, spots, picks:picksOf(p, spots)}));
     const byKind = places.filter(({p}) => !placeKinds.size || placeKinds.has(p.kind)), byPick = places.filter(({picks}) => !placePicks.size || [...placePicks].some(id => picks.has(id)));
     const tick = (data, name, on, n, cls = "") => `<label class="${cls}${n ? "" : " none"}"><input type="checkbox" ${data}${on ? " checked" : ""}><span>${esc(name)}</span><b>${n.toLocaleString("en-US")}</b></label>`;
     const having = ids => byKind.filter(({picks}) => ids.some(id => picks.has(id))).length;
@@ -3982,7 +4006,7 @@ function siftPlaces(bar, box, pool, shown, changed){
       return here.length > 1 ? tick(`data-row="${i}"`, name, here.every(([id]) => placePicks.has(id)), having(kids.map(k => k[0]))) + here.map(kid("kid")).join("") : here.map(kid("")).join("");
     }).join("");
     const kinds = [...new Set([...places.map(({p}) => p.kind), ...placeKinds])].map(k => [k, byPick.filter(({p}) => p.kind === k).length]).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
-    const n = places.filter(({p}) => shown(p)).length, top = box.scrollTop;
+    const n = places.filter(({p, spots}) => shown(p, spots)).length, top = box.scrollTop;
     box.innerHTML = `<header><h2>Filter</h2><button type="button" data-clear${placePicks.size || placeKinds.size ? "" : " disabled"}>Clear all</button></header>
       <fieldset><legend>Whose picks</legend>${sources}</fieldset>
       ${kinds.length > 1 ? `<fieldset><legend>Kind of place</legend>${kinds.map(([k, m]) => tick(`data-kind="${esc(k)}"`, kindName(k), placeKinds.has(k), m)).join("")}</fieldset>` : ""}
@@ -4015,7 +4039,7 @@ function siftPlaces(bar, box, pool, shown, changed){
 // Opens a place's card in the page's #peek pop-up. `top` can add a line above the card.
 function cardOpener(page, peek, getExtra, top = () => ""){
   const open = (p, spots = []) => {
-    const card = p.approved ? approvedCard(p) : placeCard(p), many = placeSpots({places:[], more:getExtra()?.more || {}}, [p]).length > 1;
+    const card = p.approved ? approvedCard(p, spots) : placeCard(p, spots), many = placeSpots({places:[], more:getExtra()?.more || {}}, [p]).length > 1;
     peek.innerHTML = `<button class="shut" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>${top(p)}${card}
       ${many && spots.length && spots.length < 13 ? `<ul class="peek-spots">${spots.map(s => `<li><a href="${esc(mapsLink(p, s.where))}" target="_blank" rel="noopener">${esc(s.where)} ↗</a></li>`).join("")}</ul>` : ""}`;
     peek.setAttribute("aria-label", p.name);
@@ -4024,7 +4048,7 @@ function cardOpener(page, peek, getExtra, top = () => ""){
     if (!peek.open) peek.showModal();
     peek.scrollTop = 0;
     // From a shared link the card can open before the lists arrive, so its tags go in once they do
-    if (!p.approved && !p.tags) loadApproved().then(() => { if (peek.place === p && p.tags && !peek.querySelector(".ltags")) peek.querySelector(".place .top").insertAdjacentHTML("beforebegin", `<div class="ltags">${listTags(p)}</div>`); }).catch(() => {});
+    if (!p.approved && !p.tags) loadApproved().then(() => { if (peek.place === p && p.tags && !peek.querySelector(".ltags")) peek.querySelector(".place .top").insertAdjacentHTML("beforebegin", `<div class="ltags">${listTags(p, spots, true)}</div>`); }).catch(() => {});
     if (p.michelin && !p.address) michelinAddress(p).then(() => { if (peek.open && peek.place === p && p.address) open(p, spots); }).catch(e => console.error("Address did not load", e));
   };
   // "See Cote →" on a card opens that card in the same way
@@ -4042,7 +4066,7 @@ function renderPlaces(slug){
   if (slug) { placePicks.clear(); placeKinds.clear(); }
   document.title = "Moonlight Provisions · " + SITE;
   const filtering = () => placePicks.size || placeKinds.size;
-  const shown = p => (!placeKinds.size || placeKinds.has(p.kind)) && (!placePicks.size || [...picksOf(p)].some(id => placePicks.has(id)));
+  const shown = (p, spots) => (!placeKinds.size || placeKinds.has(p.kind)) && (!placePicks.size || [...picksOf(p, spots)].some(id => placePicks.has(id)));
   if (slug === ADDRESS_LINK && !townTyped) { slug = ""; history.replaceState(null, "", "#provisions"); } // an address is never kept in the page's link
   const isTown = slug && townTyped && (slug === ADDRESS_LINK || placeSlug({name:townTyped}) === slug); // typed in the box on the home page
   const typed = isTown ? townTyped : slug?.replace(/-/g, " ").replace(/^[a-z]{2,3}$|\b[a-z]/g, t => t.toUpperCase());
@@ -4080,7 +4104,7 @@ function renderPlaces(slug){
   };
   // A search for Paris also finds restaurants named after it in other cities. The filter works on the ones in town.
   const inTown = () => { const town = hits.filter(h => h.order < .5); return town.length ? town : hits; };
-  const kept = () => filtering() ? inTown().filter(h => shown(h.p)) : hits;
+  const kept = () => filtering() ? inTown().filter(h => shown(h.p, h.spots)) : hits;
   const drawHits = () => {
     const list = hits && kept(), from = hits && inTown().length;
     sub.textContent = !hits?.length || !filtering() ? said || "Other people's light." : `${said.startsWith("Nothing") ? said + " " : ""}${list.length.toLocaleString("en-US")} of ${from === 1 ? "1 place matches" : from.toLocaleString("en-US") + " places match"} your filter`;
@@ -4101,7 +4125,7 @@ function renderPlaces(slug){
     }
     const left = list.length - count;
     out.innerHTML = `
-      <ol class="near-list">${list.slice(0, count).map(({p, spots, mi}, i) => `<li><button type="button" data-i="${i}">${esc(p.name)}</button><b>${mi === undefined ? p.price ? "$".repeat(p.price) : "" : milesText(mi)}</b><span>${esc(p.kind)} · ${esc(spots.length > 1 ? spots.length + " locations" : spots[0]?.where || p.where)}</span><div class="ltags">${stamp(p)}${listTags(p)}</div></li>`).join("")}</ol>
+      <ol class="near-list">${list.slice(0, count).map(({p, spots, mi}, i) => `<li><button type="button" data-i="${i}">${esc(p.name)}</button><b>${mi === undefined ? p.price ? "$".repeat(p.price) : "" : milesText(mi)}</b><span>${esc(p.kind)} · ${esc(spots.length > 1 ? spots.length + " locations" : spots[0]?.where || p.where)}</span><div class="ltags">${stamp(p)}${listTags(p, spots)}</div></li>`).join("")}</ol>
       ${left > 0 ? `<button class="btn ghost" type="button" data-more>Show ${Math.min(left, 12)} more of ${list.length}</button>` : ""}
       <div class="the-end"><p>${left > 0 ? "Want somewhere else?" : `That's all for ${esc(title.textContent.replace(/^Closest/, "the closest"))}. Want somewhere else?`}</p><button class="btn primary" type="button" data-again>Search another city</button><button class="btn ghost" type="button" data-all>See every place</button></div>`;
     out.querySelectorAll("[data-i]").forEach(b => b.onclick = () => open(list[b.dataset.i].p, list[b.dataset.i].spots));
@@ -4155,7 +4179,7 @@ function renderPlaces(slug){
         <div class="areas"></div></div>`;
     const box = all.querySelector(".areas"), match = all.querySelector("#cities-count");
     drawCities = () => {
-      const some = places.filter(shown), areas = [...new Set(some.map(p => p.area))].sort((a, b) => (a === "All over") - (b === "All over") || a.localeCompare(b));
+      const some = places.filter(p => shown(p)), areas = [...new Set(some.map(p => p.area))].sort((a, b) => (a === "All over") - (b === "All over") || a.localeCompare(b));
       match.hidden = !filtering();
       match.textContent = filtering() ? `${some.length === 1 ? "1 place matches" : some.length.toLocaleString("en-US") + " places match"} your filter.` : "";
       box.innerHTML = ["United States", ...Object.keys(REGIONS)].map(r => {
@@ -4170,7 +4194,7 @@ function renderPlaces(slug){
     drawCities();
   };
 
-  const sift = siftPlaces(document.getElementById("sift-bar"), document.getElementById("sift"), () => hits ? inTown().map(h => h.p) : [...PLACES, ...extra.places], shown, () => { count = 9; drawHits(); drawCities?.(); hits ? showOnMap() : map?.draw(); });
+  const sift = siftPlaces(document.getElementById("sift-bar"), document.getElementById("sift"), () => hits ? inTown() : [...PLACES, ...extra.places].map(p => ({p})), shown, () => { count = 9; drawHits(); drawCities?.(); hits ? showOnMap() : map?.draw(); });
   const near = nearMe(document.getElementById("near"), document.getElementById("near-note"), look, () => find.clear());
   const find = findPlace(document.getElementById("find"), look, near.at, near.say);
   const place = slug && !isTown ? p => placeSlug(p) === slug : null;
@@ -4484,7 +4508,7 @@ function findPlace(el, look, nearTo, tell){
         if (there.length) hits.push({p, spots:there, order:late});
         continue;
       }
-      const about = [p.name, p.kind, p.where, p.area || "", ...(p.tags || []).map(tagText)].join(" ");
+      const about = [p.name, p.kind, p.where, p.area || "", ...(p.tags || []).filter(t => tagIsHere(t)).map(tagText)].join(" ");
       const by = at?.exact ? s => milesApart(at.city, s) < AROUND : () => true;
       const local = spots.filter(s => has(townOf(s.where)) && by(s));
       const inTown = local.length || (has([p.where, p.area || ""].join(" ")) && (!at?.exact || spots.some(by)));
@@ -4684,7 +4708,7 @@ async function placeMap(el, shown, openCard, extra){
   const drawDots = () => {
     drawnAt = map.getZoom();
     dots.clearLayers();
-    drawDots.groups = join(spots.filter(s => shown(s.p, s)).map(s => ({xy:map.project(s.at), list:[s]})));
+    drawDots.groups = join(spots.filter(s => shown(s.p, [s])).map(s => ({xy:map.project(s.at), list:[s]})));
     inView();
   };
   // Only the dots near the screen are on the page
@@ -4912,7 +4936,7 @@ function renderTrip(){
   const fields = {a:$("a"), via:$("via"), b:$("b")}, PRIVATE = note.textContent;
   let extra = null, trip = null, map = null, mapping = null, count = 12, turn = 0, chosen = {};
   const cost = h => tripPrefs.unit === "min" ? h.m : h.mi;
-  const sifted = p => (!placeKinds.size || placeKinds.has(p.kind)) && (!placePicks.size || [...picksOf(p)].some(id => placePicks.has(id)));
+  const sifted = (p, spots) => (!placeKinds.size || placeKinds.has(p.kind)) && (!placePicks.size || [...picksOf(p, spots)].some(id => placePicks.has(id)));
   const costText = h => { const c = cost(h), min = tripPrefs.unit === "min"; return (min ? c < 1 : c < .2) ? "On the way" : `${h.about ? "about " : ""}+${min ? Math.round(c) + " min" : (c < 10 ? c.toFixed(1) : Math.round(c)) + " mi"}`; };
   const mostText = () => tripPrefs.unit === "min" ? `${tripPrefs.most} minutes` : `${tripPrefs.most} mile${tripPrefs.most > 1 ? "s" : ""}`;
   const clock = m => { const [h, n] = (tripPrefs.leave || "11:00").split(":").map(Number), t = Math.round(h * 60 + n + m) % 1440, k = Math.floor(t / 60); return `${k % 12 || 12}:${String(t % 60).padStart(2, "0")} ${k < 12 ? "AM" : "PM"}`; };
@@ -4928,13 +4952,13 @@ function renderTrip(){
   // A chain counts once, at the location that's least out of the way
   const fitting = () => {
     const best = new Map();
-    for (const h of trip.near) if (cost(h) <= tripPrefs.most && sifted(h.p) && (!best.has(h.p) || cost(h) < cost(best.get(h.p)))) best.set(h.p, h);
+    for (const h of trip.near) if (cost(h) <= tripPrefs.most && sifted(h.p, [h.s]) && (!best.has(h.p) || cost(h) < cost(best.get(h.p)))) best.set(h.p, h);
     return [...best.values()].sort((a, b) => a.at - b.at);
   };
   const WINDOW = 20;
   const around = list => list.filter(h => Math.abs(h.go - tripPrefs.eat) <= WINDOW);
   let onMap = new Set();
-  const row = (h, i) => `<li><button type="button" data-i="${i}">${esc(h.p.name)}</button><b>${costText(h)}</b><span>${esc(h.p.kind)}${h.p.price ? " · " + "$".repeat(h.p.price) : ""} · ${esc(h.s.where || h.p.where)}</span><span>${tripPrefs.hungry ? clock(h.go) : ""}</span><div class="ltags">${stamp(h.p)}${listTags(h.p)}</div></li>`;
+  const row = (h, i) => `<li><button type="button" data-i="${i}">${esc(h.p.name)}</button><b>${costText(h)}</b><span>${esc(h.p.kind)}${h.p.price ? " · " + "$".repeat(h.p.price) : ""} · ${esc(h.s.where || h.p.where)}</span><span>${tripPrefs.hungry ? clock(h.go) : ""}</span><div class="ltags">${stamp(h.p)}${listTags(h.p, [h.s])}</div></li>`;
 
   const draw = (moveMap = false) => {
     $("unit").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.unit === tripPrefs.unit));
@@ -5067,7 +5091,7 @@ function renderTrip(){
   $("most").onclick = e => { if (e.target.dataset.most) { tripPrefs.most = +e.target.dataset.most; count = 12; draw(); } };
   $("hungry").onclick = () => { tripPrefs.hungry = !tripPrefs.hungry; count = 12; draw(); };
   placePicks.clear(); placeKinds.clear();
-  const sift = siftPlaces($("sift-bar"), $("sift"), () => { if (!trip) return []; const seen = new Set(trip.near.filter(h => cost(h) <= tripPrefs.most).map(h => h.p)); return [...seen]; }, sifted, () => { count = 12; if (trip) draw(); });
+  const sift = siftPlaces($("sift-bar"), $("sift"), () => { if (!trip) return []; const seen = new Map(); for (const h of trip.near) if (cost(h) <= tripPrefs.most) seen.set(h.p, [...(seen.get(h.p) || []), h.s]); return [...seen].map(([p, spots]) => ({p, spots})); }, sifted, () => { count = 12; if (trip) draw(); });
   // Back from a recipe or another page
   if (lastTrip) loadApproved().then(d => {
     if (!page.isConnected || trip || turn) return;
