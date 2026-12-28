@@ -4093,7 +4093,6 @@ function renderPlaces(slug){
     all.innerHTML = `
       <p class="about-provisions">The bakeries and restaurants I can't stop talking about, the places I'd send a friend to, from the Bay Area where I lived for 20 years to Southern California where I live now. Going somewhere I haven't been? I've added the best restaurant lists and every Michelin star and Bib Gourmand too, tagged so you know where each one came from. I'm a big fan of Eater's, and I trust them completely.</p>
       <aside class="calc-cta"><p><b>David's top eats</b>The best restaurants and bakeries I've ever been to, and the ones I dream about.</p><a class="btn primary" href="#top-eats">See my lists</a></aside>
-      <aside class="calc-cta"><p><b>Going on a drive?</b>Type where you're starting and where you're going, and see the places on the way.</p><a class="btn primary" href="#road-trip">Find food on the way</a></aside>
       <div class="approved" id="approved"><h2>Every place, by city</h2>
         <p id="cities-count" role="status"></p>
         <p>${mine} places I love or can't wait to try, plus ${(places.length - mine).toLocaleString("en-US")} from the best restaurant lists and the Michelin Guide. Tap a city to see it.</p>
@@ -4637,6 +4636,7 @@ async function placeMap(el, shown, openCard, extra){
 }
 
 // ---- Food on the way (#road-trip) ---------------------------------------------
+// Nothing links here yet: David is trying it on the live site first.
 // The drive and the detours come from Geoapify, on the same free key as the address box: 3,000 credits a day.
 // A drive costs 1 or 2, and each stop checked costs 2. So stops close together are checked once, and only the DETOUR_CHECKS closest to
 // the road are checked. The rest get a guess from their distance to the road, and say "about".
@@ -4997,7 +4997,6 @@ function renderHome(){
         <div class="finder-go"><input id="finder-q" type="text" placeholder="City, address or hotel" autocomplete="off" enterkeyhint="go"><button type="submit" aria-label="Find restaurants"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
         <p class="hint">Or leave it blank and tap the arrow to see what's near you.</p>
         <a class="all" href="#provisions">Browse every place →</a>
-        <a class="all" href="#road-trip">Driving? Find food on the way →</a>
       </form>
     </div>
   </section>
