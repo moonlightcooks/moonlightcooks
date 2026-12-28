@@ -100,6 +100,10 @@ nav.top a.pz{color:var(--ink);background:linear-gradient(135deg,rgba(91,140,255,
 .finder-go button:hover{background:#B5DDFF}
 .finder-go svg{width:20px;height:20px}
 .finder .hint{margin:10px 0 0;color:var(--muted);font-size:.9rem;line-height:1.5}
+.beta{display:inline-block;padding:1px 9px;border:1.5px solid var(--sky);border-radius:99px;color:var(--sky);font:700 .78rem/1.5 var(--font-body);vertical-align:middle}
+.finder .drive{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.finder .drive .all{margin-top:4px}
+.finder .drive .hint{margin-top:6px}
 .finder .all{display:block;width:fit-content;margin-top:10px;font-size:.95rem;font-weight:600;text-decoration:none}
 @media (min-width:1000px){
   .hero-pz .wrap.with-finder{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:32px;align-items:center}
@@ -634,6 +638,7 @@ html:has(.peek[open],.sift[open]){overflow:hidden;scrollbar-gutter:stable}
 .rt-end i,.rt-end{display:grid;place-items:center;border-radius:50%;background:var(--ink);color:var(--bg);font:700 .85rem var(--font-body);border:2px solid var(--bg)}
 @media (max-width:600px){.rt-form{grid-template-columns:1fr}}
 #rt-count{margin:0 0 12px}
+.rt-tell{margin-top:10px}
 /* Top eats (#top-eats) */
 .tl-hero .montage{opacity:1;grid-template-columns:repeat(4,1fr)}
 .tl-hero .montage img:nth-child(n){grid-row:auto}
@@ -4349,6 +4354,43 @@ function regionAt(spot, geo){
   return at;
 }
 
+// ---- Airports ------------------------------------------------------------------
+// map/airports.json comes from tools/build-airports.py: [code, name, town, region, lat, lng, 1 if it's a big one, other names].
+// Finds "SNA", "SNA airport", "John Wayne", "O'Hare", "San Diego airport" and "Irvine airport". Returns {spot}, {choices} or null.
+let airportsReady = null;
+const loadAirports = () => airportsReady ||= getJson("airports").catch(e => { airportsReady = null; console.error("Airports did not load", e); return []; });
+const AIRPORT_WORDS = /\b(international airport|intl airport|airport|airpt|aeropuerto|aeroporto)\b/;
+const looksLikeAirport = folded => AIRPORT_WORDS.test(folded) || /^[a-z]{3}$/.test(folded);
+async function findAirport(typed, geo){
+  const folded = foldTown(typed).trim(), said = AIRPORT_WORDS.test(folded);
+  const rest = folded.replace(AIRPORT_WORDS, " ").replace(/\b(the|international|intl)\b/g, " ").replace(/\s+/g, " ").trim();
+  if (!rest || isAddress(typed)) return null;
+  const list = await loadAirports();
+  const spot = ([code, name, , , lat, lng]) => ({lat, lng, name:`${name.replace(" International", "")} (${code})`, full:`${name} (${code})`});
+  if (!said && (NICKNAMES[rest] || geo.regions.has(rest))) return null; // NYC, UAE
+  // "SNA", "SNA airport", "LAX Los Angeles", "Los Angeles LAX"
+  const words = rest.split(" "), text = a => foldTown(`${a[0]} ${a[1]} ${a[2]} ${a[7]}`) + " ";
+  const byCode = list.find(a => words.includes(a[0].toLowerCase()) && words.every(w => text(a).includes(` ${w} `)) && (said || words.length === 1 || typed.includes(a[0])));
+  if (byCode) return {spot:spot(byCode)};
+  // Without the word "airport", only the airport's own name counts: "Los Angeles" is the city, "Heathrow" isn't
+  if (!said) {
+    const named = list.filter(a => { const town = foldTown(a[2]) + " ", own = foldTown(a[1]) + " "; return a[6] && words.every(w => own.includes(` ${w} `)) && !(geo.byName.has(rest) && words.every(w => town.includes(` ${w} `))); });
+    return named.length === 1 ? {spot:spot(named[0])} : null;
+  }
+  const place = NICKNAMES[rest] || rest, at = SPOTS[place] ? {city:SPOTS[place]} : readPlace(place, geo), look = (at?.words || place).split(" ");
+  let found = list.filter(a => look.every(w => text(a).includes(` ${w} `)));
+  // San Jose means California's, and "Portland Maine" isn't Oregon's
+  if (at?.city) {
+    const near = list.map(a => [a, milesApart(at.city, {lat:a[4], lng:a[5]})]), close = near.filter(([a, mi]) => mi < 60 && found.includes(a)).map(([a]) => a);
+    // Nothing by that name: the closest one, big if there's a big one
+    found = close.length ? close : at.city.big || at.exact || SPOTS[place] || !found.length ? [near.filter(([a, mi]) => a[6] && mi < 40).sort((x, y) => x[1] - y[1])[0] || near.filter(([, mi]) => mi < 80).sort((x, y) => x[1] - y[1])[0]].filter(Boolean).map(([a]) => a) : found;
+  }
+  if (found.some(a => a[6])) found = found.filter(a => a[6]);
+  const own = found.filter(a => look.every(w => (foldTown(a[1]) + " ").includes(` ${w} `)));
+  if (own.length === 1 && !at?.city) found = own; // "Kennedy airport"
+  return !found.length ? null : found.length === 1 ? {spot:spot(found[0])} : {choices:found.slice(0, 6).map(a => ({...spot(a), full:`${a[2]}, ${a[3].replace("US-", "")}`}))};
+}
+
 // ---- Find a city or a place --------------------------------------------------
 const countText = places => {
   const n = places.length, mine = places.filter(p => !p.listed && !p.future).length, all = n === 1 ? "1 place" : n + " places";
@@ -4421,6 +4463,17 @@ function findPlace(el, look, nearTo, tell){
       return look("Nothing found", zips ? `I don't know the ZIP code ${zip}. Only U.S. ones work here, so try the city.` : "ZIP codes didn't load. Try the city.", []);
     }
     if (SPOTS[folded]) return nearTo(SPOTS[folded], typed, note);
+    const airport = async () => {
+      const found = await findAirport(typed, geo);
+      if (mine !== turn || !el.isConnected) return true;
+      if (!found) return false;
+      if (found.spot) nearTo(found.spot, found.spot.name);
+      else look("Which airport?", "More than one fits. Tap yours.", Object.assign([], {choices:found.choices, choose:c => nearTo(c, c.name)}), "");
+      return true;
+    };
+    const ours = [...PLACES, ...extra.places].some(p => (foldTown(p.name) + " ").includes(" " + folded + " "));
+    const small = c => c && !c.region && !c.city.big && !c.exact; // "Heathrow" is the airport before it's Heathrow, Florida
+    if (sent && !ours && (looksLikeAirport(folded) || small(readPlace(NICKNAMES[folded] || folded, geo))) && await airport()) return;
     const q = NICKNAMES[folded] || folded, at = readPlace(q, geo), words = (at?.words || q).split(" ");
     const has = text => words.every(w => foldTown(text).includes(" " + w));
     for (const p of [...PLACES, ...extra.places]) {
@@ -4453,6 +4506,7 @@ function findPlace(el, look, nearTo, tell){
       const center = at.city || geo.list.find(c => inRegion(c.at, at.region));
       return nearTo(center, typed, `${note ? "I couldn't find that exact address. " : ""}Nothing in ${typed} yet, so here's what's closest.`);
     }
+    if (!hits.length && sent && await airport()) return;
     if (!hits.length && await exact(typed, mine, sent)) return;
     if (!hits.length) return look("Nothing found", `I don't have anything for “${typed}”. Check the spelling, or try a bigger city or the country.`, []);
     // Only a real city, state or country gets its own link. "tacos" doesn't.
@@ -4686,7 +4740,6 @@ async function placeMap(el, shown, openCard, extra){
 }
 
 // ---- Food on the way (#road-trip) ---------------------------------------------
-// Nothing links here yet: David is trying it on the live site first.
 // The drive and the detours come from Geoapify, on the same free key as the address box: 3,000 credits a day.
 // A drive costs 1 or 2, and each stop checked costs 2. So stops close together are checked once, and only the DETOUR_CHECKS closest to
 // the road are checked. The rest get a guess from their distance to the road, and say "about".
@@ -4705,8 +4758,12 @@ async function tripSpot(typed, geo){
   const folded = foldTown(typed).trim(), zip = /^(\d{5})(?: \d{4})?$/.exec(folded)?.[1];
   const named = (spot, name = typed) => ({spot:{lat:spot.lat, lng:spot.lng, name, full:spot.full || name}});
   if (zip) { const spot = zipSpot(await loadZips(), zip); return spot ? named(spot, zip) : {error:`I don't know the ZIP code ${zip}. Only U.S. ones work here.`}; }
-  if (SPOTS[folded]) return named({...SPOTS[folded], full:`${SPOTS[folded].lat},${SPOTS[folded].lng}`});
+  const known = SPOTS[folded] || SPOTS[folded.replace(/ (ca|california)$/, "")];
+  if (known) return named({...known, full:`${known.lat},${known.lng}`});
   const street = isAddress(typed) || !isLatin(typed);
+  const airport = !street && (looksLikeAirport(folded) || !(p => p && (p.region || p.city.big || p.exact))(readPlace(NICKNAMES[folded] || folded, geo))) && await findAirport(typed, geo);
+  if (airport?.spot) return named(airport.spot, airport.spot.name);
+  if (airport?.choices) return airport;
   const at = !street && readPlace(NICKNAMES[folded] || folded, geo);
   // Google gets the state too, so Portland isn't a guess
   const town = c => { const name = {"New York City":"New York", "Washington, D.C.":"Washington"}[c.name] || c.name; return named({...c, full:c.at.startsWith("US-") ? `${name}, ${c.at.slice(3)}` : `${name}, ${new Intl.DisplayNames(["en"], {type:"region"}).of(c.at.slice(0, 2))}`}, name); };
@@ -4828,16 +4885,17 @@ function renderTrip(){
   document.title = "Food on the way · " + SITE;
   app.innerHTML = `
   <div id="provisions" class="looking">
-  <section class="wrap hero"><h1>Good food on the way</h1><p class="sub">Going on a drive? See the places from Provisions along it, and how far out of your way each one is.</p></section>
+  <section class="wrap hero"><h1>Good food on the way <span class="beta">Beta</span></h1><p class="sub">Going on a drive? See the places from Provisions along it, and how far out of your way each one is.</p></section>
   <section class="wrap sec-body">
     <form class="rt-form" id="rt-form">
-      <div><label for="rt-a">Starting from</label><input id="rt-a" type="text" placeholder="City, address or hotel" autocomplete="off" enterkeyhint="next"></div>
-      <div><label for="rt-b">Going to</label><input id="rt-b" type="text" placeholder="City, address or hotel" autocomplete="off" enterkeyhint="go"></div>
+      <div><label for="rt-a">Starting from</label><input id="rt-a" type="text" placeholder="City, address, hotel or airport" autocomplete="off" enterkeyhint="next"></div>
+      <div><label for="rt-b">Going to</label><input id="rt-b" type="text" placeholder="City, address, hotel or airport" autocomplete="off" enterkeyhint="go"></div>
       <div><label for="rt-via">Going through <span class="opt">(optional)</span></label><input id="rt-via" type="text" placeholder="A town on the road you want" autocomplete="off" enterkeyhint="go"></div>
       <button class="btn primary" type="submit">Find food on the way</button>
     </form>
     <p class="near-note" id="rt-note" role="status">Your start and end go to Geoapify, a map service, to work out the drive. This site never saves them.</p>
     <div class="near-out" id="rt-pick"></div>
+    <p class="near-note rt-tell">This page is new. Something wrong, or got an idea to make it better? <a href="mailto:${EMAIL}?subject=${encodeURIComponent("Food on the way: ideas and issues")}">Email me</a> and tell me.</p>
     <div class="rt-tools" id="rt-tools" hidden>
       <p class="rt-lim" id="rt-lim">How far out of your way is OK?</p>
       <div class="rt-row" role="group" aria-labelledby="rt-lim"><div class="rt-seg" id="rt-unit"><button type="button" data-unit="min">Minutes</button><button type="button" data-unit="mi">Miles</button></div><div class="rt-seg" id="rt-most"></div></div>
@@ -5047,6 +5105,9 @@ function renderHome(){
         <div class="finder-go"><input id="finder-q" type="text" placeholder="City, address or hotel" autocomplete="off" enterkeyhint="go"><button type="submit" aria-label="Find restaurants"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
         <p class="hint">Or leave it blank and tap the arrow to see what's near you.</p>
         <a class="all" href="#provisions">Browse every place →</a>
+        <div class="drive"><b>Going on a drive? <span class="beta">Beta</span></b>
+          <a class="all" href="#road-trip">Find food on the way →</a>
+          <p class="hint">It's new, so <a href="mailto:${EMAIL}?subject=${encodeURIComponent("Food on the way: ideas and issues")}">email me</a> with ideas or problems.</p></div>
       </form>
     </div>
   </section>
