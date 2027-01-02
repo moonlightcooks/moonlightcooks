@@ -2470,24 +2470,24 @@ const RECIPES = [
   photo:"img/lamb/lamb-chops-01.jpg", gallery:["img/lamb/lamb-chops-02.jpg","img/lamb/lamb-chops-03.jpg"],
   soon:true,
   soonText:"We made this dinner years ago and it was absolutely delicious. The recipe is coming soon.",
-  blurb:"Lamb chops with a good crust, pink in the middle, with a yogurt sauce, warm pita and a cherry salad. Recipe coming soon.",
-  intro:"A lamb chop dinner we made around 2018: chops with a deep brown crust and pink inside, a yogurt sauce with olive oil, warm pita, and a cherry and feta salad on the side. Eight years later I still think about it.",
+  blurb:"Lamb chops with a good crust, pink in the middle, with a yogurt sauce, warm pita and a watermelon salad. Recipe coming soon.",
+  intro:"A lamb chop dinner we made around 2018: chops with a deep brown crust and pink inside, a yogurt sauce with olive oil, warm pita, and a watermelon and feta salad on the side. Eight years later I still think about it.",
   facts:[["Recipe","Coming soon"]],
   notes:[],
   ingredients:[],
   steps:[],
   tips:[],
-  related:["cherry-feta-salad","sous-vide-wagyu-strip"]
+  related:["watermelon-feta-salad","sous-vide-wagyu-strip"]
 },
 {
-  slug:"cherry-feta-salad",
-  title:"Cherry and Feta Salad",
+  slug:"watermelon-feta-salad",
+  title:"Watermelon and Feta Salad",
   cat:"Sides", band:"sides",
-  photo:"img/lamb/cherry-salad-01.jpg", gallery:["img/lamb/lamb-chops-02.jpg"],
+  photo:"img/lamb/watermelon-salad-01.jpg", gallery:["img/lamb/lamb-chops-02.jpg"],
   soon:true,
   soonText:"We made this with the lamb chops years ago and loved it. The recipe is coming soon.",
-  blurb:"Cherries, crumbled feta and peppery greens in a big wooden bowl. Recipe coming soon.",
-  intro:"The salad from our lamb chop dinner around 2018: cherries, lots of crumbled feta and peppery greens. Bright, salty and sweet, and perfect next to rich lamb.",
+  blurb:"Watermelon, crumbled feta and peppery greens in a big wooden bowl. Recipe coming soon.",
+  intro:"The salad from our lamb chop dinner around 2018: watermelon, lots of crumbled feta and peppery greens. Bright, salty and sweet, and perfect next to rich lamb.",
   facts:[["Recipe","Coming soon"]],
   notes:[],
   ingredients:[],
@@ -3666,8 +3666,8 @@ const TABLE = [
      text:"Big bone-in beef short ribs, cooked sous vide, then finished (on the grill outside, I'm pretty sure) until the outside went dark and crusty. Served over mashed potatoes in a pool of jus, with a chopped salad on the side.",
      photos:["img/table/short-ribs-2019-01.jpg","img/table/short-ribs-2019-02.jpg","img/table/short-ribs-2019-03.jpg","img/table/short-ribs-2019-04.jpg"]},
     {title:"Lamb chops", when:"June 2018",
-     text:"Lamb chops I made at home, with a dark crust and pink all the way through the middle. We had them with a yogurt sauce topped with olive oil, warm pita, and a big salad under a lot of crumbled feta.",
-     photos:["img/lamb/lamb-chops-01.jpg","img/lamb/lamb-chops-02.jpg","img/lamb/cherry-salad-01.jpg","img/lamb/lamb-chops-03.jpg"], recipe:"lamb-chops"}
+     text:"Lamb chops I made at home, with a dark crust and pink all the way through the middle. We had them with a yogurt sauce topped with olive oil, warm pita, and a big watermelon salad under a lot of crumbled feta.",
+     photos:["img/lamb/lamb-chops-01.jpg","img/lamb/lamb-chops-02.jpg","img/lamb/watermelon-salad-01.jpg","img/lamb/lamb-chops-03.jpg"], recipe:"lamb-chops"}
   ]},
   {heading:"The recipe I never got", text:"Somebody else's cooking, and I still think about it.", entries:[
     {title:"My friend's mom's bulema", when:"No recipe, just a great photo",
@@ -3787,7 +3787,7 @@ const SECTIONS = [
 {id:"kitchen", tilePhoto:"img/tiles/kitchen.jpg", name:"Moonlight Kitchen", tile:"", short:"Roast chicken, shawarma, paella, baked ziti, pancakes and the sides that go with them.",
   sub:"Weeknights and big Sundays.",
   intro:"The home-cooking staples: dry-brined chicken with cracklings, shawarma off the spit, paella from a family recipe, Kenji's chicken parm, baked ziti for a crowd, Genoa-style trofie al pesto, overnight pancakes, crispy thousand-layer potatoes, and the sides that go with all of it. For cookies and the blackberry crisp, head to Moonlight Sweets.",
-  recipes:["herb-chicken-cracklings","vertical-spit-shawarma","paella-mixta","gertrudhof-cordon-bleu","chicken-parmesan","creamy-tomato-soup","baked-ziti-herb-chicken","trofie-al-pesto","thousand-layer-potatoes","hasselback-potato-gratin","delfina-latkes","brussels-sprouts-bacon-eggs","haricots-verts-garlic-butter","roasted-cauliflower-lemon-parmesan","cherry-feta-salad","overnight-yeasted-pancakes","model-bakery-english-muffins","taylor-ham-egg-cheese-bagel","daves-sesame-hoagie-rolls"], soon:[]},
+  recipes:["herb-chicken-cracklings","vertical-spit-shawarma","paella-mixta","gertrudhof-cordon-bleu","chicken-parmesan","creamy-tomato-soup","baked-ziti-herb-chicken","trofie-al-pesto","thousand-layer-potatoes","hasselback-potato-gratin","delfina-latkes","brussels-sprouts-bacon-eggs","haricots-verts-garlic-butter","roasted-cauliflower-lemon-parmesan","watermelon-feta-salad","overnight-yeasted-pancakes","model-bakery-english-muffins","taylor-ham-egg-cheese-bagel","daves-sesame-hoagie-rolls"], soon:[]},
 {id:"noodle-bar", tilePhoto:"img/tiles/noodle-bar.jpg", name:"Moonlight Noodle Bar", tile:"noodle", short:"Vietnamese, Korean, Chinese, Thai and Japanese I'm learning.",
   sub:"Still learning. Getting better.",
   intro:"Asian cooking I've wanted to get good at for years. Some of these are full moons already; some are still waxing.",
@@ -5756,6 +5756,7 @@ async function renderHundred(part){
 function route(){
   let h = location.hash.replace("#","");
   if (h === "smokehouse"){ h = "meats"; history.replaceState(null, "", "#meats"); } // Smokehouse was folded into Meats; keep old links working
+  if (h === "cherry-feta-salad"){ h = "watermelon-feta-salad"; history.replaceState(null, "", "#watermelon-feta-salad"); } // it was watermelon all along; keep old links working
   const r = RECIPES.find(x => x.slug === h);
   if (r) renderRecipe(r);
   else if (h === "search" || h.startsWith("search?")) renderSearch(new URLSearchParams(h.slice(7)).get("q") || "");
